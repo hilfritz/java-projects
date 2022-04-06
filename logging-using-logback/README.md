@@ -6,16 +6,15 @@
 
 # Project configuration
 - use IntelliJ IDE
-- /src/main/resources/logback-spring.xml
 
--- logback configuration
-
--- **${LOG_PATH}** refers to the -DLOG_PATH from the command when running the project below via .bat file
+#### Project configuration: *logback configuration*
+- located at: */src/main/resources/logback-spring.xml*
+- inside the file got **${LOG_PATH}**: - refers to the -DLOG_PATH from the command when running the project below via .bat file
 
 
 # How to build the project
 - Open project with IntelliJ IDE
-- In the maven -> double click **package**
+- In the maven toolbar -> double click **package**
 - *.jar* file is generated inside **/target** folder
 
 ## How to run the project in Windows (via *.bat* file)

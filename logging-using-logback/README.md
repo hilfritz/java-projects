@@ -12,10 +12,17 @@
 - inside the file got **${LOG_PATH}**: - refers to the -DLOG_PATH from the command when running the project below via .bat file
 
 
-# How to build the project
+# How to build the project (method #1)
 - Open project with IntelliJ IDE
 - In the maven toolbar -> double click **package**
 - *.jar* file is generated inside **/target** folder
+
+# How to build the project (method #2)
+- Open cmd
+- Navigate cmd to project directory
+- run comman: mvn clean install 
+- *.jar* file is generated (see printed logs in cmd for the location of .jar file)
+
 
 ## How to run the project in Windows (via *.bat* file)
 - command: <java exe location> -jar <*.jar* file location> 

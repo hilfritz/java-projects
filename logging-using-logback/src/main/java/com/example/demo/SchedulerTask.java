@@ -38,17 +38,12 @@ public class SchedulerTask {
     }
 
     public void handleSubTasks(String threadUUID){
-        for (int x = 0; x < 3; x++) {
-            try{
-                Thread.sleep(1000);
-            }catch(InterruptedException ex){
-                Thread.currentThread().interrupt();
-            }
-            String threadId = Thread.currentThread().getName();
-            HandlingSMSSendingTask sendingTask = applicationContext.getBean(HandlingSMSSendingTask.class);
-            sendingTask.setParentThreadUUID(threadUUID);
-            sendingTask.setParentThreadId(""+threadId);
-            taskExecutor.execute(sendingTask);
-        }
+        String threadId = Thread.currentThread().getName();
+        String taskUUID = UUID.randomUUID().toString();
+        HandlingSMSSendingTask sendingTask = applicationContext.getBean(HandlingSMSSendingTask.class);
+        sendingTask.setTaskUUID(taskUUID);
+        sendingTask.setParentThreadUUID(threadUUID);
+        sendingTask.setParentThreadId(""+threadId);
+        taskExecutor.execute(sendingTask);
     }
 }

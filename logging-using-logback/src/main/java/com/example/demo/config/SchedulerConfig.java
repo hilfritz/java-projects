@@ -1,5 +1,6 @@
-package com.example.demo;
+package com.example.demo.config;
 
+import com.example.demo.Constant;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.SchedulingConfigurer;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
@@ -14,9 +15,8 @@ public class SchedulerConfig implements SchedulingConfigurer {
         ThreadPoolTaskScheduler threadPoolTaskScheduler = new ThreadPoolTaskScheduler();
 
         threadPoolTaskScheduler.setPoolSize(POOL_SIZE);
-        threadPoolTaskScheduler.setThreadNamePrefix(Constant.THREAD_NAME_PREFIX);
+        threadPoolTaskScheduler.setThreadNamePrefix(Constant.THREAD_SCHEDULER_NAME_PREFIX);
         threadPoolTaskScheduler.initialize();
-
         scheduledTaskRegistrar.setTaskScheduler(threadPoolTaskScheduler);
     }
 }

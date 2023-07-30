@@ -1,0 +1,1 @@
+jar -cf jar/run.jar -C bin . #-C indicates the compiled files

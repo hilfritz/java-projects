@@ -1,0 +1,63 @@
+specify log4j configuration when running jar file
+
+-Dlog4j.configuration=log4j.properties
+    --- equals the path of ur configuration for log4j
+
+
+
+java -classpath /Users/fritz/Documents/tt231/test/log4jsample/out/production/log4jsample:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-1.2-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-core-2.3.jar com.hilfritz.Main -Dlog4j.configurationFile=/Users/fritz/Documents/tt231/test/log4jsample/log4j2.xml
+
+java -classpath /Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-1.2-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-core-2.3.jar com.hilfritz.Main -Dlog4j.configurationFile=/Users/fritz/Documents/tt231/test/log4jsample/log4j2.xml
+
+/Users/fritz/Documents/tt231/test/log4jsample/log4j2.xml
+/Users/fritz/Documents/tt231/test/log4jsample/logging.log
+/Users/fritz/Documents/tt231/test/log4jsample/log4j2.xml
+
+-Dlog4j.configurationFile=/Users/fritz/Documents/tt231/test/log4jsample/log4j2.xml
+-Dlog4j.configurationFile=file:/Users/fritz/Documents/tt231/test/log4jsample/log4j2.xml
+-Dlog4j.configuration ===>> somehow is not working
+-Dlog4j.configurationFile=log4j2.xml
+
+
+
+COMPILE PROJECT - to bin
+javac -d bin -cp lib/log4j-1.2-api-2.3.jar:lib/log4j-api-2.3.jar:lib/log4j-core-2.3.jar src/com/hilfritz/Main.java
+javac -d bin -cp lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.10.0.jar:lib/log4j-core-2.16.0.jar src/com/hilfritz/Main.java
+javac -d bin -cp libinfected/log4j-core-2.3.jar:libinfected/log4j-1.2-api-2.3.jar:libinfected/log4j-api-2.3.jar src/com/hilfritz/Main.java
+javac -d bin -cp libinfected/log4j-core-2.3.jar:libinfected/log4j-1.2-api-2.3.jar:libinfected/log4j-api-2.3.jar src/com/hilfritz/Main.java
+
+CREATE JAR FILE - from bin
+jar -cf jar/run.jar -C bin . #-C indicates the compiled files
+
+
+Above commands creates the bin folder
+
+added log4j2.xml to out/production/log4jsample/
+
+command used to run:
+java -classpath /Users/fritz/Documents/tt231/test/log4jsample/out/production/log4jsample:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-1.2-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-core-2.3.jar com.hilfritz.Main
+java -classpath /Users/fritz/Documents/tt231/test/log4jsample/bin/log4jsample:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-1.2-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-core-2.3.jar com.hilfritz.Main
+
+old
+java -classpath /Users/fritz/Documents/tt231/test/log4jsample/bin:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-1.2-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-api-2.3.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-core-2.3.jar com.hilfritz.Main
+new
+java -classpath /Users/fritz/Documents/tt231/test/log4jsample/bin:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-1.2-api-2.16.0.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-api-2.16.0.jar:/Users/fritz/Documents/tt231/test/log4jsample/lib/log4j-core-2.16.0.jar com.hilfritz.Main
+java -classpath bin:libinfected/log4j-1.2-api-2.3.jar:libinfected/log4j-api-2.3.jar:libinfected/log4j-core-2.3.jar com.hilfritz.Main
+java -classpath bin:lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.16.0.jar:lib/log4j-core-2.16.0.jar com.hilfritz.Main
+java -classpath lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.16.0.jar:lib/log4j-core-2.16.0.jar:run.jar com.hilfritz.Main
+java -classpath run.jar:lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.16.0.jar:lib/log4j-core-2.16.0.jar com.hilfritz.Main
+java -classpath run.jar:lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.16.0.jar:lib/log4j-core-2.16.0.jar -Dlog4j.configurationFile=log4j2.xml com.hilfritz.Main
+java -Dlog4j.configurationFile=log4j2.xml -classpath jar/run.jar:lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.16.0.jar:lib/log4j-core-2.16.0.jar  com.hilfritz.Main
+
+
+
+-FIX jar files
+https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-api/2.16.0
+https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core/2.16.0
+https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-1.2-api/2.16.0
+
+
+
+COMPILE - RUN #1
+javac -d bin -cp lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.10.0.jar:lib/log4j-core-2.16.0.jar src/com/hilfritz/Main.java
+java -classpath bin:lib/log4j-1.2-api-2.16.0.jar:lib/log4j-api-2.16.0.jar:lib/log4j-core-2.16.0.jar com.hilfritz.Main

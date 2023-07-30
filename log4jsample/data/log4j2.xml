@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO">
+<Loggers>
+	<Root level="DEBUG">
+		<AppenderRef ref="FILE" />
+		<AppenderRef ref="CONSOLE" />
+	</Root>
+</Loggers>
+
+<Appenders>
+	<RollingFile name="FILE" filename="${sys:log4j.file}" filePattern="${sys:log4j.file}.%d{yyyy-MM-dd}-%i.log.gz">
+		<PatternLayout>
+			<pattern>%d %-5p %c{1} - %m%n</pattern>
+		</PatternLayout>
+		<Policies>
+			<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+			<SizeBasedTriggeringPolicy size="100 MB" />
+		</Policies>
+		<DefaultRolloverStrategy max="20"/>  
+	</RollingFile>
+	
+	<Console name="CONSOLE" target="SYSTEM_OUT">
+		<PatternLayout>
+			<pattern>%d %-5p %c{1} - %m%n</pattern>
+		</PatternLayout>
+	</Console>
+</Appenders>
+</Configuration>

@@ -1,10 +1,8 @@
 package com.hilfritz;
-
 import org.apache.log4j.Logger;
-
 import java.io.File;
 import java.util.concurrent.TimeUnit;
-
+import com.hilfritz.JvmPropertyParse;
 
 public class Main {
     private static final Logger logger = Logger.getLogger(String.valueOf(Main.class));
@@ -13,6 +11,7 @@ public class Main {
         logger.info("\\n\\n\\n");
         logger.info(">>>>>>START UP<<<<<<");
         int counter = 0;
+        JvmPropertyParse jvmPropertyParser = new JvmPropertyParse();
         while (true){
             //to change logging status see data/log4j2.xml Loggers > Root > level
             logger.debug("This is debug: ["+counter+"]");

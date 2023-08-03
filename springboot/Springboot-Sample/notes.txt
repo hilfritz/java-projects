@@ -1,0 +1,23 @@
+source: https://www.youtube.com/watch?v=YDRNMAJo0MA
+
+
+HOW TO OPEN Project:
+- Intellij -> Open file -> Select pom.xml -> Open as Project or Maven project
+
+Project is created via https://start.spring.io/
+- Project: Maven
+- Language: java
+- Spring boot version: 3.1.2
+- packaging: jar
+- java: 17
+-
+ Group: com.hilfritz.springboot
+ Artifact: Sample
+ Name: Sample
+ Description: Demo project for Spring Boot
+ Package name:  com.hilfritz.springboot.Sample
+
+- Dependencis: Spring web
+
+Run the application:
+- right click on the main class -> Run

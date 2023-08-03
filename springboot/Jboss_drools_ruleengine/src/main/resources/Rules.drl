@@ -1,0 +1,56 @@
+package com.hilfritz.ruleengine
+
+import com.hilfritz.ruleengine.model.Product
+import com.hilfritz.ruleengine.rule.RuleCheckHelper
+import com.hilfritz.ruleengine.util.SimpleLogger
+
+query IsRare
+    $product: Product(RuleCheckHelper.isTheSame(name, "Diamond"))
+end
+
+query IsRare2
+    $product: Product(name == "Diamond")
+end
+
+
+
+rule "Offer for Diamond 1"
+	when
+		productObject: Product(name=="diamond")
+	then
+		productObject.setDiscount(50);
+	end
+
+
+rule "Offer for Gold 1"
+	when
+		productObject: Product(name=="gold")
+	then
+		productObject.setDiscount(100);
+	end
+
+rule "Offer for Diamond 2"
+	when
+
+		productObject: Product(RuleCheckHelper.isTheSame(name, "Diamond"))
+	then
+		productObject.setDiscount(50);
+
+	end
+
+
+rule "Offer for Gold 2"
+
+	when
+		productObject: Product(RuleCheckHelper.isTheSame(name, "gold"))
+	then
+		productObject.setDiscount(100);
+		System.out.println("Offer for Gold 2: end");
+	end
+
+rule "Check if Rare"
+	when
+	    productObject: Product() && IsRare()
+	then
+		System.out.println(productObject.getName()+" is a RARE product");
+	end

@@ -1,10 +1,12 @@
 package com.hilfritz.ruleengine;
 
 import com.hilfritz.ruleengine.model.Product;
+import com.hilfritz.ruleengine.rule.DroolsBeanFactory;
 import com.hilfritz.ruleengine.rule.RuleManager;
 import com.hilfritz.ruleengine.util.SimpleLogger;
 import jakarta.annotation.PostConstruct;
 import org.kie.api.runtime.KieSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -12,6 +14,15 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class RuleengineApplication {
 
 	SimpleLogger logger = new SimpleLogger();
+
+	RuleManager ruleManager;
+	DroolsBeanFactory droolsBeanFactory;
+
+	@Autowired
+	public RuleengineApplication(DroolsBeanFactory droolsBeanFactory,RuleManager ruleManager) {
+		this.droolsBeanFactory = droolsBeanFactory;
+		this.ruleManager = ruleManager;
+	}
 
 
 	public static void main(String[] args) {
@@ -30,14 +41,13 @@ public class RuleengineApplication {
 	}
 
 	public void executeRuleEngine(){
-
-		RuleManager ruleManager = new RuleManager();
+		//RuleManager ruleManager = new RuleManager();
 		KieSession ks = ruleManager.getkSession();
 
 		Product gold = new Product("Gold", 1000.0f, 0.0f);
 		Product silver = new Product("Silver", 100, 0.0f);
 		Product bronze= new Product("Bronze", 50, 0.0f);
-		Product diamond= new Product("diamond", 5000, 0.0f);
+		Product diamond= new Product("diamond", 5000, 58f);
 
 		logger.log(">>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> ");
 

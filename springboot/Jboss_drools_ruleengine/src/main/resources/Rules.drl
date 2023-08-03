@@ -4,6 +4,12 @@ import com.hilfritz.ruleengine.model.Product
 import com.hilfritz.ruleengine.rule.RuleCheckHelper
 import com.hilfritz.ruleengine.util.SimpleLogger
 
+
+//order of rule read is sequential - top to bottom
+
+/**
+* QUERIES
+*/
 query IsRare
     $product: Product(RuleCheckHelper.isTheSame(name, "Diamond"))
 end
@@ -12,24 +18,26 @@ query IsRare2
     $product: Product(name == "Diamond")
 end
 
+/**
+* RULES
+*/
 
-
-rule "Offer for Diamond 1"
+rule "DiamondOffer1()"
 	when
 		productObject: Product(name=="diamond")
 	then
-		productObject.setDiscount(50);
+		productObject.setDiscount(55);
 	end
 
 
-rule "Offer for Gold 1"
+rule "GoldOffer1()"
 	when
 		productObject: Product(name=="gold")
 	then
 		productObject.setDiscount(100);
 	end
 
-rule "Offer for Diamond 2"
+rule "DiamondOffer2()"
 	when
 
 		productObject: Product(RuleCheckHelper.isTheSame(name, "Diamond"))
@@ -39,18 +47,37 @@ rule "Offer for Diamond 2"
 	end
 
 
-rule "Offer for Gold 2"
+rule "GoldOffer2()"
 
 	when
 		productObject: Product(RuleCheckHelper.isTheSame(name, "gold"))
 	then
 		productObject.setDiscount(100);
-		System.out.println("Offer for Gold 2: end");
+		SimpleLogger.log("GoldOffer2(): Offer for Gold 2: end");
 	end
 
-rule "Check if Rare"
-	when
-	    productObject: Product() && IsRare()
-	then
-		System.out.println(productObject.getName()+" is a RARE product");
-	end
+rule "CheckDiamondOffer()"
+    when
+        productObject: Product(RuleCheckHelper.isTheSame(name, "DIAMOND") && discount > 50 && discount < 60)
+    then
+        SimpleLogger.log("CheckDiamondOffer(): "+productObject.getName()+" is over discounted-1!!! Please revise.");
+    end
+
+
+
+rule "CheckDiamondOffer2()"
+    when
+        productObject: Product(name=="diamond" && discount > 50)
+    then
+        SimpleLogger.log("CheckDiamondOffer2(): "+productObject.getName()+" is over discounted-2!!! Please revise.");
+        productObject.setDiscount(40);
+        SimpleLogger.log("CheckDiamondOffer2(): "+productObject.getName()+" revise successful");
+    end
+
+
+rule "CheckDiaamondOffer3()"
+    when
+        productObject: Product(RuleCheckHelper.isTheSame(name, "diamond") && discount > 50 && discount < 60)
+    then
+        SimpleLogger.log("CheckDiaamondOffer3(): "+productObject.getName()+" is over discounted-3!!! Please revise.");
+    end

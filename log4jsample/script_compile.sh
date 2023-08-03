@@ -1,1 +1,51 @@
-javac -d bin -cp libinfected/log4j-core-2.3.jar:libinfected/log4j-1.2-api-2.3.jar:libinfected/log4j-api-2.3.jar src/com/hilfritz/Main.java
+##javac -d bin -cp libinfected/log4j-core-2.3.jar:libinfected/log4j-1.2-api-2.3.jar:libinfected/log4j-api-2.3.jar src/com/hilfritz/Main.java
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PATH_DELIMITOR=/
+#UNIX -   delimitor = :
+#WIN -   delimitor = ;
+DELIMITOR=:
+
+JAVA_HOME=/usr/local/Cellar/openjdk/17.0.2/libexec/openjdk.jdk/Contents/Home
+JAVA_EXECUTABLE="$JAVA_HOME""$PATH_DELIMITOR"bin"$PATH_DELIMITOR"java
+JAVAC_EXECUTABLE="$JAVA_HOME""$PATH_DELIMITOR"bin"$PATH_DELIMITOR"javac
+
+APP_FOLDER=$PWD
+COMPILE_FOLDER_NAME=bin
+## Allocate all required folder and config files
+JAR_FOLDER="$APP_FOLDER""$PATH_DELIMITOR"jar
+LIB_FOLDER="$APP_FOLDER""$PATH_DELIMITOR"lib
+CONFIG_FOLDER="$APP_FOLDER""$PATH_DELIMITOR"data
+BIN_FOLDER="$APP_FOLDER""$PATH_DELIMITOR"bin
+LOG_FOLDER="$APP_FOLDER""$PATH_DELIMITOR"log
+MAIN_JAVA_CLASS=src/com/hilfritz/Main.java
+ALL_JAVA_CLASS=src/com/hilfritz/*.java
+
+#CLASSPATH=""
+#CLASSPATH="$CLASSPATH""$DELIMITOR""$LIB_FOLDER""$PATH_DELIMITOR"log4j-core-2.16.0.jar
+#CLASSPATH="$CLASSPATH""$DELIMITOR""$LIB_FOLDER""$PATH_DELIMITOR"log4j-api-2.16.0.jar
+#CLASSPATH="$CLASSPATH""$DELIMITOR""$LIB_FOLDER""$PATH_DELIMITOR"log4j-1.2-api-2.16.0.jar
+
+CLASSPATH=""
+CLASSPATH="$CLASSPATH""$DELIMITOR""$LIB_FOLDER""$PATH_DELIMITOR"log4j-core-2.3.jar
+CLASSPATH="$CLASSPATH""$DELIMITOR""$LIB_FOLDER""$PATH_DELIMITOR"log4j-api-2.3.jar
+CLASSPATH="$CLASSPATH""$DELIMITOR""$LIB_FOLDER""$PATH_DELIMITOR"log4j-1.2-api-2.3.jar
+
+#DELETE bin folder
+rm -r $BIN_FOLDER
+#echo $JAVAC_EXECUTABLE -d bin -cp $CLASSPATH $MAIN_JAVA_CLASS
+#$JAVAC_EXECUTABLE -d $COMPILE_FOLDER_NAME -cp $CLASSPATH $MAIN_JAVA_CLASS
+#echo $JAVAC_EXECUTABLE -d $COMPILE_FOLDER_NAME -cp $CLASSPATH $MAIN_JAVA_CLASS
+$JAVAC_EXECUTABLE -d $COMPILE_FOLDER_NAME -cp $CLASSPATH $ALL_JAVA_CLASS

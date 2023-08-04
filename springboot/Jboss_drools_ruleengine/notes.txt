@@ -15,3 +15,7 @@ there are 2 ways for rule engine implementation:
 LOG4J
 source: https://howtodoinjava.com/spring-boot/spring-boot-log4j2-config/
 adding log4j
+
+
+behaviors detected:
+- once the object is updated in on of the rules, another rule is unable to detect the change

@@ -1,0 +1,1 @@
+C:\Java\jdk-17.0.7\bin\java.exe -jar target\ruleengine-0.0.1-SNAPSHOT.jar

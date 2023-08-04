@@ -60,6 +60,7 @@ rule "CheckDiamondOffer()"
     when
         productObject: Product(RuleCheckHelper.isTheSame(name, "DIAMOND") && discount > 50 && discount < 60)
     then
+        RuleEngineLog.warn("CheckDiamondOffer(): "+productObject.getName()+" discount="+productObject.getDiscount());
         RuleEngineLog.warn("CheckDiamondOffer(): "+productObject.getName()+" is over discounted-1!!! Please revise.");
     end
 
@@ -78,5 +79,21 @@ rule "CheckDiamondOffer2()"
         RuleEngineLog.warn("CheckDiamondOffer2(): "+productObject.getName()+" is over discounted-2!!! Please revise.");
         productObject.setDiscount(40);
         RuleEngineLog.info("CheckDiamondOffer2(): "+productObject.getName()+" revise successful");
+    end
+
+
+rule "CheckDiamondOffer4()"
+    when
+        productObject: Product(name=="diamond")
+    then
+        RuleEngineLog.warn("CheckDiamondOffer4(): "+productObject.getName()+" discount="+productObject.getDiscount());
+    end
+
+
+rule "DoubleCheckDiamondOffer()"
+    when
+        productObject: Product(name=="diamond" && discount < 50)
+    then
+        RuleEngineLog.warn("DoubleCheckDiamondOffer(): "+productObject.getName()+" is discounted right now. discount="+productObject.getDiscount()+" Proceed...");
     end
 

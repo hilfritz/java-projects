@@ -1,1 +1,8 @@
 source: https://www.youtube.com/watch?v=UuZ7pZ_1JDE
+
+
+there are 2 ways for rule engine implementation:
+1. via .drl
+2. via .xls
+
+--both are the same

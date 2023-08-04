@@ -3,22 +3,38 @@ package com.hilfritz.ruleengine.rule;
 import org.kie.api.io.Resource;
 import org.kie.api.runtime.KieSession;
 import org.kie.internal.io.ResourceFactory;
-import org.springframework.stereotype.Service;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-@Service
+@Configuration
 public class RuleManager {
 
-    private KieSession kSession;
-    private void init(){
+    private KieSession drlKSession;
+    private KieSession xlsKSession;
+    private void initDrlKSession(){
         //Resource resource = ResourceFactory.newClassPathResource("com/hilfritz/ruleengine/Rules.drl", getClass());
         Resource resource = ResourceFactory.newClassPathResource("Rules.drl", getClass());
-        kSession = new DroolsBeanFactory().getKieSession(resource);
+        drlKSession = new DroolsBeanFactory().getKieSession(resource);
     }
 
-    public KieSession getkSession(){
-        if (kSession==null){
-            init();
+    private void initXlsKSession(){
+        //Resource resource = ResourceFactory.newClassPathResource("com/hilfritz/ruleengine/Rules.drl", getClass());
+        Resource resource = ResourceFactory.newClassPathResource("offer.xls", getClass());
+        xlsKSession = new DroolsBeanFactory().getKieSession(resource);
+    }
+
+    @Bean
+    public KieSession getDrlKSession(){
+        if (drlKSession ==null){
+            initDrlKSession();
         }
-        return kSession;
+        return drlKSession;
+    }
+
+    public KieSession getXlsKSession() {
+        if (xlsKSession==null){
+            initXlsKSession();
+        }
+        return xlsKSession;
     }
 }

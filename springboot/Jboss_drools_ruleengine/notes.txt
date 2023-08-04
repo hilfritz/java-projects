@@ -2,14 +2,38 @@ DROOLS
 source: https://www.youtube.com/watch?v=UuZ7pZ_1JDE
 source: https://www.baeldung.com/drools
 
-there are 2 ways for rule engine implementation:
-1. via .drl
-2. via .xls
+There are 2 ways for rule engine implementation:
+    1. via .drl
+    2. via .xls
+- both are the same, both can be used at the same time, or only 1
 
---both are the same
+Files to take note:
+1. Rules.drl
+    - name can vary
+    - must need .drl extension
+2. offer.xls
+    - name can vary
+    - must need .xls extension
+3.
 
 
 
+
+SAMPLE RULE:
+    rule "Hour Less"
+        when
+            timesheet: Timesheet ( employeeHours <8 )
+        then
+            System.out.println("Employee hour less. Payment denied.")
+            timesheet.setPayStatus("Denied")
+SAMPLE RULE EXPLANATION:
+    "Hour Less"
+        - name of the rule
+    'when' and timesheet line
+        - known as 'FACT'
+        - FACT is the condition, sometimes contain if else, etc
+    'then' and code below
+        -
 
 
 LOG4J

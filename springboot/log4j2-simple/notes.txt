@@ -1,0 +1,2 @@
+https://mkyong.com/spring-boot/spring-boot-log4j-2-example/
+https://www.callicoder.com/spring-boot-log4j-2-example/

@@ -31,6 +31,7 @@ public class RuleManager {
         return drlKSession;
     }
 
+    @Bean
     public KieSession getXlsKSession() {
         if (xlsKSession==null){
             initXlsKSession();

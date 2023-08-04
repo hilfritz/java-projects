@@ -2,7 +2,7 @@ package com.hilfritz.ruleengine
 
 import com.hilfritz.ruleengine.model.Product
 import com.hilfritz.ruleengine.rule.RuleCheckHelper
-import com.hilfritz.ruleengine.util.SimpleLogger
+import com.hilfritz.ruleengine.util.RuleEngineLog
 
 
 //order of rule read is sequential - top to bottom
@@ -53,25 +53,14 @@ rule "GoldOffer2()"
 		productObject: Product(RuleCheckHelper.isTheSame(name, "gold"))
 	then
 		productObject.setDiscount(100);
-		SimpleLogger.log("GoldOffer2(): Offer for Gold 2: end");
+		RuleEngineLog.log("GoldOffer2(): Offer for Gold 2: end");
 	end
 
 rule "CheckDiamondOffer()"
     when
         productObject: Product(RuleCheckHelper.isTheSame(name, "DIAMOND") && discount > 50 && discount < 60)
     then
-        SimpleLogger.log("CheckDiamondOffer(): "+productObject.getName()+" is over discounted-1!!! Please revise.");
-    end
-
-
-
-rule "CheckDiamondOffer2()"
-    when
-        productObject: Product(name=="diamond" && discount > 50)
-    then
-        SimpleLogger.log("CheckDiamondOffer2(): "+productObject.getName()+" is over discounted-2!!! Please revise.");
-        productObject.setDiscount(40);
-        SimpleLogger.log("CheckDiamondOffer2(): "+productObject.getName()+" revise successful");
+        RuleEngineLog.warn("CheckDiamondOffer(): "+productObject.getName()+" is over discounted-1!!! Please revise.");
     end
 
 
@@ -79,5 +68,15 @@ rule "CheckDiaamondOffer3()"
     when
         productObject: Product(RuleCheckHelper.isTheSame(name, "diamond") && discount > 50 && discount < 60)
     then
-        SimpleLogger.log("CheckDiaamondOffer3(): "+productObject.getName()+" is over discounted-3!!! Please revise.");
+        RuleEngineLog.warn("CheckDiaamondOffer3(): "+productObject.getName()+" is over discounted-3!!! Please revise.");
     end
+
+rule "CheckDiamondOffer2()"
+    when
+        productObject: Product(name=="diamond" && discount > 50)
+    then
+        RuleEngineLog.warn("CheckDiamondOffer2(): "+productObject.getName()+" is over discounted-2!!! Please revise.");
+        productObject.setDiscount(40);
+        RuleEngineLog.info("CheckDiamondOffer2(): "+productObject.getName()+" revise successful");
+    end
+

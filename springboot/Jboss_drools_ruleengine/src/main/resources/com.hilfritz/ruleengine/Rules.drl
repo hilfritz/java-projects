@@ -1,0 +1,83 @@
+package com.hilfritz.ruleengine
+
+import com.hilfritz.ruleengine.model.Product
+import com.hilfritz.ruleengine.rule.RuleCheckHelper
+import com.hilfritz.ruleengine.util.RuleEngineLog
+
+
+//order of rule read is sequential - top to bottom
+
+/**
+* QUERIES
+*/
+query IsRare
+    $product: Product(RuleCheckHelper.isTheSame(name, "Diamond"))
+end
+
+query IsRare2
+    $product: Product(name == "Diamond")
+end
+
+/**
+* RULES
+*/
+
+rule "DiamondOffer1()"
+	when
+		productObject: Product(name=="diamond")
+	then
+		productObject.setDiscount(55);
+	end
+
+
+rule "GoldOffer1()"
+	when
+		productObject: Product(name=="gold")
+	then
+		productObject.setDiscount(100);
+	end
+
+rule "DiamondOffer2()"
+	when
+
+		productObject: Product(RuleCheckHelper.isTheSame(name, "Diamond"))
+	then
+		productObject.setDiscount(50);
+
+	end
+
+
+rule "GoldOffer2()"
+
+	when
+		productObject: Product(RuleCheckHelper.isTheSame(name, "gold"))
+	then
+		productObject.setDiscount(100);
+		RuleEngineLog.log("GoldOffer2(): Offer for Gold 2: end");
+	end
+
+rule "CheckDiamondOffer()"
+    when
+        productObject: Product(RuleCheckHelper.isTheSame(name, "DIAMOND") && discount > 50 && discount < 60)
+    then
+        RuleEngineLog.log("CheckDiamondOffer(): "+productObject.getName()+" is over discounted-1!!! Please revise.");
+    end
+
+
+
+rule "CheckDiamondOffer2()"
+    when
+        productObject: Product(name=="diamond" && discount > 50)
+    then
+        RuleEngineLog.log("CheckDiamondOffer2(): "+productObject.getName()+" is over discounted-2!!! Please revise.");
+        productObject.setDiscount(40);
+        RuleEngineLog.log("CheckDiamondOffer2(): "+productObject.getName()+" revise successful");
+    end
+
+
+rule "CheckDiaamondOffer3()"
+    when
+        productObject: Product(RuleCheckHelper.isTheSame(name, "diamond") && discount > 50 && discount < 60)
+    then
+        RuleEngineLog.log("CheckDiaamondOffer3(): "+productObject.getName()+" is over discounted-3!!! Please revise.");
+    end

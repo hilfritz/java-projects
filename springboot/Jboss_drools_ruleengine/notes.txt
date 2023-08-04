@@ -1,8 +1,17 @@
+DROOLS
 source: https://www.youtube.com/watch?v=UuZ7pZ_1JDE
-
+source: https://www.baeldung.com/drools
 
 there are 2 ways for rule engine implementation:
 1. via .drl
 2. via .xls
 
 --both are the same
+
+
+
+
+
+LOG4J
+source: https://howtodoinjava.com/spring-boot/spring-boot-log4j2-config/
+adding log4j

@@ -1,0 +1,135 @@
+2023-08-04 11:12:37,696 INFO  RuleengineApplication - Starting RuleengineApplication using Java 17.0.7 with PID 26960 (C:\github\java\springboot\Jboss_drools_ruleengine\target\classes started by Work in C:\github\java\springboot\Jboss_drools_ruleengine)
+2023-08-04 11:12:37,699 INFO  RuleengineApplication - No active profile set, falling back to 1 default profile: "default"
+2023-08-04 11:12:38,043 WARN  MavenSettings - Environment variable M2_HOME is not set
+2023-08-04 11:12:38,657 WARN  KieBuilderImpl - File 'Rules.drl' is in folder '' but declares package 'com.hilfritz.ruleengine'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:12:39,188 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:12:39,229 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:12:39,566 WARN  KieBuilderImpl - File 'offer.xls' is in folder '' but declares package 'rules'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:12:39,567 WARN  KieProject - No files found for KieBase defaultKieBase
+2023-08-04 11:12:39,568 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:12:39,568 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:12:39,572 INFO  RuleEngineLog - >>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:12:39,573 INFO  RuleEngineLog - Gold discount: 0.0
+2023-08-04 11:12:39,573 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:12:39,573 INFO  RuleEngineLog - bronze discount: 0.0
+2023-08-04 11:12:39,573 INFO  RuleEngineLog - diamond discount: 58.0
+2023-08-04 11:12:39,576 INFO  RuleEngineLog - [ruleengine]:  start
+2023-08-04 11:12:39,598 INFO  RuleEngineLog - [RULE_ENGINE]-GoldOffer2(): Offer for Gold 2: end
+2023-08-04 11:12:39,598 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond is over discounted-1!!! Please revise.
+2023-08-04 11:12:39,599 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond is over discounted-2!!! Please revise.
+2023-08-04 11:12:39,599 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond revise successful
+2023-08-04 11:12:39,600 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiaamondOffer3(): diamond is over discounted-3!!! Please revise.
+2023-08-04 11:12:39,600 INFO  RuleEngineLog - [ruleengine]:  end
+2023-08-04 11:12:39,600 INFO  RuleEngineLog - >>>>>>>>>>> DATA AFTER RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:12:39,600 INFO  RuleEngineLog - Gold discounts: 100.0
+2023-08-04 11:12:39,600 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:12:39,600 INFO  RuleEngineLog - diamond discount: 40.0
+2023-08-04 11:12:39,666 INFO  RuleengineApplication - Started RuleengineApplication in 2.198 seconds (process running for 2.784)
+2023-08-04 11:22:44,307 INFO  RuleengineApplication - Starting RuleengineApplication using Java 17.0.7 with PID 31740 (C:\github\java\springboot\Jboss_drools_ruleengine\target\classes started by Work in C:\github\java\springboot\Jboss_drools_ruleengine)
+2023-08-04 11:22:44,310 INFO  RuleengineApplication - No active profile set, falling back to 1 default profile: "default"
+2023-08-04 11:22:44,659 WARN  MavenSettings - Environment variable M2_HOME is not set
+2023-08-04 11:22:45,281 WARN  KieBuilderImpl - File 'Rules.drl' is in folder '' but declares package 'com.hilfritz.ruleengine'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:22:45,892 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:22:45,936 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:22:46,244 WARN  KieBuilderImpl - File 'offer.xls' is in folder '' but declares package 'rules'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:22:46,246 WARN  KieProject - No files found for KieBase defaultKieBase
+2023-08-04 11:22:46,247 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:22:46,248 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:22:46,251 INFO  RuleEngineLog - >>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:22:46,253 INFO  RuleEngineLog - Gold discount: 0.0
+2023-08-04 11:22:46,253 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:22:46,253 INFO  RuleEngineLog - bronze discount: 0.0
+2023-08-04 11:22:46,253 INFO  RuleEngineLog - diamond discount: 58.0
+2023-08-04 11:22:46,257 INFO  RuleEngineLog - [ruleengine]:  start
+2023-08-04 11:22:46,281 INFO  RuleEngineLog - [RULE_ENGINE]-GoldOffer2(): Offer for Gold 2: end
+2023-08-04 11:22:46,281 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond is over discounted-1!!! Please revise.
+2023-08-04 11:22:46,282 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond is over discounted-2!!! Please revise.
+2023-08-04 11:22:46,282 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond revise successful
+2023-08-04 11:22:46,283 ERROR RuleEngineLog - [RULE_ENGINE]-CheckDiaamondOffer3(): diamond is over discounted-3!!! Please revise.
+2023-08-04 11:22:46,283 INFO  RuleEngineLog - [ruleengine]:  end
+2023-08-04 11:22:46,283 INFO  RuleEngineLog - >>>>>>>>>>> DATA AFTER RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:22:46,283 INFO  RuleEngineLog - Gold discounts: 100.0
+2023-08-04 11:22:46,284 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:22:46,284 INFO  RuleEngineLog - diamond discount: 40.0
+2023-08-04 11:22:46,352 INFO  RuleengineApplication - Started RuleengineApplication in 2.272 seconds (process running for 2.84)
+2023-08-04 11:23:02,080 INFO  RuleengineApplication - Starting RuleengineApplication using Java 17.0.7 with PID 21160 (C:\github\java\springboot\Jboss_drools_ruleengine\target\classes started by Work in C:\github\java\springboot\Jboss_drools_ruleengine)
+2023-08-04 11:23:02,083 INFO  RuleengineApplication - No active profile set, falling back to 1 default profile: "default"
+2023-08-04 11:23:02,409 WARN  MavenSettings - Environment variable M2_HOME is not set
+2023-08-04 11:23:03,011 WARN  KieBuilderImpl - File 'Rules.drl' is in folder '' but declares package 'com.hilfritz.ruleengine'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:23:03,531 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:23:03,573 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:23:03,875 WARN  KieBuilderImpl - File 'offer.xls' is in folder '' but declares package 'rules'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:23:03,875 WARN  KieProject - No files found for KieBase defaultKieBase
+2023-08-04 11:23:03,878 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:23:03,879 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:23:03,882 INFO  RuleEngineLog - >>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:23:03,883 INFO  RuleEngineLog - Gold discount: 0.0
+2023-08-04 11:23:03,883 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:23:03,884 INFO  RuleEngineLog - bronze discount: 0.0
+2023-08-04 11:23:03,884 INFO  RuleEngineLog - diamond discount: 58.0
+2023-08-04 11:23:03,887 INFO  RuleEngineLog - [ruleengine]:  start
+2023-08-04 11:23:03,918 INFO  RuleEngineLog - [RULE_ENGINE]-GoldOffer2(): Offer for Gold 2: end
+2023-08-04 11:23:03,919 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond is over discounted-1!!! Please revise.
+2023-08-04 11:23:03,920 ERROR RuleEngineLog - [RULE_ENGINE]-CheckDiaamondOffer3(): diamond is over discounted-3!!! Please revise.
+2023-08-04 11:23:03,920 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond is over discounted-2!!! Please revise.
+2023-08-04 11:23:03,920 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond revise successful
+2023-08-04 11:23:03,920 INFO  RuleEngineLog - [ruleengine]:  end
+2023-08-04 11:23:03,920 INFO  RuleEngineLog - >>>>>>>>>>> DATA AFTER RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:23:03,921 INFO  RuleEngineLog - Gold discounts: 100.0
+2023-08-04 11:23:03,921 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:23:03,921 INFO  RuleEngineLog - diamond discount: 40.0
+2023-08-04 11:23:03,980 INFO  RuleengineApplication - Started RuleengineApplication in 2.13 seconds (process running for 2.699)
+2023-08-04 11:23:22,505 INFO  RuleengineApplication - Starting RuleengineApplication using Java 17.0.7 with PID 27208 (C:\github\java\springboot\Jboss_drools_ruleengine\target\classes started by Work in C:\github\java\springboot\Jboss_drools_ruleengine)
+2023-08-04 11:23:22,508 INFO  RuleengineApplication - No active profile set, falling back to 1 default profile: "default"
+2023-08-04 11:23:22,861 WARN  MavenSettings - Environment variable M2_HOME is not set
+2023-08-04 11:23:23,470 WARN  KieBuilderImpl - File 'Rules.drl' is in folder '' but declares package 'com.hilfritz.ruleengine'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:23:24,003 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:23:24,043 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:23:24,410 WARN  KieBuilderImpl - File 'offer.xls' is in folder '' but declares package 'rules'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:23:24,411 WARN  KieProject - No files found for KieBase defaultKieBase
+2023-08-04 11:23:24,412 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:23:24,413 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:23:24,424 INFO  RuleEngineLog - >>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:23:24,425 INFO  RuleEngineLog - Gold discount: 0.0
+2023-08-04 11:23:24,426 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:23:24,426 INFO  RuleEngineLog - bronze discount: 0.0
+2023-08-04 11:23:24,426 INFO  RuleEngineLog - diamond discount: 58.0
+2023-08-04 11:23:24,428 INFO  RuleEngineLog - [ruleengine]:  start
+2023-08-04 11:23:24,452 INFO  RuleEngineLog - [RULE_ENGINE]-GoldOffer2(): Offer for Gold 2: end
+2023-08-04 11:23:24,453 WARN  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond is over discounted-1!!! Please revise.
+2023-08-04 11:23:24,453 WARN  RuleEngineLog - [RULE_ENGINE]-CheckDiaamondOffer3(): diamond is over discounted-3!!! Please revise.
+2023-08-04 11:23:24,454 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond is over discounted-2!!! Please revise.
+2023-08-04 11:23:24,454 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond revise successful
+2023-08-04 11:23:24,454 INFO  RuleEngineLog - [ruleengine]:  end
+2023-08-04 11:23:24,454 INFO  RuleEngineLog - >>>>>>>>>>> DATA AFTER RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:23:24,454 INFO  RuleEngineLog - Gold discounts: 100.0
+2023-08-04 11:23:24,454 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:23:24,454 INFO  RuleEngineLog - diamond discount: 40.0
+2023-08-04 11:23:24,512 INFO  RuleengineApplication - Started RuleengineApplication in 2.233 seconds (process running for 2.805)
+2023-08-04 11:23:48,593 INFO  RuleengineApplication - Starting RuleengineApplication using Java 17.0.7 with PID 23076 (C:\github\java\springboot\Jboss_drools_ruleengine\target\classes started by Work in C:\github\java\springboot\Jboss_drools_ruleengine)
+2023-08-04 11:23:48,596 INFO  RuleengineApplication - No active profile set, falling back to 1 default profile: "default"
+2023-08-04 11:23:48,930 WARN  MavenSettings - Environment variable M2_HOME is not set
+2023-08-04 11:23:49,528 WARN  KieBuilderImpl - File 'Rules.drl' is in folder '' but declares package 'com.hilfritz.ruleengine'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:23:50,065 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:23:50,108 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:23:50,454 WARN  KieBuilderImpl - File 'offer.xls' is in folder '' but declares package 'rules'. It is advised to have a correspondance between package and folder names.
+2023-08-04 11:23:50,455 WARN  KieProject - No files found for KieBase defaultKieBase
+2023-08-04 11:23:50,457 INFO  KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-04 11:23:50,458 INFO  KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-04 11:23:50,461 INFO  RuleEngineLog - >>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:23:50,462 INFO  RuleEngineLog - Gold discount: 0.0
+2023-08-04 11:23:50,463 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:23:50,463 INFO  RuleEngineLog - bronze discount: 0.0
+2023-08-04 11:23:50,463 INFO  RuleEngineLog - diamond discount: 58.0
+2023-08-04 11:23:50,466 INFO  RuleEngineLog - [ruleengine]:  start
+2023-08-04 11:23:50,491 INFO  RuleEngineLog - [RULE_ENGINE]-GoldOffer2(): Offer for Gold 2: end
+2023-08-04 11:23:50,492 WARN  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond is over discounted-1!!! Please revise.
+2023-08-04 11:23:50,493 WARN  RuleEngineLog - [RULE_ENGINE]-CheckDiaamondOffer3(): diamond is over discounted-3!!! Please revise.
+2023-08-04 11:23:50,493 WARN  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond is over discounted-2!!! Please revise.
+2023-08-04 11:23:50,493 INFO  RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond revise successful
+2023-08-04 11:23:50,493 INFO  RuleEngineLog - [ruleengine]:  end
+2023-08-04 11:23:50,493 INFO  RuleEngineLog - >>>>>>>>>>> DATA AFTER RULE ENGINE >>>>>>>>>>> 
+2023-08-04 11:23:50,493 INFO  RuleEngineLog - Gold discounts: 100.0
+2023-08-04 11:23:50,493 INFO  RuleEngineLog - silver discount: 0.0
+2023-08-04 11:23:50,494 INFO  RuleEngineLog - diamond discount: 40.0
+2023-08-04 11:23:50,548 INFO  RuleengineApplication - Started RuleengineApplication in 2.182 seconds (process running for 2.752)

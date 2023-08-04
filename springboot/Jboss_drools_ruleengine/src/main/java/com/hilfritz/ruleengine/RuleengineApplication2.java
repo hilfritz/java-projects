@@ -1,6 +1,6 @@
 package com.hilfritz.ruleengine;
 
-import com.hilfritz.ruleengine.util.SimpleLogger;
+import com.hilfritz.ruleengine.util.RuleEngineLog;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 
@@ -11,10 +11,10 @@ import org.springframework.boot.CommandLineRunner;
 //@SpringBootApplication
 public class RuleengineApplication2 implements CommandLineRunner {
 
-	private final SimpleLogger logger;
+	private final RuleEngineLog logger;
 
 	@Autowired
-	public RuleengineApplication2(SimpleLogger logger) {
+	public RuleengineApplication2(RuleEngineLog logger) {
 		this.logger = logger;
 	}
 

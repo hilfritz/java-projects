@@ -1,60 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="WARN" monitorInterval="30">
-    <Properties>
-        <Property name="LOG_PATTERN">%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %p %m%n</Property>
-        <Property name="APP_LOG_ROOT">c:/temp</Property>
-        <Property name="LOG_PATH">/log/application.log</Property>
-    </Properties>
-
-    <!--
-    <Loggers>
-        <Root level="debug">
-            <AppenderRef ref="Console" />
-            <AppenderRef ref="appLog" />
-        </Root>
-        <Logger name="com.howtodoinjava.app" additivity="false">
-            <AppenderRef ref="appLog" />
-            <AppenderRef ref="Console" />
-        </Logger>
-    </Loggers>
+<Configuration status="warn">
     <Appenders>
-        <RollingFile name="appLog"
-                     fileName="${APP_LOG_ROOT}/SpringBoot2App/application.log"
-                     filePattern="${APP_LOG_ROOT}/SpringBoot2App/application-%d{yyyy-MM-dd}-%i.log">
-            <PatternLayout pattern="${LOG_PATTERN}" />
-            <Policies>
-                <SizeBasedTriggeringPolicy size="19500KB" />
-            </Policies>
-            <DefaultRolloverStrategy max="1" />
-        </RollingFile>
-         <Console name="Console" target="SYSTEM_OUT" follow="true">
-            <PatternLayout pattern="${LOG_PATTERN}" />
+        <!-- Console appender configuration -->
+        <Console name="ConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
         </Console>
+
+        <!-- RollingFileAppender configuration -->
+        <RollingFile name="RollingFileAppender"
+                     fileName="logs/log_from_log4j2xml.log"
+                     filePattern="logs/log_from_log4j2xml-%d{yyyy-MM-dd}.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"/>
+            </Policies>
+            <DefaultRolloverStrategy max="5" />
+        </RollingFile>
     </Appenders>
-    -->
+
     <Loggers>
-        <Root level="INFO">
-            <AppenderRef ref="FILE" />
-            <AppenderRef ref="CONSOLE" />
+        <!-- Set the root logger to INFO level -->
+        <Root level="info">
+            <AppenderRef ref="ConsoleAppender" />
+            <AppenderRef ref="RollingFileAppender" />
         </Root>
     </Loggers>
-
-    <Appenders>
-        <RollingFile name="FILE" filename="LOG.log" filePattern="${sys:log4j.file}.%d{yyyy-MM-dd}-%i.log.gz">
-            <PatternLayout>
-                <pattern>%d %-5p %c{1} - %m%n</pattern>
-            </PatternLayout>
-            <Policies>
-                <TimeBasedTriggeringPolicy interval="1" modulate="true" />
-                <SizeBasedTriggeringPolicy size="100 MB" />
-            </Policies>
-            <DefaultRolloverStrategy max="20"/>
-        </RollingFile>
-
-        <Console name="CONSOLE" target="SYSTEM_OUT">
-            <PatternLayout>
-                <pattern>%d %-5p %c{1} - %m%n</pattern>
-            </PatternLayout>
-        </Console>
-    </Appenders>
 </Configuration>

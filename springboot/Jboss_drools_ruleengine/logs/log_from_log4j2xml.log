@@ -1,0 +1,150 @@
+2023-08-05 14:32:29.626 [main] INFO  com.hilfritz.ruleengine.RuleengineApplication - Starting RuleengineApplication using Java 17.0.7 with PID 13512 (C:\github\java\springboot\Jboss_drools_ruleengine\target\classes started by Work in C:\github\java\springboot\Jboss_drools_ruleengine)
+2023-08-05 14:32:29.629 [main] DEBUG com.hilfritz.ruleengine.RuleengineApplication - Running with Spring Boot v3.1.2, Spring v6.0.11
+2023-08-05 14:32:29.630 [main] INFO  com.hilfritz.ruleengine.RuleengineApplication - No active profile set, falling back to 1 default profile: "default"
+2023-08-05 14:32:29.631 [main] DEBUG org.springframework.boot.SpringApplication - Loading source class com.hilfritz.ruleengine.RuleengineApplication
+2023-08-05 14:32:29.666 [main] DEBUG org.springframework.context.annotation.AnnotationConfigApplicationContext - Refreshing org.springframework.context.annotation.AnnotationConfigApplicationContext@277f7dd3
+2023-08-05 14:32:29.676 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.annotation.internalConfigurationAnnotationProcessor'
+2023-08-05 14:32:29.684 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.internalCachingMetadataReaderFactory'
+2023-08-05 14:32:29.725 [main] DEBUG org.springframework.context.annotation.ClassPathBeanDefinitionScanner - Identified candidate component class: file [C:\github\java\springboot\Jboss_drools_ruleengine\target\classes\com\hilfritz\ruleengine\rule\DroolsBeanFactory.class]
+2023-08-05 14:32:29.734 [main] DEBUG org.springframework.context.annotation.ClassPathBeanDefinitionScanner - Identified candidate component class: file [C:\github\java\springboot\Jboss_drools_ruleengine\target\classes\com\hilfritz\ruleengine\rule\RuleManager.class]
+2023-08-05 14:32:29.899 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'propertySourcesPlaceholderConfigurer'
+2023-08-05 14:32:29.902 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.sql.init.dependency.DatabaseInitializationDependencyConfigurer$DependsOnDatabaseInitializationPostProcessor'
+2023-08-05 14:32:29.905 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerProcessor'
+2023-08-05 14:32:29.906 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'forceAutoProxyCreatorToUseClassProxying'
+2023-08-05 14:32:29.907 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerFactory'
+2023-08-05 14:32:29.910 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.annotation.internalAutowiredAnnotationProcessor'
+2023-08-05 14:32:29.911 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.annotation.internalCommonAnnotationProcessor'
+2023-08-05 14:32:29.913 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.context.properties.ConfigurationPropertiesBindingPostProcessor'
+2023-08-05 14:32:29.913 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.context.internalConfigurationPropertiesBinder'
+2023-08-05 14:32:29.915 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.aop.config.internalAutoProxyCreator'
+2023-08-05 14:32:29.931 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'ruleengineApplication'
+2023-08-05 14:32:29.937 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'droolsBeanFactory'
+2023-08-05 14:32:29.944 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'getDrlKSession'
+2023-08-05 14:32:29.944 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'ruleManager'
+2023-08-05 14:32:29.975 [main] WARN  org.kie.maven.integration.embedder.MavenSettings - Environment variable M2_HOME is not set
+2023-08-05 14:32:30.548 [main] DEBUG org.eclipse.aether.internal.impl.DefaultLocalRepositoryProvider - Using manager EnhancedLocalRepositoryManager with priority 10.0 for C:\Users\Frtz\.m2\repository
+2023-08-05 14:32:30.551 [main] DEBUG org.eclipse.aether.internal.impl.DefaultLocalRepositoryProvider - Using manager EnhancedLocalRepositoryManager with priority 10.0 for C:\Users\Frtz\.m2\repository
+2023-08-05 14:32:30.580 [main] DEBUG org.eclipse.aether.internal.impl.collect.DefaultDependencyCollector - Dependency collection stats {ConflictMarker.analyzeTime=22800, ConflictMarker.markTime=68900, ConflictMarker.nodeCount=1, ConflictIdSorter.graphTime=8800, ConflictIdSorter.topsortTime=237900, ConflictIdSorter.conflictIdCount=0, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=741100, ConflictResolver.conflictItemCount=0, DefaultDependencyCollector.collectTime=68900, DefaultDependencyCollector.transformTime=1892200}
+2023-08-05 14:32:30.636 [main] DEBUG org.drools.compiler.compiler.JavaDialectConfiguration - Selected compiler ECLIPSE [drools.dialect.java.compiler:null, hasEclipseCompiler:true]
+2023-08-05 14:32:30.636 [main] DEBUG org.drools.compiler.compiler.JavaDialectConfiguration - Selected compiler ECLIPSE [drools.dialect.java.compiler:null, hasEclipseCompiler:true]
+2023-08-05 14:32:30.650 [main] DEBUG org.drools.compiler.compiler.JavaDialectConfiguration - Selected compiler ECLIPSE [drools.dialect.java.compiler:null, hasEclipseCompiler:true]
+2023-08-05 14:32:30.651 [main] DEBUG org.drools.compiler.compiler.JavaDialectConfiguration - Selected compiler ECLIPSE [drools.dialect.java.compiler:null, hasEclipseCompiler:true]
+2023-08-05 14:32:30.651 [main] DEBUG org.drools.compiler.compiler.JavaDialectConfiguration - Selected compiler ECLIPSE [drools.dialect.java.compiler:null, hasEclipseCompiler:true]
+2023-08-05 14:32:31.122 [main] DEBUG org.drools.compiler.kie.builder.impl.KieRepositoryImpl - KieModule was added: MemoryKieModule[releaseId=org.default:artifact:1.0.0]
+2023-08-05 14:32:31.169 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-05 14:32:31.214 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-05 14:32:31.260 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'getXlsKSession'
+2023-08-05 14:32:31.355 [main] DEBUG org.eclipse.aether.internal.impl.DefaultLocalRepositoryProvider - Using manager EnhancedLocalRepositoryManager with priority 10.0 for C:\Users\Frtz\.m2\repository
+2023-08-05 14:32:31.357 [main] DEBUG org.eclipse.aether.internal.impl.DefaultLocalRepositoryProvider - Using manager EnhancedLocalRepositoryManager with priority 10.0 for C:\Users\Frtz\.m2\repository
+2023-08-05 14:32:31.360 [main] DEBUG org.eclipse.aether.internal.impl.collect.DefaultDependencyCollector - Dependency collection stats {ConflictMarker.analyzeTime=6300, ConflictMarker.markTime=8900, ConflictMarker.nodeCount=1, ConflictIdSorter.graphTime=1400, ConflictIdSorter.topsortTime=2900, ConflictIdSorter.conflictIdCount=0, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=9400, ConflictResolver.conflictItemCount=0, DefaultDependencyCollector.collectTime=2800, DefaultDependencyCollector.transformTime=37000}
+2023-08-05 14:32:31.536 [main] DEBUG org.apache.poi.hssf.model.InternalWorkbook - Workbook (readfile) created with reclen=456
+2023-08-05 14:32:31.538 [main] DEBUG org.apache.poi.hssf.model.InternalWorkbook - exit create workbook from existing file function
+2023-08-05 14:32:31.539 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFWorkbook - convertLabelRecords called
+2023-08-05 14:32:31.539 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFWorkbook - convertLabelRecords exit
+2023-08-05 14:32:31.545 [main] DEBUG org.apache.poi.hssf.model.InternalSheet - sheet createSheet (existing file) exited
+2023-08-05 14:32:31.550 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFSheet - Time at start of cell creating in HSSF sheet = 1691217151550
+2023-08-05 14:32:31.553 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFSheet - total sheet cell creation took 3ms
+2023-08-05 14:32:31.553 [main] DEBUG org.apache.poi.hssf.model.InternalSheet - sheet createSheet (existing file) exited
+2023-08-05 14:32:31.554 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFSheet - Time at start of cell creating in HSSF sheet = 1691217151554
+2023-08-05 14:32:31.554 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFSheet - total sheet cell creation took 0ms
+2023-08-05 14:32:31.554 [main] DEBUG org.apache.poi.hssf.model.InternalSheet - sheet createSheet (existing file) exited
+2023-08-05 14:32:31.554 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFSheet - Time at start of cell creating in HSSF sheet = 1691217151554
+2023-08-05 14:32:31.554 [main] DEBUG org.apache.poi.hssf.usermodel.HSSFSheet - total sheet cell creation took 0ms
+2023-08-05 14:32:31.570 [main] WARN  org.drools.compiler.kie.builder.impl.KieBuilderImpl - File 'offer.xls' is in folder '' but declares package 'rules'. It is advised to have a correspondance between package and folder names.
+2023-08-05 14:32:31.571 [main] WARN  org.drools.compiler.kie.builder.impl.KieProject - No files found for KieBase defaultKieBase
+2023-08-05 14:32:31.573 [main] DEBUG org.drools.compiler.kie.builder.impl.KieRepositoryImpl - KieModule was added: MemoryKieModule[releaseId=org.default:artifact:1.0.0]
+2023-08-05 14:32:31.573 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-05 14:32:31.574 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-05 14:32:31.575 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'ruleengineApplication' via constructor to bean named 'droolsBeanFactory'
+2023-08-05 14:32:31.575 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'ruleengineApplication' via constructor to bean named 'getDrlKSession'
+2023-08-05 14:32:31.575 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'ruleengineApplication' via constructor to bean named 'getXlsKSession'
+2023-08-05 14:32:31.577 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - >>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> 
+2023-08-05 14:32:31.578 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - Gold discount: 0.0
+2023-08-05 14:32:31.578 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - silver discount: 0.0
+2023-08-05 14:32:31.578 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - bronze discount: 0.0
+2023-08-05 14:32:31.579 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - diamond discount: 58.0
+2023-08-05 14:32:31.581 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [ruleengine]:  start
+2023-08-05 14:32:31.581 [main] DEBUG org.drools.kiesession.agenda.DefaultAgenda - State was INACTIVE is now FIRING_ALL_RULES
+2023-08-05 14:32:31.607 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-GoldOffer2(): Offer for Gold 2: end
+2023-08-05 14:32:31.608 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond discount=50.0
+2023-08-05 14:32:31.608 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond is over discounted-1!!! Please revise.
+2023-08-05 14:32:31.612 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiaamondOffer3(): diamond is over discounted-3!!! Please revise.
+2023-08-05 14:32:31.613 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond is over discounted-2!!! Please revise.
+2023-08-05 14:32:31.613 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond revise successful
+2023-08-05 14:32:31.614 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer4(): fritz diamond discount=40.0
+2023-08-05 14:32:31.614 [main] DEBUG org.drools.kiesession.agenda.DefaultAgenda - State was FIRING_ALL_RULES is now HALTING
+2023-08-05 14:32:31.614 [main] DEBUG org.drools.kiesession.agenda.DefaultAgenda - State was HALTING is now INACTIVE
+2023-08-05 14:32:31.614 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [ruleengine]:  end
+2023-08-05 14:32:31.614 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - >>>>>>>>>>> DATA AFTER RULE ENGINE >>>>>>>>>>> 
+2023-08-05 14:32:31.614 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - Gold discounts: 100.0
+2023-08-05 14:32:31.614 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - silver discount: 0.0
+2023-08-05 14:32:31.614 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - diamond discount: 40.0
+2023-08-05 14:32:31.615 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.AutoConfigurationPackages'
+2023-08-05 14:32:31.615 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration'
+2023-08-05 14:32:31.616 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.aop.AopAutoConfiguration$ClassProxyingConfiguration'
+2023-08-05 14:32:31.617 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.aop.AopAutoConfiguration'
+2023-08-05 14:32:31.617 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration'
+2023-08-05 14:32:31.618 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'applicationAvailability'
+2023-08-05 14:32:31.620 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.transaction.jta.JtaAutoConfiguration'
+2023-08-05 14:32:31.620 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.context.ConfigurationPropertiesAutoConfiguration'
+2023-08-05 14:32:31.622 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.context.properties.BoundConfigurationProperties'
+2023-08-05 14:32:31.623 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.context.properties.EnableConfigurationPropertiesRegistrar.methodValidationExcludeFilter'
+2023-08-05 14:32:31.626 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.context.LifecycleAutoConfiguration'
+2023-08-05 14:32:31.626 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'lifecycleProcessor'
+2023-08-05 14:32:31.627 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'spring.lifecycle-org.springframework.boot.autoconfigure.context.LifecycleProperties'
+2023-08-05 14:32:31.636 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'lifecycleProcessor' via factory method to bean named 'spring.lifecycle-org.springframework.boot.autoconfigure.context.LifecycleProperties'
+2023-08-05 14:32:31.637 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration'
+2023-08-05 14:32:31.639 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'spring.info-org.springframework.boot.autoconfigure.info.ProjectInfoProperties'
+2023-08-05 14:32:31.640 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration' via constructor to bean named 'spring.info-org.springframework.boot.autoconfigure.info.ProjectInfoProperties'
+2023-08-05 14:32:31.640 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.sql.init.SqlInitializationAutoConfiguration'
+2023-08-05 14:32:31.641 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'spring.sql.init-org.springframework.boot.autoconfigure.sql.init.SqlInitializationProperties'
+2023-08-05 14:32:31.646 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration'
+2023-08-05 14:32:31.647 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'sslPropertiesSslBundleRegistrar'
+2023-08-05 14:32:31.647 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'spring.ssl-org.springframework.boot.autoconfigure.ssl.SslProperties'
+2023-08-05 14:32:31.648 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'sslPropertiesSslBundleRegistrar' via factory method to bean named 'spring.ssl-org.springframework.boot.autoconfigure.ssl.SslProperties'
+2023-08-05 14:32:31.649 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'sslBundleRegistry'
+2023-08-05 14:32:31.650 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'sslBundleRegistry' via factory method to bean named 'sslPropertiesSslBundleRegistrar'
+2023-08-05 14:32:31.651 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.task.TaskExecutionAutoConfiguration'
+2023-08-05 14:32:31.652 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'taskExecutorBuilder'
+2023-08-05 14:32:31.653 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'spring.task.execution-org.springframework.boot.autoconfigure.task.TaskExecutionProperties'
+2023-08-05 14:32:31.656 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'taskExecutorBuilder' via factory method to bean named 'spring.task.execution-org.springframework.boot.autoconfigure.task.TaskExecutionProperties'
+2023-08-05 14:32:31.660 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.task.TaskSchedulingAutoConfiguration'
+2023-08-05 14:32:31.662 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'taskSchedulerBuilder'
+2023-08-05 14:32:31.663 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'spring.task.scheduling-org.springframework.boot.autoconfigure.task.TaskSchedulingProperties'
+2023-08-05 14:32:31.665 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Autowiring by type from bean name 'taskSchedulerBuilder' via factory method to bean named 'spring.task.scheduling-org.springframework.boot.autoconfigure.task.TaskSchedulingProperties'
+2023-08-05 14:32:31.687 [main] DEBUG org.springframework.context.support.DefaultLifecycleProcessor - Starting beans in phase -2147483647
+2023-08-05 14:32:31.687 [main] DEBUG org.springframework.context.support.DefaultLifecycleProcessor - Successfully started bean 'springBootLoggingLifecycle'
+2023-08-05 14:32:31.696 [main] INFO  com.hilfritz.ruleengine.RuleengineApplication - Started RuleengineApplication in 2.331 seconds (process running for 21.041)
+2023-08-05 14:32:31.699 [main] DEBUG org.springframework.boot.availability.ApplicationAvailabilityBean - Application availability state LivenessState changed to CORRECT
+2023-08-05 14:32:31.701 [main] DEBUG org.springframework.boot.availability.ApplicationAvailabilityBean - Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2023-08-05 14:32:31.704 [SpringApplicationShutdownHook] DEBUG org.springframework.context.annotation.AnnotationConfigApplicationContext - Closing org.springframework.context.annotation.AnnotationConfigApplicationContext@277f7dd3, started on Sat Aug 05 14:32:29 SGT 2023
+2023-08-05 14:32:31.708 [SpringApplicationShutdownHook] DEBUG org.springframework.context.support.DefaultLifecycleProcessor - Stopping beans in phase -2147483647
+2023-08-05 14:32:31.710 [SpringApplicationShutdownHook] DEBUG org.springframework.context.support.DefaultLifecycleProcessor - Bean 'springBootLoggingLifecycle' completed its stop procedure
+2023-08-05 14:35:27.597 [main] INFO  com.hilfritz.ruleengine.RuleengineApplication - Starting RuleengineApplication using Java 17.0.7 with PID 22256 (C:\github\java\springboot\Jboss_drools_ruleengine\target\classes started by Work in C:\github\java\springboot\Jboss_drools_ruleengine)
+2023-08-05 14:35:27.601 [main] INFO  com.hilfritz.ruleengine.RuleengineApplication - No active profile set, falling back to 1 default profile: "default"
+2023-08-05 14:35:27.927 [main] WARN  org.kie.maven.integration.embedder.MavenSettings - Environment variable M2_HOME is not set
+2023-08-05 14:35:29.166 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-05 14:35:29.216 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-05 14:35:29.613 [main] WARN  org.drools.compiler.kie.builder.impl.KieBuilderImpl - File 'offer.xls' is in folder '' but declares package 'rules'. It is advised to have a correspondance between package and folder names.
+2023-08-05 14:35:29.614 [main] WARN  org.drools.compiler.kie.builder.impl.KieProject - No files found for KieBase defaultKieBase
+2023-08-05 14:35:29.616 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - Start creation of KieBase: defaultKieBase
+2023-08-05 14:35:29.617 [main] INFO  org.drools.compiler.kie.builder.impl.KieContainerImpl - End creation of KieBase: defaultKieBase
+2023-08-05 14:35:29.619 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - >>>>>>>>>>> DATA BEFORE RULE ENGINE >>>>>>>>>>> 
+2023-08-05 14:35:29.620 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - Gold discount: 0.0
+2023-08-05 14:35:29.621 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - silver discount: 0.0
+2023-08-05 14:35:29.621 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - bronze discount: 0.0
+2023-08-05 14:35:29.621 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - diamond discount: 58.0
+2023-08-05 14:35:29.623 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [ruleengine]:  start
+2023-08-05 14:35:29.649 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-GoldOffer2(): Offer for Gold 2: end
+2023-08-05 14:35:29.650 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond discount=50.0
+2023-08-05 14:35:29.650 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer(): diamond is over discounted-1!!! Please revise.
+2023-08-05 14:35:29.651 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiaamondOffer3(): diamond is over discounted-3!!! Please revise.
+2023-08-05 14:35:29.652 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond is over discounted-2!!! Please revise.
+2023-08-05 14:35:29.652 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer2(): diamond revise successful
+2023-08-05 14:35:29.652 [main] WARN  com.hilfritz.ruleengine.util.RuleEngineLog - [RULE_ENGINE]-CheckDiamondOffer4(): fritz diamond discount=40.0
+2023-08-05 14:35:29.653 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - [ruleengine]:  end
+2023-08-05 14:35:29.653 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - >>>>>>>>>>> DATA AFTER RULE ENGINE >>>>>>>>>>> 
+2023-08-05 14:35:29.653 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - Gold discounts: 100.0
+2023-08-05 14:35:29.653 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - silver discount: 0.0
+2023-08-05 14:35:29.653 [main] INFO  com.hilfritz.ruleengine.util.RuleEngineLog - diamond discount: 40.0
+2023-08-05 14:35:29.727 [main] INFO  com.hilfritz.ruleengine.RuleengineApplication - Started RuleengineApplication in 2.381 seconds (process running for 2.977)

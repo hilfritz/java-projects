@@ -8,11 +8,11 @@
 
         <!-- RollingFileAppender configuration -->
         <RollingFile name="RollingFileAppender"
-                     fileName="logs/myapp2xml.log"
-                     filePattern="logs/myapp2xml-%d{yyyy-MM-dd}.log">
+                     fileName="logs/log_from_log4j2xml.log"
+                     filePattern="logs/log_from_log4j2xml-%d{yyyy-MM-dd}.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
             <Policies>
-                <SizeBasedTriggeringPolicy size="10MB" />
+                <TimeBasedTriggeringPolicy interval="1"/>
             </Policies>
             <DefaultRolloverStrategy max="5" />
         </RollingFile>

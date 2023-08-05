@@ -21,3 +21,7 @@ Project is created via https://start.spring.io/
 
 Run the application:
 - right click on the main class -> Run
+
+
+
+banner.txt is created from https://devops.datenkollektiv.de/banner.txt/index.html

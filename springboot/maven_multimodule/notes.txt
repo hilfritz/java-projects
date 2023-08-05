@@ -1,0 +1,42 @@
+I. CREATING THE MAIN PROJECT
+1. CREATING THE PARENT PROJECT
+- mvn archetype:generate -DgroupId=com.hilfritz.app -DartifactId=maven_multimodule -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinterativeMode=false
+2. Delete the default src folder
+3. Empty the <dependencies> tag by deleting the contents inside
+4. Empty the <pluginManagement> tag by deleting the contents inside
+5. <dependencyManagement> with <scope>import</scope>
+    - means submodules will be able to import the same dependency
+    - no need for sub modules to add in pom.xml
+6. <dependencies>
+    - all submodules are forced to have the same dependency as the parent pom.xml
+
+II. CREATING A SUBMODULE
+1. INTELLIJ IDE -> Right click on the project -> New -> Module
+2. input:
+    name: submodule_customer
+    language: java
+    jdk: jdk 17
+    parent: <the PARENT PROJECT above>
+    groupid: com.hilfritz
+    artifactid: customer
+3. Click Finish/Create
+4. A new submodule is added
+
+III. Parent pom.xml
+- it registers the new module like below
+  <modules>
+    <module>submodule_customer</module>
+  </modules>
+III (2) SUBMODULE POM
+- it registers the parent module like below
+    <parent>
+        <groupId>com.hilfritz.app</groupId>
+        <artifactId>maven_multimodule</artifactId>
+        <version>1</version>
+    </parent>
+
+
+
+
+APPLICATION.YML AND APPLICATION.PROPERTIES ARE THE SAME FILE
+application.yml and application.properties are the same file

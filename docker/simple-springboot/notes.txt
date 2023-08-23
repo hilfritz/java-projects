@@ -1,0 +1,18 @@
+https://www.youtube.com/watch?v=FzwIs2jMESM
+
+
+Container
+- component that allows applications to be packaged easily
+- the container can be usedin different platforms/pc with configuration
+- Docker is a container application
+
+
+Docker image
+- a file created from a docker
+- it is a backup of docker container
+
+
+Docker
+- lets u package ur application into a container
+- the container contains all of the parts/dependencies needed by ur application
+- 

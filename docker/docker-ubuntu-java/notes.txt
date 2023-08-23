@@ -1,0 +1,13 @@
+RUN JAVA APP IN UBUNTU
+
+MAIN.java explanation
+- print Hello World
+
+DOCKERFILE explanation
+- create image from an ubuntu image
+- run apt update	- installs latest version of java jdk
+		-y		- auto answer 'y' to the confirmation of installation
+- copy	.	.	- copy all project files in container
+				- to destination to default directory
+- run javac 	- compile java
+- CMD ["java","Main"]	- run Main class from main.java

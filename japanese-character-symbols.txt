@@ -13,3 +13,8 @@
 《》: Guillemets (used for titles)
 （）: Parentheses
 【】
+  …
+  ー
+〖〗
+〘〙		
+〚〛

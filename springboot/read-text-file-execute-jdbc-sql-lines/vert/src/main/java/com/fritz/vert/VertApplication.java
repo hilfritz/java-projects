@@ -12,7 +12,8 @@ import java.util.Properties;
 public class VertApplication {
 	TextFileHandler successfulLog = new TextFileHandler("success.log");
 	TextFileHandler failLog = new TextFileHandler("fail.log");
-	SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss,SSS");
+	LogDate logDate = new LogDate();
+	//SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss,SSS");
 	public static void main(String[] args) {
 		SpringApplication.run(VertApplication.class, args);
 		VertApplication main = new VertApplication();
@@ -47,7 +48,7 @@ public class VertApplication {
 			String password = properties.getProperty("jdbc.password");
 			String classForName = properties.getProperty("class.for.name");
 			String sqlFile = properties.getProperty("sql.file");
-			boolean isTest = Boolean.parseBoolean(properties.getProperty("test", "false"));
+			boolean isTest = Boolean.parseBoolean(properties.getProperty("isTestConnection", "false"));
 			boolean isTestReadFile = Boolean.parseBoolean(properties.getProperty("isTestReadFile", "false"));
 
 			log("PROPERTY(file): jdbcUrl ="+jdbcUrl);
@@ -61,9 +62,9 @@ public class VertApplication {
 
 			if (isTest){
 				if (testConnectivity(classForName,jdbcUrl, username, password)){
-					log("[TEST] OK");
+					log("[TEST] [INFO] DB CONNECT OK");
 				}else{
-					log("[TEST] Failed");
+					log("[TEST] [ERROR] DB CONNECT Failed");
 				}
 				return;
 			}
@@ -74,9 +75,19 @@ public class VertApplication {
 				return;
 			}
 			if (isTestReadFile){
+				long startTime = System.currentTimeMillis();
 				testReadLineByLine(sqlFile);
+				long endTime = System.currentTimeMillis();
+				long executionTimeMillis = endTime - startTime;
+				double executionTimeSeconds = executionTimeMillis / 1000.0;
+				log("[INFO] process took: "+ executionTimeSeconds +" (seconds)");
 			}else{
+				long startTime = System.currentTimeMillis();
 				readLineByLine(sqlFile, jdbcUrl, username, password, classForName);
+				long endTime = System.currentTimeMillis();
+				long executionTimeMillis = endTime - startTime;
+				double executionTimeSeconds = executionTimeMillis / 1000.0;
+				log("[INFO] process took: "+ executionTimeSeconds +" (seconds)");
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -92,6 +103,7 @@ public class VertApplication {
 			log("connection done");
 			Statement statement = connection.createStatement();
 			log("creating statement");
+			int executedQueryCount = 0;
 
 			try (BufferedReader reader = new BufferedReader(new FileReader(sqlFile))) {
 				String line;
@@ -130,8 +142,9 @@ public class VertApplication {
 							String queryStr = queryBuilder.toString();
 							log("[TEST-READ] ["+index+"]: "+queryStr);
 							queryBuilder.setLength(0);
-							successfulLog.appendToFile("success: ["+index+"] "+queryStr);
-							failLog.appendToFile("fail: ["+index+"] "+queryStr);
+							String timeStamp = logDate.getTimestamp();
+							successfulLog.appendToFile(timeStamp+" success: ["+index+"] "+queryStr);
+							failLog.appendToFile(timeStamp+" fail: ["+index+"] "+queryStr);
 							index++;
 						}
 					}
@@ -143,14 +156,15 @@ public class VertApplication {
 	}
 
 	public void executeQuery(Statement statement, String query) throws SQLException {
+		String timeStamp = logDate.getTimestamp();
 		try {
 			boolean res = statement.execute(query);
 			log("Query executed successfully: " + query);
-			successfulLog.appendToFile(query);
+			successfulLog.appendToFile(timeStamp+" - "+query);
 		} catch (Exception e) {
 			log("Error executing query: " + query);
-			failLog.appendToFile("Query execute failed: "+query);
-			failLog.appendToFile("Query execute failed: "+e.toString());
+			failLog.appendToFile(timeStamp +" - Query execute failed: "+query);
+			failLog.appendToFile(timeStamp +" - Query execute failed: "+e.toString());
 			e.printStackTrace();
 		}
 	}
@@ -172,13 +186,13 @@ public class VertApplication {
 		return file!=null && file.exists();
 	}
 	public void log(String str){
-		System.out.println(getTimestamp()+" "+str);
+		System.out.println(logDate.getTimestamp()+" "+str);
 	}
 
-	public String getTimestamp(){
-		Date date = new Date(System.currentTimeMillis());
-		String formattedDate = dateFormat.format(date);
-		return formattedDate;
-	}
+	//public String getTimestamp(){
+		//Date date = new Date(System.currentTimeMillis());
+		//String formattedDate = dateFormat.format(date);
+		//return formattedDate;
+	//}
 
 }

@@ -1,0 +1,16 @@
+package com.fritz.vert;
+
+import java.sql.Date;
+import java.text.SimpleDateFormat;
+
+public class LogDate {
+    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss,SSS");
+    public LogDate(){
+
+    }
+    public String getTimestamp(){
+        Date date = new Date(System.currentTimeMillis());
+        String formattedDate = dateFormat.format(date);
+        return formattedDate;
+    }
+}

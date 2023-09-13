@@ -1,4 +1,28 @@
+PREREQUISITES:
+- java 17
+
 input text file
+- declared in properties file /config/application.properties
 - contains sql queries (e.g. SQL Insert queries)
 - correct in syntax
 - each query should end with ;
+
+
+how to build jar file:
+- mvn clean package
+	- package adds the dependencies inside the .jar file itself
+	- package: uses java -jar format for running jar file
+
+
+how to run:
+- execute: run.bat
+- update run.bat accordingly to point to java 17
+- can be done via IntelliJ > Maven > Package
+
+
+fail.log
+- contains lines from input file can not be executed
+
+success.log
+- contains lines from input file executed properly
+

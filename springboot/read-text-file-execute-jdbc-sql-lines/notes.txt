@@ -1,0 +1,4 @@
+input text file
+- contains sql queries (e.g. SQL Insert queries)
+- correct in syntax
+- each query should end with ;

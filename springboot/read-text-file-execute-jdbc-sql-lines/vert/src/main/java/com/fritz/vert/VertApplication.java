@@ -95,6 +95,7 @@ public class VertApplication {
 	}
 
 	public void readLineByLine(String sqlFile,String jdbcUrl, String username, String password, String classForName){
+		int readLinesCount = 0;	//1 line to count of ';'. 1 ; indicates 1 line. there are instances where 2 lines only got ; in the seconds - this is considered 1 line.
 		try {
 			log("trying to connect");
 			Class.forName(classForName);
@@ -103,8 +104,6 @@ public class VertApplication {
 			log("connection done");
 			Statement statement = connection.createStatement();
 			log("creating statement");
-			int executedQueryCount = 0;
-
 			try (BufferedReader reader = new BufferedReader(new FileReader(sqlFile))) {
 				String line;
 				StringBuilder queryBuilder = new StringBuilder();
@@ -116,36 +115,39 @@ public class VertApplication {
 						if (line.endsWith(";")) {
 							executeQuery(statement, queryBuilder.toString());
 							queryBuilder.setLength(0);  // Clear the query builder
+							readLinesCount++;
 						}
 					}
 				}
 			}
-
 			statement.close();
 			connection.close();
 		} catch (ClassNotFoundException | SQLException | IOException e) {
 			e.printStackTrace();
 		}
+		log("READ lines: "+readLinesCount);
 	}
 
 	public void testReadLineByLine(String sqlFile){
+
+		int readLinesCount = 0;//1 line to count of ';'. 1 ; indicates 1 line. there are instances where 2 lines only got ; in the seconds - this is considered 1 line.
 		try {
 				try (BufferedReader reader = new BufferedReader(new FileReader(sqlFile))) {
 				String line;
 				StringBuilder queryBuilder = new StringBuilder();
-				int index = 0;
+
 				while ((line = reader.readLine()) != null) {
 					line = line.trim();
 					if (!line.isEmpty()) {
 						queryBuilder.append(line);
 						if (line.endsWith(";")) {
 							String queryStr = queryBuilder.toString();
-							log("[TEST-READ] ["+index+"]: "+queryStr);
+							log("[TEST-READ] ["+readLinesCount+"]: "+queryStr);
 							queryBuilder.setLength(0);
 							String timeStamp = logDate.getTimestamp();
-							successfulLog.appendToFile(timeStamp+" success: ["+index+"] "+queryStr);
-							failLog.appendToFile(timeStamp+" fail: ["+index+"] "+queryStr);
-							index++;
+							successfulLog.appendToFile(timeStamp+" [TEST-READ] success: ["+readLinesCount+"] "+queryStr);
+							failLog.appendToFile(timeStamp+" [TEST-READ] fail: ["+readLinesCount+"] "+queryStr);
+							readLinesCount++;
 						}
 					}
 				}
@@ -153,6 +155,7 @@ public class VertApplication {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+		log("[TEST-READ] READ lines: " +readLinesCount);
 	}
 
 	public void executeQuery(Statement statement, String query) throws SQLException {

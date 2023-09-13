@@ -13,6 +13,7 @@ public class VertApplication {
 	TextFileHandler successfulLog = new TextFileHandler("success.log");
 	TextFileHandler failLog = new TextFileHandler("fail.log");
 	LogDate logDate = new LogDate();
+	long startTime = System.currentTimeMillis();
 	//SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss,SSS");
 	public static void main(String[] args) {
 		SpringApplication.run(VertApplication.class, args);
@@ -48,7 +49,7 @@ public class VertApplication {
 			String password = properties.getProperty("jdbc.password");
 			String classForName = properties.getProperty("class.for.name");
 			String sqlFile = properties.getProperty("sql.file");
-			boolean isTest = Boolean.parseBoolean(properties.getProperty("isTestConnection", "false"));
+			boolean isTestConnection = Boolean.parseBoolean(properties.getProperty("isTestConnection", "false"));
 			boolean isTestReadFile = Boolean.parseBoolean(properties.getProperty("isTestReadFile", "false"));
 
 			log("PROPERTY(file): jdbcUrl ="+jdbcUrl);
@@ -60,7 +61,7 @@ public class VertApplication {
 			//log("classpath: "+CheckClassPath.getRuntimeClassPath());
 			//log("classpath: is present ("+classForName+")" +CheckClassPath.isPresentInProject(classForName));
 
-			if (isTest){
+			if (isTestConnection){
 				if (testConnectivity(classForName,jdbcUrl, username, password)){
 					log("[TEST] [INFO] DB CONNECT OK");
 				}else{
@@ -71,24 +72,27 @@ public class VertApplication {
 
 
 			if (!isFileExist(sqlFile)){
-				log("Usage: sql file not found");
+				log("Usage: input file not found");
 				return;
 			}
+			startTime = System.currentTimeMillis();
 			if (isTestReadFile){
-				long startTime = System.currentTimeMillis();
 				testReadLineByLine(sqlFile);
-				long endTime = System.currentTimeMillis();
-				long executionTimeMillis = endTime - startTime;
-				double executionTimeSeconds = executionTimeMillis / 1000.0;
-				log("[INFO] process took: "+ executionTimeSeconds +" (seconds)");
 			}else{
-				long startTime = System.currentTimeMillis();
 				readLineByLine(sqlFile, jdbcUrl, username, password, classForName);
-				long endTime = System.currentTimeMillis();
-				long executionTimeMillis = endTime - startTime;
-				double executionTimeSeconds = executionTimeMillis / 1000.0;
-				log("[INFO] process took: "+ executionTimeSeconds +" (seconds)");
 			}
+			long endTime = System.currentTimeMillis();
+			long executionTimeMillis = endTime - startTime;
+			double executionTimeSeconds = executionTimeMillis / 1000.0;
+			String log1 = "[INFO] process took: "+ executionTimeSeconds +" (seconds)";
+			String log2 = "[INFO] START at "+ logDate.getTimeStamp(startTime);
+			String log3 = "[INFO] END at "+logDate.getTimestamp();
+			log(log1);
+			log(log2);
+			log(log3);
+			successfulLog.appendToFile(log1);
+			successfulLog.appendToFile(log2);
+			successfulLog.appendToFile(log3);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

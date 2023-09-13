@@ -13,4 +13,10 @@ public class LogDate {
         String formattedDate = dateFormat.format(date);
         return formattedDate;
     }
+    public String getTimeStamp(Date date){
+        return dateFormat.format(date);
+    }
+    public String getTimeStamp(long l){
+        return dateFormat.format(new Date(l));
+    }
 }

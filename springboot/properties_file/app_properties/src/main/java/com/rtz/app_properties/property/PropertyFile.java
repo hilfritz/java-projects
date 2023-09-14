@@ -9,7 +9,8 @@ public class PropertyFile {
     @Value("${version}")
     private String version;
 
-    @Value("${app.name}")
+    //@Value("${app.name}") //SHOWS AN EXCEPTION WHEN app.name PROPERTY IS NOT DECLARED IN PROPERTY FILES
+    @Value("${app.name:TEST}")  //ADDS A DEFAULT VALUE IF app.name IS NOT DECLARED IN PROPERTY FILES
     private String appName;
 
     public String getAppName(){

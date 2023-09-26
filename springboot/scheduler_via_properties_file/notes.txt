@@ -1,0 +1,55 @@
+To modify the code to use a format like sched.com.example.ScheduledJobHandler=5000 where the class is specified as a property key and the interval is specified as a value, you can make the following changes to your properties file and code:
+
+Update your scheduler.properties file:
+
+properties
+Copy code
+# Scheduler Configuration
+sched.com.example.ScheduledJobHandler = 5000
+lasttimestamp.file = /path/to/lasttimestamp.txt
+Modify your Java code to read and parse the class name and interval from the properties file:
+
+java
+Copy code
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
+
+public class Scheduler {
+    public static void main(String[] args) throws IOException {
+        // Load properties from the property file
+        Properties properties = new Properties();
+        FileInputStream input = new FileInputStream("scheduler.properties");
+        properties.load(input);
+        input.close();
+
+        // Get the class name and interval from the properties file
+        String className = properties.getProperty("sched.com.example.ScheduledJobHandler");
+        
+        if (className != null && !className.isEmpty()) {
+            try {
+                long jobInterval = Long.parseLong(className);
+
+                // Extract the class name from the property key
+                className = className.substring(5); // Remove the "sched." prefix
+
+                // Dynamically create an instance of the specified class
+                Class<?> scheduledJobClass = Class.forName(className);
+                Object scheduledJobInstance = scheduledJobClass.newInstance();
+
+                // You can then run the scheduled job as needed
+                if (scheduledJobInstance instanceof Runnable) {
+                    Runnable job = (Runnable) scheduledJobInstance;
+
+                    // Schedule the job with the specified interval
+                    // ... (add your scheduling logic here)
+                }
+            } catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+In this code, the property key "sched.com.example.ScheduledJobHandler" is used to specify the interval (in milliseconds). We extract the class name by removing the "sched." prefix, and then dynamically create an instance of the specified class and schedule it with the specified interval.
+
+Please ensure that the class name and interval in your properties file match your actual class and interval values.

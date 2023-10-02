@@ -1,0 +1,43 @@
+prereq: docker rabbitmq
+    docker run -p 15672:15672 -p 5672:5672 --name RTZrabbitmqtut1 rabbitmq:3.12.6-management
+
+
+ARCHITECTURE
+                                                                               ┌──────────────┐             ┌───────────────┐
+                                                             routing key       │              │   message   │               │
+                                                  ┌────────────────────────────► queue        │ ──────────► │  consumer     │
+                                                  │                            │              │             │               │
+                                                  │                            └──────────────┘             └───────────────┘
+                                                 x│x                            ┌─────────────┐
+                                   message    xxxx xxx                          │             │             ┌───────────────┐
+                                             xx      xxx        routing key     │ queue       │ message     │               │
+                                            x           xxx   ┌────────────────►│             │ ───────────►│   consumer    │
+           ┌───────────────────┐         x x              xxx │                 └─────────────┘             │               │
+           │                   │        x                   xx│                                             └───────────────┘
+           │              ─────┼─►   xxx     exchange     xxx
+           │ Producer          │       xxx              xxx
+           │                   │         xxxx          xx                      ┌───────────────┐
+           │                   │             xxx      xx        routing key    │               │            ┌───────────────┐
+           └───────────────────┘               xxx  xx                         │ queue         │            │               │
+                                                  xxx                          │               │   message  │ consumer      │
+                                                    ──────────────────────────►│               ├───────────►│               │
+                                                                               └───────────────┘            └───────────────┘
+
+
+
+
+
+
+
+
+1. set rabbitmq settings in application.properties
+2. Create a Queue
+3. Create an Exchange
+4. Create a Binding
+    - the binding between que and exchange
+5. RabbitTemplate - used to send messages
+    - automatically configured by springboot, only need to inject
+
+
+
+

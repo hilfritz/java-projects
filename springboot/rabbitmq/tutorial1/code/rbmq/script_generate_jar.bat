@@ -13,3 +13,7 @@ rem Execute Maven clean install
 mvn clean install
 
 endlocal
+
+
+
+rem /Users/fritz/java/jdk-17.0.1

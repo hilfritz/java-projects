@@ -26,4 +26,11 @@ public class MessageController {
     }
 
 
+    @GetMapping("/")
+    public ResponseEntity<String> index(){
+        return ResponseEntity.ok("Welcome ...");
+    }
+
+
+
 }

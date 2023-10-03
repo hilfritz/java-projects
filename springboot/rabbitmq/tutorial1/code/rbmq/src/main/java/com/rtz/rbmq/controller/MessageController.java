@@ -14,7 +14,7 @@ public class MessageController {
 
     private RabbitMqProducer rabbitMqProducer;
 
-    //@Autowired
+    //@Autowired    - not required since 1 parameter only, Springboot will try to load/Autowire by default
     public MessageController(RabbitMqProducer rabbitMqProducer) {
         this.rabbitMqProducer = rabbitMqProducer;
     }

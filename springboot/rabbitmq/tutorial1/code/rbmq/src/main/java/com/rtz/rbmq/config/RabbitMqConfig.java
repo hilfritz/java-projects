@@ -11,13 +11,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMqConfig {
     //PROPERTY FILE properties START
-    @Value("${rabbitmq.queue.name}")
-    private String queueName;
-    @Value("${rabbitmq.exchange.name}")
-    private String exchangeName;
-    @Value("${rabbitmq.routing.key")
-    private String routingKey;
-
+    @Value("${rabbitmq.queue.name}") private String queueName;
+    @Value("${rabbitmq.exchange.name}") private String exchangeName;
+    @Value("${rabbitmq.routing.key") private String routingKey;
     //PROPERTY FILE properties END
 
     //【IMPORTANT】【RabbitMQ】【Required-code】 QUEUE - spring bean for rabbitmq 『QUEUE✴️』

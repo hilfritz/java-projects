@@ -11,19 +11,33 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.springframework.util.StringUtils;
 
 @Service
 public class FileProcessorService {
     //private static final LOGGER LOG = LoggerFactory.getLogger(FileProcessorService.class);
-    private static final List<String> excludedStrings = Arrays.asList("//", "/*", "*/", "*");
-
+    //private static final List<String> excludedStrings = Arrays.asList("//", "/*", "*/", "*");
+    List<String> excludedStrings = new ArrayList<>();
     private static final String OUTPUT = "codes_for_chatgpt.txt";
     private static final File outFile = new File(OUTPUT);
 
+    @Value("${excludedstrings}")
+    String excludedStringsStr;
     @Value("${folder.path}")
     private String folderPath;
+
+    private List<String> getExcludedStrings() {
+        if (!StringUtils.isEmpty(excludedStringsStr)) {
+            return Arrays.asList(excludedStringsStr.split(","));
+        }
+        return new ArrayList<>();
+    }
+
     public void processFolder() {
         info("start");
+        excludedStrings.clear();
+        excludedStrings.addAll(getExcludedStrings());
+        info("start excluded lines: "+excludedStrings.toString());
         long start = System.currentTimeMillis();
         try {
             FileUtils.delete(outFile);

@@ -1,13 +1,9 @@
 package com.rtz.rbmq;
-
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-
 @SpringBootApplication
 public class RbmqApplication {
-
 	public static void main(String[] args) {
 		SpringApplication.run(RbmqApplication.class, args);
 	}
-
 }

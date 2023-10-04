@@ -1,13 +1,21 @@
-IMPORTANT: docker rabbitmq
-run:
-    docker run -p 15672:15672 -p 5672:5672 --name RTZrabbitmqtut1 rabbitmq:3.12.6-management
-RABBITMQ Admin
-    - http://localhost:15672
+
+【IMPORTANT】【RABITMQ】《IN DOCKER》
+・rabbit mq needs to be runnning in Docker
+・〘How to run〙
+    →  docker run -p 15672:15672 -p 5672:5672 --name RTZrabbitmqtut1 rabbitmq:3.12.6-management
+    。 RTZrabbitmqtut1 - name of container
+    。 rabbitmq:3.12.6-management - the image referred to
+    。 5672:5672 - port used for java application to used in communicating
+    。 15672:15672 - port used for rabbitmq admin
+                - rabbitmq admin - http://localhost:15672
+
+【IMPORTANT】【RABITMQ ADMIN】《IN DOCKER》
+・〘How to Access〙RABBITMQ Admin
+    → http://localhost:15672
+    。 15672:15672 - port used for rabbitmq in docker, 『similar to above port』
 
 
-
-
-ARCHITECTURE
+《RABBIT MQ ARCHITECTURE》
                                                                                ┌──────────────┐             ┌───────────────┐
                                                              routing key       │              │   message   │               │
                                                   ┌────────────────────────────► queue        │ ──────────► │  consumer     │
@@ -29,17 +37,24 @@ ARCHITECTURE
                                                                                └───────────────┘            └───────────────┘
 
 
+【RABBITMQ CONCEPTS】
+・ Message → Routing Key → Queue → Exchange
+    。Message is from Producer
+    。Message goes through a specific address - address from routing Key
+    。Message is then inserted in Queue
+    。Exchange is where the Message exchange happen
 
 
 
 
-
-
+【SETUP STEPS FOR RABBITMQ IN JAVA】
 1. set rabbitmq settings in application.properties
-2. Create a Queue
-3. Create an Exchange
-4. Create a Binding
+2. Create a Queue   《implemented on RabbitMqConfig.java》
+3. Create an Exchange   《implemented on RabbitMqConfig.java》
+4. Create a Binding     《implemented on RabbitMqConfig.java》
     - the binding between que and exchange
+    -
+    - messages go into queue
 5. RabbitTemplate - used to send messages
     - automatically configured by springboot, only need to inject
 

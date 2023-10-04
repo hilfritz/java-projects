@@ -88,7 +88,14 @@ public class FileProcessorService {
             }
 
             String cleanedContent = String.join(System.lineSeparator(), cleanedLines);
-            FileUtils.writeStringToFile(javaFile, cleanedContent, StandardCharsets.UTF_8);
+
+            // Create a copy of the original file
+            File cleanedFile = new File(javaFile.getParentFile(), "cleaned_" + javaFile.getName());
+
+            // Write the cleaned content to the copy
+            FileUtils.writeStringToFile(cleanedFile, cleanedContent, StandardCharsets.UTF_8);
+            cleanedFile.delete();
+            // Append the cleaned content to sources.txt
             FileUtils.writeStringToFile(outFile, cleanedContent, StandardCharsets.UTF_8, true);
         } catch (IOException e) {
             e.printStackTrace();
@@ -108,12 +115,21 @@ public class FileProcessorService {
             }
 
             String cleanedContent = String.join(System.lineSeparator(), cleanedLines);
-            FileUtils.writeStringToFile(pomFile, cleanedContent, StandardCharsets.UTF_8);
+
+            // Create a copy of the original pom.xml file
+            File cleanedPomFile = new File(pomFile.getParentFile(), "cleaned_pom.xml");
+
+            // Write the cleaned content to the copy
+            FileUtils.writeStringToFile(cleanedPomFile, cleanedContent, StandardCharsets.UTF_8);
+
+            // Append the cleaned content to sources.txt
             FileUtils.writeStringToFile(outFile, cleanedContent, StandardCharsets.UTF_8, true);
+            cleanedPomFile.delete();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
 
     public void info(String str){
         System.out.println("[INFO] "+str);

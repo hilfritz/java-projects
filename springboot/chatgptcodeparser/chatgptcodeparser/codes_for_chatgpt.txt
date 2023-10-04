@@ -93,7 +93,43 @@
 			</releases>
 		</pluginRepository>
 	</pluginRepositories>
-</project>package com.rtz.rbmq.config;
+</project>package com.rtz.rbmq;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@SpringBootApplication
+public class RbmqApplication {
+	public static void main(String[] args) {
+		SpringApplication.run(RbmqApplication.class, args);
+	}
+}package com.rtz.rbmq.config;
+import org.springframework.amqp.core.Binding;
+import org.springframework.amqp.core.BindingBuilder;
+import org.springframework.amqp.core.Queue;
+import org.springframework.amqp.core.TopicExchange;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+@Configuration
+public class RabbitMqConfig {
+    @Value("${rabbitmq.queue.name}") private String queueName;
+    @Value("${rabbitmq.exchange.name}") private String exchangeName;
+    @Value("${rabbitmq.routing.key") private String routingKey;
+    @Bean
+    public Queue que(){
+        return new Queue(queueName);
+    }
+    @Bean
+    public TopicExchange exchange(){
+        return new TopicExchange(exchangeName);
+    }
+    @Bean
+    public Binding binding(){
+        return BindingBuilder
+                .bind(que())
+                .to(exchange())
+                .with(routingKey);
+    }
+}package com.rtz.rbmq.config;
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Queue;
@@ -129,9 +165,55 @@ import org.springframework.stereotype.Service;
 @Service
 public class RabbitMqConsumer {
     private static final Logger LOG = LoggerFactory.getLogger(RabbitMqConsumer.class);
+     * consume subsribes to messages in queue 'rabbitmq.queue.name' in application.properties file.
+     * Consume method listens to queue specified in application.properties file 'rabbitmq.queue.name'
+     * Whenever there is new message on the queue, this method will receive
+     * @param message
+     */
     @RabbitListener(queues = {"${rabbitmq.queue.name}"})
     public void consume(String message){
         LOG.info("Message received: "+message);
+    }
+}package com.rtz.rbmq.consumer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.stereotype.Service;
+@Service
+public class RabbitMqConsumer {
+    private static final Logger LOG = LoggerFactory.getLogger(RabbitMqConsumer.class);
+     * consume subsribes to messages in queue 'rabbitmq.queue.name' in application.properties file.
+     * Consume method listens to queue specified in application.properties file 'rabbitmq.queue.name'
+     * Whenever there is new message on the queue, this method will receive
+     * @param message
+     */
+    @RabbitListener(queues = {"${rabbitmq.queue.name}"})
+    public void consume(String message){
+        LOG.info("Message received: "+message);
+    }
+}package com.rtz.rbmq.controller;
+import com.rtz.rbmq.publisher.RabbitMqProducer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+@RestController
+@RequestMapping("/api/v1")
+public class MessageController {
+    private RabbitMqProducer rabbitMqProducer;
+    public MessageController(RabbitMqProducer rabbitMqProducer) {
+        this.rabbitMqProducer = rabbitMqProducer;
+    }
+    @GetMapping("/publish")
+    public ResponseEntity<String> sendMessage(@RequestParam("message") String message){
+        rabbitMqProducer.sendMessage(message);
+        return ResponseEntity.ok("Message sent to RabbitMQ ...");
+    }
+    @GetMapping("/")
+    public ResponseEntity<String> index(){
+        return ResponseEntity.ok("Welcome ...");
     }
 }package com.rtz.rbmq.controller;
 import com.rtz.rbmq.publisher.RabbitMqProducer;
@@ -179,6 +261,28 @@ public class RabbitMqProducer {
         rabbitTemplate.convertAndSend(exchange,routingKey, message);
         LOGGER.info("Message sent -> "+message);
     }
+}package com.rtz.rbmq.publisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+@Service
+public class RabbitMqProducer {
+    private static final Logger LOGGER = LoggerFactory.getLogger(RabbitMqProducer.class);
+    @Value("${rabbitmq.exchange.name}")
+    private String exchange;
+    @Value("${rabbitmq.routing.key")
+    private String routingKey;
+    private RabbitTemplate rabbitTemplate;
+    public RabbitMqProducer(RabbitTemplate rabbitTemplate) {
+        this.rabbitTemplate = rabbitTemplate;
+    }
+    public void sendMessage(String message){
+        rabbitTemplate.convertAndSend(exchange,routingKey, message);
+        LOGGER.info("Message sent -> "+message);
+    }
 }package com.rtz.rbmq;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -186,6 +290,14 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class RbmqApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(RbmqApplication.class, args);
+	}
+}package com.rtz.rbmq;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+@SpringBootTest
+class RbmqApplicationTests {
+	@Test
+	void contextLoads() {
 	}
 }package com.rtz.rbmq;
 import org.junit.jupiter.api.Test;

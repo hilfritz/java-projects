@@ -10,7 +10,7 @@ rem Append Maven bin directory to the system PATH
 set PATH=%M2_HOME%\bin;%MAVEN_HOME%\bin;%PATH%
 
 rem Execute Maven clean install
-mvn clean install
+%M2_HOME%/bin/mvn clean install
 
 endlocal
 

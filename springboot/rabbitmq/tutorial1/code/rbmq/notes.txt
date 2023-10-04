@@ -1,7 +1,9 @@
+References:
+・https://www.youtube.com/watch?v=jFpilxqqNJg&list=PLGRDMO4rOGcMh2fAMOnwuBMDa8PxiKWoN&index=11
 
 【IMPORTANT】【RABITMQ】《IN DOCKER》
 ・rabbit mq needs to be runnning in Docker
-・〘How to run〙
+・〘 How to run 〙
     →  docker run -p 15672:15672 -p 5672:5672 --name RTZrabbitmqtut1 rabbitmq:3.12.6-management
     。 RTZrabbitmqtut1 - name of container
     。 rabbitmq:3.12.6-management - the image referred to
@@ -10,7 +12,7 @@
                 - rabbitmq admin - http://localhost:15672
 
 【IMPORTANT】【RABITMQ ADMIN】《IN DOCKER》
-・〘How to Access〙RABBITMQ Admin
+・〘 How to Access 〙RABBITMQ Admin
     → http://localhost:15672
     。 15672:15672 - port used for rabbitmq in docker, 『similar to above port』
 
@@ -37,7 +39,7 @@
                                                                                └───────────────┘            └───────────────┘
 
 
-【RABBITMQ CONCEPTS】
+【 RABBITMQ CONCEPTS 】
 ・ Message → Routing Key → Queue → Exchange
     。Message is from Producer
     。Message goes through a specific address - address from routing Key
@@ -47,14 +49,12 @@
 
 
 
-【SETUP STEPS FOR RABBITMQ IN JAVA】
+【 SETUP STEPS FOR RABBITMQ IN JAVA 】
 1. set rabbitmq settings in application.properties
 2. Create a Queue   《implemented on RabbitMqConfig.java》
 3. Create an Exchange   《implemented on RabbitMqConfig.java》
 4. Create a Binding     《implemented on RabbitMqConfig.java》
     - the binding between que and exchange
-    -
-    - messages go into queue
 5. RabbitTemplate - used to send messages
     - automatically configured by springboot, only need to inject
 

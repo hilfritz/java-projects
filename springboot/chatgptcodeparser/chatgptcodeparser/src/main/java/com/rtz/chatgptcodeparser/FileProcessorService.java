@@ -5,16 +5,18 @@ import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Service
 public class FileProcessorService {
     //private static final LOGGER LOG = LoggerFactory.getLogger(FileProcessorService.class);
+    private static final List<String> excludedStrings = Arrays.asList("//", "/*", "*/", "*");
+
     private static final String OUTPUT = "codes_for_chatgpt.txt";
     private static final File outFile = new File(OUTPUT);
 
@@ -79,24 +81,40 @@ public class FileProcessorService {
         try {
             List<String> lines = Files.readAllLines(javaFile.toPath(), StandardCharsets.UTF_8);
             List<String> cleanedLines = new ArrayList<>();
+            boolean previousLineEmpty = false;
 
             for (String line : lines) {
-                // Exclude lines that are empty or start with // or /*
-                if (!line.trim().isEmpty() && !line.trim().startsWith("//") && !line.trim().startsWith("/*")) {
+                // Check if the line is empty or contains only spaces
+                boolean lineIsSpaces = line.trim().isEmpty();
+
+                // Check if the line contains any excluded string
+                boolean lineContainsExcluded = excludedStrings.stream().anyMatch(line::contains);
+
+                // Skip processing if the line is empty and the previous line was also empty
+                if (lineIsSpaces && previousLineEmpty) {
+                    continue;
+                }
+
+                // Add the line to the cleaned content if it should not be excluded
+                if (!lineContainsExcluded && !lineIsSpaces) {
                     cleanedLines.add(line);
                 }
+
+                // Remember if the current line is empty
+                previousLineEmpty = lineIsSpaces;
             }
 
             String cleanedContent = String.join(System.lineSeparator(), cleanedLines);
 
-            // Create a copy of the original file
-            File cleanedFile = new File(javaFile.getParentFile(), "cleaned_" + javaFile.getName());
+            // Create a copy of the original Java file
+            File cleanedJavaFile = new File(javaFile.getParentFile(), "cleaned_" + javaFile.getName());
 
             // Write the cleaned content to the copy
-            FileUtils.writeStringToFile(cleanedFile, cleanedContent, StandardCharsets.UTF_8);
-            cleanedFile.delete();
+            FileUtils.writeStringToFile(cleanedJavaFile, cleanedContent, StandardCharsets.UTF_8);
+
             // Append the cleaned content to sources.txt
             FileUtils.writeStringToFile(outFile, cleanedContent, StandardCharsets.UTF_8, true);
+            cleanedJavaFile.delete();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -106,12 +124,27 @@ public class FileProcessorService {
         try {
             List<String> lines = Files.readAllLines(pomFile.toPath(), StandardCharsets.UTF_8);
             List<String> cleanedLines = new ArrayList<>();
+            boolean previousLineEmpty = false;
 
             for (String line : lines) {
-                // Exclude lines that are empty
-                if (!line.trim().isEmpty()) {
+                // Check if the line is empty or contains only spaces
+                boolean lineIsSpaces = line.trim().isEmpty();
+
+                // Check if the line contains any excluded string
+                boolean lineContainsExcluded = excludedStrings.stream().anyMatch(line::contains);
+
+                // Skip processing if the line is empty and the previous line was also empty
+                if (lineIsSpaces && previousLineEmpty) {
+                    continue;
+                }
+
+                // Add the line to the cleaned content if it should not be excluded
+                if (!lineContainsExcluded && !lineIsSpaces) {
                     cleanedLines.add(line);
                 }
+
+                // Remember if the current line is empty
+                previousLineEmpty = lineIsSpaces;
             }
 
             String cleanedContent = String.join(System.lineSeparator(), cleanedLines);

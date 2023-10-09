@@ -15,13 +15,15 @@ public class RabbitMqProducer {
 
     @Value("${rabbitmq.exchange.name}")
     private String exchange;
-    @Value("${rabbitmq.routing.key")
+    @Value("${rabbitmq.routing.key}")
     private String routingKey;
 
     private RabbitTemplate rabbitTemplate;
     //@Autowired
     public RabbitMqProducer(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
+        LOGGER.info("init:exchange:"+exchange);
+        LOGGER.info("init:routingKey:"+routingKey);
     }
 
     public void sendMessage(String message){

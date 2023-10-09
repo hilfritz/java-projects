@@ -28,6 +28,8 @@ public class RabbitMqJsonProducer {
      */
     RabbitMqJsonProducer(RabbitTemplate rabbitTemplate){
         this.rabbitTemplate = rabbitTemplate;
+        log.info("init:exchange:"+exchange);
+        log.info("init:routingKey:"+routingKey);
     }
 
     /**

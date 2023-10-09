@@ -7,6 +7,9 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+/**
+ * 《CUSTOM JSON#1》
+ */
 @Service
 public class RabbitMqJsonProducer {
     private final Logger log = LoggerFactory.getLogger(RabbitMqJsonProducer.class);

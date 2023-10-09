@@ -13,9 +13,6 @@ public class RabbitMqProducer {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RabbitMqProducer.class);
 
-
-    //@Value("${rabbitmg.queue.name}")
-    //private String queue;
     @Value("${rabbitmq.exchange.name}")
     private String exchange;
     @Value("${rabbitmq.routing.key")
@@ -33,9 +30,15 @@ public class RabbitMqProducer {
         //for (int x=0; x<1000;x++){
         //    sb.append("helloworldhithere");
         //}
-        rabbitTemplate.convertAndSend(exchange,routingKey, message);
+        try {
+            rabbitTemplate.convertAndSend(exchange, routingKey, message);
+            LOGGER.info(String.format("Message sent -> %s, %s",message, ProcessMeasurement.processTook(start)));
+        }catch (Exception e){
+            e.printStackTrace();
+            LOGGER.error(String.format("Message sending Failed -> %s, %s",message, ProcessMeasurement.processTook(start)));
+        }
         //rabbitTemplate.convertAndSend(exchange,routingKey, sb.toString());
-        LOGGER.info(String.format("Message sent -> %s, %s",message, ProcessMeasurement.processTook(start)));
+
         //mmessage is sent to 'exchange'
         //sent to a specific address using routing_key
     }

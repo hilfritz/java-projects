@@ -40,7 +40,9 @@ public class FileProcessorService {
         info("start excluded lines: "+excludedStrings.toString());
         long start = System.currentTimeMillis();
         try {
-            FileUtils.delete(outFile);
+            if (outFile.exists()) {
+                FileUtils.delete(outFile);
+            }
             if (!outFile.exists()){
                 info("start: file reset - deleted");
             }

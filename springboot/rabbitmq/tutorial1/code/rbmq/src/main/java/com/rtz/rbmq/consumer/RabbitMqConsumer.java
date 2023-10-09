@@ -17,7 +17,7 @@ public class RabbitMqConsumer {
      */
     @RabbitListener(queues = {"${rabbitmq.queue.name}"})
     public void consume(String message){
-        LOG.info(String.format("Message received: %s"),message);
+        LOG.info(String.format("Message received: %s",message));
 
     }
 }

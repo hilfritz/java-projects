@@ -12,6 +12,8 @@ import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
 import com.rabbitmq.client.Channel;
 
+import java.util.Date;
+
 
 @SpringBootApplication
 public class PortalApplication implements CommandLineRunner {
@@ -38,7 +40,7 @@ public class PortalApplication implements CommandLineRunner {
 		try (Connection connection = factory.newConnection()) {
 			try (Channel channel = connection.createChannel()) {
 				// Your client code here
-				String message = "Hello, RabbitMQ!";
+				String message = "Hello, RabbitMQ! "+DateUtil.dateToString(new Date());
 				channel.basicPublish(brokerConfig.getExchangeName(), brokerConfig.getKeyItemDraft(), null, message.getBytes());
 			}catch (Exception e){
 				log.error("",e);

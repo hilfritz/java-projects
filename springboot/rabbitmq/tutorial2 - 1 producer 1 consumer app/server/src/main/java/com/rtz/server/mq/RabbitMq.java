@@ -44,7 +44,7 @@ public class RabbitMq {
 
     public void init(){
 
-        /*String host = brokerProperties.getHost();
+        String host = brokerProperties.getHost();
         String exchange = brokerProperties.getExchangeName();
         String draftQueue = brokerProperties.getQueueItemDraft();
         String waitingQueue = brokerProperties.getQueueItemWaiting();
@@ -78,7 +78,7 @@ public class RabbitMq {
                 LOG.info("[init] [MQ] channel created ");
 
                 // 1st: Declare an exchange
-                channel.exchangeDeclare(exchange, BuiltinExchangeType.TOPIC);
+                channel.exchangeDeclare(exchange, BuiltinExchangeType.DIRECT);
                 LOG.info("[init] [MQ] exchange declared ");
 
                 //2nd: Declare Queues
@@ -88,7 +88,9 @@ public class RabbitMq {
                 bind(channel, exchange,doneQueue, doneKey);
                 LOG.info("[init] [MQ] queues declared ");
                 //3rd: add Listeners
-                channel.basicConsume(draftQueue, true, draftItemListener, consumerTag -> { });
+                channel.basicConsume(draftQueue, true, draftItemListener, consumerTag -> {
+                    LOG.info(consumerTag);
+                });
                 channel.basicConsume(waitingQueue, true, waitingItemListener, consumerTag -> { });
                 channel.basicConsume(progressQueue, true, progressItemListener, consumerTag -> { });
                 channel.basicConsume(doneQueue, true, doneItemListener, consumerTag -> { });
@@ -105,6 +107,6 @@ public class RabbitMq {
             LOG.error("[init] [MQ] error 2", e);
         }
         LOG.info("[init] [MQ] END");
-*/
+
     }
 }

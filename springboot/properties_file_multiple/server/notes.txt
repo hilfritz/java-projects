@@ -1,0 +1,9 @@
+1. declare properties files in startup - script script_run.bat
+- properties files in script_run.bat
+    -Dconfig.file=%PROPERTY_FILE% -Dbroker.config.file=%BROKER_PROPERTY_FILE%
+2. Create POJO for each Property file
+    config.file -> AppConfig.java
+    broker.config.file - BrokerConfig.java
+3. Inject the Beans for use
+    see ServerApplication.java
+        - uses @Autowired annotation

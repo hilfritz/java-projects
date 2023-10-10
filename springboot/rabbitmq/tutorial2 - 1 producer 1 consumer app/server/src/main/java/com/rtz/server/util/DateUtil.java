@@ -17,7 +17,13 @@ public class DateUtil {
     }
 
     // Method to convert a formatted date string to a Date object
-    public static Date stringToDate(String dateString) throws ParseException {
-        return DATE_FORMATTER.parse(dateString);
+    public static Date stringToDate(String dateString) {
+        Date res = null;
+        try {
+            res = DATE_FORMATTER.parse(dateString);
+        }catch (Exception e){
+
+        }
+        return res;
     }
 }

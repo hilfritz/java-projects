@@ -91,7 +91,7 @@ public class RabbitMq {
 
                 //3rd: add Listeners
                 channel.basicConsume(draftQueue, true, draftItemListener, consumerTag -> {
-                    LOG.info(consumerTag);
+                    LOG.info("mytag: "+consumerTag);
                 });
                 channel.basicConsume(waitingQueue, true, waitingItemListener, consumerTag -> {
                     LOG.info(consumerTag);

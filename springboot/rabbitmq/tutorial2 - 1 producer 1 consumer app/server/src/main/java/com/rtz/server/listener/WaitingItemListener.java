@@ -1,4 +1,4 @@
-package com.rtz.server.mqcallback;
+package com.rtz.server.listener;
 
 import com.rabbitmq.client.DeliverCallback;
 import com.rabbitmq.client.Delivery;
@@ -7,10 +7,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-
 @Component
-public class DraftItemListener implements DeliverCallback {
-    private final Logger LOG = LoggerFactory.getLogger(DraftItemListener.class);
+public class WaitingItemListener implements DeliverCallback {
+    private final Logger LOG = LoggerFactory.getLogger(WaitingItemListener.class);
     @Override
     public void handle(String s, Delivery delivery) throws IOException {
         String message = new String(delivery.getBody(), "UTF-8");

@@ -1,0 +1,3 @@
+rabbitmq: http://localhost:15672/
+u: guest
+p: guest

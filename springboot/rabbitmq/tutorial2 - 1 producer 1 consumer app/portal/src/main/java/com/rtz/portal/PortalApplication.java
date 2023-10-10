@@ -13,6 +13,7 @@ import com.rabbitmq.client.ConnectionFactory;
 import com.rabbitmq.client.Channel;
 
 import java.util.Date;
+import java.util.concurrent.CountDownLatch;
 
 
 @SpringBootApplication
@@ -42,11 +43,25 @@ public class PortalApplication implements CommandLineRunner {
 				// Your client code here
 				String message = "Hello, RabbitMQ! "+DateUtil.dateToString(new Date());
 				channel.basicPublish(brokerConfig.getExchangeName(), brokerConfig.getKeyItemDraft(), null, message.getBytes());
+
+
 			}catch (Exception e){
+				log.error("error 22");
 				log.error("",e);
 			}
 		}catch (Exception e){
 			log.error("",e);
+			log.error("error 1");
 		}
+		waiting();
+	}
+
+	public void waiting() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+		Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+			log.info ("Shutting down...");
+			latch.countDown();
+		}));
+		latch.await();
 	}
 }

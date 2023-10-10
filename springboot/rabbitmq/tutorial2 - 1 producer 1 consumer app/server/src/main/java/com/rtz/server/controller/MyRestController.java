@@ -15,8 +15,12 @@ public class MyRestController {
     public MyRestController() {
     }
     @GetMapping("/hi")
+    public ResponseEntity<String> hi(){
+        return ResponseEntity.ok("Hi ...");
+    }
+
+    @GetMapping("/")
     public ResponseEntity<String> index(){
         return ResponseEntity.ok("Welcome ...");
     }
-
 }

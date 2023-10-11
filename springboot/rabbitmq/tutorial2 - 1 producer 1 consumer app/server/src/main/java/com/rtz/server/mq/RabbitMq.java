@@ -7,11 +7,15 @@ import com.rtz.server.listener.DoneQueueListener;
 import com.rtz.server.listener.DraftQueueListener;
 import com.rtz.server.listener.ProgressQueueListener;
 import com.rtz.server.listener.WaitingQueueListener;
+import com.rtz.server.mq.listener.RabbitMQConsumer;
+import com.rtz.server.mq.listener.RabbitMQConsumerImpl;
+import com.rtz.server.mq.publisher.RabbitMqPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
 @Service
@@ -19,14 +23,6 @@ public class RabbitMq {
     private final Logger LOG = LoggerFactory.getLogger(RabbitMq.class);
     @Autowired
     BrokerProperties brokerProperties;
-    @Autowired
-    DraftQueueListener draftQueueListener;
-    @Autowired
-    DoneQueueListener doneQueueListener;
-    @Autowired
-    ProgressQueueListener progressQueueListener;
-    @Autowired
-    WaitingQueueListener waitingQueueListener;
 
     private Channel channel;
 
@@ -49,7 +45,7 @@ public class RabbitMq {
 
     }
 
-    public void init(){
+    public void init(List<RabbitMQConsumer> consumerList, List<RabbitMqPublisher> publisherList){
 
         String host = brokerProperties.getHost();
         String exchange = brokerProperties.getExchangeName();
@@ -82,28 +78,45 @@ public class RabbitMq {
                 // 1st: Declare an exchange
                 channel.exchangeDeclare(exchange, BuiltinExchangeType.DIRECT);
                 LOG.info("[init] [MQ] exchange declared ");
+                consumerList.forEach(rabbitMQConsumerImpl -> {
+                    rabbitMQConsumerImpl.setChannel(channel);
+                    rabbitMQConsumerImpl.consumeMessages();}
+                );
+                publisherList.forEach(rmp->rmp.setChannel(channel));
+/*
+                RabbitMQConsumer rmcDraft = new RabbitMQConsumer();
+                rmcDraft.init(channel, message -> {
+                    LOG.info("[queue] [draft] message received: "+message);
+                });
+                rmcDraft.consumeMessages(draftQueue, exchange, draftKey);
+
+                RabbitMQConsumer rmcWaiting = new RabbitMQConsumer();
+                rmcWaiting.init(channel, message -> {
+                    LOG.info("[queue] [waiting] message received: "+message);
+                });
+                rmcWaiting.consumeMessages(waitingQueue, exchange, waitingKey);
+
+                RabbitMQConsumer rmcInProgress = new RabbitMQConsumer();
+                rmcInProgress.init(channel, message -> {
+                    LOG.info("[queue] [inprogress] message received: "+message);
+                });
+                rmcInProgress.consumeMessages(progressQueue, exchange, progressKey);
+
+                RabbitMQConsumer rmcDone = new RabbitMQConsumer();
+                rmcDone.init(channel, message -> {
+                    LOG.info("[queue] [done] message received: "+message);
+                });
+                rmcDraft.consumeMessages(doneQueue, exchange, doneKey);
+
+
                 //2nd: Declare Queues
-                bind(channel, exchange,draftQueue, draftKey);
-                bind(channel, exchange,waitingQueue, waitingKey);
-                bind(channel, exchange,progressQueue, progressKey);
-                bind(channel, exchange,doneQueue, doneKey);
+                bind(channel, exchange, draftQueue, draftKey);
+                bind(channel, exchange, waitingQueue, waitingKey);
+                bind(channel, exchange, progressQueue, progressKey);
+                bind(channel, exchange, doneQueue, doneKey);*/
                 LOG.info("[init] [MQ] queues declared ");
-
                 //3rd: add Listeners
-                channel.basicConsume(draftQueue, true, draftQueueListener, consumerTag -> {
-                    LOG.info("mytag: "+consumerTag);
-                });
-                channel.basicConsume(waitingQueue, true, waitingQueueListener, consumerTag -> {
-                    LOG.info(consumerTag);
-                });
-                channel.basicConsume(progressQueue, true, progressQueueListener, consumerTag -> {
-                    LOG.info(consumerTag);
-                });
-                channel.basicConsume(doneQueue, true, doneQueueListener, consumerTag -> {
-                    LOG.info(consumerTag);
-                });
                 LOG.info("[init] [MQ] listeners declared ");
-
                 CountDownLatch latch = new CountDownLatch(1);
                 Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                     LOG.info ("Shutting down...");
@@ -121,10 +134,6 @@ public class RabbitMq {
         LOG.info("[init] [MQ] END");
     }
 
-    public Channel getChannel(){
-        if (channel==null){
-            init();
-        }
-        return channel;
-    }
+
+
 }

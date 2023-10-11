@@ -1,11 +1,8 @@
 package com.rtz.server.queue;
 
-import com.rabbitmq.client.DeliverCallback;
 import com.rtz.server.config.BrokerProperties;
-import com.rtz.server.listener.DoneQueueListener;
-import com.rtz.server.listener.DraftQueueListener;
-import com.rtz.server.listener.ProgressQueueListener;
-import com.rtz.server.listener.WaitingQueueListener;
+import com.rtz.server.mq.listener.RabbitMQConsumer;
+import com.rtz.server.mq.publisher.RabbitMqPublisher;
 import com.rtz.server.util.DateUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,6 +15,7 @@ import java.util.*;
 @Service
 public class QueManagerImpl implements  QueueManager{
     private final Logger LOG = LoggerFactory.getLogger(QueManagerImpl.class);
+
     private Date runTime = null;
     private final long queuestartingNumber = 100;
     private long latestQueueNumber = queuestartingNumber;
@@ -28,19 +26,23 @@ public class QueManagerImpl implements  QueueManager{
     public  List<QueueItem> progressQueueItems = new  ArrayList<QueueItem>();
     public List<QueueItem> doneQueueItems = new  ArrayList<QueueItem>();
 
-    private List<QueueListener> listQueueListener = new ArrayList<>();
+    private final List<RabbitMQConsumer> listConsumers = new ArrayList<>();
+    private final List<RabbitMqPublisher> listPublishers = new ArrayList<>();
+
+    @Autowired BrokerProperties brokerProperties;
+    @Autowired RabbitMqPublisher draftQueuePublisher;
+    @Autowired RabbitMqPublisher waitingQueuePublisher;
+    @Autowired RabbitMqPublisher progressQueuePublisher;
+    @Autowired RabbitMqPublisher doneQueuePublisher;
 
     @Autowired
-    BrokerProperties brokerProperties;
+    RabbitMQConsumer draftQueueConsumer;
     @Autowired
-    DoneQueueListener doneQueueListener;
+    RabbitMQConsumer waitingQueueConsumer;
     @Autowired
-    DraftQueueListener draftQueueListener;
+    RabbitMQConsumer progressQueueConsumer;
     @Autowired
-    ProgressQueueListener progressQueueListener;
-    @Autowired
-    WaitingQueueListener waitingQueueListener;
-
+    RabbitMQConsumer doneQueueConsumer;
 
     QueManagerImpl(){
         runTime = new Date();
@@ -53,14 +55,7 @@ public class QueManagerImpl implements  QueueManager{
 
     @Override
     public void initListeners() {
-        //get the Queuenames
-
-    }
-
-    @Override
-    public List<QueueListener> getConsumers() {
-        List<QueueListener> list = new ArrayList<>();
-
+        String exchangeName = brokerProperties.getExchangeName();
         String draftQueue = brokerProperties.getQueueItemDraft();
         String waitingQueue = brokerProperties.getQueueItemWaiting();
         String progressQueue = brokerProperties.getQueueItemInProgress();
@@ -70,20 +65,47 @@ public class QueManagerImpl implements  QueueManager{
         String progressKey = brokerProperties.getKeyItemInProgress();
         String doneKey = brokerProperties.getKeyItemDone();
 
-        QueueListener draft = new QueueListener(draftQueue,draftKey, draftQueueListener);
-        QueueListener waiting = new QueueListener(waitingQueue,waitingKey, waitingQueueListener);
-        QueueListener inprogress = new QueueListener(progressQueue,progressKey, progressQueueListener);
-        QueueListener done = new QueueListener(doneQueue,doneKey, doneQueueListener);
-        list.add(0,draft);
-        list.add(1,waiting);
-        list.add(2,inprogress);
-        list.add(3,done);
-        return list;
+        //RabbitMQConsumer rmcDraft = new RabbitMQConsumer(exchangeName,draftQueue,draftKey, message -> {LOG.info("[queue] [draft] message received: "+message); });
+        //RabbitMQConsumer rmcWaiting = new RabbitMQConsumer(exchangeName,waitingQueue,waitingKey, message -> {LOG.info("[queue] [waiting] message received: "+message);});
+        //RabbitMQConsumer rmcInProgress = new RabbitMQConsumer(exchangeName,progressQueue, progressKey, message -> {LOG.info("[queue] [progress] message received: "+message);});
+        //RabbitMQConsumer rmcDone = new RabbitMQConsumer(exchangeName,doneQueue, doneKey,message -> { LOG.info("[queue] [done] message received: "+message);});
+        //listConsumers.add(rmcDraft);
+        //listConsumers.add(rmcWaiting);
+        //listConsumers.add(rmcInProgress);
+        //listConsumers.add(rmcDone);
+
+        draftQueueConsumer.init(exchangeName,draftQueue,draftKey, message -> {
+            LOG.info("[queue] [draft] message received: "+message);
+        });
+        waitingQueueConsumer.init(exchangeName,waitingQueue,waitingKey, message -> {
+            LOG.info("[queue] [waiting] message received: "+message);
+        });
+        progressQueueConsumer.init(exchangeName,progressQueue, progressKey, message -> {
+            LOG.info("[queue] [progress] message received: "+message);
+        });
+        doneQueueConsumer.init(exchangeName,doneQueue, doneKey,message -> {
+            LOG.info("[queue] [done] message received: "+message);
+        });
+        listConsumers.add(draftQueueConsumer);
+        listConsumers.add(waitingQueueConsumer);
+        listConsumers.add(progressQueueConsumer);
+        listConsumers.add(doneQueueConsumer);
+        //INITIALIZE PRODUCERS
+        listPublishers.add(draftQueuePublisher);
+        listPublishers.add(waitingQueuePublisher);
+        listPublishers.add(progressQueuePublisher);
+        listPublishers.add(doneQueuePublisher);
+
     }
 
     @Override
-    public void getProducers() {
+    public List<RabbitMQConsumer> getConsumers() {
+        return listConsumers;
+    }
 
+    @Override
+    public List<RabbitMqPublisher> getPublishers() {
+        return listPublishers;
     }
 
     public void run(){

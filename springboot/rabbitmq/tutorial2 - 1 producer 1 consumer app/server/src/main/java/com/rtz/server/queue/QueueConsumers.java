@@ -2,12 +2,12 @@ package com.rtz.server.queue;
 
 import com.rabbitmq.client.DeliverCallback;
 
-public class QueueListener {
+public class QueueConsumers {
     String queue;
     String key;
     DeliverCallback callback;
 
-    public QueueListener(String queue, String key, DeliverCallback callback) {
+    public QueueConsumers(String queue, String key, DeliverCallback callback) {
         this.queue = queue;
         this.key = key;
         this.callback = callback;

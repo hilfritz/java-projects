@@ -47,7 +47,7 @@ public class ServerApplication implements CommandLineRunner {
 
 		queueManager.init();
 
-		Runnable rabbitMqTask = () -> rabbitMq.init();
+		Runnable rabbitMqTask = () -> rabbitMq.init(queueManager.getConsumers(), queueManager.getPublishers());
 		Runnable queueManagerTask = () -> queueManager.run();
 		ScheduledExecutorService schedulerService = Executors.newScheduledThreadPool(1);
 		ExecutorService executorService = Executors.newFixedThreadPool(2);

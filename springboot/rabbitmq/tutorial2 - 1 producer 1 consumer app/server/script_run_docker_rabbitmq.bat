@@ -1,0 +1,1 @@
+docker run -p 15672:15672 -p 5672:5672 --name app_queue rabbitmq:3.12.6-management

@@ -7,12 +7,16 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+
 @Component
-public class WaitingItemListener implements DeliverCallback {
-    private final Logger LOG = LoggerFactory.getLogger(WaitingItemListener.class);
+public class DraftQueueListener implements DeliverCallback {
+    private final Logger LOG = LoggerFactory.getLogger(DraftQueueListener.class);
+    DraftQueueListener(){
+    }
     @Override
     public void handle(String s, Delivery delivery) throws IOException {
         String message = new String(delivery.getBody(), "UTF-8");
         LOG.info("Receive message: "+message);
+
     }
 }

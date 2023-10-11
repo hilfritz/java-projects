@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 @Component
-public class DoneItemListener implements DeliverCallback {
-    private final Logger LOG = LoggerFactory.getLogger(DoneItemListener.class);
+public class ProgressQueueListener implements DeliverCallback {
+    private final Logger LOG = LoggerFactory.getLogger(ProgressQueueListener.class);
     @Override
     public void handle(String s, Delivery delivery) throws IOException {
         String message = new String(delivery.getBody(), "UTF-8");

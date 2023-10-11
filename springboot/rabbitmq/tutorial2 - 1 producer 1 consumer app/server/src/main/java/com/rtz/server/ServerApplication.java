@@ -3,12 +3,19 @@ package com.rtz.server;
 import com.rtz.server.config.AppProperties;
 import com.rtz.server.config.BrokerProperties;
 import com.rtz.server.mq.RabbitMq;
+import com.rtz.server.queue.QueManagerImpl;
+import com.rtz.server.queue.QueueManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 @SpringBootApplication
 public class ServerApplication implements CommandLineRunner {
@@ -20,6 +27,9 @@ public class ServerApplication implements CommandLineRunner {
 
 	@Autowired
 	RabbitMq rabbitMq;
+
+	@Autowired
+	QueueManager queueManager;
 
 	public ServerApplication() {
 	}
@@ -33,7 +43,31 @@ public class ServerApplication implements CommandLineRunner {
 		log.info("[init] property: START ");
 		log.info(appProperties.toString());
 		log.info(brokerProperties.toString());
-		rabbitMq.init();
 		log.info("[init] property: END ");
+
+		queueManager.init();
+
+		Runnable rabbitMqTask = () -> rabbitMq.init();
+		Runnable queueManagerTask = () -> queueManager.run();
+		ScheduledExecutorService schedulerService = Executors.newScheduledThreadPool(1);
+		ExecutorService executorService = Executors.newFixedThreadPool(2);
+		executorService.execute(rabbitMqTask);
+		schedulerService.scheduleAtFixedRate(queueManagerTask, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, TimeUnit.MILLISECONDS);
+		shutdownThreadPoolUponExit(schedulerService);
+		shutdownThreadPoolUponExit(executorService);
+
+	}
+
+	public void shutdownThreadPoolUponExit(ExecutorService executorService){
+		Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+			executorService.shutdown();
+			try {
+				if (!executorService.awaitTermination(10, TimeUnit.SECONDS)) {
+					// Handle tasks that didn't complete within the timeout
+				}
+			} catch (InterruptedException e) {
+				// Handle the interruption
+			}
+		}));
 	}
 }

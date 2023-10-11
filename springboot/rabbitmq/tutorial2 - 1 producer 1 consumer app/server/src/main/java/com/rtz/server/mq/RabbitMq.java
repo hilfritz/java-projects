@@ -3,10 +3,10 @@ package com.rtz.server.mq;
 
 import com.rabbitmq.client.*;
 import com.rtz.server.config.BrokerProperties;
-import com.rtz.server.listener.DoneItemListener;
-import com.rtz.server.listener.DraftItemListener;
-import com.rtz.server.listener.ProgressItemListener;
-import com.rtz.server.listener.WaitingItemListener;
+import com.rtz.server.listener.DoneQueueListener;
+import com.rtz.server.listener.DraftQueueListener;
+import com.rtz.server.listener.ProgressQueueListener;
+import com.rtz.server.listener.WaitingQueueListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,13 +20,13 @@ public class RabbitMq {
     @Autowired
     BrokerProperties brokerProperties;
     @Autowired
-    DraftItemListener draftItemListener;
+    DraftQueueListener draftQueueListener;
     @Autowired
-    DoneItemListener doneItemListener;
+    DoneQueueListener doneQueueListener;
     @Autowired
-    ProgressItemListener progressItemListener;
+    ProgressQueueListener progressQueueListener;
     @Autowired
-    WaitingItemListener waitingItemListener;
+    WaitingQueueListener waitingQueueListener;
 
     private Channel channel;
 
@@ -90,16 +90,16 @@ public class RabbitMq {
                 LOG.info("[init] [MQ] queues declared ");
 
                 //3rd: add Listeners
-                channel.basicConsume(draftQueue, true, draftItemListener, consumerTag -> {
+                channel.basicConsume(draftQueue, true, draftQueueListener, consumerTag -> {
                     LOG.info("mytag: "+consumerTag);
                 });
-                channel.basicConsume(waitingQueue, true, waitingItemListener, consumerTag -> {
+                channel.basicConsume(waitingQueue, true, waitingQueueListener, consumerTag -> {
                     LOG.info(consumerTag);
                 });
-                channel.basicConsume(progressQueue, true, progressItemListener, consumerTag -> {
+                channel.basicConsume(progressQueue, true, progressQueueListener, consumerTag -> {
                     LOG.info(consumerTag);
                 });
-                channel.basicConsume(doneQueue, true, doneItemListener, consumerTag -> {
+                channel.basicConsume(doneQueue, true, doneQueueListener, consumerTag -> {
                     LOG.info(consumerTag);
                 });
                 LOG.info("[init] [MQ] listeners declared ");

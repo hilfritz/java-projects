@@ -1,7 +1,7 @@
 package com.rtz.server.queue;
 
 import com.rtz.server.config.BrokerProperties;
-import com.rtz.server.mq.listener.RabbitMQConsumer;
+import com.rtz.server.mq.listener.RabbitMqConsumer;
 import com.rtz.server.mq.publisher.RabbitMqPublisher;
 import com.rtz.server.util.DateUtil;
 import org.slf4j.Logger;
@@ -26,7 +26,7 @@ public class QueManagerImpl implements  QueueManager{
     public  List<QueueItem> progressQueueItems = new  ArrayList<QueueItem>();
     public List<QueueItem> doneQueueItems = new  ArrayList<QueueItem>();
 
-    private final List<RabbitMQConsumer> listConsumers = new ArrayList<>();
+    private final List<RabbitMqConsumer> listConsumers = new ArrayList<>();
     private final List<RabbitMqPublisher> listPublishers = new ArrayList<>();
 
     @Autowired BrokerProperties brokerProperties;
@@ -35,14 +35,10 @@ public class QueManagerImpl implements  QueueManager{
     @Autowired RabbitMqPublisher progressQueuePublisher;
     @Autowired RabbitMqPublisher doneQueuePublisher;
 
-    @Autowired
-    RabbitMQConsumer draftQueueConsumer;
-    @Autowired
-    RabbitMQConsumer waitingQueueConsumer;
-    @Autowired
-    RabbitMQConsumer progressQueueConsumer;
-    @Autowired
-    RabbitMQConsumer doneQueueConsumer;
+    @Autowired RabbitMqConsumer draftQueueConsumer;
+    @Autowired RabbitMqConsumer waitingQueueConsumer;
+    @Autowired RabbitMqConsumer progressQueueConsumer;
+    @Autowired RabbitMqConsumer doneQueueConsumer;
 
     QueManagerImpl(){
         runTime = new Date();
@@ -74,23 +70,54 @@ public class QueManagerImpl implements  QueueManager{
         //listConsumers.add(rmcInProgress);
         //listConsumers.add(rmcDone);
 
+
+        ArrayList<Timer> timerList = new ArrayList<>();
+        final int[] counter = {0};
+
         draftQueueConsumer.init(exchangeName,draftQueue,draftKey, message -> {
-            LOG.info("[queue] [draft] message received: "+message);
+            LOG.info("[received] [queue] [draft] message "+message);
+            //draftQueuePublisher.publish(exchangeName, draftKey, "server-reply= "+message);
+
+            //waitingQueuePublisher.publish(exchangeName, waitingKey, "server-reply= "+message);
+            //progressQueuePublisher.publish(exchangeName, draftKey, "server-reply= "+message);
+            //progressQueuePublisher.publish(exchangeName, progressKey, "server-reply= "+message);
+
+            if (timerList.isEmpty()) {
+                    Timer timer = new Timer();
+                    TimerTask task = new TimerTask() {
+                        @Override
+                        public void run() {
+                            LOG.info("[timer] count"+ counter[0]);
+                            // Code to be executed periodically
+                            draftQueuePublisher.publish(exchangeName, waitingKey, String.format("[%s] server-reply= %s", counter[0], message));
+                            draftQueuePublisher.publish(exchangeName, progressKey, String.format("[%s] server-reply= %s", counter[0], message));
+                            counter[0]++;
+                        }
+                    };
+                    timer.schedule(task, 5000, 5000);
+                    timerList.add(timer);
+            }
+
+
+
+
+            // Schedule the task to run every 2 seconds (2000 milliseconds)
+
+
         });
         waitingQueueConsumer.init(exchangeName,waitingQueue,waitingKey, message -> {
-            LOG.info("[queue] [waiting] message received: "+message);
+            LOG.info("[received] [queue] [waiting] message received: "+message);
         });
         progressQueueConsumer.init(exchangeName,progressQueue, progressKey, message -> {
-            LOG.info("[queue] [progress] message received: "+message);
+            LOG.info("[received] [queue] [progress] message received: "+message);
         });
         doneQueueConsumer.init(exchangeName,doneQueue, doneKey,message -> {
-            LOG.info("[queue] [done] message received: "+message);
+            LOG.info("[received] [queue] [done] message received: "+message);
         });
         listConsumers.add(draftQueueConsumer);
-        listConsumers.add(waitingQueueConsumer);
-        listConsumers.add(progressQueueConsumer);
+        //listConsumers.add(waitingQueueConsumer);
+        //listConsumers.add(progressQueueConsumer);
         listConsumers.add(doneQueueConsumer);
-        //INITIALIZE PRODUCERS
         listPublishers.add(draftQueuePublisher);
         listPublishers.add(waitingQueuePublisher);
         listPublishers.add(progressQueuePublisher);
@@ -99,7 +126,7 @@ public class QueManagerImpl implements  QueueManager{
     }
 
     @Override
-    public List<RabbitMQConsumer> getConsumers() {
+    public List<RabbitMqConsumer> getConsumers() {
         return listConsumers;
     }
 
@@ -119,7 +146,7 @@ public class QueManagerImpl implements  QueueManager{
                                 append(",progressQueueItems.size=").append(progressQueueItems.size()).
                                         append(",doneQueueItems.size=").append(doneQueueItems.size());
         //LOG.info(sb.toString());
-        LOG.info(brokerProperties.toString());
+        //LOG.info(brokerProperties.toString());
     }
 
 

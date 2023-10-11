@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Scope("prototype") //Make sure whenever This class is injected, a new instance is created
-public class RabbitMQConsumerImpl {
+public class RabbitMqConsumerImpl implements RabbitMqConsumer{
     private Channel channel;
 
     String exchangeName;
@@ -15,7 +15,11 @@ public class RabbitMQConsumerImpl {
     String key;
     private MessageListener messageListener;
 
-    public RabbitMQConsumerImpl(String exchangeName, String queueName, String key, MessageListener messageListener) {
+    RabbitMqConsumerImpl(){
+
+    }
+
+    public RabbitMqConsumerImpl(String exchangeName, String queueName, String key, MessageListener messageListener) {
         this.exchangeName = exchangeName;
         this.queueName = queueName;
         this.key = key;

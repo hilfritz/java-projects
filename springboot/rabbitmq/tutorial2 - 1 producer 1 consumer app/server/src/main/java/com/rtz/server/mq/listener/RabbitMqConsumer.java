@@ -1,9 +1,8 @@
 package com.rtz.server.mq.listener;
 
 import com.rabbitmq.client.Channel;
-import com.rabbitmq.client.DeliverCallback;
 
-public interface RabbitMQConsumer {
+public interface RabbitMqConsumer {
 
 
     public void init(String exchangeName, String queueName, String key, MessageListener messageListener) ;

@@ -53,7 +53,7 @@ public class PortalApplication implements CommandLineRunner {
 			log.error("",e);
 			log.error("error 1");
 		}
-		//waiting();
+		waiting();
 	}
 
 	public void waiting() throws InterruptedException {

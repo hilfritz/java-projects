@@ -3,12 +3,7 @@ package com.rtz.server.mq;
 
 import com.rabbitmq.client.*;
 import com.rtz.server.config.BrokerProperties;
-import com.rtz.server.listener.DoneQueueListener;
-import com.rtz.server.listener.DraftQueueListener;
-import com.rtz.server.listener.ProgressQueueListener;
-import com.rtz.server.listener.WaitingQueueListener;
-import com.rtz.server.mq.listener.RabbitMQConsumer;
-import com.rtz.server.mq.listener.RabbitMQConsumerImpl;
+import com.rtz.server.mq.listener.RabbitMqConsumer;
 import com.rtz.server.mq.publisher.RabbitMqPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,7 +40,7 @@ public class RabbitMq {
 
     }
 
-    public void init(List<RabbitMQConsumer> consumerList, List<RabbitMqPublisher> publisherList){
+    public void init(List<RabbitMqConsumer> consumerList, List<RabbitMqPublisher> publisherList){
 
         String host = brokerProperties.getHost();
         String exchange = brokerProperties.getExchangeName();
@@ -78,9 +73,9 @@ public class RabbitMq {
                 // 1st: Declare an exchange
                 channel.exchangeDeclare(exchange, BuiltinExchangeType.DIRECT);
                 LOG.info("[init] [MQ] exchange declared ");
-                consumerList.forEach(rabbitMQConsumerImpl -> {
-                    rabbitMQConsumerImpl.setChannel(channel);
-                    rabbitMQConsumerImpl.consumeMessages();}
+                consumerList.forEach(rabbitMqConsumerImpl -> {
+                    rabbitMqConsumerImpl.setChannel(channel);
+                    rabbitMqConsumerImpl.consumeMessages();}
                 );
                 publisherList.forEach(rmp->rmp.setChannel(channel));
 /*

@@ -23,6 +23,7 @@ public class RabbitMqPublisherImpl implements RabbitMqPublisher {
             channel.basicPublish(exchange, routingKey, null, message.getBytes());
         } catch (Exception e) {
             // Handle exceptions
+            logger.error("",e);
         }
     }
 }

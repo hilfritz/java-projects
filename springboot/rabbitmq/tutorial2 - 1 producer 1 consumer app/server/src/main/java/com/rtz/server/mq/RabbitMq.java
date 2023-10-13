@@ -10,8 +10,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeoutException;
 
 @Service
 public class RabbitMq {
@@ -24,7 +26,6 @@ public class RabbitMq {
     void RabbitMq(){
 
     }
-
     public void bind(Channel channel, String exchangeName, String queueName, String key) throws Exception{
         boolean durable = false; // Set to true for a durable queue
         boolean exclusive = false; // Set to true for an exclusive queue
@@ -33,7 +34,6 @@ public class RabbitMq {
         channel.queueDeclare(queueName, true, false, false, null);
         // Bind the queue to the exchange with a routing key
         channel.queueBind(queueName, exchangeName, key);
-
     }
 
     RabbitMq(){
@@ -41,7 +41,6 @@ public class RabbitMq {
     }
 
     public void init(List<RabbitMqConsumer> consumerList, List<RabbitMqPublisher> publisherList){
-
         String host = brokerProperties.getHost();
         String exchange = brokerProperties.getExchangeName();
         String draftQueue = brokerProperties.getQueueItemDraft();
@@ -70,65 +69,62 @@ public class RabbitMq {
             try {
                 channel = connection.createChannel();
                 LOG.info("[init] [MQ] channel created ");
-                // 1st: Declare an exchange
                 channel.exchangeDeclare(exchange, BuiltinExchangeType.DIRECT);
+                //channel.exchangeDeclare(exchange, "fanout");
                 LOG.info("[init] [MQ] exchange declared ");
                 consumerList.forEach(rabbitMqConsumerImpl -> {
-                    rabbitMqConsumerImpl.setChannel(channel);
-                    rabbitMqConsumerImpl.consumeMessages();}
+                            rabbitMqConsumerImpl.setChannel(channel);
+                            rabbitMqConsumerImpl.consumeMessages();
+                        }
                 );
                 publisherList.forEach(rmp->rmp.setChannel(channel));
-/*
-                RabbitMQConsumer rmcDraft = new RabbitMQConsumer();
-                rmcDraft.init(channel, message -> {
-                    LOG.info("[queue] [draft] message received: "+message);
-                });
-                rmcDraft.consumeMessages(draftQueue, exchange, draftKey);
-
-                RabbitMQConsumer rmcWaiting = new RabbitMQConsumer();
-                rmcWaiting.init(channel, message -> {
-                    LOG.info("[queue] [waiting] message received: "+message);
-                });
-                rmcWaiting.consumeMessages(waitingQueue, exchange, waitingKey);
-
-                RabbitMQConsumer rmcInProgress = new RabbitMQConsumer();
-                rmcInProgress.init(channel, message -> {
-                    LOG.info("[queue] [inprogress] message received: "+message);
-                });
-                rmcInProgress.consumeMessages(progressQueue, exchange, progressKey);
-
-                RabbitMQConsumer rmcDone = new RabbitMQConsumer();
-                rmcDone.init(channel, message -> {
-                    LOG.info("[queue] [done] message received: "+message);
-                });
-                rmcDraft.consumeMessages(doneQueue, exchange, doneKey);
-
-
-                //2nd: Declare Queues
-                bind(channel, exchange, draftQueue, draftKey);
-                bind(channel, exchange, waitingQueue, waitingKey);
-                bind(channel, exchange, progressQueue, progressKey);
-                bind(channel, exchange, doneQueue, doneKey);*/
                 LOG.info("[init] [MQ] queues declared ");
-                //3rd: add Listeners
                 LOG.info("[init] [MQ] listeners declared ");
-                CountDownLatch latch = new CountDownLatch(1);
-                Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-                    LOG.info ("Shutting down...");
-                    latch.countDown();
-                }));
-                latch.await();
+                closeWhenAppClose();
             }catch (Exception e){
-                //e.printStackTrace();
                 LOG.error("[init] [MQ] error 1", e);
             }
         }catch (Exception e){
-            //e.printStackTrace();
             LOG.error("[init] [MQ] error 2", e);
         }
+        //waiting();
         LOG.info("[init] [MQ] END");
     }
 
 
+    public void closeWhenAppClose(){
+        try {
+            CountDownLatch latch = new CountDownLatch(1);
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                LOG.info("Shutting down...");
+                latch.countDown();
+//                try {
+//                    channel.close();
+//                } catch (Exception e) {
+//                    LOG.info("", e);
+//                }
+            }));
+            latch.await();
+        }catch (Exception e){
+            LOG.info("",e);
+        }
+    }
 
+    public void waiting() {
+        try {
+            CountDownLatch latch = new CountDownLatch(1);
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                LOG.info ("Shutting down...");
+                latch.countDown();
+            }));
+            latch.await();
+        }catch (Exception e){
+            LOG.info("",e);
+        }
+
+    }
+
+    public Channel getChannel() {
+        return channel;
+    }
 }

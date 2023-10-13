@@ -50,12 +50,13 @@ public class ServerApplication implements CommandLineRunner {
 		Runnable rabbitMqTask = () -> rabbitMq.init(queueManager.getConsumers(), queueManager.getPublishers());
 		Runnable queueManagerTask = () -> queueManager.run();
 		ScheduledExecutorService schedulerService = Executors.newScheduledThreadPool(1);
-		ExecutorService executorService = Executors.newFixedThreadPool(2);
+
+		ExecutorService executorService = Executors.newFixedThreadPool(1);
 		executorService.execute(rabbitMqTask);
+
 		schedulerService.scheduleAtFixedRate(queueManagerTask, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, TimeUnit.MILLISECONDS);
 		shutdownThreadPoolUponExit(schedulerService);
 		shutdownThreadPoolUponExit(executorService);
-
 	}
 
 	public void shutdownThreadPoolUponExit(ExecutorService executorService){

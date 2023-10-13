@@ -13,17 +13,11 @@ public class RabbitMqConsumerImpl implements RabbitMqConsumer{
     String exchangeName;
     String queueName;
     String key;
-    private MessageListener messageListener;
+    private MessageListener messageListener = null;
+    boolean forceNoConsume = false;
 
     RabbitMqConsumerImpl(){
 
-    }
-
-    public RabbitMqConsumerImpl(String exchangeName, String queueName, String key, MessageListener messageListener) {
-        this.exchangeName = exchangeName;
-        this.queueName = queueName;
-        this.key = key;
-        this.messageListener = messageListener;
     }
 
     public void init(String exchangeName, String queueName, String key, MessageListener messageListener) {
@@ -33,15 +27,33 @@ public class RabbitMqConsumerImpl implements RabbitMqConsumer{
         this.messageListener = messageListener;
     }
 
+    @Override
+    public void init(String exchangeName, String queueName, String key) {
+        this.exchangeName = exchangeName;
+        this.queueName = queueName;
+        this.key = key;
+    }
+
+    public void init(String exchangeName, String queueName, String key, boolean forceNoConsume, MessageListener messageListener) {
+        this.exchangeName = exchangeName;
+        this.queueName = queueName;
+        this.key = key;
+        this.messageListener = messageListener;
+        this.forceNoConsume = forceNoConsume;
+    }
+
     public void consumeMessages() {
         try {
-            channel.queueDeclare(queueName, false, false, false, null);
+            channel.queueDeclare(queueName, true, false, false, null);
             DeliverCallback deliverCallback = (consumerTag, delivery) -> {
                 String message = new String(delivery.getBody(), "UTF-8");
                 messageListener.processMessage(message); // Call the message processing logic
             };
             channel.queueBind(queueName,exchangeName, key);
-            channel.basicConsume(queueName, true, deliverCallback, consumerTag -> { });
+            if (isConsumed()){
+                channel.basicConsume(queueName, true, deliverCallback, consumerTag -> {
+                });
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -86,4 +98,28 @@ public class RabbitMqConsumerImpl implements RabbitMqConsumer{
     public void setKey(String key) {
         this.key = key;
     }
+
+    @Override
+    public boolean setForceNoConsume(boolean x) {
+        this.forceNoConsume = x;
+        return this.forceNoConsume;
+    }
+
+    @Override
+    public boolean forceNoConsume() {
+        return this.forceNoConsume;
+    }
+
+    @Override
+    public boolean isConsumed() {
+        if (forceNoConsume){
+            return false;
+        }
+        if (messageListener==null){
+            return false;
+        }
+        return true;
+    }
+
+
 }

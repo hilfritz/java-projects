@@ -6,6 +6,8 @@ public interface RabbitMqConsumer {
 
 
     public void init(String exchangeName, String queueName, String key, MessageListener messageListener) ;
+    public void init(String exchangeName, String queueName, String key) ;
+    public void init(String exchangeName, String queueName, String key, boolean forceNoConsume, MessageListener messageListener) ;
     public void consumeMessages();
 
     public Channel getChannel();
@@ -26,4 +28,9 @@ public interface RabbitMqConsumer {
     public String getKey() ;
 
     public void setKey(String key) ;
+
+    public boolean setForceNoConsume(boolean x);
+
+    public boolean forceNoConsume();
+    public boolean isConsumed();
 }

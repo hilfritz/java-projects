@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface QueueManager {
     public void init();
-    public void initListeners();
+    void initListeners();
     public void run();
 
     public List<RabbitMqConsumer> getConsumers();

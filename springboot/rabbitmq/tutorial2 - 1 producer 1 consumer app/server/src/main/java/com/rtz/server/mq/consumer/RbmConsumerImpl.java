@@ -25,10 +25,13 @@ public class RbmConsumerImpl extends RbmConsumerAbs{
                 messageListenerIntf.processMessage(message); // Call the message processing logic
             };
             channel.queueBind(queueName,exchangeName, key);
+            //channel.queueBind(queueName,exchangeName, "");
             logger.info("consumeMessages: queue bind queue:"+queueName+" exchange:"+ exchangeName+" key:"+key);
             if (isConsumed()){
                 channel.basicConsume(queueName, true, deliverCallback, consumerTag -> {});
                 logger.info("consumeMessages: consumer added to quueue:"+queueName);
+            }else{
+                logger.info("consumeMessages: no consumer added to quueue:"+queueName);
             }
         } catch (Exception e) {
             logger.error("", e);

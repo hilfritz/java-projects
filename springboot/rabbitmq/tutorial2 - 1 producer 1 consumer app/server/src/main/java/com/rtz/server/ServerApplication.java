@@ -1,5 +1,6 @@
 package com.rtz.server;
 
+import com.rabbitmq.client.BuiltinExchangeType;
 import com.rtz.server.config.AppProperties;
 import com.rtz.server.config.BrokerProperties;
 import com.rtz.server.mq.RabbitMq;
@@ -7,6 +8,7 @@ import com.rtz.server.queue.QueManagerImpl;
 import com.rtz.server.queue.QueueManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.amqp.core.ExchangeTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -46,8 +48,10 @@ public class ServerApplication implements CommandLineRunner {
 		log.info("[init] property: END ");
 
 		queueManager.init();
+		String host = brokerProperties.getHost();
+		String exchange = brokerProperties.getExchangeName();
 
-		Runnable rabbitMqTask = () -> rabbitMq.init(queueManager.getConsumers(), queueManager.getPublishers());
+		Runnable rabbitMqTask = () -> rabbitMq.init(host, exchange, BuiltinExchangeType.DIRECT, queueManager.getConsumers(), queueManager.getPublishers());
 		Runnable queueManagerTask = () -> queueManager.run();
 		ScheduledExecutorService schedulerService = Executors.newScheduledThreadPool(1);
 

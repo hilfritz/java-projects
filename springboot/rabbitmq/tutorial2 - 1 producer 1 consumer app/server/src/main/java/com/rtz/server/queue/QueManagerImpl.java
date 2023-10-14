@@ -4,12 +4,14 @@ import com.rtz.server.config.BrokerProperties;
 import com.rtz.server.mq.consumer.RbmConsumerIntf;
 import com.rtz.server.mq.publisher.RbmPublisherIntf;
 import com.rtz.server.util.DateUtil;
+import com.rtz.server.util.MyCounter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 
 @Service
@@ -70,20 +72,19 @@ public class QueManagerImpl implements  QueueManager{
         String doneKey = brokerProperties.getKeyItemDone();
         ArrayList<Timer> timerList = new ArrayList<>();
 
-        final int[] counter = {0};
-        int counter2 = 0;
+        AtomicInteger counter = MyCounter.getCounter();
         draftQueueConsumer.init(exchangeName,draftQueue,draftKey, message -> {
-            LOG.info("[received] [POR_SER][queue][draft] : "+message);
+            LOG.info("[queue][received][draft] : "+message);
             if (timerList.isEmpty()) {
                     Timer timer = new Timer();
                     TimerTask task = new TimerTask() {
                         @Override
                         public void run() {
-                            LOG.info("[timer] count"+ counter[0]);
+                            int count = counter.getAndIncrement();
                             // Code to be executed periodically
-                            draftQueuePublisher.publish(exchangeName, waitingKey, String.format("[%s] [SER_POR] %s", counter[0], message));
-                            draftQueuePublisher.publish(exchangeName, progressKey, String.format("[%s] [SER_POR] %s", counter[0], message));
-                            counter[0]++;
+                            //draftQueuePublisher.publish(exchangeName, waitingKey, String.format("[%s] [SER_POR] %s", counter, message));
+                            draftQueuePublisher.publish(exchangeName, waitingKey, String.format("Hi Portal [%s] [SER_POR]", counter));
+                            LOG.info("[timer] count"+ count);
                         }
                     };
                     timer.schedule(task, 5000, 5000);

@@ -41,7 +41,7 @@ public class PortalApplication implements CommandLineRunner {
 		try (Connection connection = factory.newConnection()) {
 			try (Channel channel = connection.createChannel()) {
 				// Your client code here
-				String message = "Hello, RabbitMQ! "+DateUtil.dateToString(new Date());
+				String message = "Hello, Server! "+DateUtil.dateToString(new Date());
 				channel.basicPublish(brokerConfig.getExchangeName(), brokerConfig.getKeyItemDraft(), null, message.getBytes());
 
 

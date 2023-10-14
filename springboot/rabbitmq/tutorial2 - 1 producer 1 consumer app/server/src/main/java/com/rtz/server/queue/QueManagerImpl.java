@@ -1,8 +1,8 @@
 package com.rtz.server.queue;
 
 import com.rtz.server.config.BrokerProperties;
-import com.rtz.server.mq.listener.RabbitMqConsumer;
-import com.rtz.server.mq.publisher.RabbitMqPublisher;
+import com.rtz.server.mq.consumer.RbmConsumerIntf;
+import com.rtz.server.mq.publisher.RbmPublisherIntf;
 import com.rtz.server.util.DateUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,19 +26,27 @@ public class QueManagerImpl implements  QueueManager{
     public  List<QueueItem> progressQueueItems = new  ArrayList<QueueItem>();
     public List<QueueItem> doneQueueItems = new  ArrayList<QueueItem>();
 
-    private final List<RabbitMqConsumer> listConsumers = new ArrayList<>();
-    private final List<RabbitMqPublisher> listPublishers = new ArrayList<>();
+    private final List<RbmConsumerIntf> listConsumers = new ArrayList<>();
+    private final List<RbmPublisherIntf> listPublishers = new ArrayList<>();
 
     @Autowired BrokerProperties brokerProperties;
-    @Autowired RabbitMqPublisher draftQueuePublisher;
-    @Autowired RabbitMqPublisher waitingQueuePublisher;
-    @Autowired RabbitMqPublisher progressQueuePublisher;
-    @Autowired RabbitMqPublisher doneQueuePublisher;
+    @Autowired
+    RbmPublisherIntf draftQueuePublisher;
+    @Autowired
+    RbmPublisherIntf waitingQueuePublisher;
+    @Autowired
+    RbmPublisherIntf progressQueuePublisher;
+    @Autowired
+    RbmPublisherIntf doneQueuePublisher;
 
-    @Autowired RabbitMqConsumer draftQueueConsumer;
-    @Autowired RabbitMqConsumer waitingQueueConsumer;
-    @Autowired RabbitMqConsumer progressQueueConsumer;
-    @Autowired RabbitMqConsumer doneQueueConsumer;
+    @Autowired
+    RbmConsumerIntf draftQueueConsumer;
+    @Autowired
+    RbmConsumerIntf waitingQueueConsumer;
+    @Autowired
+    RbmConsumerIntf progressQueueConsumer;
+    @Autowired
+    RbmConsumerIntf doneQueueConsumer;
 
     QueManagerImpl(){
         runTime = new Date();
@@ -63,7 +71,7 @@ public class QueManagerImpl implements  QueueManager{
         ArrayList<Timer> timerList = new ArrayList<>();
         final int[] counter = {0};
         draftQueueConsumer.init(exchangeName,draftQueue,draftKey, message -> {
-            LOG.info("[received] [PS][queue] [draft] message "+message);
+            LOG.info("[received] [POR_SER][queue] [draft] message "+message);
             if (timerList.isEmpty()) {
                     Timer timer = new Timer();
                     TimerTask task = new TimerTask() {
@@ -71,8 +79,8 @@ public class QueManagerImpl implements  QueueManager{
                         public void run() {
                             LOG.info("[timer] count"+ counter[0]);
                             // Code to be executed periodically
-                            draftQueuePublisher.publish(exchangeName, waitingKey, String.format("[%s] [server->portal] %s", counter[0], message));
-                            draftQueuePublisher.publish(exchangeName, progressKey, String.format("[%s] [server->portal] %s", counter[0], message));
+                            draftQueuePublisher.publish(exchangeName, waitingKey, String.format("[%s] [SER_POR] %s", counter[0], message));
+                            draftQueuePublisher.publish(exchangeName, progressKey, String.format("[%s] [SER_POR] %s", counter[0], message));
                             counter[0]++;
                         }
                     };
@@ -80,14 +88,14 @@ public class QueManagerImpl implements  QueueManager{
                     timerList.add(timer);
             }
         });
-        waitingQueueConsumer.init(exchangeName,waitingQueue,waitingKey, true, message -> {
-            LOG.info("[received] [PS][queue] [waiting] message received: "+message);
+        waitingQueueConsumer.init(exchangeName,waitingQueue,waitingKey, message -> {
+            LOG.info("[received] [POR_SER][queue] [waiting] : "+message);
         });
-        progressQueueConsumer.init(exchangeName,progressQueue, progressKey, true, message -> {
-            LOG.info("[received] [PS][queue] [progress] message received: "+message);
+        progressQueueConsumer.init(exchangeName,progressQueue, progressKey, message -> {
+            LOG.info("[received] [POR_SER][queue] [progress] : "+message);
         });
-        doneQueueConsumer.init(exchangeName,doneQueue, doneKey,true, message ->
-            LOG.info("[received] [PS][queue] [done] message received: "+message)
+        doneQueueConsumer.init(exchangeName,doneQueue, doneKey, message ->
+            LOG.info("[received] [POR_SER][queue] [done] : "+message)
         );
         listConsumers.add(draftQueueConsumer);
         listConsumers.add(waitingQueueConsumer);
@@ -97,16 +105,15 @@ public class QueManagerImpl implements  QueueManager{
         listPublishers.add(waitingQueuePublisher);
         listPublishers.add(progressQueuePublisher);
         listPublishers.add(doneQueuePublisher);
-
     }
 
     @Override
-    public List<RabbitMqConsumer> getConsumers() {
+    public List<RbmConsumerIntf> getConsumers() {
         return listConsumers;
     }
 
     @Override
-    public List<RabbitMqPublisher> getPublishers() {
+    public List<RbmPublisherIntf> getPublishers() {
         return listPublishers;
     }
 
@@ -122,7 +129,7 @@ public class QueManagerImpl implements  QueueManager{
                                         append(",doneQueueItems.size=").append(doneQueueItems.size());
         //LOG.info(sb.toString());
         //LOG.info(brokerProperties.toString());
-        LOG.info("[QM] []");
+        //LOG.info("[QM] []");
     }
 
 

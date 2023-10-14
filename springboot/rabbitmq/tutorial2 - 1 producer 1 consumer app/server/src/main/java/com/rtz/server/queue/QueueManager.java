@@ -1,7 +1,7 @@
 package com.rtz.server.queue;
 
-import com.rtz.server.mq.listener.RabbitMqConsumer;
-import com.rtz.server.mq.publisher.RabbitMqPublisher;
+import com.rtz.server.mq.consumer.RbmConsumerIntf;
+import com.rtz.server.mq.publisher.RbmPublisherIntf;
 
 import java.util.List;
 
@@ -10,9 +10,9 @@ public interface QueueManager {
     void initListeners();
     public void run();
 
-    public List<RabbitMqConsumer> getConsumers();
+    public List<RbmConsumerIntf> getConsumers();
 
-    public List<RabbitMqPublisher> getPublishers();
+    public List<RbmPublisherIntf> getPublishers();
 
 
 

@@ -3,17 +3,15 @@ package com.rtz.server.mq;
 
 import com.rabbitmq.client.*;
 import com.rtz.server.config.BrokerProperties;
-import com.rtz.server.mq.listener.RabbitMqConsumer;
-import com.rtz.server.mq.publisher.RabbitMqPublisher;
+import com.rtz.server.mq.consumer.RbmConsumerIntf;
+import com.rtz.server.mq.publisher.RbmPublisherIntf;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeoutException;
 
 @Service
 public class RabbitMq {
@@ -26,21 +24,12 @@ public class RabbitMq {
     void RabbitMq(){
 
     }
-    public void bind(Channel channel, String exchangeName, String queueName, String key) throws Exception{
-        boolean durable = false; // Set to true for a durable queue
-        boolean exclusive = false; // Set to true for an exclusive queue
-        boolean autoDelete = false; // Set to true for auto-deletion when no longer in use
-        // Declare a queue
-        channel.queueDeclare(queueName, true, false, false, null);
-        // Bind the queue to the exchange with a routing key
-        channel.queueBind(queueName, exchangeName, key);
-    }
 
     RabbitMq(){
 
     }
 
-    public void init(List<RabbitMqConsumer> consumerList, List<RabbitMqPublisher> publisherList){
+    public void init(List<RbmConsumerIntf> consumerList, List<RbmPublisherIntf> publisherList){
         String host = brokerProperties.getHost();
         String exchange = brokerProperties.getExchangeName();
         String draftQueue = brokerProperties.getQueueItemDraft();
@@ -54,14 +43,14 @@ public class RabbitMq {
         LOG.info("[init] [MQ] START");
         LOG.info("[init] [MQ] host: "+host);
         LOG.info("[init] [MQ] exchange name: "+exchange);
-        LOG.info("[init] [MQ] queue: queueItemDraft "+draftQueue);
-        LOG.info("[init] [MQ] queue: queueItemWaiting "+waitingQueue);
-        LOG.info("[init] [MQ] queue: queueItemInProgress "+progressQueue);
-        LOG.info("[init] [MQ] queue: queueItemDone"+doneQueue);
-        LOG.info("[init] [MQ] key: "+draftKey);
-        LOG.info("[init] [MQ] key: "+waitingKey);
-        LOG.info("[init] [MQ] key: "+progressKey);
-        LOG.info("[init] [MQ] key: "+doneKey);
+        //LOG.info("[init] [MQ] queue: queueItemDraft "+draftQueue);
+        //LOG.info("[init] [MQ] queue: queueItemWaiting "+waitingQueue);
+        //LOG.info("[init] [MQ] queue: queueItemInProgress "+progressQueue);
+        //LOG.info("[init] [MQ] queue: queueItemDone"+doneQueue);
+        //LOG.info("[init] [MQ] key: "+draftKey);
+        //LOG.info("[init] [MQ] key: "+waitingKey);
+        //LOG.info("[init] [MQ] key: "+progressKey);
+        //LOG.info("[init] [MQ] key: "+doneKey);
         ConnectionFactory factory = new ConnectionFactory();
         factory.setHost(host);
         try (Connection connection = factory.newConnection()) {
@@ -70,11 +59,10 @@ public class RabbitMq {
                 channel = connection.createChannel();
                 LOG.info("[init] [MQ] channel created ");
                 channel.exchangeDeclare(exchange, BuiltinExchangeType.DIRECT);
-                //channel.exchangeDeclare(exchange, "fanout");
                 LOG.info("[init] [MQ] exchange declared ");
-                consumerList.forEach(rabbitMqConsumerImpl -> {
-                            rabbitMqConsumerImpl.setChannel(channel);
-                            rabbitMqConsumerImpl.consumeMessages();
+                consumerList.forEach(rbmConsumerIntt -> {
+                            rbmConsumerIntt.setChannel(channel);
+                            rbmConsumerIntt.consumeMessages();
                         }
                 );
                 publisherList.forEach(rmp->rmp.setChannel(channel));
@@ -98,11 +86,6 @@ public class RabbitMq {
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 LOG.info("Shutting down...");
                 latch.countDown();
-//                try {
-//                    channel.close();
-//                } catch (Exception e) {
-//                    LOG.info("", e);
-//                }
             }));
             latch.await();
         }catch (Exception e){

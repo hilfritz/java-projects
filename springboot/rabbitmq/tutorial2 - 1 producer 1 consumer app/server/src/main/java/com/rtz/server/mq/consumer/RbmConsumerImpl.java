@@ -19,17 +19,20 @@ public class RbmConsumerImpl extends RbmConsumerAbs{
         logger.info("consumeMessages: start");
         try {
             channel.queueDeclare(queueName, durable, exclusive, autoDelete, null);
+            logger.info("consumeMessages: queue declared:"+queueName);
             DeliverCallback deliverCallback = (consumerTag, delivery) -> {
                 String message = new String(delivery.getBody(), RbmConstants.APP_CHARSET);
                 messageListenerIntf.processMessage(message); // Call the message processing logic
             };
             channel.queueBind(queueName,exchangeName, key);
+            logger.info("consumeMessages: queue bind queue:"+queueName+" exchange:"+ exchangeName+" key:"+key);
             if (isConsumed()){
-                channel.basicConsume(queueName, true, deliverCallback, consumerTag -> {
-                });
+                channel.basicConsume(queueName, true, deliverCallback, consumerTag -> {});
+                logger.info("consumeMessages: consumer added to quueue:"+queueName);
             }
         } catch (Exception e) {
             logger.error("", e);
         }
+        logger.info("consumeMessages: end");
     }
 }

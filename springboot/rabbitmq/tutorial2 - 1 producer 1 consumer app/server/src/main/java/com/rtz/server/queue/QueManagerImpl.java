@@ -69,9 +69,11 @@ public class QueManagerImpl implements  QueueManager{
         String progressKey = brokerProperties.getKeyItemInProgress();
         String doneKey = brokerProperties.getKeyItemDone();
         ArrayList<Timer> timerList = new ArrayList<>();
+
         final int[] counter = {0};
+        int counter2 = 0;
         draftQueueConsumer.init(exchangeName,draftQueue,draftKey, message -> {
-            LOG.info("[received] [POR_SER][queue] [draft] message "+message);
+            LOG.info("[received] [POR_SER][queue][draft] : "+message);
             if (timerList.isEmpty()) {
                     Timer timer = new Timer();
                     TimerTask task = new TimerTask() {
@@ -88,14 +90,14 @@ public class QueManagerImpl implements  QueueManager{
                     timerList.add(timer);
             }
         });
-        waitingQueueConsumer.init(exchangeName,waitingQueue,waitingKey, message -> {
-            LOG.info("[received] [POR_SER][queue] [waiting] : "+message);
+        waitingQueueConsumer.init(exchangeName,waitingQueue,waitingKey, true, message -> {
+            LOG.info("[received] [POR_SER][queue][waiting] : "+message);
         });
-        progressQueueConsumer.init(exchangeName,progressQueue, progressKey, message -> {
-            LOG.info("[received] [POR_SER][queue] [progress] : "+message);
+        progressQueueConsumer.init(exchangeName,progressQueue, progressKey, true, message -> {
+            LOG.info("[received] [POR_SER][queue][progress] : "+message);
         });
-        doneQueueConsumer.init(exchangeName,doneQueue, doneKey, message ->
-            LOG.info("[received] [POR_SER][queue] [done] : "+message)
+        doneQueueConsumer.init(exchangeName,doneQueue, doneKey,true, message ->
+            LOG.info("[received] [POR_SER][queue][done] : "+message)
         );
         listConsumers.add(draftQueueConsumer);
         listConsumers.add(waitingQueueConsumer);

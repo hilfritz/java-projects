@@ -8,7 +8,6 @@ import com.rtz.server.queue.QueManagerImpl;
 import com.rtz.server.queue.QueueManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.amqp.core.ExchangeTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -51,7 +50,19 @@ public class ServerApplication implements CommandLineRunner {
 		String host = brokerProperties.getHost();
 		String exchange = brokerProperties.getExchangeName();
 
-		Runnable rabbitMqTask = () -> rabbitMq.init(host, exchange, BuiltinExchangeType.DIRECT, queueManager.getConsumers(), queueManager.getPublishers());
+		rabbitMq.setHost(host);
+		rabbitMq.setExchange(exchange);
+		rabbitMq.setConsumerList(queueManager.getConsumers());
+		rabbitMq.setPublisherList(queueManager.getPublishers());
+		rabbitMq.setExchangeType(BuiltinExchangeType.DIRECT);
+		if (appProperties.isDeleteAllQueue()){
+			rabbitMq.deleteAll();
+			log.info("SHUTDOWN ...");
+			System.exit(0);
+			return;
+		}
+
+		Runnable rabbitMqTask = () -> rabbitMq.run();
 		Runnable queueManagerTask = () -> queueManager.run();
 		ScheduledExecutorService schedulerService = Executors.newScheduledThreadPool(1);
 
@@ -61,6 +72,7 @@ public class ServerApplication implements CommandLineRunner {
 		schedulerService.scheduleAtFixedRate(queueManagerTask, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, TimeUnit.MILLISECONDS);
 		shutdownThreadPoolUponExit(schedulerService);
 		shutdownThreadPoolUponExit(executorService);
+		//rabbitMq.deleteAll();
 	}
 
 	public void shutdownThreadPoolUponExit(ExecutorService executorService){

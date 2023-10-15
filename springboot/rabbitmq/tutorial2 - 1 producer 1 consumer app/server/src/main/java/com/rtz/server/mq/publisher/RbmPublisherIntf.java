@@ -7,4 +7,5 @@ public interface RbmPublisherIntf {
     void publish(String exchange, String routingKey, String message);
 
     void setChannel(Channel channel);
+    String getKey();
 }

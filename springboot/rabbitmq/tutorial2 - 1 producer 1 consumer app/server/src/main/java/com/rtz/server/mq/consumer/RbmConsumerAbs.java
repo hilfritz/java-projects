@@ -43,4 +43,6 @@ public abstract class RbmConsumerAbs implements RbmConsumerIntf{
         }
         return messageListenerIntf != null;
     }
+
+
 }

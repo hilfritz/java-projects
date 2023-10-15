@@ -2,6 +2,7 @@ package com.rtz.server.mq.consumer;
 
 import com.rabbitmq.client.DeliverCallback;
 import com.rtz.server.mq.RbmConstants;
+import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Scope;
@@ -25,7 +26,6 @@ public class RbmConsumerImpl extends RbmConsumerAbs{
                 messageListenerIntf.processMessage(message); // Call the message processing logic
             };
             channel.queueBind(queueName,exchangeName, key);
-            //channel.queueBind(queueName,exchangeName, "");
             logger.info("consumeMessages: queue bind queue:"+queueName+" exchange:"+ exchangeName+" key:"+key);
             if (isConsumed()){
                 channel.basicConsume(queueName, true, deliverCallback, consumerTag -> {});

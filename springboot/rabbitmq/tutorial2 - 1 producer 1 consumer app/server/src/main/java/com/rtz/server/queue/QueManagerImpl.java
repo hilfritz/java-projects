@@ -83,7 +83,7 @@ public class QueManagerImpl implements  QueueManager{
                             int count = counter.getAndIncrement();
                             // Code to be executed periodically
                             //draftQueuePublisher.publish(exchangeName, waitingKey, String.format("[%s] [SER_POR] %s", counter, message));
-                            draftQueuePublisher.publish(exchangeName, waitingKey, String.format("Hi Portal [%s] [SER_POR]", counter));
+                            draftQueuePublisher.publish(exchangeName, draftQueuePublisher.getKey(), String.format("Hi Portal [%s] [SER_POR]", counter));
                             LOG.info("[timer] count"+ count);
                         }
                     };

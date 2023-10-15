@@ -8,4 +8,5 @@ import lombok.Setter;
 @Setter
 public abstract class RmbPublisherAbs implements RbmPublisherIntf {
     protected Channel channel;
+    protected String key;
 }

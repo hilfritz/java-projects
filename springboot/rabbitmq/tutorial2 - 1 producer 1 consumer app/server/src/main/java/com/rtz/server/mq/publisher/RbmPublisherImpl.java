@@ -14,6 +14,7 @@ public class RbmPublisherImpl extends RmbPublisherAbs {
     @Override
     public void publish(String exchange, String routingKey, String message) {
         try {
+            //logger.info(String.format("publish: exchange=%s, routingKey=%s, message=%s", exchange, routingKey, message));
             channel.basicPublish(exchange, routingKey, null, message.getBytes());
         } catch (Exception e) {
             // Handle exceptions

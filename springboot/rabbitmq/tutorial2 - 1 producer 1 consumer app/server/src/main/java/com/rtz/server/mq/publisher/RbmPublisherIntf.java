@@ -8,4 +8,5 @@ public interface RbmPublisherIntf {
 
     void setChannel(Channel channel);
     String getKey();
+    void setKey(String key);
 }

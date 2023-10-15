@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -22,13 +23,13 @@ import java.util.concurrent.TimeUnit;
 public class ServerApplication implements CommandLineRunner {
 	private final Logger log = LoggerFactory.getLogger(ServerApplication.class);
 	@Autowired
+	private ApplicationContext applicationContext;
+	@Autowired
 	BrokerProperties brokerProperties;
 	@Autowired
 	AppProperties appProperties;
-
 	@Autowired
 	RabbitMq rabbitMq;
-
 	@Autowired
 	QueueManager queueManager;
 
@@ -58,7 +59,7 @@ public class ServerApplication implements CommandLineRunner {
 		if (appProperties.isDeleteAllQueue()){
 			rabbitMq.deleteAll();
 			log.info("SHUTDOWN ...");
-			System.exit(0);
+			shutDownApplication();
 			return;
 		}
 
@@ -86,5 +87,9 @@ public class ServerApplication implements CommandLineRunner {
 				// Handle the interruption
 			}
 		}));
+	}
+	public void shutDownApplication() {
+		int exitCode = SpringApplication.exit(applicationContext);
+		System.exit(exitCode);
 	}
 }

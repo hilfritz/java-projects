@@ -81,9 +81,12 @@ public class QueManagerImpl implements  QueueManager{
                         @Override
                         public void run() {
                             int count = counter.getAndIncrement();
-                            // Code to be executed periodically
-                            //draftQueuePublisher.publish(exchangeName, waitingKey, String.format("[%s] [SER_POR] %s", counter, message));
-                            draftQueuePublisher.publish(exchangeName, draftQueuePublisher.getKey(), String.format("Hi Portal [%s] [SER_POR]", counter));
+                            //FANOUT PUBLISH BELOW
+                            //waitingQueuePublisher.setKey("");
+                            //waitingQueuePublisher.publish(exchangeName, waitingQueuePublisher.getKey(), String.format("Hi Portal [%s] [SER_POR]", counter));
+                            //DIRECT PUBLISH BELOW
+                            waitingQueuePublisher.setKey(waitingQueueConsumer.getKey());
+                            waitingQueuePublisher.publish(exchangeName, waitingQueuePublisher.getKey(), String.format("Hi Portal [%s] [SER_POR]", counter));
                             LOG.info("[timer] count"+ count);
                         }
                     };
@@ -108,6 +111,8 @@ public class QueManagerImpl implements  QueueManager{
         listPublishers.add(waitingQueuePublisher);
         listPublishers.add(progressQueuePublisher);
         listPublishers.add(doneQueuePublisher);
+
+
     }
 
     @Override

@@ -60,20 +60,20 @@ public class ServerApplication implements CommandLineRunner {
 			rabbitMq.deleteAll();
 			log.info("SHUTDOWN ...");
 			shutDownApplication();
-			return;
+		}else {
+
+			Runnable rabbitMqTask = () -> rabbitMq.run();
+			Runnable queueManagerTask = () -> queueManager.run();
+			ScheduledExecutorService schedulerService = Executors.newScheduledThreadPool(1);
+
+			ExecutorService executorService = Executors.newFixedThreadPool(1);
+			executorService.execute(rabbitMqTask);
+
+			schedulerService.scheduleAtFixedRate(queueManagerTask, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, TimeUnit.MILLISECONDS);
+			shutdownThreadPoolUponExit(schedulerService);
+			shutdownThreadPoolUponExit(executorService);
+			//rabbitMq.deleteAll();
 		}
-
-		Runnable rabbitMqTask = () -> rabbitMq.run();
-		Runnable queueManagerTask = () -> queueManager.run();
-		ScheduledExecutorService schedulerService = Executors.newScheduledThreadPool(1);
-
-		ExecutorService executorService = Executors.newFixedThreadPool(1);
-		executorService.execute(rabbitMqTask);
-
-		schedulerService.scheduleAtFixedRate(queueManagerTask, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, QueManagerImpl.QUEUE_MANAGER_RUN_FREQUENCY, TimeUnit.MILLISECONDS);
-		shutdownThreadPoolUponExit(schedulerService);
-		shutdownThreadPoolUponExit(executorService);
-		//rabbitMq.deleteAll();
 	}
 
 	public void shutdownThreadPoolUponExit(ExecutorService executorService){

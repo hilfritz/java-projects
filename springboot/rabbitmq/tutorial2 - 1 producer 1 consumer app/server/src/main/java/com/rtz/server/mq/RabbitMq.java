@@ -111,7 +111,7 @@ public class RabbitMq {
                         }
                 );
                 LOG.info("[deleteAll] [MQ] queues deleted ");
-                closeWhenAppClose();
+                //closeWhenAppClose();
             }catch (Exception e){
                 LOG.error("[deleteAll] [MQ] error 1", e);
             }

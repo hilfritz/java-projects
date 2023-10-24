@@ -16,8 +16,18 @@
   …
 ・・・・
   ー
+  ー一
+  ー
 〖〗
 〘〙		
 〚〛
 🥷
 ✴️
+▼, ▽, ▲, △, ◆, ◇, ■, □, ●, ◎, 〇,★,一
+
+【TITLE】
+〘Sub title 1〙		
+・ sample1
+ー一 good sample1
+・ sample2
+ー一 good sample1

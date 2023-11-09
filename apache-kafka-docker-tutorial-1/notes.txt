@@ -31,38 +31,39 @@
 
 
 〘 Create topic via SH〙
-- prerequisite: SH to containers
-- prerequisite: cd to kafka folder
-- command format:
+・ prerequisite: SH to containers
+・ prerequisite: cd to kafka folder
+・ command format:
 	╰┈➤kafka-topics.sh --create --zookeeper my_zookeeper: 2181 --replication-factor 1 --partitions 1 --topic QUICK_START_TOPIC
 		- Creates a topic named QUICK_START_TOPIC
 		- zookeeper is the port
 
 〘 CREATE PUBLISHER AND PULISH topic via SH〙
-- prerequisite: SH to containers
-- prerequisite: cd to kafka folder
-- command format:
+・ prerequisite: SH to containers
+・ prerequisite: cd to kafka folder
+・ command format:
 	╰┈➤kafka-console-producer.sh --topic MYTOPICNAME --bootstrap-server IP:PORT
 		- MYTOPICNAME - name of topic
 		- IP where Kafka os running, in docker-compose.yml there is 《environment: KAFKA_ADVERTISED_HOST_NAME: localhost》
 		- PORT where Kafka os running, in docker-compose.yml there is 《kafka: port: 9092》
 	
 	╰┈➤kafka-console-producer.sh --topic QUICK_START_TOPIC --bootstrap-server localhost:9092
-- after running command, enter your messages then Enter
+・ after running command, enter your messages then Enter
 
 ★ OFFSET EXPLORER
-- used to view kafka clusters, etc
+・ software used to view kafka clusters, etc
+・ download from internet
 
 〘 CREATE A CONSUMER via SH/ KAFKA CONSOLE〙
-- prerequisite: SH to containers
-- prerequisite: cd to kafka folder
-command to SH in:
+・ prerequisite: SH to containers
+・ prerequisite: cd to kafka folder
+・ command to SH in:
 	╰┈➤ docker exec -it my_kafka /bin/sh
-- navigate to kafka folder
+・ navigate to kafka folder
 	cd /opt/kafka_2.13-2.8.1
-- Start a consumer app
-- command to consume producers:
+・ Start a consumer app
+・ command to consume producers:
 	╰┈➤ kafka-console-consumer.sh --topic MYTOPICNAME --from-beginning --bootstrap-server IP:PORT
 	╰┈➤ ex. 
 		kafka-console-consumer.sh --topic QUICK_START_TOPIC --from-beginning --bootstrap-server localhost:9092
-- 
+・ 

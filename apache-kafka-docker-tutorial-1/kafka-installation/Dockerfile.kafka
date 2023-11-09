@@ -1,0 +1,6 @@
+FROM wurstmeister/kafka
+
+# Install the procps package which provides the ps command
+# ALLOWS PS COMMAND IN CONTAINER FOR KAFKA
+
+RUN apt-get update && apt-get install -y procps

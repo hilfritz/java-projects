@@ -10,6 +10,9 @@ services:
         networks:
             - my_kafka_network
     kafka:  #service name
+        build:
+            context: .
+            dockerfile: Dockerfile.kafka    #see the dockerfile.kafka
         image: wurstmeister/kafka   #official image from dockerhub to use
         container_name: my_kafka
         ports:

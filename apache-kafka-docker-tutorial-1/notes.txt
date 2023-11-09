@@ -3,6 +3,7 @@
 【 Apache kafka startup Sequence 】
 1. Start zookeeper
 2. Then Start Kafka
+3. Create a Topic
 
 〘 Installation Details 〙
 ・ Sample installation located in Directory: 一 kafka-installation
@@ -67,3 +68,27 @@
 	╰┈➤ ex. 
 		kafka-console-consumer.sh --topic QUICK_START_TOPIC --from-beginning --bootstrap-server localhost:9092
 ・ 
+
+【 Zookeeper commands 】
+START zookeeper
+	./zkServer.sh start	
+	╰┈➤ bin/zookeeper-server-start.sh config/zookeeper.properties
+	bin/zkServer.sh start conf/zoo.cfg		- SH to the container
+STOP zookeeper
+	╰┈➤./zkServer.sh stop
+	bin/zkServer.sh stop					- SH to container
+STATUS zookeeper
+	╰┈➤	 ./zkServer.sh status
+★ should be inside the apache kafka installation directory (e.g. inside container /opt/kafka directory)
+
+
+【 Kafka commands 】
+START KAFKA
+	kafka-server-start.sh
+	╰┈➤ bin/kafka-server-start.sh config/server.properties
+STOP KAFKA
+	╰┈➤kafka-server-stop.sh
+STATUS KAFKA
+	╰┈➤	
+
+

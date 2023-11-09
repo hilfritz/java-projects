@@ -1,0 +1,68 @@
+★ URL: https://www.youtube.com/watch?v=EiMi11slVnY
+
+【 Apache kafka startup Sequence 】
+1. Start zookeeper
+2. Then Start Kafka
+
+〘 Installation Details 〙
+・ Sample installation located in Directory: 一 kafka-installation
+ー一 docker-compose.yml for installing zookeeper and kafka
+ー一 docker-compose.yml contains info on kafka and zookeeper to install
+
+〘 Run installation 〙
+・ open cmd or shell
+・ navigate to kafka-installation folder/directory
+・  run command: 
+	╰┈➤ docker compose -f docker-compose.yml up -d
+	╰┈➤ docker compose -f docker-compose.yml -p my_kafka_installation up -d
+	- installs apache kafka, apache zookeeper, and runs them
+	- creates the containers my_kafka, my_zookeeper, 
+	- creates the container stack: my_kafka_installation
+
+〘 SH to containers 〙
+╰┈➤ docker exec -it DOCKERNAME /bin/sh
+- ex.
+	╰┈➤ docker exec -it my_kafka /bin/sh
+	╰┈➤ docker exec -it my_zookeeper /bin/sh
+- once sh is done, navigate to /opt/ directory
+	╰┈➤ cd opt
+- ╰┈➤ ls -ltr 
+	- will show the apache kafka folder installed
+
+
+〘 Create topic via SH〙
+- prerequisite: SH to containers
+- prerequisite: cd to kafka folder
+- command format:
+	╰┈➤kafka-topics.sh --create --zookeeper my_zookeeper: 2181 --replication-factor 1 --partitions 1 --topic QUICK_START_TOPIC
+		- Creates a topic named QUICK_START_TOPIC
+		- zookeeper is the port
+
+〘 CREATE PUBLISHER AND PULISH topic via SH〙
+- prerequisite: SH to containers
+- prerequisite: cd to kafka folder
+- command format:
+	╰┈➤kafka-console-producer.sh --topic MYTOPICNAME --bootstrap-server IP:PORT
+		- MYTOPICNAME - name of topic
+		- IP where Kafka os running, in docker-compose.yml there is 《environment: KAFKA_ADVERTISED_HOST_NAME: localhost》
+		- PORT where Kafka os running, in docker-compose.yml there is 《kafka: port: 9092》
+	
+	╰┈➤kafka-console-producer.sh --topic QUICK_START_TOPIC --bootstrap-server localhost:9092
+- after running command, enter your messages then Enter
+
+★ OFFSET EXPLORER
+- used to view kafka clusters, etc
+
+〘 CREATE A CONSUMER via SH/ KAFKA CONSOLE〙
+- prerequisite: SH to containers
+- prerequisite: cd to kafka folder
+command to SH in:
+	╰┈➤ docker exec -it my_kafka /bin/sh
+- navigate to kafka folder
+	cd /opt/kafka_2.13-2.8.1
+- Start a consumer app
+- command to consume producers:
+	╰┈➤ kafka-console-consumer.sh --topic MYTOPICNAME --from-beginning --bootstrap-server IP:PORT
+	╰┈➤ ex. 
+		kafka-console-consumer.sh --topic QUICK_START_TOPIC --from-beginning --bootstrap-server localhost:9092
+- 

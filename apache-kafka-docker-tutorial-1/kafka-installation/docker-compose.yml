@@ -1,0 +1,23 @@
+version: '3.1'
+name: my_kafka_installation
+
+services:
+    zookeeper:  #service name
+        image: wurstmeister/zookeeper   #official image from dockerhub to use
+        container_name: my_zookeeper
+        ports:
+            - "2181:2181"           #default port for zookeeper
+        networks:
+            - my_kafka_network
+    kafka:  #service name
+        image: wurstmeister/kafka   #official image from dockerhub to use
+        container_name: my_kafka
+        ports:
+            - "9092:9092"           #default port for kafka
+        environment:
+            KAFKA_ADVERTISED_HOST_NAME: localhost
+            KAFKA_ZOOKEEPER_CONNECT:    my_zookeeper:2181
+        networks:
+            - my_kafka_network
+networks:
+    my_kafka_network:

@@ -2,5 +2,9 @@ FROM wurstmeister/kafka
 
 # Install the procps package which provides the ps command
 # ALLOWS PS COMMAND IN CONTAINER FOR KAFKA
+# RUN VIA docker-compose build
+#	then docker-compose restart my_kafka
 
 RUN apt-get update && apt-get install -y procps
+#RUN apk update && apk add procps
+#CMD ["sh", "-c", "kafka-server-start.sh /usr/local/kafka/config/server.properties & ps -ef"]

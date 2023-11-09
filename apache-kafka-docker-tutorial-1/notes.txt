@@ -92,3 +92,14 @@ STATUS KAFKA
 	╰┈➤	
 
 
+
+【 DOCKER STACK/SERVICE commands - docker-compose.yml】
+STARTUP
+	╰┈➤	docker-compose up -d
+		- runs the stack from docker-compose.yml in the SAME directory
+		- needs to navigate to docker-compose.yml directory
+	╰┈➤	docker-compose	up -d STACKNAMEORSERVICENAME
+
+SHUTDOWN
+╰┈➤ docker-compose down
+	

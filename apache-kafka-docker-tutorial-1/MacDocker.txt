@@ -1,0 +1,2 @@
+MAC docker location:
+/Applications/Docker.app/Contents/Resources/bin/docker

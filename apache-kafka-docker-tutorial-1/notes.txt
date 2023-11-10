@@ -103,3 +103,6 @@ STARTUP
 SHUTDOWN
 ╰┈➤ docker-compose down
 	
+
+
+EACH MESSAGE PUBLISH HAs its own offset

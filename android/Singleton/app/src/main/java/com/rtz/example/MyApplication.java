@@ -1,6 +1,7 @@
 package com.rtz.example;
 
 import android.app.Application;
+import android.util.Log;
 
 import com.rtz.example.archi.MTag;
 import com.rtz.example.archi.SingletonManager;
@@ -8,8 +9,10 @@ import com.rtz.example.pages.about.AboutPresenter;
 import com.rtz.example.pages.home.MainPresenter;
 import com.rtz.example.pages.home.MainPresenterImpl;
 import com.rtz.example.pages.about.AboutPresenterImpl;
+import com.rtz.example.util.ProcessMeasurement;
 
 public class MyApplication extends Application {
+    private static final String TAG = MyApplication.class.getName();
     SingletonManager singletonManager = SingletonManager.getInstance();
     @Override
     public void onCreate() {
@@ -18,7 +21,10 @@ public class MyApplication extends Application {
         // INITIALIZE METHOD 1
         //initializeSingletonMethod1();
         // INITIALIZE METHOD 2
+        long startTime = System.currentTimeMillis();
         initializeSingletonMethod2();
+        StringBuilder stringBuilder = ProcessMeasurement.processTook(startTime);
+        Log.d(TAG, String.format("onCreate: object creations: %s", stringBuilder));
     }
 
     public void initializeSingletonMethod1(){

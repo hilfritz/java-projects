@@ -25,6 +25,7 @@ public class MyApplication extends Application {
         initializeSingletonMethod2();
         StringBuilder stringBuilder = ProcessMeasurement.processTook(startTime);
         Log.d(TAG, String.format("onCreate: object creations: %s", stringBuilder));
+        singletonManager.displayAllInstances();
     }
 
     public void initializeSingletonMethod1(){

@@ -6,21 +6,32 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.Toast;
 
 import com.app.psone.R;
 import com.app.psone.archi.SingletonManager;
+import com.app.psone.pages.MhDialog;
+import com.app.psone.pages.MhSnackbar;
 import com.app.psone.pages.MhToast;
 import com.app.psone.pages.home.MainPresenter;
 import com.app.psone.pages.home.MainPresenterImpl;
+import com.app.psone.util.MhImageViewUtil;
 import com.app.psone.util.MhPreferences;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.app.Dialog;
+import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
 
 public class UserListingActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
@@ -42,7 +53,7 @@ public class UserListingActivity extends AppCompatActivity {
         setContentView(R.layout.activity_user_listing);
         mhPreferences.setContext(getApplicationContext());
         for (int x = 0; x < 1000; x++){
-            personList.add(new Person("【"+x+"】", "https://picsum.photos/id/"+x+"/200/300", "《description for "+x+" 》"));
+            personList.add(new Person("【"+x+"】", "https://picsum.photos/id/"+x+"/200/200", "《description for "+x+" 》"));
         }
 
 
@@ -58,15 +69,17 @@ public class UserListingActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerView);
         adapter = new MyAdapter(personList, this, new MyAdapter.OnItemClickListener() {
             @Override
-            public void onItemClick(int position) {
+            public void onItemClick(int position, View v) {
                 //Toast.makeText(UserListingActivity.this, String.valueOf(position), Toast.LENGTH_SHORT).show();
-                MhToast.showToast(UserListingActivity.this, String.valueOf(position));
+                //MhToast.showToast(UserListingActivity.this, String.valueOf(position));
+                //showFullScreenDialog(v);
+                //Snackbar customSnackbar = MhSnackbar.makeCustomSnackbar(rootView, "selected index :"+String.valueOf(position), Snackbar.LENGTH_SHORT);
+                //customSnackbar.show();
+                //MhImageViewUtil.forceReloadImage(UserListingActivity.this, personList.get(position).getImageUrl(),v.findViewById(R.id.imageView));
             }
         });
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(gridLayoutManager);
-
-
 
         SeekBar slider = findViewById(R.id.slider);
         slider.setMax(10); // Set the maximum value of the slider
@@ -91,6 +104,9 @@ public class UserListingActivity extends AppCompatActivity {
             }
         });
 
+
+
+
     }
     private void toggleLayout() {
         isListView = !isListView;
@@ -100,4 +116,23 @@ public class UserListingActivity extends AppCompatActivity {
     private void updateRecyclerViewLayout() {
         gridLayoutManager.setSpanCount(columnCount);
     }
+
+    public void showFullScreenDialog(View v){
+
+        // Create a fullscreen dialog
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_fullscreen);
+
+        // Get a reference to the dialog content
+        View dialogContent = dialog.findViewById(R.id.root);
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                dialog.show();
+            }
+        },150);
+
+    }
+
 }

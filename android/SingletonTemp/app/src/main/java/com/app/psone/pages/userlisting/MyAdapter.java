@@ -10,7 +10,11 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.app.psone.R;
+import com.app.psone.util.MhImageViewUtil;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.signature.ObjectKey;
 
 import java.util.List;
 
@@ -38,13 +42,9 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
         Person person = personList.get(position);
         holder.txtName.setText(person.getName());
         holder.txtDescription.setText(person.getDescription());
-
-        Glide.with(context)
-                .load(person.getImageUrl())
-                //.placeholder(R.drawable.placeholder_image)
-                //.error(R.drawable.error_image)
-                .into(holder.imageView);
+        MhImageViewUtil.loadImage(context,person.getImageUrl(), holder.imageView);
     }
+
 
     @Override
     public int getItemCount() {
@@ -70,14 +70,14 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
         public void onClick(View v) {
             // Pass the click event to the interface
             if (onItemClickListener != null) {
-                onItemClickListener.onItemClick(getAdapterPosition());
+                onItemClickListener.onItemClick(getAdapterPosition(), v);
             }
         }
     }
 
     // Interface for handling item clicks
     public interface OnItemClickListener {
-        void onItemClick(int position);
+        void onItemClick(int position, View v);
     }
 }
 

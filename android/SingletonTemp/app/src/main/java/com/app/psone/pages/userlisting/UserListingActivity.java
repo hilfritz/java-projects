@@ -2,36 +2,22 @@ package com.app.psone.pages.userlisting;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.RelativeLayout;
+import android.view.Window;
 import android.widget.SeekBar;
-import android.widget.Toast;
 
 import com.app.psone.R;
 import com.app.psone.archi.SingletonManager;
-import com.app.psone.pages.MhDialog;
-import com.app.psone.pages.MhSnackbar;
-import com.app.psone.pages.MhToast;
-import com.app.psone.pages.home.MainPresenter;
-import com.app.psone.pages.home.MainPresenterImpl;
-import com.app.psone.util.MhImageViewUtil;
 import com.app.psone.util.MhPreferences;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.List;
 import android.app.Dialog;
-import android.os.Bundle;
-import android.view.View;
-import android.view.Window;
 
 public class UserListingActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
@@ -72,7 +58,7 @@ public class UserListingActivity extends AppCompatActivity {
             public void onItemClick(int position, View v) {
                 //Toast.makeText(UserListingActivity.this, String.valueOf(position), Toast.LENGTH_SHORT).show();
                 //MhToast.showToast(UserListingActivity.this, String.valueOf(position));
-                //showFullScreenDialog(v);
+                showFullScreenDialog(v);
                 //Snackbar customSnackbar = MhSnackbar.makeCustomSnackbar(rootView, "selected index :"+String.valueOf(position), Snackbar.LENGTH_SHORT);
                 //customSnackbar.show();
                 //MhImageViewUtil.forceReloadImage(UserListingActivity.this, personList.get(position).getImageUrl(),v.findViewById(R.id.imageView));
@@ -122,16 +108,25 @@ public class UserListingActivity extends AppCompatActivity {
         // Create a fullscreen dialog
         final Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        if (dialog.getWindow() != null)
+            dialog.getWindow().getAttributes().windowAnimations = R.style.SlidingDialogAnimationUpDown;
+
         dialog.setContentView(R.layout.dialog_fullscreen);
 
         // Get a reference to the dialog content
         View dialogContent = dialog.findViewById(R.id.root);
+        dialog.show();
+/*
+
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
                 dialog.show();
             }
-        },150);
+        },250);
+*/
+
+
 
     }
 

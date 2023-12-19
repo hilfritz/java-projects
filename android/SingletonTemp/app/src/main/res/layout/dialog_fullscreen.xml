@@ -1,6 +1,7 @@
 <!-- res/layout/dialog_fullscreen.xml -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
+    android:background="@android:color/transparent"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content">
     <!--
@@ -15,8 +16,10 @@
         android:id="@+id/relative_layout"
         android:background="@drawable/rounded_corner"
         android:layout_centerInParent="true"
-        android:layout_width="250dp"
-        android:layout_height="250dp">
+        android:minWidth="250dp"
+        android:minHeight="250dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
     </RelativeLayout>
 
 </RelativeLayout>

@@ -57,7 +57,7 @@ public class MhLinearLayout extends LinearLayout {
             scaleDownAnimatorSet.start();
         } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
             setAlpha(1.0f);
-            //MhViewGroupUtil.delayOnUiThread(() -> setAlpha(1.0f), 200);
+            //MhViewUtil.delayOnUiThread(() -> setAlpha(1.0f), 200);
             // Reset to original size on release or cancel
             //setScaleX(1.0f);
             //setScaleY(1.0f);

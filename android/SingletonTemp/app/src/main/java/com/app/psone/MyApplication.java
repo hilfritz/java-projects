@@ -5,6 +5,7 @@ import android.util.Log;
 
 import com.app.psone.archi.MTag;
 import com.app.psone.archi.SingletonManager;
+import com.app.psone.pages.MhViewUtil;
 import com.app.psone.pages.about.AboutPresenter;
 import com.app.psone.pages.home.MainPresenter;
 import com.app.psone.pages.home.MainPresenterImpl;
@@ -23,6 +24,8 @@ public class MyApplication extends Application {
         // INITIALIZE METHOD 2
         long startTime = System.currentTimeMillis();
         initializeSingletonMethod2();
+        MhViewUtil mhViewUtil = singletonManager.registerSingleton(MhViewUtil.class, MhViewUtil::new);
+        mhViewUtil.init();
         StringBuilder stringBuilder = ProcessMeasurement.processTook(startTime);
         Log.d(TAG, String.format("onCreate: object creations: %s", stringBuilder));
         singletonManager.displayAllInstances();

@@ -11,6 +11,7 @@
         android:toAlpha="1.0"
         android:duration="500" />
 
+    <!--
     <translate
         android:interpolator="@android:anim/bounce_interpolator"
         android:fromXDelta="0"
@@ -18,4 +19,5 @@
         android:repeatCount="4"
         android:repeatMode="reverse"
         android:duration="200" />
+-->
 </set>

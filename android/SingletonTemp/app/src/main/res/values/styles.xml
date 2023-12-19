@@ -10,7 +10,7 @@
         <item name="android:windowExitAnimation">@android:anim/slide_out_right</item>
     </style>
     <style name="SlidingDialogAnimationUpDown">
-        <item name="android:windowEnterAnimation">@anim/slide_up_fast</item>
+        <item name="android:windowEnterAnimation">@anim/slide_up_fast_twitch</item>
         <item name="android:windowExitAnimation">@anim/slide_down</item>
     </style>
 </resources>

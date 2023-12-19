@@ -12,12 +12,22 @@ import android.view.Window;
 import android.widget.SeekBar;
 
 import com.app.psone.R;
+import com.app.psone.archi.MhRx;
 import com.app.psone.archi.SingletonManager;
+import com.app.psone.pages.MhViewUtil;
 import com.app.psone.util.MhPreferences;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
+
 import android.app.Dialog;
+
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Scheduler;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public class UserListingActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
@@ -31,6 +41,7 @@ public class UserListingActivity extends AppCompatActivity {
     MhPreferences mhPreferences = singletonManager.registerSingleton(MhPreferences.class, MhPreferences::new);
     GridLayoutManager gridLayoutManager;
 
+    Disposable subscribe;
     private static final String KEY_COLUMN_COUNT = "COLUMN_COUNT";
 
     @Override
@@ -58,7 +69,8 @@ public class UserListingActivity extends AppCompatActivity {
             public void onItemClick(int position, View v) {
                 //Toast.makeText(UserListingActivity.this, String.valueOf(position), Toast.LENGTH_SHORT).show();
                 //MhToast.showToast(UserListingActivity.this, String.valueOf(position));
-                showFullScreenDialog(v);
+                //showFullScreenDialog(v);
+                showFullScreendialog2();
                 //Snackbar customSnackbar = MhSnackbar.makeCustomSnackbar(rootView, "selected index :"+String.valueOf(position), Snackbar.LENGTH_SHORT);
                 //customSnackbar.show();
                 //MhImageViewUtil.forceReloadImage(UserListingActivity.this, personList.get(position).getImageUrl(),v.findViewById(R.id.imageView));
@@ -115,7 +127,11 @@ public class UserListingActivity extends AppCompatActivity {
 
         // Get a reference to the dialog content
         View dialogContent = dialog.findViewById(R.id.root);
-        dialog.show();
+        MhViewUtil mhViewUtil = singletonManager.getSingleton(MhViewUtil.class);
+        mhViewUtil.run(dialog::show);
+        //mhViewUtil.run(dialog::show, 100);
+        //mhViewUtil.run(() -> dialog.show());
+
 /*
 
         new Handler().postDelayed(new Runnable() {
@@ -130,4 +146,56 @@ public class UserListingActivity extends AppCompatActivity {
 
     }
 
+
+
+
+    public void showFullScreendialog2(){
+        subscribe = MhRx.getDummyIo("")
+                .flatMap(MhRx::getDummyIo)
+                .flatMap(s ->
+                        Observable.fromCallable(() ->
+                                        prepareDialog(s))
+                                .observeOn(MhRx.uiThread)
+                                .subscribeOn(MhRx.uiThread)
+                )
+                .subscribe(
+                        dialog -> {
+                            Log.i(TAG, "showFullScreendialog2: shown");
+                            dialog.show();
+                        },
+                        // onError
+                        throwable -> {
+                            Log.e(TAG, "showFullScreendialog2: error", throwable);
+
+                            // Handle errors
+                        },
+                        // onComplete
+                        () -> {
+                            Log.i(TAG, "showFullScreendialog2: completed");
+                            // Called when the observable is completed
+                            subscribe.dispose();
+                        }
+
+                );
+
+    }
+
+    public Dialog prepareDialog(String x){
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        if (dialog.getWindow() != null)
+            dialog.getWindow().getAttributes().windowAnimations = R.style.SlidingDialogAnimationUpDown;
+        dialog.setContentView(R.layout.dialog_fullscreen);
+
+        // Get a reference to the dialog content
+        View dialogContent = dialog.findViewById(R.id.root);
+        return dialog;
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (!subscribe.isDisposed())
+            subscribe.dispose();
+    }
 }

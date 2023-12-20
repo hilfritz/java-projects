@@ -9,6 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.app.psone.R;
+import com.app.psone.pages.dialogs.DialogsActivity;
 import com.app.psone.pages.loading.LoadingLayuotActivity;
 import com.app.psone.pages.userlisting.UserListingActivity;
 
@@ -32,7 +33,8 @@ public class MainActivity extends AppCompatActivity {
             //overridePendingTransition(R.anim.fadein, R.anim.fadeout);
         });
         linearlayout.getChildAt(2).setOnClickListener(v -> {
-            MhToast.showToast(MainActivity.this, "2");
+            Intent intent = new Intent(MainActivity.this, DialogsActivity.class);
+            startActivity(intent);
         });
         linearlayout.getChildAt(3).setOnClickListener(v -> {
             MhToast.showToast(MainActivity.this, "3");

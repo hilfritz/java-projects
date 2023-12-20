@@ -5,30 +5,28 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
-import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.widget.SeekBar;
 
 import com.app.psone.R;
-import com.app.psone.archi.MhRx;
-import com.app.psone.archi.SingletonManager;
-import com.app.psone.pages.MhViewUtil;
+import com.app.psone.archi.MhRxUtil;
+import com.app.psone.pages.MxActivityAnimation;
+import com.app.psone.util.MhViewUtil;
 import com.app.psone.util.MhPreferences;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Callable;
 
 import android.app.Dialog;
 
-import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
-import io.reactivex.rxjava3.core.Observable;
-import io.reactivex.rxjava3.core.Scheduler;
-import io.reactivex.rxjava3.disposables.Disposable;
-import io.reactivex.rxjava3.schedulers.Schedulers;
+import javax.inject.Inject;
 
+import dagger.hilt.android.AndroidEntryPoint;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.disposables.Disposable;
+@AndroidEntryPoint
 public class UserListingActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private static final String TAG = UserListingActivity.class.getName();
@@ -37,8 +35,9 @@ public class UserListingActivity extends AppCompatActivity {
     private int columnCount = 2; // Initial column count
 
     List<Person> personList = new ArrayList<>();
-    SingletonManager singletonManager = SingletonManager.getInstance();
-    MhPreferences mhPreferences = singletonManager.registerSingleton(MhPreferences.class, MhPreferences::new);
+    //SingletonManager singletonManager ;
+    @Inject MhPreferences mhPreferences ;
+    @Inject MxActivityAnimation activityAnimation ;
     GridLayoutManager gridLayoutManager;
 
     Disposable subscribe;
@@ -48,11 +47,11 @@ public class UserListingActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_listing);
-        mhPreferences.setContext(getApplicationContext());
+
+        activityAnimation.overrideOnCreate(this);
         for (int x = 0; x < 1000; x++){
             personList.add(new Person("【"+x+"】", "https://picsum.photos/id/"+x+"/200/200", "《description for "+x+" 》"));
         }
-
 
         String columnCountStr = mhPreferences.retrieve(KEY_COLUMN_COUNT);
         if (!columnCountStr.isEmpty()){
@@ -127,8 +126,7 @@ public class UserListingActivity extends AppCompatActivity {
 
         // Get a reference to the dialog content
         View dialogContent = dialog.findViewById(R.id.root);
-        MhViewUtil mhViewUtil = singletonManager.getSingleton(MhViewUtil.class);
-        mhViewUtil.run(dialog::show);
+        dialog.show();
         //mhViewUtil.run(dialog::show, 100);
         //mhViewUtil.run(() -> dialog.show());
 
@@ -150,13 +148,13 @@ public class UserListingActivity extends AppCompatActivity {
 
 
     public void showFullScreendialog2(){
-        subscribe = MhRx.getDummyIo("")
-                .flatMap(MhRx::getDummyIo)
+        subscribe = MhRxUtil.getDummyIo("")
+                .flatMap(MhRxUtil::getDummyIo)
                 .flatMap(s ->
                         Observable.fromCallable(() ->
                                         prepareDialog(s))
-                                .observeOn(MhRx.uiThread)
-                                .subscribeOn(MhRx.uiThread)
+                                .observeOn(MhRxUtil.uiThread)
+                                .subscribeOn(MhRxUtil.uiThread)
                 )
                 .subscribe(
                         dialog -> {
@@ -195,7 +193,12 @@ public class UserListingActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (!subscribe.isDisposed())
-            subscribe.dispose();
+        MhRxUtil.dispose(subscribe);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        activityAnimation.overrideOnPause(this);
     }
 }

@@ -1,9 +1,8 @@
-package com.app.psone.pages.home;
+package com.app.psone.pages.loading;
 
 import android.util.Log;
 
 import com.app.psone.archi.MTag;
-import com.app.psone.pages.about.AboutPresenterImpl;
 
 public class MainPresenterImpl extends MTag implements MainPresenter {
 

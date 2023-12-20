@@ -13,4 +13,14 @@
         <item name="android:windowEnterAnimation">@anim/slide_up_fast_twitch</item>
         <item name="android:windowExitAnimation">@anim/slide_down</item>
     </style>
+
+    <style name="MhActivityFadeInOut">
+        <item name="android:activityOpenEnterAnimation">@anim/fadein</item>
+        <item name="android:activityCloseEnterAnimation">@anim/fadeout</item>
+    </style>
+
+    <style name="MhActivityFadeOut">
+        <item name="android:activityOpenExitAnimation">@anim/fadein</item>
+        <item name="android:activityCloseExitAnimation">@anim/fadeout</item>
+    </style>
 </resources>

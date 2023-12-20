@@ -3,12 +3,13 @@ package com.app.psone.archi;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Scheduler;
+import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
-public class MhRx {
+public class MhRxUtil {
     public static final Scheduler ioThread = Schedulers.io();
     public static final Scheduler uiThread = AndroidSchedulers.mainThread();
-    public MhRx(){
+    public MhRxUtil(){
 
     }
 
@@ -23,5 +24,11 @@ public class MhRx {
                 .subscribeOn(uiThread);
     }
 
+    public static final void dispose(Disposable disposable){
+        if (disposable==null)
+            return;
+        if (!disposable.isDisposed())
+            disposable.dispose();
+    }
 
 }

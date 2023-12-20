@@ -1,4 +1,4 @@
-package com.app.psone.pages;
+package com.app.psone.util;
 
 import android.os.Handler;
 import android.os.Looper;

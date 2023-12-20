@@ -2,22 +2,63 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".pages.home.MainActivity">
-    <com.app.psone.pages.MhLayoutLoadingView
-        android:layout_centerInParent="true"
-        android:id="@+id/custom_layoutloading_view"
+    tools:context=".pages.MainActivity">
+    <LinearLayout
+        android:id="@+id/linearlayout"
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="500dp"
-        android:background="@color/teal_200"
-        >
-        <TextView
-            android:text="SAMPLE"
-            android:textSize="50sp"
-            android:layout_centerInParent="true"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-    </com.app.psone.pages.MhLayoutLoadingView>
+        android:padding="20dp"
+        android:layout_height="wrap_content">
+        <com.app.psone.pages.MhLinearLayout
+            android:padding="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:textSize="15sp"
+                android:text="Open Sample loading layout"
+                />
+        </com.app.psone.pages.MhLinearLayout>
+        <com.app.psone.pages.MhLinearLayout
+            android:padding="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:textSize="15sp"
+                android:text="Open Sample list layout"
+                />
+        </com.app.psone.pages.MhLinearLayout>
+        <com.app.psone.pages.MhLinearLayout
+            android:padding="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:textSize="15sp"
+                android:text="Open Sample Dialog"
+                />
+        </com.app.psone.pages.MhLinearLayout>
+        <com.app.psone.pages.MhLinearLayout
+            android:padding="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:textSize="15sp"
+                android:text="Open Sample Dialog"
+                />
+        </com.app.psone.pages.MhLinearLayout>
+    </LinearLayout>
+
 </RelativeLayout>

@@ -50,13 +50,13 @@ public class MhLinearLayout extends LinearLayout {
     public boolean onTouchEvent(MotionEvent event) {
         // Apply a 50% alpha to the background when touched
         if (event.getAction() == MotionEvent.ACTION_DOWN) {
-            setAlpha(HALF_ALPHA);
+            //setAlpha(HALF_ALPHA);
             // Scale down to 90% on touch
             //setScaleX(SCALE_FACTOR);
             //setScaleY(SCALE_FACTOR);
             scaleDownAnimatorSet.start();
         } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
-            setAlpha(1.0f);
+            //setAlpha(1.0f);
             //MhViewUtil.delayOnUiThread(() -> setAlpha(1.0f), 200);
             // Reset to original size on release or cancel
             //setScaleX(1.0f);

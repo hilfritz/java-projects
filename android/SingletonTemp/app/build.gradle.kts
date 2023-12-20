@@ -1,7 +1,9 @@
 plugins {
     id("com.android.application")
     //DAGGER PLUGIN START
-
+    id("com.google.dagger.hilt.android")
+    id("org.jetbrains.kotlin.android")
+    id("kotlin-kapt")
 }
 
 android {
@@ -29,10 +31,10 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-        //sourceCompatibility = JavaVersion.VERSION_17
-        //targetCompatibility = JavaVersion.VERSION_17
+        //sourceCompatibility = JavaVersion.VERSION_1_8
+        //targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         viewBinding = true
@@ -57,6 +59,9 @@ dependencies {
     annotationProcessor ("com.github.bumptech.glide:compiler:4.11.0")
     implementation ("io.reactivex.rxjava3:rxjava:3.1.3") // RxJava 3
     implementation ("io.reactivex.rxjava3:rxandroid:3.0.0") // RxAndroid 3
+
+    implementation ("com.google.dagger:hilt-android:2.44")  // Dagger Hilt
+    kapt ("com.google.dagger:hilt-android-compiler:2.44")   // Dagger Hilt
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")

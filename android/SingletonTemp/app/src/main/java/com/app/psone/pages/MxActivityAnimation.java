@@ -33,4 +33,15 @@ public class MxActivityAnimation {
     }
 
 
+    public void overrideOnCreate(Activity activity, int startAnim, int endAnim){
+        Log.d(TAG, "overrideOnCreate: threadId: ");
+        activity.overridePendingTransition(startAnim, endAnim);
+    }
+    public void overrideOnPause(Activity activity, int startAnim, int endAnim){
+        Log.d(TAG, "overrideOnPause: threadId: ");
+        if (activity.isFinishing()) {
+            activity.overridePendingTransition(startAnim, endAnim);
+        }
+    }
+
 }

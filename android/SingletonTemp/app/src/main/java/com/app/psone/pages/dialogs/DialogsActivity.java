@@ -20,8 +20,8 @@ public class DialogsActivity extends AppCompatActivity {
     MxActivityAnimation activityAnimation ;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        activityAnimation.overrideOnCreate(this);
         super.onCreate(savedInstanceState);
+        activityAnimation.overrideOnCreate(DialogsActivity.this);
         setContentView(R.layout.activity_dialogs);
         LinearLayout viewById = (LinearLayout)findViewById(R.id.linearlayout);
         viewById.getChildAt(0).setOnClickListener(v -> {

@@ -12,8 +12,9 @@ import android.widget.SeekBar;
 
 import com.app.psone.R;
 import com.app.psone.archi.MhRxUtil;
-import com.app.psone.pages.MxActivityAnimation;
-import com.app.psone.util.MhViewUtil;
+import com.app.psone.data.database.AppDatabase;
+import com.app.psone.data.database.photo.Photo;
+import com.app.psone.pages.MhActivityAnimation;
 import com.app.psone.util.MhPreferences;
 
 import java.util.ArrayList;
@@ -37,8 +38,12 @@ public class UserListingActivity extends AppCompatActivity {
     List<Person> personList = new ArrayList<>();
     //SingletonManager singletonManager ;
     @Inject MhPreferences mhPreferences ;
-    @Inject MxActivityAnimation activityAnimation ;
+    @Inject
+    MhActivityAnimation activityAnimation ;
     GridLayoutManager gridLayoutManager;
+
+    @Inject
+    AppDatabase appDatabase;
 
     Disposable subscribe;
     private static final String KEY_COLUMN_COUNT = "COLUMN_COUNT";
@@ -49,6 +54,12 @@ public class UserListingActivity extends AppCompatActivity {
         setContentView(R.layout.activity_user_listing);
 
         activityAnimation.overrideOnCreate(this);
+
+        List<Photo> allPhotos = appDatabase.getPhotoDao().getAll();
+        allPhotos.forEach(photo -> personList.add(new Person(photo.getId()+"", photo.getUrl(), "-")));
+
+
+
         for (int x = 0; x < 1000; x++){
             personList.add(new Person("【"+x+"】", "https://picsum.photos/id/"+x+"/200/200", "《description for "+x+" 》"));
         }

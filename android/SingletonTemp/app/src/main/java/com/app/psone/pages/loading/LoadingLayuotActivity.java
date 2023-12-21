@@ -1,14 +1,12 @@
 package com.app.psone.pages.loading;
 
 import android.os.Bundle;
-import android.os.Handler;
 import android.util.Log;
 
 import com.app.psone.R;
-import com.app.psone.archi.MTag;
+import com.app.psone.pages.MhActivityAnimation;
 import com.app.psone.pages.MhLayoutLoadingView;
-import com.app.psone.pages.MxActivityAnimation;
-import com.app.psone.pages.archi.MBaseActivity;
+import com.app.psone.archi.MBaseActivity;
 
 import javax.inject.Inject;
 
@@ -19,8 +17,9 @@ public class LoadingLayuotActivity extends MBaseActivity {
 
     private static final String TAG = LoadingLayuotActivity.class.getName();
     //SingletonManager singletonManager = SingletonManager.getInstance();
-    //MxActivityAnimation activityAnimation = singletonManager.getSingleton(MxActivityAnimation.class);
-    @Inject MxActivityAnimation activityAnimation;
+    //MhActivityAnimation activityAnimation = singletonManager.getSingleton(MhActivityAnimation.class);
+    @Inject
+    MhActivityAnimation activityAnimation;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

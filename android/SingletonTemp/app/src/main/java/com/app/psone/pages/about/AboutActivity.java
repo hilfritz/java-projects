@@ -2,7 +2,7 @@ package com.app.psone.pages.about;
 
 import android.os.Bundle;
 import com.app.psone.R;
-import com.app.psone.pages.archi.MBaseActivity;
+import com.app.psone.archi.MBaseActivity;
 
 public class AboutActivity extends MBaseActivity {
 

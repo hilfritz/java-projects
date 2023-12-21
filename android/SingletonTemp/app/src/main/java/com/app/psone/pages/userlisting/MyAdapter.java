@@ -10,11 +10,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.app.psone.R;
+import com.app.psone.util.MhDelayEventChecker;
 import com.app.psone.util.MhImageViewUtil;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
-import com.bumptech.glide.request.RequestOptions;
-import com.bumptech.glide.signature.ObjectKey;
 
 import java.util.List;
 
@@ -23,6 +20,7 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
     private List<Person> personList;
     private Context context;
     private OnItemClickListener onItemClickListener;
+    MhDelayEventChecker mhDelayEventChecker = new MhDelayEventChecker(1000);
 
     public MyAdapter(List<Person> personList, Context context, OnItemClickListener onItemClickListener) {
         this.personList = personList;
@@ -63,13 +61,14 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
             imageView = itemView.findViewById(R.id.imageView);
 
             // Set click listener for the item view
+
             itemView.setOnClickListener(this);
         }
 
         @Override
         public void onClick(View v) {
             // Pass the click event to the interface
-            if (onItemClickListener != null) {
+            if (onItemClickListener != null && mhDelayEventChecker.isNotTooFast()) {
                 onItemClickListener.onItemClick(getAdapterPosition(), v);
             }
         }

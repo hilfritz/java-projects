@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -90,9 +92,14 @@ public class MhDialog {
     public static void showFsDialog(Context context, String url, int animType){
         final Dialog dialog = new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().getAttributes().windowAnimations = animType;
-        }
+
+        dialog.getWindow().getAttributes().windowAnimations = animType;
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        //dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.RED));
+        dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+
+
+
         dialog.setContentView(R.layout.dialog_fullscreen2);
 
 
@@ -105,11 +112,12 @@ public class MhDialog {
         /*Glide.with(context)
                 .load(url)
                 .into(imageView);*/
-        int smallestWidth = (int) (MhDisplayUtils.getSmallestWidth(context) * 0.8);
+        int smallestWidth = (int) (MhDisplayUtils.getSmallestWidth(context) * 0.98);
+        //int screenHeight = MhDisplayUtils.getScreenHeight(context);
         Glide.with(context)
                 .load(url)
                 .override(smallestWidth, smallestWidth)
-                .fitCenter()
+                //.fitCenter()
 
                 .listener(new RequestListener<Drawable>() {
                     @Override

@@ -1,0 +1,10 @@
+# Microsoft Developer Studio Generated Dependency File, included by Simulation.mak
+
+.\Simulation.rc : \
+	".\res\iconsim.ico"\
+	".\res\Simulation.ico"\
+	".\res\Simulation.rc2"\
+	".\res\SimulationDoc.ico"\
+	".\res\Toolbar.bmp"\
+	".\res\toolbar1.bmp"\
+	

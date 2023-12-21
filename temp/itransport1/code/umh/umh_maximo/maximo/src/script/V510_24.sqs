@@ -1,0 +1,30 @@
+/*
+	Project Name: Release 5.1
+	Script Name:  V510_24.sqs
+	Description : Create the customclassnames for WOREQWHENPURCH and WOTYPEWHENPURCH of the table jpassetsplink.
+	Specification Name/Bug Number(Issue Number) : 026985-CR
+*/
+
+/************** Modify Column on JPASSETSPLINK Table **************/
+
+
+update maxsyscolscfg set customclassname = 'psdi.app.jobplan.FldJpAssetSpLinkWOReqWhenPurch' where tbname = 'JPASSETSPLINK' and name = 'WOREQWHENPURCH'
+go
+
+
+update maxsyscolumns2 set customclassname = 'psdi.app.jobplan.FldJpAssetSpLinkWOReqWhenPurch' where tbname = 'JPASSETSPLINK' and name = 'WOREQWHENPURCH'
+go
+
+
+
+/************** Modify Column on JPASSETSPLINK Table **************/
+
+
+update maxsyscolscfg set customclassname = 'psdi.app.jobplan.FldJpAssetSpLinkWOTypeWhenPurch' where tbname = 'JPASSETSPLINK' and name = 'WOTYPEWHENPURCH'
+go
+
+
+update maxsyscolumns2 set customclassname = 'psdi.app.jobplan.FldJpAssetSpLinkWOTypeWhenPurch' where tbname = 'JPASSETSPLINK' and name = 'WOTYPEWHENPURCH'
+go
+
+

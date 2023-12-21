@@ -1,0 +1,13 @@
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!--    $Name: psdi_get_ecatalogurl_002.dtd $
+-->
+<!-- ==================================================== -->
+<!ENTITY % RESOURCES SYSTEM "oagis_resources.dtd">
+%RESOURCES;
+<!-- ==================================================== -->
+<!ELEMENT GET_ECATALOGURL_002 (CNTROLAREA, DATAAREA+)>
+<!ATTLIST VERB value CDATA #FIXED "GET">
+<!ATTLIST NOUN value CDATA #FIXED "ECATALOGURL">
+<!ATTLIST REVISION value CDATA #FIXED "002">
+<!ELEMENT DATAAREA (GET_ECATALOGURL)>
+<!ELEMENT GET_ECATALOGURL (PARTNER+,PSDI.REPLYADDRESS,PSDI.REDIRECTADDRESS)>

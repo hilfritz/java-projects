@@ -1,0 +1,259 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>Guida: Glossario
+</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Sommario</a></div>
+
+
+<h2>
+Glossario</h2>
+
+<dt><b>Algoritmo</b></dt>
+<dd>Vedere <a href="glossary.htm#recmalg">Algoritmi di suggerimento</a>.
+<p>
+
+<dt><a NAME="recmalg"></a><b>Algoritmi di suggerimento</b></dt>
+<dd><a NAME="gloss35"></a>I suggerimenti forniti da OracleAS Personalization si basano, alternativamente, su due algoritmi, le regole di associazione previsionale e i modelli Bayes semplificati transazionali:</dd>
+<p>
+
+<ul><a NAME="gloss41"></a><b>Regole di associazione previsionale</b>
+<ul><li><a NAME="gloss42"></a>I modelli si basano su regole di associazione</li>
+    <li><a NAME="gloss43"></a>Crea i modelli e classifica i set di dati all'interno del database</li>
+    <li><a NAME="gloss44"></a>Le regole estratte vengono memorizzate nelle tabelle del database</li>
+    <li><a NAME="gloss45"></a>Le parti conseguenti delle regole sono combinate e ordinate tramite una funzione di classificazione</li>
+    <li><a NAME="gloss46"></a>Le parti conseguenti con una classificazione più elevata vengono restituite come suggerimenti</li>
+</ul><p>
+<a NAME="gloss36"></a><b>Bayes semplificato transazionale</b>
+<ul><li><a NAME="gloss37"></a>I modelli si basano su probabilità condizionali</li>
+    <li><a NAME="gloss38"></a>Crea i modelli e classifica i set di dati all'interno del database</li>
+    <li><a NAME="gloss39"></a>Le probabilità vengono combinate secondo il teorema di Bayes, quindi viene calcolato un punteggio</li>
+    <li><a NAME="gloss40"></a>I prodotti con un punteggio più elevato vengono restituiti come suggerimenti</li>
+</ul><p>
+
+</ul></ul>
+<a NAME="gloss47"></a>Per una descrizione più approfondita di questi algoritmi, vedere le sezioni <a href="assocrls.htm">Regole di associazione previsionale</a> e <a href="bayes.htm">Bayes semplificato transazionale</a>. 
+<p>
+
+<dt><b>Appartenenza a categoria</b></dt>
+<dd>Specifica in che modo gli articoli e le categorie sono correlate ad altre categorie. Ad esempio, un articolo può avere una relazione SUBTREELEAF a una categoria se deriva da quest'ultima. Allo stesso modo, una categoria può avere una relazione SUBTREENODE o LEVEL con un'altra categoria. Vedere anche <a href="#taxonomy">Tassonomia</a>.</dd>
+<p>
+
+<dt><a name="gloss77"></a><b>Applicazioni con sessioni e senza sessioni</b></dt>
+<dd><a name="gloss78"></a>Questi termini si riferiscono alle applicazioni Web che fungono da host e indicano se l'applicazione esegue o meno una propria gestione delle sessioni. OP ha una propria gestione interna delle sessioni in entrambi i casi. Se l'applicazione ha delle sessioni, OP gestisce l'associazione tra le proprie sessioni interne e quelle dell'applicazione. Se l'applicazione non ha sessioni, la sessione OP inizia con la prima attività dell'utente e termina quando l'utente è rimasto inattivo per un periodo di tempo predefinito. Vedere anche <a href="#webappsess">Sessione di un'applicazione Web e sessione OP</a>.</dd>
+<p>
+
+<dt><b>Categoria</b></dt>
+<dd>Elemento di una tassonomia; astrazione di un gruppo di articoli o categorie. In OP, qualsiasi articolo o categoria può appartenere a una o più categorie diverse. Vedere anche <a href="#taxonomy">Tassonomia</a>.
+<p>
+
+<dt><b>Distribuzione</b></dt>
+<dd>Processo di trasferimento delle tabelle che definiscono i modelli in uno o più RE (Recommendation Engine) dopo la creazione dei modelli stessi. La distribuzione stabilisce inoltre le connessioni necessarie tra RE e MTR.</dd>
+<p>
+
+<dt><a name="gloss100"></a><b>Dimensione di interesse</b></dt>
+<dd><a name="gloss101"></a>Specifica la dimensione di interesse in base alla quale gli articoli devono essere classificati. Le dimensioni di interesse supportate da OP sono in base al rating, all'acquisto e alla consultazione sul Web.</dd>
+<p>
+
+<dt><b>Elemento di pianificazione</b></dt>
+<dd>Oggetto creato mediante l'interfaccia utente di amministrazione che controlla quando è necessario creare o distribuire i modelli specificati da un package oppure quando è necessario generare un report.</dd>
+<p>
+
+<dt><b>I-I</b></dt>
+<dd>Termine utilizzato in alcuni messaggi di errore dettagliati. È l'acronimo di "Item-to-Item", espressione obsoleta che si riferisce agli argomenti adesso trattati nel cross-selling. Vedere <a href="#cross-sell">Modello Cross-Sell</a>.</dd>
+<p>
+
+<dt><a name="systemID"></a><b>Identificativo di sistema</b></dt>
+<dd><a name="gloss72"></a>Identificativo assegnato a una istanza di database Oracle. In OP, si riferisce all'identificativo univoco assegnato a ogni sistema associato a un MOR. Per ogni sistema collegato a un MOR deve essere specificato un identificativo univoco all'interno del file di configurazione.</dd>
+<p>
+
+<dt><b>Indice di personalizzazione</b></dt>
+<dd>Indica il livello di individualizzazione desiderato nei suggerimenti OP. Se i valori di impostazione sono alti, i suggerimenti di individualizzazione saranno elevati, ossia molto specifici in relazione al profilo dell'utente. Se invece i valori di impostazione sono bassi, verranno generati suggerimenti comuni o generali in relazione al profilo dell'utente. Quest'ultimo tipo di impostazione restituisce suggerimenti applicabili a una grande massa di persone, mentre con un'impostazione alta verranno generati suggerimenti che potrebbero non essere appropriati per molti utenti, ma che potrebbero avere un valore più elevato. </dd>
+<p>
+
+<dt><b>Insieme</b></dt>
+<dd>Vedere <a href="#refarm">Insieme RE (Recommendation Engine)</a>.</dd>
+<p>
+
+<dt><a name="gloss104"></a><b>Insieme RE</b></dt>
+<dd><a name="gloss105"></a>Vedere <a href="#refarm">Insieme RE (Recommendation Engine)</a>.</dd>
+<p>
+
+<dt><a NAME="refarm"></a><b>Insieme RE (Recommendation Engine)</b></dt>
+<dd><a NAME="gloss55"></a>Gruppo di sistemi nel quale sono installati recommendation engine OP. Quando un package viene distribuito su un insieme RE, viene distribuito anche a tutti i relativi membri. Vedere anche <a href="#webfarm">Insieme Web</a>.</dd>
+<p>
+
+<dt><a name="webfarm"></a><b>Insieme Web</b></dt>
+<dd>Un insieme Web utilizza due o più server come host per lo stesso sito. Le richieste HTTP vengono di solito instradate a ogni server mediante uno schema appropriato, ad esempio mediante un instradamento round-robin, per distribuire il traffico e gestire più richieste in maniera tempestiva. 
+<p>
+Durante una sessione, le richieste di suggerimenti vengono inviate a un RE (Recommendation Engine), poiché è qui che vengono memorizzate temporaneamente le informazioni prima della loro risincronizzazione in MTR.</dd>
+<p>
+
+<dt><b>Interfaccia utente di amministrazione</b></dt>
+<dd>Interfaccia utente grafica che permette di gestire OracleAS Personalization. Consente di pianificare la creazione e la distribuzione dei package e la generazione dei report, oltre a gestire la creazione e l'utilizzo di RE (Recommendation Engine) e di insiemi RE.</dd>
+<p>
+
+
+
+<dt><a NAME="gloss28"></a><b>Mining Object Repository (MOR)</b></dt>
+<dd><a NAME="gloss29"></a>MOR è il database Oracle che gestisce i metadati mining definiti dallo schema di data mining di OracleAS Personalization. Serve da punto di riferimento per eseguire il login al sistema di data mining, per scollegarsi e per convalidare l'accesso degli utenti a MOR e alla funzione di data mining. Fornisce le funzioni degli algoritmi di data mining di base.</dd>
+<p>
+
+<dt><a NAME="gloss30"></a><b>Mining Table Repository (MTR)</b></dt>
+<dd><a NAME="gloss31"></a>MTR contiene lo schema e i dati utilizzati per il data mining. In OP, MTR ha uno schema fisso progettato per supportare la creazione di modelli utili a produrre suggerimenti per i clienti o i visitatori. MTR memorizza i dati dei clienti raccolti tramite REAPI.</dd>
+<p>
+
+<dt><b>Modello</b></dt>
+<dd>Vedere <a href="#recmalg">Algoritmi di suggerimento</a>.
+<p>
+
+<dt><a name="aggregatedmodel"><b>Modello aggregato</b></a></dt>
+<dd>Tipo di modello utilizzato per tutti i metodi di suggerimento, eccetto quello Cross-Sell. Permette inoltre di utilizzare tutti i tipi di origine dati come input per prevedere le dimensioni di interesse. Vedere anche <a href="#cross-sell">Modello Cross-Sell</a>.
+<p>
+
+
+<dt><a name="cross-sell"><b>Modello Cross-Sell</b></a></dt>
+<dd>Tipo di modello utilizzato solo per i metodi cross-sell. Permette di utilizzare per l'input soltanto origini dati di tipo navigazione o acquisti. È inoltre necessario che la dimensione di interesse sia correlata direttamente al tipo di origine dati di input. Vedere anche <a href="#aggregatedmodel">Modello aggregato</a>.</dd>
+<p>
+
+<dt><b>OP</b></dt>
+<dd>OracleAS Personalization.</dd>
+<p>
+
+<dt><a name="gloss26"></a><b>Offerte speciali</b></dt>
+<dd><a name="gloss27"></a>In alcuni siti Web dedicati all'e-commerce, vengono promossi determinati prodotti chiamati "offerte speciali". Ad esempio, alcuni articoli possono essere in vendita a un prezzo inferiore e venire presentati come l'offerta della settimana. I prodotti in offerta speciale sono riuniti in <i>gruppi di offerte speciali</i>. Le offerte speciali e i gruppi di offerte speciali sono specificati e gestiti dall'amministratore OP.</dd>
+<p>
+
+<dt><b>P-I</b></dt>
+<dd>Termine utilizzato in alcuni messaggi di errore dettagliati. È l'acronimo di "Person-to-Item", espressione obsoleta che si riferisce agli argomenti adesso trattati nei modelli aggregati. Vedere <a href="#aggregatedmodel">Modello aggregato</a>.</dd>
+<p>
+
+ 
+<dt><a NAME="gloss32"></a><b>Package</b></dt>
+<dd><a NAME="gloss33"></a>Oggetto creato mediante l'interfaccia utente di amministrazione per controllare la creazione e la distribuzione del modello. Un package specifica le impostazioni di creazione e altri attributi che controllano in che modo vengono creati i modelli, oltre all'insieme RE (Recommendation Engine) nel quale i modelli devono essere distribuiti. Al termine della creazione, il package è costituito dalle tabelle delle regole distribuite nel RE.</dd>
+<p> 
+
+<dt><a name="gloss98"></a><b>Profilo</b></dt>
+<dd><a name="gloss99"></a>Collection dei dati disponibili su un utente. I profili sono memorizzati in MTR o inseriti nella cache di RE.
+<p>
+
+<dt><b><a name="score">Punteggio</a>, classificazione</b></dt>
+<dd>In riferimento all'applicazione di un modello previsionale a nuovi dati, classificare significa assegnare un punteggio che rifletta la probabilità che un determinato record appartenga a una certa classe.</dd>
+<p>
+
+<dt><a NAME="gloss48"></a><b>Recommendation Engine (RE)</b></dt>
+<dd><a name="gloss49"></a>L'interfaccia di OracleAS Personalization. Attraverso REAPI (Recommendation Engine Application Programming Interface), RE fornisce i seguenti servizi su un server Web associato all'applicazione Web di chiamata:
+<ul><li><a name="gloss50"></a>raccoglie e pre-elabora i dati del profilo dell'utente
+    <li><a name="gloss51"></a>restituisce suggerimenti personalizzati.
+</ul>
+<p>
+
+<dt><a NAME="gloss52"></a><b>Recommendation Engine API (REAPI)</b></dt>
+<dd><a NAME="gloss53"></a>Collection di classi che permette a un'applicazione Web scritta in Java di raccogliere e pre-elaborare i dati utilizzati per creare modelli OP e di ottenere suggerimenti da OP, cioè <a href="#score">classificare</a> i modelli OP.</dd>
+<p>
+
+<dt><a name=ratings"></a><b>Scala di valutazione</b></dt>
+<dd>Una scala di valutazione in OP dovrebbe essere in ordine crescente secondo la "qualità", per cui la valutazione elevata di un articolo indica che l'utente lo preferisce rispetto ad altri articoli con una valutazione inferiore. 
+<p>
+
+<dt><a name="webappsess"></a><b>Sessione di un'applicazione Web e sessione OP</b></dt>
+<dd><a NAME="gloss80"></a>Alcune applicazioni Web tengono traccia delle sessioni, fornendo così un'associazione tra server e client Web. Questa associazione rimane valida per più connessioni e/o richieste, nel corso di un determinato arco di tempo.
+<p>
+<a NAME="gloss81"></a>Le sessioni vengono utilizzate per gestire lo stato e l'identità dell'utente nel corso delle varie richieste delle pagine. Le applicazioni Web gestiscono le informazioni di sessione in vari modi, ad esempio mediante i cookie, riscrivendo l'URL oppure mediante variabili nascoste come gli oggetti HttpSession. Se un'applicazione Web tiene traccia delle sessioni viene definita "con sessioni", altrimenti viene definita "senza sessioni".
+<p>
+<a NAME="gloss82"></a>OP dispone di un proprio sistema di gestione delle sessioni. Una sessione OP mappa le attività degli utenti finali in un determinato arco di tempo, ad esempio dalla prima attività fino a quando la sessione raggiunge il limite di timeout oppure viene chiusa dall'applicazione host. OP gestisce sempre le proprie sessioni, indipendentemente dal fatto che l'applicazione Web sia con o senza sessioni, in modo da fornire previsioni migliori. Se l'applicazione host è con sessioni, la sessione OP è perfettamente mappata a quella dell'applicazione host. Se l'applicazione host è senza sessioni, OP tiene traccia della sessione senza che ciò abbia effetto sull'applicazione host.</dd>
+
+<p>
+
+<dt><a name="gloss75"></a><b>Sessione</b></dt>
+<dd><a name="gloss76"></a>Le sessioni sono utilizzate per organizzare le attività dell'utente. Una sessione corrisponde a una serie di attività compiute da un utente durante "una seduta". Ogni sessione è associata in maniera univoca a un utente e ha un'ora di inizio e di fine. Tutte le attività eseguite dall'utente in questo intervallo di tempo fanno parte della sessione.</dd>
+<p>
+
+<dt><a name="sid"></a><b>SID</b></dt>
+<dd>Vedere <a href="#systemID">Identificativo di sistema</a>.</dd>
+<p>
+
+<dt>
+<b>Statistiche demografiche</b></dt>
+<dd>Caratteristiche generali relative a un gruppo demografico o a un suo segmento, come dimensioni, tasso di crescita, densità, distribuzione sul territorio e attesa di vita, utilizzate soprattutto per identificare i mercati dei consumatori. Questi dati vengono in genere recuperati da un database di clienti.
+<p>
+Di seguito, vengono elencati gli attributi demografici presi in considerazione da OP. Sono memorizzati in MTR all'interno della tabella/vista CUSTOMER, contenente i seguenti campi. I clienti possono essere sia aziende che individui.</dd>
+<ul><li>CUSTOMER_ID</li>
+    <li>NAME</li>
+    <li>GENDER</li>
+    <li>AGE</li>
+    <li>MARITAL_STATUS</li>
+    <li>PERSONAL_INCOME</li>
+    <li>HEAD_OF_HOUSEHOLD_FLAG</li>
+    <li>HOUSEHOLD_INCOME</li>
+    <li>HOUSE_HOLD SIZE</li>
+    <li>RENT_OWN_INDICATOR</li>
+    <li>ATTRIBUTE1 - ATTRIBUTE50: attributi generici che possono essere mappati a qualsiasi colonna nel database dei clienti o che possono essere nulli. Assicurano una maggiore flessibilità. I primi 25 sono destinati ai dati stringa (VARCHAR2), gli altri 25 (26-50) ai dati numerici.</li>
+</ul>
+
+
+
+<dt><b>Stato (dei recommendation engine)</b></dt>
+<dd><a NAME="gloss57"></a>I recommendation engine possono trovarsi in uno degli stati indicati di seguito:</dd>
+<ul><ul><li><a NAME="gloss58"></a><b>Non caricato:</b> il RE è stato creato, ma nessun package vi è stato distribuito.</li>
+    <li><a NAME="gloss59"></a><b>Caricato:</b> un package è stato distribuito sul RE.</li>
+    <li><a NAME="gloss60"></a><b>In linea:</b> il RE è pronto a fornire suggerimenti.</li>
+    <li><a NAME="gloss61"></a><b>Non in linea:</b> il RE non è pronto a fornire suggerimenti.</li>
+    <li><a NAME="gloss62"></a><b>In aggiornamento:</b> il RE è in linea, ma è in esecuzione il processo di distribuzione di un package.</li>
+    <li><a NAME="gloss63"></a><b>Modifica stato:</b> il RE non è in linea, poiché è in corso una modifica dello stato.</li>
+</ul></ul>
+<p>
+
+<dt><a NAME="gloss64"></a><b>Suggerimenti</b></dd>
+<dd>This is how OracleAS Personalization makes its recommendations:</dd>
+<ul><ul><li><a NAME="gloss65"></a>Utilizza statistiche demografiche, tassonomie, cronologie dei dati delle sessioni, dati delle sessioni correnti, parole chiave o concetti derivanti dagli articoli</li>
+    <li><a NAME="gloss66"></a>I dati non devono essere completi</li>
+    <li><a NAME="gloss67"></a>Esegue una classificazione efficace e scalabile</li>
+    <li><a NAME="gloss68"></a>Crea modelli non in linea</li>
+    <li><a NAME="gloss69"></a>Gestisce sia i clienti registrati che i visitatori</li>
+    <li><a NAME="gloss70"></a>Seleziona automaticamente il tipo di algoritmo, <a href="bayes.htm">Bayes semplificato transazionale</a> o <a href="assocrls.htm">regole di associazione previsionale</a>, per attività e contesto di suggerimento specifici </li>
+</ul></ul>
+<p>
+
+
+
+<dt><a NAME="taxonomy"></a><b>Tassonomia</b></dt>
+<dd><a NAME="gloss84"></a>Nel contesto di OP, questo termine si riferisce all'organizzazione strutturale dei vari articoli nel sito o nel catalogo di un'azienda. Di solito il catalogo e/o il sito hanno una organizzazione gerarchica, simile a una struttura o a una collection di strutture, passando cioè da gruppi più ampi fino ai singoli articoli. Gli articoli possono appartenere a più di una categoria ed essere in diversi livelli della struttura. La struttura di una tassonomia OP è di tipo DAG (Direct Acyclic Graph) e può contenere più nodi di livello superiore. Le varie sezioni della tassonomia possono anche essere disconnesse. Ogni nodo può connettersi a un altro, ma non può esistere un percorso che connette un nodo figlio al nodo stesso. OP supporta anche più tassonomie, in modo da fornire vari metodi per organizzare gli articoli. La tassonomia viene implementata mediante un gruppo di tabelle, specificate dal cliente al momento dell'installazione:</dd>
+
+<ul><li><a NAME="gloss85"></a>MTR-TAXONOMY: elenca le varie tassonomie utilizzate dal cliente.</li>
+    <li><a NAME="gloss86"></a>MTR-TAXONOMY_CATEGORY: specifica quali categorie appartengono alle varie tassonomie. Una categoria può appartenere a più tassonomie; tuttavia, per una determinata tassonomia, può esistere solo un'istanza di ogni categoria.</li>
+    <li><a NAME="gloss87"></a>MTR-TAXONOMY_CATEGORY_ITEM: specifica quali articoli sono associati a un determinato accoppiamento tassonomia/categoria.</li>
+    <li><a NAME="gloss88"></a>MTR-CATEGORY: elenca le varie categorie utilizzate dal cliente.</li>
+</ul>
+<p>
+
+<dt><b>Tipi di origine dati</b></dt>
+<dd>OP utilizza dati provenienti da quattro tipi di origine: valutazioni, acquisti, navigazione e statistiche demografiche.</dd>
+<p>
+
+<dt><a name="gloss95"></a><b>Utente (di OP)</b></dt>
+<dd>L'utente di OracleAS Personalization può essere un amministratore di sistema, di database, un programmatore Java oppure tutte e tre queste figure. Da non confondere con l'utente di un sito Web in cui si utilizza OP.</dd>
+
+<p>
+
+
+<dt><a NAME="gloss89"></a><b>Utente (di un sito Web)</b></dt>
+<dd><a NAME="gloss90"></a>Chiunque visiti o si colleghi al sito Web. Esistono due tipi di utente:
+<ul><ul><li><a name="gloss91"></a>Clienti: utenti registrati del sito Web. Di solito, il sito Web memorizza una serie di informazioni sull'utente, come gli acquisti fatti, i prodotti di maggiore o minore gradimento e così via.
+    <li><a name="gloss92"></a>Visitatori: utenti del sito Web che <i>non</i> sono registrati. Di solito, il sito Web memorizza un numero minore di informazioni sui visitatori rispetto ai clienti. In molti casi, le uniche informazioni per i visitatori riguardano i siti Web precedentemente visitati nella sessione di navigazione. OP sincronizza i dati relativi ai visitatori ma non li ricarica per la classificazione.
+</ul></ul>
+<p>
+<a name="gloss93"</a>A entrambi i tipi di utente viene assegnato un ID utente dall'applicazione Web.
+<p>
+<a name="gloss94"></a>A volte l'utente di un sito Web è chiamato <i>utente finale</i>, per distinguerlo dall'utente di OP. 
+<p>
+
+
+
+
+
+</body>
+</html>

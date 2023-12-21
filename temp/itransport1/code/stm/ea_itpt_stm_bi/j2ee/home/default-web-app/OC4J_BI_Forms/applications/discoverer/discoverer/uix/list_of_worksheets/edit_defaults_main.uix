@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui"
+      xmlns:data="http://xmlns.oracle.com/uix/ui"
+      xmlns:templates="http://www.oracle.com/discoverer/portletprovider">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="display_defaults_connections_template.uit"/>
+    <templateImport source="display_defaults_list_of_worksheets_template.uit"/>
+    <templateImport source="display_defaults_portlet_options_template.uit"/>
+    <templateImport source="display_defaults_refresh_options_template.uit"/>
+    <templateImport source="../common/message_box_template.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+        <data name="stateData">
+          <method class="oracle.discoverer.applications.portletprovider.view.StateData"
+                  method="getStateData"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="${uix.data.nls.low_edit_defaults_main_title}"/>
+          </metaContainer>
+          <contents>
+            <body>
+              <contents>
+                <form name="pageForm"
+                      destination="${uix.data.contextData.portalBaseURL}"
+                      method="POST">
+                  <contents>                    
+                    <formValue name="stateString" value="${uix.data.stateData.stateString}"/>
+                    <tableLayout width="90%" summary="">
+                      <contents>
+                        <rowLayout>
+                          <contents>
+                            <templates:message_box_template/>
+                          </contents>
+                        </rowLayout>
+                        <rowLayout>
+                          <contents>
+                            <pageLayout
+                                        title="${uix.data.nls.low_edit_defaults_main_page_title}">
+                              <pageButtons>
+                                <pageButtonBar>
+                                  <contents>
+                                    <button textAndAccessKey="${uix.data.nls.help_button_prompt}"
+                                            destination="${uix.helpTopic.form_lws}"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.cancel_button_prompt}"
+                                                  event="Cancel"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.apply_button_prompt}"
+                                                  event="SaveEditDefaults"/>
+                                  </contents>
+                                </pageButtonBar>
+                              </pageButtons>
+                              <contents>
+                                <hideShowHeader
+                                                text="${uix.data.nls.db_conn_prompt}"
+                                                id="connectionsHideShow"
+                                                disclosed="${'hide'!=uix.eventResult.connectionsHideShow}"
+                                                formSubmitted="true">
+                                  <contents>
+                                    <templates:display_defaults_connections_template showButtons="true"/>
+                                    <hideShowHeader
+                                                    text="${uix.data.nls.low_low_header}"
+                                                    id="listOfWorksheets"
+                                                    disclosed="${'hide'!=uix.eventResult.listOfWorksheets}"
+                                                    formSubmitted="true">
+                                      <contents>                                                                                 
+                                        <templates:display_defaults_list_of_worksheets_template showButtons="true"/>                                                                                  
+                                      </contents>
+                                    </hideShowHeader>
+                                  </contents>
+                                </hideShowHeader>
+                                <hideShowHeader
+                                                text="${uix.data.nls.portlet_options_prompt}"
+                                                id="portletOptionsHideShow"
+                                                disclosed="${'hide'!=uix.eventResult.portletOptionsHideShow}"
+                                                formSubmitted="true">
+                                  <contents>
+                                    <templates:display_defaults_portlet_options_template showButtons="true"/>
+                                  </contents>
+                                </hideShowHeader>
+                                <hideShowHeader
+                                                text="${uix.data.nls.refresh_options_prompt}"
+                                                id="refreshOptionsHideShow"
+                                                disclosed="${'hide'!=uix.eventResult.refreshOptionsHideShow}"
+                                                formSubmitted="true">
+                                  <contents>                                                                                                                  
+                                    <templates:display_defaults_refresh_options_template showButtons="true"/>                                                                                
+                                  </contents>
+                                </hideShowHeader>
+                              </contents>
+                            </pageLayout>
+                          </contents>
+                        </rowLayout>
+                      </contents>
+                    </tableLayout>
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers xmlns="http://xmlns.oracle.com/uix/controller">       
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.ListOfWorksheetsReviewData"
+              method="loadReviewEditDefaultsPage"/>
+    </event>
+  </handlers>
+</page>

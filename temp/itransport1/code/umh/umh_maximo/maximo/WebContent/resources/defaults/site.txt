@@ -1,0 +1,23 @@
+//Organization Messages
+baseCurrenciesEqual=Base Currency 1 cannot be the same as Base Currency 2.
+cannotDelete=This organization cannot be deleted because there are sites associated with it.
+
+//Site Messages
+
+NotValidSite=Site {1} is not valid.
+orgNotParent=A site cannot be added without having an organization as its parent.
+attemptedToDeleteSite=Sites must not be deleted.
+organization=A site must be associated with an enabled organization.
+siteIDSameAsOrgID=The site identifier must not be the same as the organization identifier.
+siteIDAlreadyExistsAsOrgID=The site already exists as an organization.
+InvalidAddressCode=The address code is not valid.
+InvalidSystemID=The System ID is not valid.
+orgIsDisabled=Cannot enable a site when its organization is disabled.
+cannotDeleteAddressCode=Cannot delete Address Codes that have already been referenced on POs and PRs. 
+cannotDeleteAddressCodeInSite=Cannot delete Address Code if it has been already used on a site.
+invalidusersite={0} does not have access to site {1}.
+siteNotInOrg=Site {0} does not belong to the Organization {1}.
+
+// siteecom messages
+uniquemktplcid=Marketplace ID {0} is already used by a different organization.
+invalidECommerceVendor=Vendor must be a valid company enabled for e-commerce.

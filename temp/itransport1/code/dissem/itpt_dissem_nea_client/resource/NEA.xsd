@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+    <xs:element name="DATA_SET">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="STATION" type="T_STATION" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="type" type="T_DATASET" use="required" />
+        </xs:complexType>
+    </xs:element>
+    <xs:simpleType name="T_CATEGORY">
+        <xs:annotation>
+            <xs:documentation>Device Category</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="1" />
+            <xs:enumeration value="A" />
+            <xs:enumeration value="B" />
+            <xs:enumeration value="C" />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="T_DATETIME">
+        <xs:annotation>
+            <xs:documentation>YYYYMMDDhhmmss</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="14" />
+            <xs:pattern value="[12]\d{3}[01][0-9][0-3]\d[0-2]\d[0-5]\d[0-5]\d" />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="T_STATION">
+        <xs:annotation>
+            <xs:documentation>Station Information</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="ID" type="xs:string" minOccurs="0" />
+            <xs:element name="NAME" type="xs:string" minOccurs="0" />
+            <xs:element name="TYPE" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="MONITORED" />
+                        <xs:enumeration value="REGIONAL" />
+                        <xs:enumeration value="OVERALL" />
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SUPPLIER_ID" type="xs:string" minOccurs="0" />
+            <xs:element name="SUPPLIER_NAME" type="xs:string" minOccurs="0" />
+            <xs:element name="DEVICE_ID" type="xs:string" minOccurs="0" />
+            <xs:element name="DEVICE_SERIAL_ID" type="xs:string" minOccurs="0" />
+            <xs:element name="BRAND" type="xs:string" minOccurs="0" />
+            <xs:element name="MODEL" type="xs:string" minOccurs="0" />
+            <xs:element name="CATEGORY" type="T_CATEGORY" minOccurs="0" />
+            <xs:element name="STATUS" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="Y" />
+                        <xs:enumeration value="N" />
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="PROJ_REF" type="xs:string" minOccurs="0" />
+            <xs:element name="LATITUDE" type="xs:float" minOccurs="0" />
+            <xs:element name="LONGITUDE" type="xs:float" minOccurs="0" />
+            <xs:element name="POSTAL" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:int">
+                        <xs:pattern value="[0-9][0-9][0-9][0-9][0-9][0-9]" />
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="RECORD" type="T_RECORD" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="T_RECORD">
+        <xs:sequence>
+            <xs:element name="READING" maxOccurs="unbounded" >
+                <xs:complexType>
+                    <xs:attribute name="type" type="xs:string" use="required" />
+                    <xs:attribute name="value" type="xs:float" use="required" />
+                    <xs:attribute name="unit" type="xs:string" />
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="timestamp" type="T_DATETIME" use="required" />
+    </xs:complexType>
+    <xs:simpleType name="T_DATASET">
+        <xs:annotation>
+            <xs:documentation>Type of Data Sets</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:token">
+            <xs:enumeration value="AMBIENT_STATION_5MIN" />
+            <xs:enumeration value="AMBIENT_STATION_1HR" />
+            <xs:enumeration value="OVERALL AND REGIONAL PSI DATA (24HR PSI, 3HR PSI, POLLUTANT CONCENTRATION AND SUB-INDEX)." />
+            <xs:enumeration value="5-MIN RAINFALL DATA FROM THE WEATHER STATIONS" />
+            <xs:enumeration value="CONSTRUCTION_NOISE_DATA" />
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

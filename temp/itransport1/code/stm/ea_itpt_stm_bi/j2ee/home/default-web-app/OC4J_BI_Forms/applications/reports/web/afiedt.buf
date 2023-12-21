@@ -1,0 +1,14 @@
+SELECT SUBSTR(b.message,1,INSTR(b.message,'Down')-1) nodename, b.event_time DOWN_TIME,
+MIN(a.event_time) UP_TIME, 
+MIN(LPAD(TRUNC(ROUND((TO_DATE(a.event_time,'RRRR-MM-DD HH24:MI:SS')-TO_DATE(b.event_time,'RRRR-MM-DD HH24:MI:SS'))*24*60)/60),2,0)||':'||
+LPAD((ROUND((TO_DATE(a.event_time,'RRRR-MM-DD HH24:MI:SS')-TO_DATE(b.event_time,'RRRR-MM-DD HH24:MI:SS'))*24*60)-
+TRUNC(ROUND((TO_DATE(a.event_time,'RRRR-MM-DD HH24:MI:SS')-TO_DATE(b.event_time,'RRRR-MM-DD HH24:MI:SS'))*24*60)/60)*60),2,0)) DURATION
+FROM NNM_EVENT_DETAIL a, NNM_EVENT_DETAIL b
+WHERE SUBSTR(a.message,1,INSTR(a.message,'Up')-1) = SUBSTR(b.message,1,INSTR(b.message,'Down')-1) 
+AND a.trap_name LIKE 'OV%Up'
+AND b.trap_name LIKE 'OV%Down'
+AND a.event_time>b.event_time
+AND TRUNC(TO_DATE(b.event_time,'RRRR-MM-DD HH24:MI:SS'))='24-mar-04'
+GROUP BY b.event_uuid,SUBSTR(b.message,1,INSTR(b.message,'Down')-1), b.event_time
+ORDER BY b.event_time
+/

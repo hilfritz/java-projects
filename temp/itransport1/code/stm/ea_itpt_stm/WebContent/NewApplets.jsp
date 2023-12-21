@@ -1,0 +1,38 @@
+<html>
+
+<head>
+    <title>Multiple Files Uploading for Transportation Management</title>
+    <%@ include file="webspecifics.jsp"%>
+</head>
+
+<body>
+    
+    <div align="center">
+
+        <div align="center" style="width: 1024px; z-index: -1">
+
+        <h3 align="center"> Multiple Files Uploading for Transportation Management</h3>
+
+        <p align=center>
+
+        <applet align="center" codebase = "." code = "dirupload.FileChooser" archive = "uploads.jar" name = "FileChooser" width = "800" height = "450" hspace = "0" vspace = "0" align = "middle"></applet>
+        
+        </p>
+
+
+        Remark: To run this program, Java Plug-in Version 1.4 (or above) is needed to be installed on 
+
+        your PC. Please check control panel and enable it in the web browser. 
+
+        To download and install from:
+
+        <a href="UploadFunction/Upload/jre-7u5-windows-i586.exe">
+
+        Java<TM> Plug-in </a><br>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

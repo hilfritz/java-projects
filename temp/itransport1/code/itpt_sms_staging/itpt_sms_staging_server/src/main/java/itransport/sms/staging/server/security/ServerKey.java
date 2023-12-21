@@ -1,0 +1,24 @@
+package itransport.sms.staging.server.security;
+
+import java.security.Key;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import itransport.sms.staging.common.security.AsymmetricCryptography;
+
+public class ServerKey {
+	private static final Logger logger = LoggerFactory.getLogger(ServerKey.class);
+	private static final String SECRET = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCHAOOFZBVFo1dsj5fFMeXP0ceO5u2GeYhoD6PxxkDkEX2Q0K6J2rZELqya8WhL3X7PB4MbSoB/XJ7IhWUAG0rY1GLLbtlhjNF6jnSOEH1S7rHxrOsKd7AXB6d7wq8pp/qDvsfT3PctbPX/A6LgCGLZXCQCaT+xgczYezg7A4VzGtYKip1b03maEHqYLcho31g9zwunKI1qCPvusf0+o3q51CPRWQbkIjXSsMSnPCiSfbMzdZ/kdVA5UcTl+90VFa0/A3SOjoFNx45iK5Cc3wfHR5dR431AvwXzbON6PmtvAm4vs/svGc7rHIyZ1pKOOBmEOKAfQGItgq/0eig+fvJnAgMBAAECggEAKWQHXbVCpFghDKK1uHrE58N8eH6qokkOnkD1VcIf0Qzfv4+Lg65vpVXeC58qB+B/6X93Hd3oqaO+9uGXBsJXX0U2iQKSWUswSm/0oj3B/rQ6EEugwFPTxCvPmK0mwRHER7ItV/JuQhofDbGStTc8/0E1tRuJsKWIJXMZ2VYKCzDiAjFUK/VqG0j+KomKLU59hC4cLxBifaSHYgKPC9gXOVxZj9dt03hKUX9Ea5WPPKTqjWQoLQ2oIPUyj+X4IrIGCodW+SryLiohsOUOgzt+q5Ht4/w1RxkkO/+5s3E/l7gHvg3BokcAQ6CZI+X5Yvw4Wwzv1ew2IKgpqI+aBopZgQKBgQDhbUjGbLl4/DA2geculusMXDNyKPPBm7+J0p7odKKYfnv2tpnhgAd+OLBfi0E7rUWz2CL4QL71HNHxiHl3pTq1HNYewoCgmqhD8sOeJXTfyOuF1y/sMo8jFoRDl8vs8tbYxTVEE1L1j0p1DGfe5JrgRYxKFSbxlm1zWk+1Mor9QQKBgQCZUCVVeLT+LJ9ISOLEl8I9gEx2TQHGaobKyowUVohA3UjtLoH4HJbKFBAxzd3qvVaV5cfF/Dy69wZMNcom2ItKvM6Jm3ZFY3NHl/nPlB6XkEWZt6BgLY/r+IS3ImGJIwCkNPo6ZsyJiuZGvOcsvQx/PTRLTQAfj4YkK0EVDmt9pwKBgQCd/eX/i7wCG13/FdRdRtC9/PDhleohS3NWuRM+gGBk2GExbJE1BnI5+KlEjWjO1oX/ogAAVgB/8g8CZVAcluUqgmdfb5qO9VXxKXgIot/i6AKJ72Na+6RuRx2z8fOuwhPqIW1PpOuDx0W7+1HhWf9iJ9xHH8QHlhJnwmgS6rWXAQKBgG1LzqHFQLqnExKUK13dlrMDgP8hXO+Xx+pQRVbGbbJYTwIPksZPk0wSy4zF57vOKSkJu8awUJc1Pb8c5bWV0I+CVHeTZdiH0ooqlQPf44NHbebtGp8WPDEMZYitMP1z/6QQxIbX/F7dr9akGuYxC/S1rE82YK0fQ5ELaQVa11SnAoGAHhwRI4k0Jl+C4XFtBUkuQEdfIF5krhCapslJUrYqae6fzWwJoEqu8kAsvoM+uXZm1f5sdQtPe2UJIUvSwbMW9+0K3MJhjx7SERwb33Mr3e7Tia7OMntNRbqqPzNqqWnmkUXjCd0jwMdVSJCXW2vz/oBASNYCBZPcjAk+buV3xN8=";
+
+	private static final AsymmetricCryptography ac = new AsymmetricCryptography();
+
+	public static Key getServerKey() {
+		try {
+			return ac.getServerKey(SECRET);
+		} catch (Exception e) {
+			logger.error("Cannot retrieve SERVER DEFAULT PRIVATE KEY.", e);
+		}
+		return null;
+	}
+}

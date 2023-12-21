@@ -1,0 +1,5 @@
+QUERYALL=All Regions
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search
+ASSOCIATESYSTEM=System has been associated with Region.
+INVALIDTYPE=Must Select an Operating Type Region.

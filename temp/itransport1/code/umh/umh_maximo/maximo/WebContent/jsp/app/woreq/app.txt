@@ -1,0 +1,5 @@
+CREATEWOREQ=Work Request {0} has been submitted.
+EDITSAVE=Modifications to Work Request {0} have been saved.
+QUERYALL=All Work Requests
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search

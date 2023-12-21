@@ -1,0 +1,41 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:DC8637EAA7D52A010000EB54AB006708B40A#1"  creationDate="3 Sep 2010 03:34:46 GMT"  editable="true"  visible="false"  isRoot="false"  isAbstract="false"  name="sql"  lastModificationDate="3 Sep 2010 03:36:33 GMT"  isLeaf="false" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:DB8637EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="true"  name="ResultSet"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:34:46 GMT"  implicit="true"  creationDate="3 Sep 2010 03:34:46 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a3"  xmi.uuid="ilr:DE8637EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="false"  name="SQLException"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:34:46 GMT"  implicit="true"  creationDate="3 Sep 2010 03:34:46 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Exception"  href="ilr:6C8437EAA7D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a4"  xmi.uuid="ilr:FF8637EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="true"  name="Connection"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:34:46 GMT"  implicit="true"  creationDate="3 Sep 2010 03:34:46 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a5"  xmi.uuid="ilr:008737EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="true"  name="Statement"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:34:46 GMT"  implicit="true"  creationDate="3 Sep 2010 03:34:46 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a6"  xmi.uuid="ilr:0E8737EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="true"  name="PreparedStatement"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:34:46 GMT"  implicit="true"  creationDate="3 Sep 2010 03:34:46 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Statement"  xmi.idref="a5"  xmi.uuid="ilr:008737EAA7D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a7"  xmi.uuid="ilr:108737EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="true"  name="ResultSetMetaData"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:34:46 GMT"  implicit="true"  creationDate="3 Sep 2010 03:34:46 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a8"  xmi.uuid="ilr:2C8F37EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="false"  name="Timestamp"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:36:33 GMT"  implicit="true"  creationDate="3 Sep 2010 03:36:33 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Date"  href="ilr:EC84873B19D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

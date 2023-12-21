@@ -1,0 +1,6 @@
+<?xml version = '1.0' encoding = 'UTF-8' standalone = 'yes'?>
+<!DOCTYPE jazn PUBLIC "JAZN Config" "http://xmlns.oracle.com/ias/dtds/jazn-9_04.dtd">
+<jazn provider="XML" location="./jazn-data.xml"/>
+<!--
+<jazn provider="LDAP" location="ldap://myoid.us.oracle.com:389" />
+-->

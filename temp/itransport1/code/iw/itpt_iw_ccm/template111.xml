@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="ttp" id="111" name="TTP (3 pictos, align right, top and bottom) ">
+<size height="64" width="128" />
+<background id="0" />
+<textlines>
+<textline id="1" align="right">
+<fontsize height="7" width="5" />
+<linespace></linespace>
+<characterspace>2</characterspace>
+<position x="2" y="1" />
+<characters>15</characters>
+</textline>
+<textline id="2" align="right">
+<fontsize height="7" width="5" />
+<linespace></linespace>
+<characterspace>2</characterspace>
+<position x="2" y="56" />
+<characters>15</characters>
+</textline>
+</textlines>
+<pictures>
+<picture id="1">
+<size height="30" width="30" />
+<position x="44" y="17" />
+</picture>
+<picture id="2">
+<size height="30" width="30" />
+<position x="76" y="17" />
+</picture>
+<picture id="3">
+<size height="64" width="20" />
+<position x="108" y="0" />
+</picture>
+</pictures>
+</template>

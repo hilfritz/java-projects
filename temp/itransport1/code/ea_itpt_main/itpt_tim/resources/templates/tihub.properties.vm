@@ -1,0 +1,321 @@
+#Oracle database connection
+
+#Oracle tns name for operational database
+ORACLE_OPE_TNS_NAME=$db_tim_ope_url
+
+#Oracle tns name for historical database
+ORACLE_HIST_TNS_NAME=$db_tim_hist_url
+
+#Oracle user name for operational database
+ORACLE_OPE_USER_NAME=$db_tim_ope_login_unencrypted
+
+#Oracle user name for historical database
+ORACLE_HIST_USER_NAME=$db_tim_hist_login_unencrypted
+
+#Oracle password for operational database
+ORACLE_OPE_PASSWORD=$db_tim_ope_pwd_encrypted
+
+#Oracle password for historical database
+ORACLE_HIST_PASSWORD=$db_tim_hist_pwd_encrypted
+
+#Maximum connection pool for operational database
+#Increase from 10 -> 50 to cater for initial huge access to DB at startup
+#ORACLE_MAX_OPE_POOL=10
+ORACLE_MAX_OPE_POOL=50
+
+#Maximum connection pool for historical database
+ORACLE_MAX_HIST_POOL=15
+
+#Corba naming service name
+#Corba Name server address
+NameServerAddress=$tim_nameserver_ip
+
+#Corba Name server port
+NameServerPort=$tim_nameserver_port
+
+#The license directory of borland enterprise server
+BorlandEnterpriseLicenseDir=/usr/local/bes/var/servers/TI-HUB/adm
+
+#TI-Hub corba naming service name for OI Engine
+OIE_DEM_NAMING_SERVICE_NAME=ITRANSPORT/DEM/oi_dem
+
+#TI-Hub corba naming service name for Inference Module
+TEM_DEM_NAMING_SERVICE_NAME=ITRANSPORT/DEM/tem_dem
+
+#OI Engine corba naming service name for TI-Hub
+DEM_OIE_NAMING_SERVICE_NAME=ITRANSPORT/OI/dem_oi
+
+#Dissemination server corba naming service name for TI-Hub
+#DEM_DISS_NAMING_SERVICE_NAME=ITRANSPORT/DISS/dem_diss
+
+#Inference module corba naming service name for TI-Hub
+DEM_TEM_NAMING_SERVICE_NAME=ITRANSPORT/TEM/dem_tem
+
+#Simulation module corba naming service name for TI-Hub
+DEM_SIM_NAMING_SERVICE_NAME=ITRANSPORT/SIM/dem_sim
+
+#Web server and Telecom server ior file name
+#Number of web servers
+NO_WEB_SERVER=1
+
+#Web server 1 corba ior file name
+#will be replaced with the actual IOR file of Web servlet
+IOR_NAME_WEB0=$tim_home_dir/data/mapsvc.IOR
+
+#Web server 2 corba ior file name
+#IOR_NAME_WEB1=/usr/local/itransport/data/Web1.ior
+
+#Dissemination server corba ior file name
+IOR_NAME_DISS=$tim_home_dir/data/dupSvc.IOR
+
+#fused data storage interval for historical database (in minutes)
+FUSED_DATA_STORE_INTERVAL=5
+
+#fused data storage interval for operational database (in minutes)-- 
+FUSED_DATA_CURR_STORE_INTERVAL=2
+
+#EMAS data store interval (in minutes)
+EMAS_DATA_STORE_INTERVAL=5
+
+# data fusion period (6  minutes) in minutes -- need restart if changed
+# converted in ms
+DATA_FUSION_PERIOD=360000
+
+#GLIDE SMD store interval (every 7 interval -- SMD interval is about 2 minutes)
+#GLIDE_SMD_INTERVAL=7
+
+#GLIDE detector count interval (every 3 times-- detector count interval is 5 minutes so 15 minutes)
+#GLIDE_DETECTOR_COUNT_INTERVAL=3
+
+#The inference module update period (5 minute) in minutes
+TEM_DATA_INTERVAL=5
+
+#Incident, alert and VMS message dissemination period (2 minutes) in minutes
+INCIDENT_PERIOD=2
+
+#Traffic data dissemination period (5 minutes) in minutes
+TRAFFIC_DATA_INTERVAL=5
+
+#Traffic data life span (5 minutes) in minutes for current database
+CURR_DB_DATA_LIFE_SPAN=10
+
+#Traffic data life span (45 minutes) in minutes -- need restart if changed
+TRAFFIC_DATA_LIFE_SPAN=30
+#TRAFFIC_DATA_LIFE_SPAN=6
+
+
+# Estimate traffic data calculation alpha paramter
+EST_DATA_PARAMETER=0.8
+
+# Estimate traffic data update period (15 minutes) in minutes
+EST_DATA_UPDATE_PERIOD=15
+
+#entrance/exit file name
+TT_ENT_EXT_FILE_NAME=$tim_home_dir/data/kpe_mce_ent_ext.txt
+
+#travel time interval (1 minute) in minute
+TRAVEL_TIME_INTERVAL=1
+
+#travel time range (120 minutes) in minutes
+TRAVEL_TIME_RANGE=120
+
+#travel time delay (30 seconds) in seconds
+TRAVEL_TIME_DELAY=30
+
+#number of link with no speed(travel time will be "-1" if the number of link with no speed execced this value)
+KPE_NO_SPEED_LINK_NUM=2
+
+#sending fused data to KPE (5 minutes) in minutes
+SEND_KPE_INTERVAL=5
+
+#Map matching file reload interval (24 hours) in hours
+MAP_RELOAD_INTERVAL=24
+#time to check any mapping update
+MAPPING_UPDATE_CHECK_TIME=0420
+
+#ERP weight
+ERP_SPEED_WEIGHT=0.9
+ERP_VOL_WEIGHT=0.9
+ERP_OCC_WEIGHT=0.0
+
+#EMAS weight
+EMAS_SPEED_WEIGHT=0.95
+EMAS_VOL_WEIGHT=0.95
+EMAS_OCC_WEIGHT=0.95
+
+#JEYE weight
+JEYE_SPEED_WEIGHT=0.95
+JEYE_VOL_WEIGHT=0.95
+JEYE_OCC_WEIGHT=0.95
+
+#TrafficScan weight
+TRAFFICSCAN_SPEED_WEIGHT=0.7
+
+#GLIDE weight
+GLIDE_VOL_WEIGHT=0.7
+GLIDE_DS_WEIGHT=1.0
+
+#KEP weight
+KPE_SPEED_WEIGHT=0.9
+KPE_VOL_WEIGHT=0.9
+KPE_OCC_WEIGHT=0.9
+
+#Speed valid range (in km/hr)
+SPEED_VALID_RANGE=150
+
+#Volume valid range (in veh/hr)
+#VOL_VALID_RANGE=60000
+VOL_VALID_RANGE=10000
+
+#Occupancy valid range (in percentage)
+OCC_VALID_RANGE=100
+
+#socket server name
+SOCKET_SERVER_NAME=136.10.1.242
+#SOCKET_SERVER_NAME=136.10.1.49
+
+#SOCKET_SERVER_NAME=10.66.88.168
+
+#socket server port number
+SOCKET_SERVER_PORT=10001
+
+#socket client sleepint time (in minutes)
+SOCKET_CLIENT_SLEEP_TIME=5
+
+#sending to web flag
+SEND_TO_WEB=N
+
+#Ping interval (in seconds)
+PING_INTERVAL=10
+
+#sending to SIM flag
+SEND_TO_SIM=Y
+
+SCREEN_OUTPUT=N
+# Ping interval (in seconds)
+PING_INTERVAL=10
+
+# for FCT
+ST_SPEED_WEIGHT=0.95
+ST_VOL_WEIGHT=0.95
+ST_OCC_WEIGHT=0.95
+
+# estimate thread running
+ESTIMATE_THREAD_RUNNING=N
+
+# temporary set for KPE IR not shown on web (set to "Y" during testing)
+KPE_IR_VMS_DISPLAY=Y
+# to block IR to send to Disem & Interactive map (set to "N" if no block, else put IR type--number & separated by "_"
+IR_BLOCKED=15_16_17
+
+##################################################
+####### New parameters for EA - RP147 ############
+##################################################
+
+# Sending fused speed to EA (through OIE)
+SEND_EA_FUSED_SPEED_INTERVAL = 5
+
+# Traffic data dissemination period (5 minutes) in minutes. This is for all traffic data except EA.
+TRAFFIC_DATA_INTERVAL=5
+
+# Sending PGS information to Dissem
+PGS_INTERVAL=1
+
+# EA Traffic data dissemination period (1 minutes) in minutes
+EA_TRAFFIC_DATA_INTERVAL=1
+
+# Sending travel time to Dissem
+EA_DISSEM_TT_INTERVAL=1
+
+# EA weightage
+EA_VOL_WEIGHT=0.95
+EA_OCC_WEIGHT=0.95
+EA_SPEED_WEIGHT=0.95
+
+# number of link with no speed(travel time will be "-1" if the number of link with no speed execced this value)
+EA_NO_SPEED_LINK_NUM=5
+
+# extra delay to add in to the calculated TT (in minutes)
+EA_TT_EXTRA_DELAY=1
+
+# Define if we use spot speed or adjusted speed for Data Fusion. 1: use spot speed; 2: use adjusted speed
+EA_FUSED_SPEED_TYPE=1
+
+# Define the measure type to use for data fusion (1=1mn data; 2=5mn data)
+EA_MEASURE_TYPE_FUSION=1
+
+# Define what is the type of the TT sent by EA: 1: spot speed with junction delay, 2: calculated based on fused speed
+EA_TT_DATA_TYPE=1
+
+# TCS weightage
+TCS_VOL_WEIGHT=0.95
+TCS_OCC_WEIGHT=0.95
+TCS_SPEED_WEIGHT=0.95
+
+# Define the measure type to use for TCS data fusion (1=1mn data; 2=5mn data)
+TCS_MEASURE_TYPE_FUSION=1
+
+# Define whether to send the type of information to dissem 
+SEND_INCIDENT_TO_DISSEM=Y
+SEND_ALARM_TO_DISSEM=Y
+SEND_TRAFFICDATA_TO_DISSEM=Y
+SEND_VMS_TO_DISSEM=Y
+SEND_RO_TO_DISSEM=Y
+SEND_PGSINFO_TO_DISSEM=Y
+SEND_EA_TT_TO_DISSEM=Y
+
+# Define whether the information of the following datasources are sent to dissem
+EMAS_BLOCKED=N
+GLIDE_BLOCKED=N
+KPE_BLOCKED=N
+EA_BLOCKED=N
+
+# for sysaw
+#module names
+OIM_NAME=OIM
+TEM_NAME=TEM
+TIM_NAME=TIM
+STM_NAME=STM
+SIM_NAME=SIM
+Dissem_NAME=DISSEM
+
+#path of the tihub.properties file
+PPTY_FILE_PATH=$tim_home_dir/data/
+
+# Service name for Sysadmin interface
+SYS_POA_=tim_poa
+SYS_DEM_NAMING_SERVICE_NAME=ITRANSPORT/DEM/sysaw_tim
+
+# Incident Type/Sub Type to be configured for canning of Sub Type
+IR_SUB_TYPE_CANNING=5=4,15
+
+# Incident Type/Sub Type to be configured to skip lane message generation
+IR_SUB_TYPE_SKIP_LANE_CANNING=5=4;8=0,1,2,3,4,5,6
+
+# Full path to Visinotify restart script
+VISINOTIFY_RESTART_SCRIPT=/usr/local/BES/bin/startVN.sh
+
+# Flag to turn on retrieval of NEA MQ data from dissem
+# Interval in minutes
+NEA_MQ_RETRIEVAL=Y
+NEA_MQ_RETRY_INTERVAL=5
+NEA_MQ_WEATHER_DATA_INTERVAL=30
+NEA_MQ_AMBIENT_PSI_INTERVAL=30
+
+# LOG4J
+log4j.rootLogger=$tim_log_level, stdout, interface
+
+# console appender
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.Target=System.out
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.Threshold=WARN
+
+# log file appender
+log4j.appender.interface=org.apache.log4j.DailyRollingFileAppender
+log4j.appender.interface.File=$tim_home_dir/error_logs/tihub.log
+log4j.appender.interface.Append=true
+log4j.appender.interface.DatePattern='.'yyy-MM-dd'.txt'
+log4j.appender.interface.layout=org.apache.log4j.PatternLayout
+log4j.appender.interface.layout.ConversionPattern=%d %5p [%c:%L] - %m%n

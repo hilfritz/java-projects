@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+  <appender name="LOGFILE" class="org.apache.log4j.DailyRollingFileAppender"> 
+    <param name="File"   value="C:/apache-tomcat-6.0.32/webapps/reports/logs/stm.log" />
+	<param name="Append" value="true" />
+	<param name="DatePattern" value="'.'yyyy-MM-dd" />
+    <layout class="org.apache.log4j.PatternLayout"> 
+      <param name="ConversionPattern" value="%d{ABSOLUTE} %5p %c{1}:%L - %m%n"/> 
+    </layout> 
+  </appender> 
+
+  <category name="stm.rpt" additivity="true">
+    <priority value ="info" />
+    <appender-ref ref="LOGFILE" />
+  </category>
+  
+  <!--<root>
+    <priority value ="debug" />
+    <appender-ref ref="LOGFILE" />
+  </root>-->
+</log4j:configuration>

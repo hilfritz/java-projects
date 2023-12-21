@@ -1,0 +1,7 @@
+#!/bin/ksh
+#stty istrip
+
+. ./setenv.sh
+
+#-J-Xincgc 
+$VISI_PATH/bin/vbj -VBJjavavm $JAVA_HOME/bin/java -J-server -J-Xms64M -J-Xmx129M -J-XX:+JavaMonitorsInStackTrace -VBJclasspath $calculatedClasspath system.boot.ApplicationBoot $IT_HOME/data/easimu.properties

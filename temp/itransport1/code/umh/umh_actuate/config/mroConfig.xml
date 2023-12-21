@@ -1,0 +1,57 @@
+
+<Config>
+
+	<SearchPath>
+		<Location>..\Libraries</Location>
+	</SearchPath>
+	
+	<Design>
+		
+		
+		<Library Autoinclude="true"
+			Alias="maximo components library">
+			mroComponents.rol
+		</Library>
+		
+		<Library Autoinclude="true"
+			Alias="maximo subreports library">
+			mroSubReports.rol
+		</Library>
+		
+		<Library Autoinclude="false"
+			Alias="maximo functions and variables library">
+			functions.bas
+		</Library>
+		
+		<Library Autoinclude="false"
+			Alias="maximo front end reports functions and variables library">
+			frontendfunctions.bas
+		</Library>
+				
+		
+		<Template Alias="MAXIMO Portrait Template"
+			Description="MAXIMO portrait report design template">
+			mroPortrait.rod
+		</Template>
+		
+		<Template Alias="MAXIMO Landscape Template"
+			Description="MAXIMO landscape report design template">
+			mroLandscape.rod
+		</Template>
+		
+		<Template Alias="MAXIMO Overview Template"
+			Description="MAXIMO overview report design template">
+			mroOverview.rod
+		</Template>
+		
+		<Template Alias="MAXIMO General Request Page Template"
+			Description="MAXIMO General Request Page Template">
+			mroGeneralFrontEnd.rod
+		</Template>
+		
+	</Design>
+	
+	<Runtime>
+	</Runtime>
+	
+</Config>

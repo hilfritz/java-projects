@@ -1,0 +1,21 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:16CBCA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.RulePackage xmi.id="a1"  xmi.uuid="ilr:15D722AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:51 GMT"  name="PP_Result_0_500"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Rule.RulePackage name="AddToPlan"  href="ilr:17D722AE09C4400100002C1BE5005608B40A#1" />
+<Rule.RulePackage name="R150_Remove_duplicatedVMSCmd"  href="ilr:24D722AE09C4400100002C1BE5005608B40A#1" />
+<Rule.RulePackage name="Others"  href="ilr:51D722AE09C4400100002C1BE5005608B40A#1" />
+</Model.Namespace.contents>
+</Rule.RulePackage>
+</XMI.content>
+</XMI>

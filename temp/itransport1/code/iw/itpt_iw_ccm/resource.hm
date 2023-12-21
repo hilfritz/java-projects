@@ -1,0 +1,4 @@
+// Microsoft Developer Studio generated Help ID include file.
+// Used by IW.rc
+//
+#define HIDC_REMOVE_SENDING             0x80700442    // IDD_VIEW_TECH_ALARM

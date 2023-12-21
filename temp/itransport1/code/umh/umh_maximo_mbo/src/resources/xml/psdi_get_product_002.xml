@@ -1,0 +1,124 @@
+<?xml version="1.0" standalone="no"?>
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!DOCTYPE GET_PRODUCT_002 SYSTEM "psdi_get_product_002.dtd">
+<GET_PRODUCT_002>
+	<CNTROLAREA>
+		<BSR>
+			<VERB>GET</VERB>
+			<NOUN>PRODUCT</NOUN>
+			<!--Transaction Version = REVISION-->
+			<REVISION>002</REVISION>
+		</BSR>
+		<SENDER>
+			<!--Transaction Sender ID = LOGICALID-->
+			<LOGICALID>MRO.COM</LOGICALID>
+			<COMPONENT>MKTPLACE</COMPONENT>
+			<TASK>REQUEST</TASK>
+			<!--Transaction Session ID = REFERENCD ID-->
+			<REFERENCEID>12345</REFERENCEID>
+			<CONFIRMATION>0</CONFIRMATION>
+			<LANGUAGE>ENG</LANGUAGE>
+			<CODEPAGE>ISO 8859-1</CODEPAGE>
+			<AUTHID>MARKM</AUTHID>
+		</SENDER>
+		<!--Date/Time Created = DATETIME.CREATION-->
+		<DATETIME qualifier="CREATION">
+			<YEAR>1998</YEAR>
+			<MONTH>12</MONTH>
+			<DAY>29</DAY>
+			<HOUR>15</HOUR>
+			<MINUTE>43</MINUTE>
+			<SECOND>00</SECOND>
+			<SUBSECOND>0000</SUBSECOND>
+			<TIMEZONE>-0600</TIMEZONE>
+		</DATETIME>
+	</CNTROLAREA>
+	<DATAAREA>
+		<GET_PRODUCT returndata="1">
+			<PARTNER>
+				<!--Customer ID = PARTNRID-->
+				<PARTNRID>8</PARTNRID>
+				<PARTNRTYPE>CUSTOMER</PARTNRTYPE>
+				<!--Customer Company ID = PARENTID-->
+				<DUNSNUMBER>DUNS123</DUNSNUMBER>
+				<PARENTID>866770</PARENTID>
+				<!--Customer Account ID = PARTNRIDX-->
+				<PARTNRIDX>999</PARTNRIDX>
+			</PARTNER>
+			<PARTNER>
+				<!--Supplier  ID -->
+				<PARTNRID>34488-2</PARTNRID>
+				<PARTNRTYPE>SUPPLIER</PARTNRTYPE>
+				<DUNSNUMBER>DUNS123</DUNSNUMBER>
+			</PARTNER>
+			<PRODUCT returndata="1">
+				<ITEM>abc123</ITEM>
+				<ITEMX>3322</ITEMX>
+				<PSDI.MANFPRTNUM>MANUFACTURER3322</PSDI.MANFPRTNUM>
+				<!--Order Type = PSDI.ORDTYPEID-->
+				<PSDI.ORDTYPEID>RUSH</PSDI.ORDTYPEID>
+				<!--Pack Code = PACKING-->
+				<PACKING>BOX A-1</PACKING>
+				<SCHEDREQ returndata="1">
+					<!--Date  Required = DATETIME.NEEDDELV-->
+					<DATETIME qualifier="NEEDDELV">
+						<YEAR>1998</YEAR>
+						<MONTH>12</MONTH>
+						<DAY>29</DAY>
+						<HOUR>15</HOUR>
+						<MINUTE>43</MINUTE>
+						<SECOND>00</SECOND>
+						<SUBSECOND>0000</SUBSECOND>
+						<TIMEZONE>-0600</TIMEZONE>
+					</DATETIME>
+					<!--Quantity Required = QUANTITY.ORDERED-->
+					<QUANTITY qualifier="ORDERED">
+						<VALUE>10</VALUE>
+						<NUMOFDEC>0</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<UOM>EACH</UOM>
+					</QUANTITY>
+					<DESCRIPTN>REQUIRED</DESCRIPTN>
+					<PSDI.DISTCENTER>
+						<!--Warehouse/Dist. Center Code = DISTCENTER-->
+						<DISTCENTER>123</DISTCENTER>
+					</PSDI.DISTCENTER>
+					<PARTNER>
+						<NAME index="1">Company Name</NAME>
+						<!-- 0 - false -->
+						<ONETIME>0</ONETIME>
+						<PARTNRID>A123</PARTNRID>
+						<!-- MNet Location -->
+						<PARTNRTYPE>SHIPTO</PARTNRTYPE>
+						<USERAREA>
+							<PSDI.GET_PRODUCT_002.PARTNER.USERAREA>
+								<PSDI.SHIPVIA>
+									<!--Ship Via Description = DESCRIPTN-->
+									<DESCRIPTN>Federal Express Services</DESCRIPTN>
+									<!--Ship Via Code = ITEM-->
+									<PSDI.SHIPVIAID>FEDEX</PSDI.SHIPVIAID>
+								</PSDI.SHIPVIA>
+								<DELIVERTO>Location Identification</DELIVERTO>
+								<DEPARTMENT>Department Name</DEPARTMENT>
+								<PSDI.ADDRNUM>1</PSDI.ADDRNUM>
+							</PSDI.GET_PRODUCT_002.PARTNER.USERAREA>
+						</USERAREA>
+						<!-- location address -->
+						<ADDRESS>
+							<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+							<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+							<CITY>PITTSBURGH</CITY>
+							<COUNTRY>USA</COUNTRY>
+							<POSTALCODE>16456</POSTALCODE>
+							<STATEPROVN>PA</STATEPROVN>
+						</ADDRESS>
+						<!-- Attention -->
+						<CONTACT>
+							<NAME index="1">JOHN MOORE</NAME>
+						</CONTACT>
+					</PARTNER>
+				</SCHEDREQ>
+			</PRODUCT>
+		</GET_PRODUCT>
+	</DATAAREA>
+</GET_PRODUCT_002>

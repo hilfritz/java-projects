@@ -1,0 +1,642 @@
+<?xml version="1.0" standalone="no"?>
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!---->
+<!DOCTYPE PROCESS_PO_005 SYSTEM "003_process_po_005.dtd">
+<PROCESS_PO_005>
+	<CNTROLAREA>
+		<BSR>
+			<VERB>PROCESS</VERB>
+			<NOUN>PO</NOUN>
+			<!--Transaction Version = REVISION-->
+			<REVISION>005</REVISION>
+		</BSR>
+		<SENDER>
+			<!--Transaction Sender ID = LOGICALID-->
+			<LOGICALID>MRO.COM</LOGICALID>
+			<COMPONENT>MKTPLACE</COMPONENT>
+			<TASK>REQUEST</TASK>
+			<!--Transaction Session ID = REFERENCD ID-->
+			<REFERENCEID>12345</REFERENCEID>
+			<CONFIRMATION>0</CONFIRMATION>
+			<LANGUAGE>ENG</LANGUAGE>
+			<CODEPAGE>ISO 8859-1</CODEPAGE>
+			<AUTHID>MARKM</AUTHID>
+		</SENDER>
+		<!--Date/Time Created = DATETIME.CREATION-->
+		<DATETIME qualifier="CREATION">
+			<YEAR>1998</YEAR>
+			<MONTH>10</MONTH>
+			<DAY>27</DAY>
+			<HOUR>10</HOUR>
+			<MINUTE>59</MINUTE>
+			<SECOND>59</SECOND>
+			<SUBSECOND>0000</SUBSECOND>
+			<TIMEZONE>-0500</TIMEZONE>
+		</DATETIME>
+	</CNTROLAREA>
+	<DATAAREA>
+		<PROCESS_PO>
+			<POORDERHDR>
+				<!-- Datetime entered -->
+				<DATETIME qualifier="DOCUMENT">
+					<YEAR>1998</YEAR>
+					<MONTH>10</MONTH>
+					<DAY>12</DAY>
+					<HOUR>12</HOUR>
+					<MINUTE>59</MINUTE>
+					<SECOND>59</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>-0500</TIMEZONE>
+				</DATETIME>
+				<!--Total Line Cost excluding extra charges and taxes-->
+				<OPERAMT qualifier="EXTENDED" type="T">
+					<VALUE>6500000</VALUE>
+					<NUMOFDEC>2</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<CURRENCY>USD</CURRENCY>
+					<UOMVALUE>1</UOMVALUE>
+					<UOMNUMDEC>0</UOMNUMDEC>
+					<!-- Unit Code. -->
+					<UOM>EACH</UOM>
+				</OPERAMT>
+				<!--Purchase Order Number = POID-->
+				<POID>1018</POID>
+				<!-- Not in Mnet but req. in OAG -->
+				<POTYPE>224</POTYPE>
+				<!--Special Instructions = NOTES-->
+				<NOTES>Special Instructions</NOTES>
+				<!--Purchase Order Release Number = PORELEASE-->
+				<PORELEASE>322332</PORELEASE>
+				<USERAREA>
+					<PSDI.PROCESS_PO_005.POORDERHDR.USERAREA>
+						<ATTCHREF>
+							<DESCRIPTN>Description of the Document</DESCRIPTN>
+							<TITLE>Document Title</TITLE>
+							<URI> http://www.billsofficesupply.com/ </URI>
+						</ATTCHREF>
+						<PSDI.BACKORDR>
+							<!--Back Order Code Description = DESCRIPTN-->
+							<DESCRIPTN>Description</DESCRIPTN>
+							<!--Back Order Code = PSDI.BACKORDRID-->
+							<PSDI.BACKORDRID>01</PSDI.BACKORDRID>
+						</PSDI.BACKORDR>
+						<!--Order Type Code = PSDI.ORDTYPEID-->
+						<PSDI.ORDTYPEID>01</PSDI.ORDTYPEID>
+						<PSDI.FOBPOINT>ABC</PSDI.FOBPOINT>
+						<PSDI.POID>123</PSDI.POID>
+						<!--Order Submit Mode = PSDI.SUBMITMODE-->
+						<PSDI.SUBMITMODE>1</PSDI.SUBMITMODE>
+						<!--Order Submission Type = PSDI.SUBMITTYPE-->
+						<PSDI.SUBMITTYPE>1</PSDI.SUBMITTYPE>
+						<!--Total Number of Lines Items = PSDI.TOTPOLINES-->
+						<PSDI.TOTPOLINES>3</PSDI.TOTPOLINES>
+					</PSDI.PROCESS_PO_005.POORDERHDR.USERAREA>
+				</USERAREA>
+				<!--Customer Information-->
+				<PARTNER>
+					<NAME index="1">ATLANTIC TRADING, INC</NAME>
+					<ONETIME>0</ONETIME>
+					<!--Customer ID = PARTNRID-->
+					<PARTNRID>8</PARTNRID>
+					<PARTNRTYPE>CUSTOMER</PARTNRTYPE>
+					<DUNSNUMBER>12345566</DUNSNUMBER>
+					<!--Customer Company ID = PARENTID-->
+					<PARENTID>866770</PARENTID>
+					<!--Customer Account ID = PARTNRIDX-->
+					<PARTNRIDX>999</PARTNRIDX>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+							<PSDI.DOMAIN>DUNS</PSDI.DOMAIN>
+						</PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- Ordered By -->
+					<CONTACT>
+						<!--Ordered By = NAME1-->
+						<NAME index="1">John Doe</NAME>
+						<USERAREA>
+							<PSDI.PROCESS_PO_005.CONTACT.USERAREA>
+								<USERID>acb123</USERID>
+								<PSDI.USERGROUP>ANYGROUP</PSDI.USERGROUP>
+							</PSDI.PROCESS_PO_005.CONTACT.USERAREA>
+						</USERAREA>
+					</CONTACT>
+				</PARTNER>
+				<!--Supplier Information-->
+				<PARTNER>
+					<NAME index="1">some name</NAME>
+					<ONETIME>0</ONETIME>
+					<!-- Mnet Distributor ID-->
+					<PARTNRID>6</PARTNRID>
+					<PARTNRTYPE>SUPPLIER</PARTNRTYPE>
+					<DUNSNUMBER>1239999</DUNSNUMBER>
+					<PARENTID>Supplier Company ID</PARENTID>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+							<ATTCHREF>
+								<DESCRIPTN>Description of the Document</DESCRIPTN>
+								<TITLE>Document Title</TITLE>
+								<URI> http://www.billsofficesupply.com/ </URI>
+							</ATTCHREF>
+							<PSDI.DOMAIN>DUNS</PSDI.DOMAIN>
+						</PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+				</PARTNER>
+				<!--Ship To Information-->
+				<PARTNER>
+					<!--Ship to Company = NAME-->
+					<NAME index="1">Company Name</NAME>
+					<!-- 0 - false -->
+					<ONETIME>0</ONETIME>
+					<PARTNRID>A123</PARTNRID>
+					<PARTNRTYPE>SHIPTO</PARTNRTYPE>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+							<PSDI.SHIPVIA>
+								<!--Ship Via Code Description = DESCRIPTN-->
+								<DESCRIPTN>Federal Express Services</DESCRIPTN>
+								<!--Ship Via Code = PSDI.SHIPVIAID-->
+								<PSDI.SHIPVIAID>FEDEX</PSDI.SHIPVIAID>
+							</PSDI.SHIPVIA>
+							<!--Ship to location = DELIVERTO-->
+							<DELIVERTO>Location Identification</DELIVERTO>
+							<!-- Ship to Department = DEPARTMENT-->
+							<DEPARTMENT>Department Name</DEPARTMENT>
+							<!--Ship to Code = PSDI.ADDRNUM-->
+							<PSDI.ADDRNUM>1</PSDI.ADDRNUM>
+						</PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- location address -->
+					<ADDRESS>
+						<!--Ship to Street1 = ADDRLINE1-->
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<!--Ship to Street2 = ADDRLINE2-->
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<!--Ship to City = CITY-->
+						<CITY>PITTSBURGH</CITY>
+						<!--Ship to Country = COUNTRY-->
+						<COUNTRY>USA</COUNTRY>
+						<!--Ship to Postal Code = POSTALCODE-->
+						<POSTALCODE>16456</POSTALCODE>
+						<!--Ship to State/Province = STATEPROVN-->
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<!--Ship to Attention = NAME1-->
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+				<!--Bill To Information-->
+				<PARTNER>
+					<NAME index="1">BABCOCK &amp; WILCOX CO. - POWER GENERATION DIVISION</NAME>
+					<ONETIME>0</ONETIME>
+					<PARTNRID>A123</PARTNRID>
+					<!-- MNet Location -->
+					<PARTNRTYPE>BILLTO</PARTNRTYPE>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+							<DELIVERTO>Location Identification</DELIVERTO>
+							<DEPARTMENT>Department Name</DEPARTMENT>
+							<PSDI.ADDRNUM>23</PSDI.ADDRNUM>
+						</PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- location address -->
+					<ADDRESS>
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<CITY>PITTSBURGH</CITY>
+						<COUNTRY>USA</COUNTRY>
+						<POSTALCODE>16456</POSTALCODE>
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+				<!-- Payment Terms -->
+				<POTERM>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.POTERM.USERAREA>
+							<!--Procard Type = PSDI.PROCARD(type=)-->
+							<PSDI.PROCARD type="TYPE1">
+								<!--Date of Procard Expiry-->
+								<DATETIME qualifier="EXPIRATION">
+									<YEAR>2000</YEAR>
+									<MONTH>12</MONTH>
+									<DAY>07</DAY>
+									<HOUR>16</HOUR>
+									<MINUTE>08</MINUTE>
+									<SECOND>59</SECOND>
+									<SUBSECOND>0000</SUBSECOND>
+									<TIMEZONE>+0100</TIMEZONE>
+								</DATETIME>
+								<!--Procard Number = GLNOMACCT-->
+								<GLNOMACCT>9999 9999 9999 9999</GLNOMACCT>
+								<NAME index="1">John Smith</NAME>
+							</PSDI.PROCARD>
+							<PSDI.POPREAUTH>
+								<!--Procard Preauthorization expliration date = DATETIME.EXPIRATION-->
+								<DATETIME qualifier="EXPIRATION">
+									<YEAR>2000</YEAR>
+									<MONTH>12</MONTH>
+									<DAY>07</DAY>
+									<HOUR>16</HOUR>
+									<MINUTE>08</MINUTE>
+									<SECOND>59</SECOND>
+									<SUBSECOND>0000</SUBSECOND>
+									<TIMEZONE>+0100</TIMEZONE>
+								</DATETIME>
+								<!--Procard Preauthorization = PSDI.POAUTHNO-->
+								<PSDI.POAUTHNUM>11223457</PSDI.POAUTHNUM>
+							</PSDI.POPREAUTH>
+						</PSDI.PROCESS_PO_005.POTERM.USERAREA>
+					</USERAREA>
+				</POTERM>
+			</POORDERHDR>
+			<POORDERLIN>
+				<!--Quantity Required = QUANTITY.ORDERED-->
+				<QUANTITY qualifier="ORDERED">
+					<VALUE>1</VALUE>
+					<NUMOFDEC>0</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<!-- Need to decide on this. -->
+					<UOM>TOTAL</UOM>
+				</QUANTITY>
+				<!-- Date Required  = DATETIME.NEEDDELV-->
+				<DATETIME qualifier="NEEDDELV">
+					<YEAR>1996</YEAR>
+					<MONTH>07</MONTH>
+					<DAY>01</DAY>
+					<HOUR>23</HOUR>
+					<MINUTE>59</MINUTE>
+					<SECOND>59</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>+0100</TIMEZONE>
+				</DATETIME>
+				<!--Unit Price = OPERAMT.UNIT.T-->
+				<OPERAMT qualifier="UNIT" type="T">
+					<VALUE>6500000</VALUE>
+					<NUMOFDEC>2</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<CURRENCY>USD</CURRENCY>
+					<UOMVALUE>1</UOMVALUE>
+					<UOMNUMDEC>0</UOMNUMDEC>
+					<!-- Unit Code. -->
+					<UOM>EACH</UOM>
+				</OPERAMT>
+				<!--Customer Line Number = POLINENUM-->
+				<POLINENUM>AC1</POLINENUM>
+				<!--Comments = NOTES-->
+				<NOTES>Comments</NOTES>
+				<!--Pack Code = PACKING-->
+				<PACKING>3882-3</PACKING>
+				<!--Part Description = DESCRIPTN-->
+				<DESCRIPTN>Tubing, Copper- 15/16 In ID X .030</DESCRIPTN>
+				<!--Customer Part Number = ITEM-->
+				<ITEM>ABC</ITEM>
+				<!--Vendor/Supplier Part Number = ITEMX-->
+				<ITEMX>123</ITEMX>
+				<USERAREA>
+					<PSDI.PROCESS_PO_005.POORDERLIN.USERAREA>
+						<ATTCHREF>
+							<DESCRIPTN>Description of the Document</DESCRIPTN>
+							<TITLE>Document Title</TITLE>
+							<URI> http://www.billsofficesupply.com/ </URI>
+						</ATTCHREF>
+						<GLNOMACCT>1234-5678</GLNOMACCT>
+						<PSDI.AUXITEMID>RED</PSDI.AUXITEMID>
+						<PSDI.BACKORDR>
+							<DESCRIPTN>Backorder code description</DESCRIPTN>
+							<PSDI.BACKORDRID>12</PSDI.BACKORDRID>
+						</PSDI.BACKORDR>
+						<PSDI.MNALNTRY>
+							<!--Manual Entry Code Description = DESCRIPTN-->
+							<DESCRIPTN>Manual Entry Code Description</DESCRIPTN>
+							<!--Manual Entry Code = PSDI.MNALNTRYID-->
+							<PSDI.MNALNTRYID>Y</PSDI.MNALNTRYID>
+						</PSDI.MNALNTRY>
+						<PSDI.DISTCENTER>
+							<!--Warehouse Code = DISTCENTER-->
+							<DISTCENTER>123</DISTCENTER>
+						</PSDI.DISTCENTER>
+						<!--Manufacturer Part Number = PSDI.MANFPRTNUM-->
+						<PSDI.MANFPRTNUM>88993232-1</PSDI.MANFPRTNUM>
+						<PSDI.PACKQNTY>32</PSDI.PACKQNTY>
+						<!--Line Number  = PSDI.POLINEID-->
+						<PSDI.POLINEID>1</PSDI.POLINEID>
+						<PSDI.REQHEADER>
+							<REQUISTNID>12345</REQUISTNID>
+							<DESCRIPTN>Requisition Description</DESCRIPTN>
+							<PRIORITY>Requisition Priority</PRIORITY>
+						</PSDI.REQHEADER>
+						<TAXEXEMPT>Y</TAXEXEMPT>
+					</PSDI.PROCESS_PO_005.POORDERLIN.USERAREA>
+				</USERAREA>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<!--Tax Code = CHARGEID -->
+					<CHARGEID>TAX</CHARGEID>
+				</CHARGE>
+				<!--Ship To Information-->
+				<PARTNER>
+					<!--Company Name-->
+					<NAME index="1">Company Name</NAME>
+					<!-- 0 - false -->
+					<ONETIME>0</ONETIME>
+					<PARTNRID>A123</PARTNRID>
+					<!-- MNet Location -->
+					<PARTNRTYPE>SHIPTO</PARTNRTYPE>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+							<PSDI.SHIPVIA>
+								<!--Ship Via Description = DESCRIPTN-->
+								<DESCRIPTN>Federal Express Services</DESCRIPTN>
+								<!--Ship Via Code = ITEM-->
+								<PSDI.SHIPVIAID>FEDEX</PSDI.SHIPVIAID>
+							</PSDI.SHIPVIA>
+							<DELIVERTO>Location Identification</DELIVERTO>
+							<DEPARTMENT>Department Name</DEPARTMENT>
+							<PSDI.ADDRNUM>1</PSDI.ADDRNUM>
+						</PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- location address -->
+					<ADDRESS>
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<CITY>PITTSBURGH</CITY>
+						<COUNTRY>USA</COUNTRY>
+						<POSTALCODE>16456</POSTALCODE>
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+			</POORDERLIN>
+			<POORDERLIN>
+				<!--Quantity Required = QUANTITY.ORDERED-->
+				<QUANTITY qualifier="ORDERED">
+					<VALUE>1</VALUE>
+					<NUMOFDEC>0</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<!-- Need to decide on this. -->
+					<UOM>TOTAL</UOM>
+				</QUANTITY>
+				<!-- Date Required  = DATETIME.NEEDDELV-->
+				<DATETIME qualifier="NEEDDELV">
+					<YEAR>1996</YEAR>
+					<MONTH>07</MONTH>
+					<DAY>01</DAY>
+					<HOUR>23</HOUR>
+					<MINUTE>59</MINUTE>
+					<SECOND>59</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>+0100</TIMEZONE>
+				</DATETIME>
+				<!--Unit Price = OPERAMT.UNIT.T-->
+				<OPERAMT qualifier="UNIT" type="T">
+					<VALUE>6500000</VALUE>
+					<NUMOFDEC>2</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<CURRENCY>USD</CURRENCY>
+					<UOMVALUE>1</UOMVALUE>
+					<UOMNUMDEC>0</UOMNUMDEC>
+					<!-- Unit Code. -->
+					<UOM>EACH</UOM>
+				</OPERAMT>
+				<!--Customer Line Number = POLINENUM-->
+				<POLINENUM>AC2</POLINENUM>
+				<!--Comments = NOTES-->
+				<NOTES>Comments</NOTES>
+				<!--Pack Code = PACKING-->
+				<PACKING>3882-3</PACKING>
+				<!--Part Description = DESCRIPTN-->
+				<DESCRIPTN>Tubing, Copper- 15/16 In ID X .99</DESCRIPTN>
+				<!--Customer Part Number = ITEM-->
+				<ITEM>ABC2333</ITEM>
+				<!--Vendor/Supplier Part Number = ITEMX-->
+				<ITEMX>12388888</ITEMX>
+				<USERAREA>
+					<PSDI.PROCESS_PO_005.POORDERLIN.USERAREA>
+						<ATTCHREF>
+							<DESCRIPTN>Description of the Document</DESCRIPTN>
+							<TITLE>Document Title</TITLE>
+							<URI> http://www.billsofficesupply.com/ </URI>
+						</ATTCHREF>
+						<GLNOMACCT>1234-5678</GLNOMACCT>
+						<PSDI.AUXITEMID>RED</PSDI.AUXITEMID>
+						<PSDI.BACKORDR>
+							<DESCRIPTN>Backorder code description</DESCRIPTN>
+							<PSDI.BACKORDRID>12</PSDI.BACKORDRID>
+						</PSDI.BACKORDR>
+						<PSDI.MNALNTRY>
+							<!--Manual Entry Code Description = DESCRIPTN-->
+							<DESCRIPTN>Manual Entry Code Description</DESCRIPTN>
+							<!--Manual Entry Code = PSDI.MNALNTRYID-->
+							<PSDI.MNALNTRYID>01</PSDI.MNALNTRYID>
+						</PSDI.MNALNTRY>
+						<PSDI.DISTCENTER>
+							<!--Warehouse Code = DISTCENTER-->
+							<DISTCENTER>123</DISTCENTER>
+						</PSDI.DISTCENTER>
+						<!--Manufacturer Part Number = PSDI.MANFPRTNUM-->
+						<PSDI.MANFPRTNUM>88993232-1</PSDI.MANFPRTNUM>
+						<PSDI.PACKQNTY>32</PSDI.PACKQNTY>
+						<!--Line Number  = PSDI.POLINEID-->
+						<PSDI.POLINEID>2</PSDI.POLINEID>
+						<TAXEXEMPT>N</TAXEXEMPT>
+					</PSDI.PROCESS_PO_005.POORDERLIN.USERAREA>
+				</USERAREA>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<!--Tax Code = CHARGEID -->
+					<CHARGEID>TAX</CHARGEID>
+				</CHARGE>
+				<!--Ship To Information-->
+				<PARTNER>
+					<!--Company Name-->
+					<NAME index="1">Company Name</NAME>
+					<!-- 0 - false -->
+					<ONETIME>0</ONETIME>
+					<PARTNRID>A123</PARTNRID>
+					<!-- MNet Location -->
+					<PARTNRTYPE>SHIPTO</PARTNRTYPE>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+							<PSDI.SHIPVIA>
+								<!--Ship Via Description = DESCRIPTN-->
+								<DESCRIPTN>Federal Express Services</DESCRIPTN>
+								<!--Ship Via Code = ITEM-->
+								<PSDI.SHIPVIAID>FEDEX</PSDI.SHIPVIAID>
+							</PSDI.SHIPVIA>
+							<DELIVERTO>Location Identification</DELIVERTO>
+							<DEPARTMENT>Department Name</DEPARTMENT>
+							<PSDI.ADDRNUM>1</PSDI.ADDRNUM>
+						</PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- location address -->
+					<ADDRESS>
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<CITY>PITTSBURGH</CITY>
+						<COUNTRY>USA</COUNTRY>
+						<POSTALCODE>16456</POSTALCODE>
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+			</POORDERLIN>
+			<POORDERLIN>
+				<!--Quantity Required = QUANTITY.ORDERED-->
+				<QUANTITY qualifier="ORDERED">
+					<VALUE>10</VALUE>
+					<NUMOFDEC>0</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<!-- Need to decide on this. -->
+					<UOM>TOTAL</UOM>
+				</QUANTITY>
+				<!-- Date Required  = DATETIME.NEEDDELV-->
+				<DATETIME qualifier="NEEDDELV">
+					<YEAR>1996</YEAR>
+					<MONTH>07</MONTH>
+					<DAY>01</DAY>
+					<HOUR>23</HOUR>
+					<MINUTE>59</MINUTE>
+					<SECOND>59</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>+0100</TIMEZONE>
+				</DATETIME>
+				<!--Unit Price = OPERAMT.UNIT.T-->
+				<OPERAMT qualifier="UNIT" type="T">
+					<VALUE>6500000</VALUE>
+					<NUMOFDEC>2</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<CURRENCY>USD</CURRENCY>
+					<UOMVALUE>1</UOMVALUE>
+					<UOMNUMDEC>0</UOMNUMDEC>
+					<!-- Unit Code. -->
+					<UOM>EACH</UOM>
+				</OPERAMT>
+				<!--Customer Line Number = POLINENUM-->
+				<POLINENUM>AC3</POLINENUM>
+				<!--Comments = NOTES-->
+				<NOTES>Comments</NOTES>
+				<!--Pack Code = PACKING-->
+				<PACKING>3882-3</PACKING>
+				<!--Part Description = DESCRIPTN-->
+				<DESCRIPTN>Tubing, Copper- 15/16 In ID X .030</DESCRIPTN>
+				<!--Customer Part Number = ITEM-->
+				<ITEM>ABC</ITEM>
+				<!--Vendor/Supplier Part Number = ITEMX-->
+				<ITEMX>123</ITEMX>
+				<USERAREA>
+					<PSDI.PROCESS_PO_005.POORDERLIN.USERAREA>
+						<ATTCHREF>
+							<DESCRIPTN>Description of the Document</DESCRIPTN>
+							<TITLE>Document Title</TITLE>
+							<URI> http://www.billsofficesupply.com/ </URI>
+						</ATTCHREF>
+						<GLNOMACCT>1234-5678</GLNOMACCT>
+						<PSDI.AUXITEMID>RED</PSDI.AUXITEMID>
+						<PSDI.BACKORDR>
+							<DESCRIPTN>Backorder code description</DESCRIPTN>
+							<PSDI.BACKORDRID>12</PSDI.BACKORDRID>
+						</PSDI.BACKORDR>
+						<PSDI.MNALNTRY>
+							<!--Manual Entry Code Description = DESCRIPTN-->
+							<DESCRIPTN>Manual Entry Code Description</DESCRIPTN>
+							<!--Manual Entry Code = PSDI.MNALNTRYID-->
+							<PSDI.MNALNTRYID>01</PSDI.MNALNTRYID>
+						</PSDI.MNALNTRY>
+						<PSDI.DISTCENTER>
+							<!--Warehouse Code = DISTCENTER-->
+							<DISTCENTER>123</DISTCENTER>
+						</PSDI.DISTCENTER>
+						<!--Manufacturer Part Number = PSDI.MANFPRTNUM-->
+						<PSDI.MANFPRTNUM>88993232-1</PSDI.MANFPRTNUM>
+						<PSDI.PACKQNTY>32</PSDI.PACKQNTY>
+						<!--Line Number  = PSDI.POLINEID-->
+						<PSDI.POLINEID>3</PSDI.POLINEID>
+						<TAXEXEMPT>Y</TAXEXEMPT>
+					</PSDI.PROCESS_PO_005.POORDERLIN.USERAREA>
+				</USERAREA>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<!--Tax Code = CHARGEID -->
+					<CHARGEID>TAX</CHARGEID>
+				</CHARGE>
+				<!--Ship To Information-->
+				<PARTNER>
+					<!--Company Name-->
+					<NAME index="1">Company Name</NAME>
+					<!-- 0 - false -->
+					<ONETIME>0</ONETIME>
+					<PARTNRID>A123</PARTNRID>
+					<!-- MNet Location -->
+					<PARTNRTYPE>SHIPTO</PARTNRTYPE>
+					<USERAREA>
+						<PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+							<PSDI.SHIPVIA>
+								<!--Ship Via Description = DESCRIPTN-->
+								<DESCRIPTN>Federal Express Services</DESCRIPTN>
+								<!--Ship Via Code = ITEM-->
+								<PSDI.SHIPVIAID>FEDEX</PSDI.SHIPVIAID>
+							</PSDI.SHIPVIA>
+							<DELIVERTO>Location Identification</DELIVERTO>
+							<DEPARTMENT>Department Name</DEPARTMENT>
+							<PSDI.ADDRNUM>1</PSDI.ADDRNUM>
+						</PSDI.PROCESS_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- location address -->
+					<ADDRESS>
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<CITY>PITTSBURGH</CITY>
+						<COUNTRY>USA</COUNTRY>
+						<POSTALCODE>16456</POSTALCODE>
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+			</POORDERLIN>
+		</PROCESS_PO>
+	</DATAAREA>
+</PROCESS_PO_005>

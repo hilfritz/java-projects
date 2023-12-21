@@ -1,0 +1,30 @@
+<HTML>
+<HEAD>
+<TITLE>Ajuda: Regras de Associação de Prognóstico
+</TITLE>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+<BODY BGColor=#ffffff Text=#000000 Link=#0000ff VLink=#8000ff ALink=#0000ff>
+
+<p align="right"><a href="toc.htm">Conteúdo</a>
+
+<a name="prdass01"></a>
+<H2>Regras de Associação de Prognóstico</H2>
+
+<a name="prdass02"></a> A utilização mais comum de regras de associação é a que conhecemos como "análise da cesta de compras", ou seja, regras sobre o que acompanha o conteúdo de um carrinho de compras, como, por exemplo, "oitenta por cento das pessoas que compram cerveja também compram batata frita."
+<p> <a name="prdass03"></a> O algoritmo das regras de associação localiza combinações de itens que aparecem freqüentemente em transações e as descreve como regras do seguinte formato “se-então”: <br>
+
+<a name="prdass04"></a>     "Se A, então B." <br> onde A é o antecedente e B é o conseqüente. <a name="prdass05"></a> (Observe que os dois lados da sentença podem ser mais de um item cada um; por exemplo, "Se A, B e C, então D e E". Para as Regras de Associação de Prognóstico, há apenas um item no conseqüente.)
+<p> <a name="prdass06"></a> O resultado é que muitas regras desse tipo podem ser encontradas – o desafio é encontrar aquelas que sejam significativas ou interessantes, e que também levem a decisões de negócios possíveis. Um exemplo é "oitenta por cento das pessoas que compram cerveja e batata frita também compram chocolate." Essa combinação não é óbvia, e poderá resultar em uma alteração no layout de display, por exemplo, mover o display de chocolate para mais perto da área de venda de cerveja.
+<p> <a name="prdass07"></a> Por outro lado, uma regra como "oitenta por cento das pessoas que compram tinta também compram pincéis" não é muito útil, já que é óbvia e não resulta em alteração da arrumação desses itens na loja – eles provavelmente já estarão sendo exibidos perto um do outro.
+<p> <a name="prdass08"></a> Da mesma forma, "oitenta por cento das pessoas que compram pasta de dente também compram tomates" não é óbvia nem provavelmente útil, já que poderá não resultar em qualquer decisão de negócios possível.
+<p> <a name="prdass09"></a> Para identificar regras que sejam úteis ou interessantes, são apresentadas três providências: suporte, confiança e levantamento.
+<p> <a name="prdass10"></a> Suporte: Em primeiro lugar, determine quais regras têm suporte consistente, isto é, as regras que se baseiam em muitos exemplos no banco de dados. O suporte é o percentual de registros que obedecem à regra, ou seja, as cestas que contêm A e B.
+<p> <a name="prdass11"></a> Confiança: Em seguida, determine quais regras têm alta confiança, ou seja, instâncias que obedecem à regra (contêm A e B) como um percentual de todas as instâncias de A. Por exemplo, suponhamos que você tenha 10 instâncias de A, 8 das quais também têm B; as outras 2 não têm B. A confiança é 8 em 10, ou 80 por cento.
+<p> <a name="prdass12"></a> Levantamento: Compara as chances de ter B, dado o A, às chances de ter B em qualquer cesta aleatória. Das três, o levantamento é o mais útil, pois aumenta a capacidade de prognóstico.
+<p>
+
+
+
+</body>
+</html>

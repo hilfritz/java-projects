@@ -1,0 +1,45 @@
+##################################################
+##              TCS INTERFACE CONF              ##
+##################################################
+
+# Name or IP address of TCS server
+TCSAddress=$tcs_ip
+
+# IP port of TCS server
+TCSPort=$tcs_port
+
+# Name or IP address of Corba name server
+NameServerAddress=$oim_nameserver_ip
+
+# IP port of Corba name server
+NameServerPort=$oim_nameserver_port
+
+ProjectContextName=ITRANSPORT
+OIContextName=OI
+TCSOIInterfaceName=tcs_oi
+
+NameServerCheckingPeriod=40
+MainThreadSleepTime=5
+TcsSocketTimeout=180000
+TcsSocketConnectionFailureThreshold=3
+
+TcsSocketConnectInterval=10
+TcsSocketTimeoutInterval=1
+
+# LOGS
+log4j.rootLogger=$oim_log_level, stdout, interface
+
+# console appender
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.Target=System.out
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.Threshold=WARN
+
+# log file appender
+log4j.appender.interface=org.apache.log4j.DailyRollingFileAppender
+log4j.appender.interface.File=$oim_log_dir/tcsintf.log
+log4j.appender.interface.Append=true
+log4j.appender.interface.DatePattern='.'yyy-MM-dd'.txt'
+log4j.appender.interface.layout=org.apache.log4j.PatternLayout
+log4j.appender.interface.layout.ConversionPattern=%d %5p [%c:%L] - %m%n

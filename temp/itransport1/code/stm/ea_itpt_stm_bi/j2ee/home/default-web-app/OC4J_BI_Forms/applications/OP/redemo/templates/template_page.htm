@@ -1,0 +1,244 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <title>REAPI Demo</title>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <SCRIPT SRC="manip.js">
+   </SCRIPT>
+</head>
+<body>
+<!-- Insert HTML here -->
+<form name="reapiDemoForm" method="get" action="/redemo/reapidemo" ID=Form1>
+<!-- form name="reapiDemoForm" method="get" action=""&{ACT_NAME};" ID=Form1 -->
+<table ALIGN=left BORDER=0 WIDTH="600" BGCOLOR="#ffffff" >
+<tr>
+<td ALIGN=left VALIGN=top WIDTH="100%" BGCOLOR="#ffffff">
+<center><b><font face="Arial"><font size=+2>Heading</font></font></b></center>
+</td>
+</tr>
+  <tr>
+    <td valign=top align=left width="100%" bgColor=#ffffff>
+      <p dir=ltr>To add items into this users session, select options, enter
+      item details, and put them in the list one by one. When finished, click
+      Add Items.
+      <hr width="100%" size=2>
+    </td></tr>
+
+<tr>
+<td VALIGN=top WIDTH="100%">
+<table ALIGN=left BORDER=0 WIDTH="100%" BGCOLOR="#ffffff" >
+<tr>
+<td ALIGN=right width=300>Maximum Number Of Recommendations</td>
+
+<td ALIGN=left width=300>
+<input id=Text1 type=text>
+</td>
+</tr>
+        <tr>
+          <td align=right width=300>Taxonomy ID</td>
+          <td align=left width=300><select id=SELECT12 name=taxonomy>
+              <option value=1
+  selected>1</option></select></td></tr>
+</table>
+</td>
+</tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><font face=Arial><strong>Data Items
+            <hr align=left width="100%" SIZE=1>
+            </strong></font></p></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td valign=top align=right width=300>
+            <table cellspacing=1 cellpadding=1 width="100%" border=0>
+              <tr>
+                <td width="60%">
+                  <p align=right>Data Source Type</p></td>
+                <td width="15%"><select id=SELECT2 name=dsType> <option
+                    value=ALL selected>ALL</option> <option
+                    value=DEMOGRAPHIC>DEMOGRAPHIC</option> <option
+                    value=PURCHASING>PURCHASING</option> <option
+                    value=RATING>RATING</option> <option
+                    value=NAVIGATION>NAVIGATION</option></select></td>
+                <td width="25%"></td></tr>
+              <tr>
+                <td width="60%">
+                  <p align=right>Item Type</p></td>
+                <td align=left width="15%"><select id=SELECT1 name=itemType>
+                    <option value=MOVIE selected>MOVIE</option></select></td>
+                <td width="25%"></td></tr>
+              <tr>
+                <td width="60%">
+                  <p align=right>Item ID</p></td>
+                <td align=left width="15%">
+                  <p>
+<input id=Text3 type=text size=5 name=itemID></p></td>
+                <td width="25%">
+                  <p align=right>
+<input id=Button1 onclick=javascript:addItemData(this.form) type=button value="Add >>" name=button_addto></p></td></tr>
+              <tr>
+                <td>
+                  <p align=right>Value</p></td>
+                <td align=left>
+                  <p>
+<input id=Text2 type=text size=5 name=itemValue></p></td>
+                <td></td></tr></table></td>
+          <td align=left width=150><textarea id=TEXTAREA1 name=itemList rows=6 cols=25></textarea></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><font face=Arial><strong>Tuning Settings
+            <hr align=left width="100%" SIZE=1>
+            </strong></font></p></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td align=right width=300>Data Source Type</td>
+          <td align=left width=300><select id=SELECT6 name=dsType> <option
+              value=ALL selected>ALL</option> <option
+              value=DEMOGRAPHIC>DEMOGRAPHIC</option> <option
+              value=PURCHASING>PURCHASING</option> <option
+              value=RATING>RATING</option> <option
+              value=NAVIGATION>NAVIGATION</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Interest Dimension</td>
+          <td align=left width=300><select id=SELECT7 name=interestDimension>
+              <option value=PURCHASING selected>PURCHASING</option> <option
+              value=RATING>RATING</option> <option
+              value=NAVIGATION>NAVIGATION</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Personalization Index Type</td>
+          <td align=left width=300><select id=SELECT8 name=serenDipity>
+              <option value=LOW selected>LOW</option> <option
+              value=MEDIUM>MEDIUM</option> <option
+            value=HIGH>HIGH</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Profile Data Balance</td>
+          <td align=left width=300><select id=SELECT9 name=pdBalance>
+              <option value=HISTORY selected>HISTORY</option> <option
+              value=CURRENT>CURRENT</option> <option
+              value=BALANCED>BALANCED</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Profile Usage</td>
+          <td align=left width=300><select id=SELECT10 name=profileUsage>
+              <option value=INCLUDE selected>INCLUDE</option> <option
+              value=EXCLUDE>EXCLUDE</option></select></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><strong><font face=Arial>Items</font></strong>
+            <hr align=left width="100%" SIZE=1></p></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td valign=top align=right width=300>
+            <table cellspacing=1 cellpadding=1 width="100%" border=0>
+              <tr>
+                <td width="60%">
+                  <p align=right>Item Type</p></td>
+                <td align=left width="15%"><select id=SELECT3 name=itemType>
+                    <option value=MOVIE selected>MOVIE</option></select></td>
+                <td width="25%"></td></tr>
+              <tr>
+                <td width="60%">
+                  <p align=right>Item ID</p></td>
+                <td align=left width="15%">
+                  <p>
+<input id=Text4 type=text size=7 name=itemID></p></td>
+                <td width="25%">
+                  <p align=right>
+<input id=Button2 onclick=javascript:addItem(this.form) type=button value="Add >>" name=button_addto></p></td></tr></table></td>
+          <td align=left width=150><textarea id=TEXTAREA2 name=itemList rows=3 cols=25></textarea>
+
+            <p align=right>&nbsp;</p></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><strong><font face=Arial>Filtering
+            Settings</font></strong>
+            <hr align=left width="100%" SIZE=1></p></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td align=right width=300>Filtering Type</td>
+          <td align=left width=300><select id=SELECT4 name=fltType> <option
+              value=AllCategories selected>All Categories</option> <option
+              value=IncludeCategories>Include Categories</option> <option
+              value=ExcludeCategories>Exclude Categories</option> <option
+              value=SubTreeCategories>SubTree Categories</option> <option
+              value=level>Level</option><option value=AllItems>All
+              Items</option><option value=IncludeItems>Include
+              Items</option><option value=ExcludeItems>Exclude
+              Items</option><option value=SubTreeItems>SubTree
+            Items</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Taxonomy ID</td>
+          <td align=left width=300><select id=SELECT5 name=taxonomy> <option
+              value=1 selected>1</option></select></td></tr>
+        <tr>
+          <td valign=top align=right width=300>
+            <p align=right>Select Categories</p></td>
+          <td align=left width=300><select id=SELECT11 multiple size=3
+            name=categories> <option value=1>Category1</option><option
+              value=2>Category2</option><option
+              value=3>Category3</option><option
+              value=4>Category4</option><option
+            value=5>Category5</option></select>
+            <p align=left>&nbsp;</p></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><strong><font face=Arial>Recommendation
+            Content</font></strong>
+            <hr align=left width="100%" SIZE=1></p></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td align=right width=300>Sorting order for Prediction</td>
+          <td align=left width=300><select id=SELECT13
+            name=sortOrderPrediction> <option value=NONE>NONE</option> <option
+              value=ASCENDING>ASCEND</option> <option value=DESCENDING
+              selected>DESCEND</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Sorting order for Type</td>
+          <td align=left width=300><select id=SELECT14 name=sortOrderType>
+              <option value=NONE selected>NONE</option> <option
+              value=ASCENDING>ASCEND</option> <option
+              value=DESCENDING>DESCEND</option></select></td></tr>
+        <tr>
+          <td style="WIDTH: 294px" valign=top align=right width=300>
+            <p align=right>Sorting order for&nbsp; ID</p></td>
+          <td align=left width=300><select id=SELECT15 name=sortOrderID>
+              <option value=NONE selected>NONE</option> <option
+              value=ASCENDING>ASCEND</option> <option
+              value=DESCENDING>DESCEND</option></select></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+<input id=Hidden1 type=hidden value=true
+      name=isSessionful>
+<input id=Hidden2 type=hidden value=addItems
+      name=pageAction></td></tr>
+
+<tr>
+<td VALIGN=top>
+<center>
+      <hr width="100%" size=2>
+      &nbsp;<input id=Submit1 type=submit value=Submit name=btnName></center>
+</td>
+</tr>
+</table>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</form>
+</body>
+</html>

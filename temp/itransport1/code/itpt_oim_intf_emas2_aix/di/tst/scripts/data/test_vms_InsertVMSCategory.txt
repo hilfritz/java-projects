@@ -1,0 +1,6 @@
+# Test inputs for InsertVMSCategory 
+######################################################################
+3			# tester command (1: test InsertVMSCategory)
+1			# Category [int]
+TEST CATEGORY 1		# Label [str64]
+0			# tester command (0: Exit)

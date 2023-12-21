@@ -1,0 +1,4 @@
+QUERYALL=All PMs
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search
+BACKGROUND=Work Orders are being generated in the background. 

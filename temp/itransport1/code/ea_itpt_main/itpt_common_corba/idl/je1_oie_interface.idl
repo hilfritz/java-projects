@@ -1,0 +1,14 @@
+#include "je1_oie_data.idl"
+module itransport {
+module oim{
+module je1{
+module corba{
+    interface JEYE_OIE_Interface {
+     boolean   JE1O_Traffic_Measure( in JE1TrafficMeasureSeq TrafficMeasureSequence );
+
+     boolean JE1O_Ping(in boolean flag);
+         };
+};
+};
+};
+};

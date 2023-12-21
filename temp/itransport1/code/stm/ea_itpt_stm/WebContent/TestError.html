@@ -1,0 +1,67 @@
+ 
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+<TITLE>I-Transport Message</TITLE>
+ 
+ 
+<LINK REL="StyleSheet" HREF="css/modal.css" TYPE="text/css"/>
+ 
+<script language="javascript" type="text/javascript" src="js/jquery-1.6.2.min.js"></script>
+<script language="javascript" type="text/javascript" src="js/common.js"></script>
+<script language="javascript" type="text/javascript" src="js/browser_detection.js"></script>
+<script language="javascript" type="text/javascript" src="js/anim.js"></script>
+</HEAD>
+ 
+<BODY bgcolor="#999999">
+ 
+<script language="javascript">revealModal("modalPage", "org.hibernate.exception.SQLGrammarException: could not execute query
+	at org.hibernate.exception.SQLStateConverter.convert(SQLStateConverter.java:92)
+	at org.hibernate.exception.JDBCExceptionHelper.convert(JDBCExceptionHelper.java:66)
+	at org.hibernate.loader.Loader.doList(Loader.java:2452)
+	at org.hibernate.loader.Loader.listIgnoreQueryCache(Loader.java:2192)
+	at org.hibernate.loader.Loader.list(Loader.java:2187)
+	at org.hibernate.loader.criteria.CriteriaLoader.list(CriteriaLoader.java:119)
+	at org.hibernate.impl.SessionImpl.list(SessionImpl.java:1706)
+	at org.hibernate.impl.CriteriaImpl.list(CriteriaImpl.java:347)
+	at org.hibernate.impl.CriteriaImpl.uniqueResult(CriteriaImpl.java:369)
+	at itransport.stm.dao.hibernate.StatFuncDao.displayFunctions(StatFuncDao.java:71)
+	at itransport.stm.ViewFunctions.doGet(ViewFunctions.java:60)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:627)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:729)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:269)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:188)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:213)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:172)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:117)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:108)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:174)
+	at org.apache.coyote.http11.Http11AprProcessor.process(Http11AprProcessor.java:843)
+	at org.apache.coyote.http11.Http11AprProtocol$Http11ConnectionHandler.process(Http11AprProtocol.java:679)
+	at org.apache.tomcat.util.net.AprEndpoint$Worker.run(AprEndpoint.java:1293)
+	at java.lang.Thread.run(Thread.java:534)
+Caused by: java.sql.SQLException: ORA-00942: table or view does not exist
+ 
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:124)
+	at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:304)
+	at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:271)
+	at oracle.jdbc.driver.T4C8Oall.receive(T4C8Oall.java:625)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:181)
+	at oracle.jdbc.driver.T4CPreparedStatement.execute_for_describe(T4CPreparedStatement.java:499)
+	at oracle.jdbc.driver.OracleStatement.execute_maybe_describe(OracleStatement.java:941)
+	at oracle.jdbc.driver.T4CPreparedStatement.execute_maybe_describe(T4CPreparedStatement.java:531)
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1036)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:2915)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeQuery(OraclePreparedStatement.java:2956)
+	at org.hibernate.jdbc.AbstractBatcher.getResultSet(AbstractBatcher.java:208)
+	at org.hibernate.loader.Loader.getResultSet(Loader.java:1869)
+	at org.hibernate.loader.Loader.doQuery(Loader.java:718)
+	at org.hibernate.loader.Loader.doQueryAndInitializeNonLazyCollections(Loader.java:270)
+	at org.hibernate.loader.Loader.doList(Loader.java:2449)
+	... 22 more
+");</script>
+ 
+</BODY>
+</HTML>
+

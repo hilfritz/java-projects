@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="tep" id="803" name="TEP (1 picto, 4 lines) - flashing dots">
+<size height="88" width="288" />
+<background id="0" />
+<textlines>
+<textline id="1" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="4" y="4" />
+<characters>16</characters>
+</textline>
+<textline id="2" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="4" y="26" />
+<characters>16</characters>
+</textline>
+<textline id="3" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="4" y="48" />
+<characters>16</characters>
+</textline>
+<textline id="4" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="4" y="70" />
+<characters>20</characters>
+</textline>
+</textlines>
+<pictures>
+<picture id="1">
+<size height="60" width="60" />
+<position x="228" y="4" />
+</picture>
+</pictures>
+</template>

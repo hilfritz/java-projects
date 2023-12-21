@@ -1,0 +1,36 @@
+D:\Actuate_Report\Actuate_Source\custom\RPT_P1_EMAS1\RPT_P1_EMAS_v13_athau
+
+Changes in EMAS_Fault_report_ACT - request by Joanne for compilation of faults to GDR.
+
+Changes done by Chuacg
+
+Change report size to A3
+1. Add a column "Manual Ack" Date/time
+Done
+2. Add a column "Manual Arrival" Date/time
+Done
+3. Add a Column "Manual Job Done" Date/time
+Done
+4. Add a Column "EOT" status found, Value =Status Change Date/Time in MAXIMO.WOSTATUS . If "EOT" status not found, value=""
+Done
+
+5. Update Duration (Status "Job Done" Date/time - "Manual Job Done" Date/time)
+Done
+
+6. Response Duration ("Manual Ack" Date/time - Notify Date\time) in Hrs
+Done
+
+Changed date ---> 06/10/2006
+Increase report size to 17.32" for wide
+
+7. Add a column "RJEOT"
+8. Add a column "Location Details"
+9. Add a Column "Phase"
+10. Add a column "Cause Code"
+11. remove "followup" column
+
+
+
+
+Changes done by athau
+1. Change the class name of the field from notify_date1, notify_date2, etc to their respective field name.

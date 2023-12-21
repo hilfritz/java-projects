@@ -1,0 +1,57 @@
+//All the messages for Financial package objects
+//
+//User Messages
+//
+selectcomponent=Select value for {0}.
+gldisabled=GL account is disabled.
+glcompdisabled=GL component is already disabled.
+invalidsegnumber=Invalid segment number.
+//invalidglcomp=Invalid GL component.
+invalidseglength=The length of this component needs to be {0}.
+invalidglcomp=Invalid GL. The {0} component value is not valid.
+InvalidMergedGLAccount={0} {1} which is a result of the GL accounts merger, is invalid. Either the required components are not filled or the components values are not valid.
+//
+//Tax
+//
+invalidtaxtype=Invalid tax type.
+invalidtaxcode_typecode=The value of field {0} is not valid for this tax type.
+taxcodeeffectivedate=Tax code and effective date combination already exists for the tax type.
+//
+//Financial Periods
+//
+// user messages
+//
+startbeforeend=Start date must be before the end date.
+endbeforestart=End date must be later than start date.
+periodclosebeforeend=Accounting close date must be later than end date.
+closebeforeaccounting=Actual close date must be later than the accounting close date.
+actualneedsaccounting=The actual close date cannot be entered until an accounting close date exists.
+invalidfinperiod=The date is not within a valid financial period.
+closedfinperiod=The financial period for the specified date is closed. Please contact your system administrator or enter a valid financial period.
+nosementnumber=Segment number has to be entered for this component.
+//
+//Cost Management
+//
+CannotAddTask=Cannot add a Financial  Task without a Financial  Project.
+DuplicateProject=Financial Project {0} already exists.
+DuplicateTask=Financial Task {0} already exists for this Financial Project.
+ProjectRequired=Financial Project is required.
+TaskRequired=Financial Task is required.
+NotValidProject=This is not a valid Financial Project.
+NotValidTask=This is not a valid Financial Task.
+CannotDeleteParentProject=This Financial Project cannot be deleted. It is being used as the parent of another Financial Project.
+CannotDeleteParentTask=This Financial Task cannot be deleted. It is being used as the parent of another Financial Task.
+CannotUseAsParent=This entity cannot be used as a parent as it being used as a child in the hierarchy. 
+SameAsTask=The parent Task cannot be the same as the child Task.
+//
+//AccountDefaults
+//
+DeleteAccountDefaults=Deleting this account defaults entity is not allowed.
+//
+//CompanyAccDef
+DeleteCompanyAccDef=Deleting this company account default is not allowed.
+//
+//GL
+//
+SegmentAccessDenied=You don''t have access to GL segment {0}.
+//

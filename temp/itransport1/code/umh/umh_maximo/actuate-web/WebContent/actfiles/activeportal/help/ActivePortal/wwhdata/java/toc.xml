@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+
+<WebWorksHelpTOC version="3.0">
+ <i l="APUsing-Intro7-help.html#wp157286" t="About Using Reports with Active Portal">
+  <i l="APUsing-Intro7-help.html#wp156241" t="Online documentation">
+   <i l="APUsing-Intro7-help.html#wp156248" t="Using online manuals" />
+  </i>
+  <i l="APUsing-Intro7-help.html#wp156255" t="Typographical conventions" />
+  <i l="APUsing-Intro7-help.html#wp156310" t="Syntax conventions" />
+  <i l="APUsing-Intro7-help.html#wp153945" t="Understanding Actuate 7">
+   <i l="APUsing-Intro7-help.html#wp153959" t="Addressing diverse customer profiles" />
+   <i l="APUsing-Intro7-help.html#wp153965" t="Addressing customer requirements" />
+   <i l="APUsing-Intro7-help.html#wp153971" t="Supporting international information delivery requirements" />
+   <i l="APUsing-Intro7-help.html#wp153975" t="Providing a scalable, high performance server" />
+   <i l="APUsing-Intro7-help.html#wp153979" t="Providing a complete information delivery solution" />
+  </i>
+  <i l="APUsing-Intro7-help.html#wp154076" t="Introducing the Actuate 7 and ReportingEngines product suite" />
+ </i>
+ <i l="APIntro.html#wp74956" t="Introducing Actuate Active Portal and Actuate iServer System">
+  <i l="APIntro.html#wp74971" t="About business reporting using Actuate" />
+  <i l="APIntro.html#wp75085" t="About Encyclopedia volumes" />
+  <i l="APIntro.html#wp75088" t="About Encyclopedia volume features" />
+  <i l="APIntro.html#wp75138" t="About Actuate Active Portal" />
+ </i>
+ <i l="APAccess.html#wp76865" t="Accessing an Encyclopedia volume">
+  <i l="APAccess.html#wp76896" t="Connecting to an Encyclopedia volume" />
+  <i l="APAccess.html#wp76947" t="Navigating in the Encyclopedia volume">
+   <i l="APAccess.html#wp76962" t="About Actuate Active Portal pages" />
+   <i l="APAccess.html#wp77021" t="Browsing a document page" />
+   <i l="APAccess.html#wp77034" t="Browsing a job page" />
+   <i l="APAccess.html#wp77054" t="Browsing a channels page">
+    <i l="APAccess.html#wp77067" t="About channels" />
+    <i l="APAccess.html#wp77074" t="About the Personal channel" />
+   </i>
+  </i>
+  <i l="APAccess.html#wp77083" t="About volume security">
+   <i l="APAccess.html#wp77089" t="About users and passwords" />
+   <i l="APAccess.html#wp77095" t="About privileges" />
+   <i l="APAccess.html#wp77104" t="Understanding the types of privileges" />
+   <i l="APAccess.html#wp85772" t="About report page-level security" />
+  </i>
+  <i l="APAccess.html#wp77215" t="Working with folders">
+   <i l="APAccess.html#wp77220" t="Accessing the contents of a folder" />
+   <i l="APAccess.html#wp77226" t="About your home folder" />
+   <i l="APAccess.html#wp77232" t="Accessing your home folder" />
+  </i>
+  <i l="APAccess.html#wp77236" t="Working with files">
+   <i l="APAccess.html#wp77252" t="Getting detailed information about a file">
+    <i l="APAccess.html#wp77265" t="About access rights" />
+    <i l="APAccess.html#wp77270" t="About autoarchiving" />
+    <i l="APAccess.html#wp77273" t="Determining the version of a file" />
+   </i>
+   <i l="APAccess.html#wp77285" t="Deleting a file" />
+  </i>
+  <i l="APAccess.html#wp77302" t="Filtering items on a page">
+   <i l="APAccess.html#wp77308" t="Enabling the filter option" />
+   <i l="APAccess.html#wp77339" t="Filtering items on a documents page" />
+   <i l="APAccess.html#wp101607" t="Filtering items on a jobs page" />
+   <i l="APAccess.html#wp77382" t="Filtering items on a channel page" />
+   <i l="APAccess.html#wp101617" t="Removing filter selections" />
+  </i>
+  <i l="APAccess.html#wp77402" t="Setting user preferences">
+   <i l="APAccess.html#wp77416" t="Changing your password" />
+   <i l="APAccess.html#wp77442" t="Customizing the display" />
+   <i l="APAccess.html#wp77476" t="Changing language and time zone settings" />
+   <i l="APAccess.html#wp77513" t="Choosing notification options" />
+   <i l="APAccess.html#wp77537" t="Subscribing to a channel" />
+  </i>
+ </i>
+ <i l="APView.html#wp76865" t="Viewing and printing a report">
+  <i l="APView.html#wp76892" t="Opening and viewing a report">
+   <i l="APView.html#wp76910" t="Displaying only viewable reports" />
+   <i l="APView.html#wp76921" t="Opening a report in a new browser window" />
+  </i>
+  <i l="APView.html#wp76948" t="Navigating through a report">
+   <i l="APView.html#wp76959" t="Using the paging controls" />
+   <i l="APView.html#wp76975" t="Using the table of contents" />
+   <i l="APView.html#wp77004" t="Using a hyperlink" />
+  </i>
+  <i l="APView.html#wp77035" t="Zooming" />
+  <i l="APView.html#wp77046" t="Viewing and saving a report in PDF format" />
+  <i l="APView.html#wp77068" t="Exporting a report to Microsoft Excel" />
+  <i l="APView.html#wp83631" t="Printing a report" />
+ </i>
+ <i l="APRun.html#wp76865" t="Running a report">
+  <i l="APRun.html#wp76909" t="Accessing a report you can run" />
+  <i l="APRun.html#wp76926" t="Displaying only report executable files" />
+  <i l="APRun.html#wp76936" t="About run requests" />
+  <i l="APRun.html#wp76940" t="Understanding the types of run requests">
+   <i l="APRun.html#wp76944" t="About synchronous run requests" />
+   <i l="APRun.html#wp76951" t="About background run requests" />
+  </i>
+  <i l="APRun.html#wp76962" t="Running a report synchronously" />
+  <i l="APRun.html#wp77017" t="Running a report in the background" />
+  <i l="APRun.html#wp77088" t="Specifying a report parameter">
+   <i l="APRun.html#wp77094" t="Understanding the types of report parameters">
+    <i l="APRun.html#wp79171" t="About optional parameters" />
+    <i l="APRun.html#wp77103" t="About required parameters" />
+    <i l="APRun.html#wp77105" t="About ad hoc parameters" />
+    <i l="APRun.html#wp89459" t="About Boolean parameters" />
+    <i l="APRun.html#wp89968" t="Entering a parameter value" />
+   </i>
+   <i l="APRun.html#wp77112" t="Specifying a value for an ad hoc parameter">
+    <i l="APRun.html#wp77218" t="Entering a date in a QBE expression" />
+    <i l="APRun.html#wp77224" t="Using a wildcard or a literal character in a QBE string" />
+    <i l="APRun.html#wp77285" t="Understanding how Actuate handles blanks at the end of a string in a QBE expression" />
+    <i l="APRun.html#wp77312" t="Matching an exact string value in a QBE expression" />
+    <i l="APRun.html#wp77354" t="Specifying a null value in a QBE expression" />
+    <i l="APRun.html#wp77375" t="Using a special character in a QBE expression" />
+    <i l="APRun.html#wp92631" t="About the differences between the syntax for a custom query filter and an ad hoc parameter" />
+   </i>
+  </i>
+  <i l="APRun.html#wp77390" t="Using date and time expressions for a document and version name">
+   <i l="APRun.html#wp77396" t="Using a predefined format keyword" />
+   <i l="APRun.html#wp77469" t="Creating a custom date format" />
+   <i l="APRun.html#wp78454" t="Creating a custom time format" />
+  </i>
+  <i l="APRun.html#wp77718" t="Checking the status of a job">
+   <i l="APRun.html#wp77732" t="Understanding how the iServer System manages jobs" />
+   <i l="APRun.html#wp77736" t="Getting detailed information about a job" />
+  </i>
+  <i l="APRun.html#wp77746" t="Cancelling a scheduled job" />
+  <i l="APRun.html#wp77772" t="Deleting a job completion notice">
+   <i l="APRun.html#wp77780" t="Deleting a job notice from Completed jobs" />
+   <i l="APRun.html#wp77791" t="Deleting a job notice from your personal channel" />
+  </i>
+ </i>
+ <i l="APQuery.html#wp77802" t="Working with information objects and Actuate Query">
+  <i l="APQuery.html#wp101195" t="About information objects" />
+  <i l="APQuery.html#wp99552" t="About Actuate Query" />
+  <i l="APQuery.html#wp99549" t="Using the Actuate Query Wizard" />
+  <i l="APQuery.html#wp90324" t="Managing queries" />
+ </i>
+ <i l="APSearch.html#wp76865" t="Searching in an Actuate report">
+  <i l="APSearch.html#wp76892" t="About the search feature in Actuate reports">
+   <i l="APSearch.html#wp76900" t="About searchable report fields" />
+   <i l="APSearch.html#wp76904" t="Identifying a searchable report field" />
+  </i>
+  <i l="APSearch.html#wp76913" t="Searching for report data">
+   <i l="APSearch.html#wp79813" t="Understanding how a multifield search works" />
+   <i l="APSearch.html#wp76920" t="Creating search criteria" />
+  </i>
+  <i l="APSearch.html#wp77731" t="Using a search expression in the search criteria">
+   <i l="APSearch.html#wp76972" t="Using an operator in a search expression" />
+   <i l="APSearch.html#wp77063" t="Using a wildcard character in a search expression" />
+   <i l="APSearch.html#wp77098" t="Using a pattern in a search expression" />
+   <i l="APSearch.html#wp77158" t="Searching for the ?, *, #, and [ ] characters" />
+   <i l="APSearch.html#wp83731" t="Searching for a string that contains a special character" />
+   <i l="APSearch.html#wp83746" t="Using a nonprinting ASCII character in a search expression" />
+  </i>
+  <i l="APSearch.html#wp77288" t="Using search results to navigate through the report" />
+  <i l="APSearch.html#wp84720" t="Saving search results" />
+  <i l="APSearch.html#wp77319" t="Analyzing search results" />
+ </i>
+</WebWorksHelpTOC>

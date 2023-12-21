@@ -1,0 +1,32 @@
+// server messages
+//
+//---------------------------------------------------------------------
+//
+// Event Management messages.
+UTRegister=Unable to register the event topic.
+UTUnregister=Unable to unregister the event topic.
+FireEventFail=Failed to fire the event.
+GenFireEventFail=Failed to fire generic event.
+SubTopicFail=Could not add sub topic.
+TopicExists=Event topic already exists on the topic tree.
+TopicNotFound=Event topic {0} not found on the topic tree.
+
+//
+// load measure message.
+NoService=Service {0} not found.
+
+// MXServer errors.
+ServiceConfig=MXServer could not configure the {0} service.
+Config=There was an error configuring {0}.
+ConfigFileNotFound=Configuration file "{0}" not found.
+Shutdown=There was an error shutting down {0}.
+LookupInternalError=Service lookup error while searching for {0}.
+LookupNotFound={0} not found during lookup.
+SetLoadError=Set Load Error: {0} not yet bound.
+JndiCommError=JNDI Communications Error
+UnsuppServiceType=Unsupported service type {0} in the configuration file.
+CronTaskNotInitialized=CronTask {0} not initialized.
+CronTaskInMinutes=CronTask {0} assuming time interval in minutes.
+RepeatCronTask=CronTask named {0} is already registered.
+NotDependable=Service {0} cannot be depended on. 
+fieldmissing=CronTask {0} does not have value in all time fields.

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui"
+      xmlns:templates="http://www.oracle.com/discoverer/portletprovider">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="customize_train_template.uit"/>
+    <templateImport source="../common/message_box_template.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+        <data name="stateData">
+          <method class="oracle.discoverer.applications.portletprovider.view.StateData"
+                  method="getStateData"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="${uix.data.nls.db_conn_page_title}"/>
+          </metaContainer>
+          <contents>
+            <body>
+              <contents>
+                <form name="pageForm"
+                      destination="${uix.data.contextData.portalBaseURL}"
+                      method="POST">
+                  <contents>
+                    <formValue name="navNextEventName" value="SetCustomizeConnection"/>
+                    <formValue name="navCurrentValue" value="1"/>                    
+                    <formValue name="stateString"
+                               value="${uix.data.stateData.stateString}"/>
+                    <tableLayout width="90%" summary="">
+                      <contents>
+                        <rowLayout>
+                          <contents>
+                            <templates:message_box_template/>
+                          </contents>
+                        </rowLayout>
+                        <rowLayout>
+                          <contents>                            
+                            <pageLayout
+                                        title="${uix.data.nls.low_customize_conn_header}">
+                              <pageStatus>
+                                <styledText styleClass="OraInstructionText"
+                                            text="${uix.data.nls.low_customize_conn_desc}"/>
+                              </pageStatus>
+                              <pageButtons>
+                                <pageButtonBar>
+                                  <contents>
+                                    <button textAndAccessKey="${uix.data.nls.help_button_prompt}"
+                                            destination="${uix.helpTopic.c_ws2}"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.cancel_button_prompt}"
+                                                  event="CancelListOfWorksheetsUpdate"/>
+                                    <navigationBar name="navBar" minValue="1"
+                                                   maxValue="2" value="1"
+                                                   formSubmitted="true"/>
+                                  </contents>
+                                </pageButtonBar>
+                              </pageButtons>
+                              <location>
+                                <templates:customize_train_template trainValue="1"/>
+                              </location>
+                              <contents>   
+                                <tip>
+                                  <contents>
+                                    <text text="${uix.data.nls.low_customize_conn_next_tip}"/>
+                                  </contents>
+                                </tip>
+                                <messageComponentLayout promptWidth="20%" columns="1">
+                                  <contents>
+                                    <inlineMessage>
+                                      <contents>
+                                        <spacer height="8"/>
+                                      </contents>
+                                    </inlineMessage>                                                                            
+                                    <messageChoice prompt="${uix.data.nls.users_connection_label}"
+                                                   id="usersConnection"
+                                                   name="usersConnection"
+                                                   selectedValue="${uix.eventResult.usersConnection}">
+                                      <contents childData="${uix.eventResult.connectionList}">
+                                        <option text="${uix.current.connName}"
+                                                value="${uix.current.connId}"/>
+                                      </contents>
+                                      <primaryClientAction>
+                                        <fireAction event="changeUsersConnection"/>
+                                      </primaryClientAction>
+                                    </messageChoice>                                  
+                                    <inlineMessage>
+                                      <contents>
+                                        <spacer height="8"/>
+                                      </contents>
+                                    </inlineMessage>
+                                    <messageStyledText prompt="${uix.data.nls.description_prompt}"
+                                                       text="${uix.eventResult.currentConnectionDesc}"
+                                                       styleClass="OraDataText"/>
+                                  </contents>
+                                </messageComponentLayout>
+                              </contents>
+                            </pageLayout>
+                          </contents>
+                        </rowLayout>
+                      </contents>
+                    </tableLayout>
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="changeUsersConnection" source="usersConnection">
+      <method class="oracle.discoverer.applications.portletprovider.view.ConnectionData"
+              method="changeUsersConnection"/>
+    </event>
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.ConnectionData"
+              method="loadCustomizeConnectionsPage"/>
+    </event>
+  </handlers>
+</page>

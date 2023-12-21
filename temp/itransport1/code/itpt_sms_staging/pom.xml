@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	
+	<groupId>itransport.sms.staging</groupId>
+	<artifactId>main</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<name>itpt_sms_staging</name>
+	<url>http://maven.apache.org</url>
+	
+	<properties>
+		<targetJdk>1.7</targetJdk>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+	
+	<organization>
+		<name>SopraSteria Asia Pte. Ltd.</name>
+		<url>http://www.soprasteria.sg/</url>
+	</organization>
+	
+	<modules>
+		<module>itpt_sms_staging_common</module>
+		<module>itpt_sms_staging_server</module>
+		<module>itpt_sms_staging_client</module>
+	</modules>
+</project>

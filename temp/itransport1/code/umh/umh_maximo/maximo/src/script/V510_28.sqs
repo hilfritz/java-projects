@@ -1,0 +1,1692 @@
+/* V510_28.SQS MASTER SCRIPT FOR AUTO UPGRADE -- SQLSERVER */
+
+/* This includes the following:
+	WoIndex
+	CrossSite
+	TransferCurItem
+	eqmvkp
+	FINCNTRL_newapp
+	Calendar_SigOPt
+	overview-fincntrl
+	RavenFinCntrl_VL
+	RavenLDSearch
+	FinCntrl5.1.0 and RavenFinCntrlChanges
+	FINCNTRL_OFF
+	FINCNTRL_delsig
+	FINCNTRL_addsig
+	deletebookmark
+	ReceiptInputFimd
+	EsigLDRaven
+	wotrackmoveeq
+	POMOVEEQ
+	EQTRANSKP
+	AddMaxVLName
+	RavenDeleteVLFCTYPE
+*/
+
+
+/*
+	Date Submitted: Mon Oct 07 10:16:06 EDT 2002
+	Script Name:  C:\MaxJavaDev\autodb\WOIndex.sql
+	Description : This script adds one index to the WOANCESTOR table and one index to the workorder table. The existing index WORKORDER_NDX10 will be dropped as it is only on the "Parent" column. The new index on the WORKORDER table will have "parent" and "siteid" columns. 
+ 
+These indexes are added to improve the performance of the workorder generation functionality from PM records.
+	Specification Name/Bug Number(Issue Number) : 026470
+*/
+
+
+/************** Delete Index WORKORDER_NDX10 from WORKORDER **************/
+
+
+/* This will be handled in the Java class
+
+delete from maxsysindexes where name = 'WORKORDER_NDX10'
+go
+
+delete from maxsyskeys where ixname = 'WORKORDER_NDX10'
+go
+
+drop index workorder_ndx10
+go
+*/
+
+
+/************** Add Index WORKORDER_NDX10 to WORKORDER **************/
+
+/* This will be handled in the Java class
+
+create index workorder_ndx10 on workorder 
+(parent,
+siteid)
+go
+
+insert into maxsyskeys
+ (ixname,colname,colseq, ordering, changed) 
+Values ('WORKORDER_NDX10','PARENT',1,'A','N')
+go
+
+insert into maxsyskeys
+ (ixname,colname,colseq, ordering, changed) 
+Values ('WORKORDER_NDX10','SITEID',2,'A','N')
+go
+
+insert into maxsysindexes
+ (name,tbname,uniquerule,changed,clusterrule,storagepartition)
+Values ('WORKORDER_NDX10','WORKORDER','D','N','N',null)
+go
+
+*/
+
+/************** Add Index WOANCESTOR_NDX2 to WOANCESTOR **************/
+
+/* This will be handled in the Java class
+
+create index woancestor_ndx2 on woancestor 
+(siteid,
+ancestor)
+go
+
+insert into maxsyskeys
+ (ixname,colname,colseq, ordering, changed) 
+Values ('WOANCESTOR_NDX2','SITEID',1,'A','N')
+go
+
+insert into maxsyskeys
+ (ixname,colname,colseq, ordering, changed) 
+Values ('WOANCESTOR_NDX2','ANCESTOR',2,'A','N')
+go
+
+insert into maxsysindexes
+ (name,tbname,uniquerule,changed,clusterrule,storagepartition)
+Values ('WOANCESTOR_NDX2','WOANCESTOR','D','N','N',null)
+go
+
+*/
+
+/*
+	Date Submitted: Fri Oct 04 08:55:01 EDT 2002
+	Script Name:  C:\MaxJavaDev\autodb\CrossSite.sql
+	Description : Cross site transaction changes. Change table type to 'ORGSITE' for tables 'EQUIPMENT', "LOCATIONS', 'INVENTORY', 'INVBALANCES'.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Freeform Txn -- Change table type to 'ORGSITE' **************/
+
+
+update maxtables2 set siteorgtype = 'ORGSITE' where tbname in ('EQUIPMENT','LOCATIONS')
+go
+
+update maxtablescfg set siteorgtype = 'ORGSITE' where tbname in ('EQUIPMENT','LOCATIONS')
+go
+
+update maxtables2 set siteorgtype = 'ORGSITE' where tbname in ('INVENTORY','INVBALANCES')
+go
+
+update maxtablescfg set siteorgtype = 'ORGSITE' where tbname in ('INVENTORY','INVBALANCES')
+go
+
+/*
+	Date Submitted: Fri Oct 04 08:55:36 EDT 2002
+	Script Name:  C:\MaxJavaDev\autodb\TransferCurItem.sql
+	Description : Cross site changes. Add column 'TOSITEID' to non-persistant table 'TRANSFERCURITEM'.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+
+/************** Add Column to TRANSFERCURITEM Table **************/
+
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ('TRANSFERCURITEM','TOSITEID','TOSITEID',20,'UPPER',8,0,'N',null,null,'N','N','SITE','SITEID',
+'N','N','N','The siteid where the item is transfered','N',null,'To SiteId',999,null)
+go
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ('TRANSFERCURITEM','TOSITEID','TOSITEID',20,'UPPER',8,0,'N',null,null,'N','N','SITE','SITEID'
+,'N','N','N','The siteid where the item is transfered','N',null,'To SiteId',999,null,'N','N',null,null,'N','psdi.app.inventory.virtual.FldTransferCurItemToSiteId','N','N','N')
+go
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('TRANSFERCURITEM','TOSITEID',null,null,'N','psdi.app.inventory.virtual.FldTransferCurItemToSiteId','N','N','N','N','N')
+go
+
+/*
+	Date Submitted: Fri Oct 04 08:55:21 EDT 2002
+	Script Name:  C:\MaxJavaDev\autodb\eqmvkpRAVEN.sql
+	Description : Cross site transaction changes
+Adding 'TOSITEID' to "EQTRANS' table and 'FROMSITEID' to 'MATRECTRANS' table.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+
+/************** Add Column to EQTRANS Table **************/
+/* This script sets colno = 990 and the java class adjusts it for the proper value */
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ('EQTRANS','TOSITEID','TOSITEID',990,'UPPER',8,0,'N',null,null,'N','N','SITE','SITEID',
+'N','N','N','The siteid where equipment is moved .','N',null,'To SiteId',999,null)
+go
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ('EQTRANS','TOSITEID','TOSITEID',990,'UPPER',8,0,'N',null,null,'N','N','SITE','SITEID',
+'N','N','N','The siteid where equipment is moved .','N',null,'To SiteId',999,null,'Y','N',null,null,'N',null,'N','N','N')
+go
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('EQTRANS','TOSITEID',null,null,'Y',null,'N','N','N','N','N')
+go
+
+/* Java class will alter native table due to "sameas"
+alter table  eqtrans add tositeid varchar(8)
+go
+
+
+update eqtrans set tositeid='BEDFORD' where tositeid is null
+go
+
+
+alter table eqtrans modify tositeid not null
+go
+*/
+
+/************** Add Column to MATRECTRANS Table **************/
+/* This script sets colno = 990 and the java class adjusts it for the proper value */
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ('MATRECTRANS','FROMSITEID','FROMSITEID',990,'UPPER',8,0,'N',null,null,'N','N','SITE','SITEID',
+'N','N','N','The siteid from where the item is transfered','N',null,'From SiteId',999,null)
+go
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ('MATRECTRANS','FROMSITEID','FROMSITEID',990,'UPPER',8,0,'N',null,null,'N','N','SITE','SITEID',
+'N','N','N','The siteid from where the item is transfered','N',null,'From SiteId',999,null,'Y','N',null,null,'N','psdi.app.inventory.FldMatRecTransFromSiteId','N','N','N')
+go
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('MATRECTRANS','FROMSITEID',null,null,'Y','psdi.app.inventory.FldMatRecTransFromSiteId','N','N','N','N','N')
+go
+
+
+/* Java class will alter native table due to "sameas"
+alter table  matrectrans add fromsiteid varchar(8)
+go
+
+
+update matrectrans set fromsiteid='BEDFORD' where fromsiteid is null
+go
+
+
+alter table matrectrans modify fromsiteid not null
+go
+*/
+
+/*
+	Date Submitted: Wed Oct 16 11:17:54 EDT 2002
+	Script Name:  C:\MaxJavaDev\autodb\FINCNTRL_newapp.sql
+	Description : New Module, Maxapps, Userristrictions, Sigoption data for Financial Control app
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Freeform Txn -- new fincntrl app **************/
+
+
+insert into maxapps (module, app, description, apptype, menupos, restrictions, docenabled, maintbname, keycolumn, isjava)
+select 'SUPP','FINCNTRL','Cost Management','RUN',max(menupos) + 1,null,'N','FINCNTRL','FINCNTRLID','Y'
+from maxapps where module = 'SUPP'
+go
+
+
+insert into userrestrictions (module, app, username)
+select 'SUPP','FINCNTRL', usrname from maxusergroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','INSERT','MENUALL','New  Project',null,null,1,1,'nav_icon_insert.gif','Y','CTRL+ALT+I','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','INSERT',1,grpname from maxgroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','SAVE','MENUOPTION','Save Project',null,null,1,2,'nav_icon_save.gif','Y','CTRL+ALT+S','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','SAVE',1,grpname from maxgroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','CLEAR','MENUOPTION','Clear Changes',null,null,1,3,'nav_icon_clear.gif','Y','CTRL+ALT+C','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','CLEAR',1,grpname from maxgroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','PREVIOUS','MENUOPTION','Previous Project',null,null,2,1,'nav_icon_previous.gif','Y','CTRL+ALT+P|CTRL+ALT+37','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','PREVIOUS',1,grpname from maxgroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','NEXT','MENUOPTION','Next Project',null,null,2,2,'nav_icon_next.gif','Y','CTRL+ALT+N|CTRL+ALT+39','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','NEXT',1,grpname from maxgroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','RESULTS','MENUOPTION','Go To Results',null,null,2,3,'nav_icon_overview.gif','Y','CTRL+ALT+O','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','RESULTS',1,grpname from maxgroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','DELETE','MENUOPTION','Delete Project',null,null,null,null,null,'Y',null,'N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','DELETE',1,grpname from maxgroups 
+go
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','FINCNTRL','APPACCESS','Financial Control',null,null,null,null,null,'Y',null,'N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','FINCNTRL',0,grpname from maxgroups 
+go
+
+
+
+
+/*
+	Date Submitted: Wed Oct 16 11:18:18 EDT 2002
+	Script Name:  C:\MaxJavaDev\autodb\Calendar_SigOPt.sql
+	Description : Sigoption data for Calendars
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Add INSERT sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','INSERT','MENUALL','New Calendar',null,null,1,1,'nav_icon_insert.gif','N','CTRL+ALT+I','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','INSERT',1,grpname from maxgroups 
+go
+
+
+
+/************** Add SAVE sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','SAVE','MENUOPTION','Save Calendar',null,null,1,2,'nav_icon_save.gif','N','CTRL+ALT+S','N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','SAVE',1,grpname from maxgroups 
+go
+
+
+
+/************** Add CLEAR sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','CLEAR','MENUOPTION','Clear Changes',null,null,1,3,'nav_icon_clear.gif','N','CTRL+ALT+C','N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','CLEAR',1,grpname from maxgroups 
+go
+
+
+
+/************** Add PREVIOUS sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','PREVIOUS','MENUOPTION','Previous Calendar',null,null,2,1,'nav_icon_previous.gif','N','CTRL+ALT+P|CTRL+ALT+37','N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','PREVIOUS',1,grpname from maxgroups 
+go
+
+
+
+/************** Add NEXT sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','NEXT','MENUOPTION','Next Calendar',null,null,2,2,'nav_icon_next.gif','N','CTRL+ALT+N|CTRL+ALT+39','N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','NEXT',1,grpname from maxgroups 
+go
+
+
+
+/************** Add RESULTS sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','RESULTS','MENUOPTION','Go To Results',null,null,2,3,'nav_icon_overview.gif','N','CTRL+ALT+O','N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','RESULTS',1,grpname from maxgroups 
+go
+
+
+
+/************** Add CALWRKHRS sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','CALWRKHRS','MENUOPTION','Calculate Calendar Work Hours',1,1,null,null,null,'N',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','CALWRKHRS',1,grpname from maxgroups 
+go
+
+
+
+/************** Add SUMWRKTMCR sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','SUMWRKTMCR','MENUOPTION','Summarize Working Time by Craft',1,2,null,null,null,'N',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','SUMWRKTMCR',1,grpname from maxgroups 
+go
+
+
+
+/************** Add DELWRKPRDS sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','DELWRKPRDS','MENUOPTION','Delete Work Periods',3,1,null,null,null,'N',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','DELWRKPRDS',1,grpname from maxgroups 
+go
+
+
+
+/************** Add GOTODATE sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','GOTODATE','MENUOPTION','Go to Date',3,2,null,null,null,'N',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','GOTODATE',1,grpname from maxgroups 
+go
+
+
+
+/************** Modify APPVAC Sig Option on app CALENDR **************/
+
+
+update sigoption set menugroup = '2', menuposition = null where app='CALENDR' and optionname='APPVAC'
+go
+
+
+
+/************** Add APPSHIFTS sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','APPSHIFTS','MENUOPTION','Define/Apply Shifts',1,3,null,null,null,'Y',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','APPSHIFTS',1,grpname from maxgroups 
+go
+
+
+
+/************** Modify APPHDAYS Sig Option on app CALENDR **************/
+
+
+update sigoption set description = 'Define/Apply Holidays', menugroup = '3', menuposition = '3' where app='CALENDR' and optionname='APPHDAYS'
+go
+
+
+/************** Add DUPLICATE sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','DUPLICATE','MENUOPTION','Duplicate Calendar',9,2,null,null,null,'N',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','DUPLICATE',1,grpname from maxgroups 
+go
+
+
+
+/************** Add DELETE sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','DELETE','MENUOPTION','Delete Calendar',9,3,null,null,null,'N',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','DELETE',1,grpname from maxgroups 
+go
+
+
+
+/************** Add BOOKMARK sig option on app CALENDR **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('CALENDR','BOOKMARK','MENUOPTION','Add To Bookmarks',9,4,null,null,null,'N',null,'N')
+go
+
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'CALENDR','BOOKMARK',1,grpname from maxgroups 
+go
+
+
+
+
+/*
+	Date Submitted: Wed Oct 16 11:19:19 EDT 2002
+	Script Name:  C:\MaxJavaDev\autodb\overview-fincntrl.sql
+	Description : Added the overview report button for the Financial Control App.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Add OVERVIEW sig option on app FINCNTRL **************/
+
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','OVERVIEW','MENURESULT','Overview Report',null,null,4,1,'nav_icon_ovreport.gif','Y','CTRL+ALT+V','N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','OVERVIEW',1,grpname from maxgroups 
+go
+
+
+
+
+/*
+	Date Submitted: Wed Oct 16 09:53:06 EDT 2002
+	Script Name:  C:\Temp\RavenFinCntrl_VL.sql
+	Description : New valuelist FCSTATUS added for column FINCNTRL.STATUS. Valuelist FCTYPE added back as vltype 4 for column FINCNTRL.FCTYPE. These valuelists will be associated to their respective columns in MAXSYSCOLUMNS and MAXSYSCOLUSCFG in the script for the next build.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Add Valuelist FCSTATUS **************/
+
+
+insert into valuelist
+ (listname, value, maxvalue, valdesc, defaults, type)
+Values ('FCSTATUS','CANCEL','CANCEL','Canceled (CANCEL)','Y',4)
+go
+
+
+insert into valuelist
+ (listname, value, maxvalue, valdesc, defaults, type)
+Values ('FCSTATUS','WAPPR','WAPPR','Waiting on Approval (WAPPR)','Y',4)
+go
+
+
+insert into valuelist
+ (listname, value, maxvalue, valdesc, defaults, type)
+Values ('FCSTATUS','APPR','APPR','Approved (APPR)','Y',4)
+go
+
+
+insert into maxdomain
+ (domainid, description, domaintype)
+ select 'FCSTATUS', 'FCSTATUS', value 
+ from valuelist where listname = 'DOMTYPE' and maxvalue = 'VALUELIST'
+go
+
+
+/************** Freeform Txn -- Insert FCSTATUS information into valuelistdomain. **************/
+
+
+insert into valuelistdomain (domainid,maxtype,length,vltype,changed,scale) 
+values('FCSTATUS','UPPER','8','4','N','0')
+go
+
+
+
+
+
+/*
+	Date Submitted: Mon Nov 04 08:40:25 EST 2002
+	Script Name:  C:\MaxJavaDev\autodb\RavenLDSearchRAVEN.ora
+	Description : Database changes to support long description search. Maximo and Maxdemo databases.  There is an associated java source change to MboSet.
+	Specification Name/Bug Number(Issue Number) : 027261CR
+*/
+
+
+
+/************** Freeform Txn -- SqlServer -- part 1 of 5 **************/
+
+
+/* ----------------------------------------------------------------------
+   EAUDIT_LD_SQLSERVER.SQL
+   Script for enabling e-Audit for long descriptions.
+   This updates metadata and create audit table A_LONGDESCRIPTION.
+   Use the Database Configuration utility to specify which descriptions to audit,
+   for example, by enabling e-Audit for equipment description.
+   ----------------------------------------------------------------------
+   ----------------------------------------------------------------------
+   Update metadata for  LONGDESCRIPTION to indicate that e-Audit is in effect
+   ----------------------------------------------------------------------
+*/
+
+update maxtablescfg set  eaudittbname = 'A_LONGDESCRIPTION' where tbname = 'LONGDESCRIPTION'
+go
+update maxtablescfg set eauditenabled = (select defaultvalue from maxvartype where varname = 'YES')
+where tbname = 'LONGDESCRIPTION'
+go
+update maxsyscolscfg set eauditenabled = (select defaultvalue from maxvartype where varname = 'YES')
+where tbname = 'LONGDESCRIPTION' and name = 'LDTEXT'
+go
+update maxtables2 set  eaudittbname = 'A_LONGDESCRIPTION' where tbname = 'LONGDESCRIPTION'
+go
+update maxtables2 set eauditenabled = (select defaultvalue from maxvartype where varname = 'YES')
+where tbname = 'LONGDESCRIPTION'
+go
+update maxsyscolumns2 set eauditenabled = (select defaultvalue from maxvartype where varname = 'YES')
+where tbname = 'LONGDESCRIPTION' and name = 'LDTEXT'
+go
+
+/* ----------------------------------------------------------------------
+   Create native table  A_LONGDESCRIPTION 
+   ----------------------------------------------------------------------
+*/
+
+Create Table a_longdescription (ldkey integer null, ldownertable varchar (18) null, 
+ldownercol varchar (18) null, ldtext text null, eauditusername varchar (18) not null , 
+eaudittimestamp datetime not null , eaudittype varchar (1) not null , eaudittransid varchar (40) not null , 
+esigtransid varchar (40) null, rowstamp timestamp) 
+go
+
+
+
+/************** Freeform Txn -- SqlServer -- part 2 of 5 **************/
+
+
+/* ----------------------------------------------------------------------
+   Table metadata for A_LONGDESCRIPTION 
+   ----------------------------------------------------------------------
+*/
+
+insert into maxtablescfg (app, tbname, description, tbalias, curtbalias, restoredata, storagepartition, 
+servicename, classname, persistent, userdefined,
+inherited, addrowstamp, changed, siteorgtype, eauditenabled) 
+select
+t.app, 'A_LONGDESCRIPTION', 'Audit table for LongDescription', 'V_A_LONGDESC', 'V_A_LONGDESC', mNo.defaultvalue, t.storagepartition,
+t.servicename, t.classname, mYes.defaultvalue, mNo.defaultvalue,
+mNo.defaultvalue, mYes.defaultvalue, 'N', 'SYSTEM', mNo.defaultvalue
+from maxtablescfg t, maxvartype mYes, maxvartype mNo
+where t.tbname = 'LONGDESCRIPTION' and mYes.varname = 'YES' and mNo.varname = 'NO'
+go
+insert into maxtables (app, tbname, description, tbalias, curtbalias, restoredata, storagepartition) 
+select
+t.app, 'A_LONGDESCRIPTION', 'Audit table for LongDescription', 'V_A_LONGDESC', 'V_A_LONGDESC', mNo.defaultvalue, t.storagepartition
+from maxtablescfg t, maxvartype mYes, maxvartype mNo
+where t.tbname = 'LONGDESCRIPTION' and mYes.varname = 'YES' and mNo.varname = 'NO'
+go
+insert into maxtables2 (tbname, 
+servicename, classname, persistent, userdefined,
+inherited, addrowstamp,  siteorgtype, eauditenabled) 
+select
+ 'A_LONGDESCRIPTION',
+t.servicename, t.classname, persistent, userdefined,
+inherited, addrowstamp,  'SYSTEM', mNo.defaultvalue
+from maxtablescfg t,  maxvartype mNo
+where t.tbname = 'LONGDESCRIPTION' and  mNo.varname = 'NO'
+go
+
+/* ----------------------------------------------------------------------
+   Column metadata for A_LONGDESCRIPTION for those columns that exist on LONGDESCRIPTION
+   ----------------------------------------------------------------------
+*/
+
+insert into maxsyscolscfg (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, sameastable, sameascolumn, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, primarykeycolseq, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', name, colalias, colno, maxtype, length, scale, mYes.defaultvalue, mNo.defaultvalue, isldkey, sameastable, sameascolumn, mustbe, changed, ispositive,
+remarks, mNo.defaultvalue, columntitle, dlfilterlistorder, primarykeycolseq, 
+userdefined, translatable, persistent, canautonum, mNo.defaultvalue, mNo.defaultvalue
+from maxsyscolscfg c,  maxvartype mNo, maxvartype mYes
+where c.tbname = 'LONGDESCRIPTION' and mNo.varname = 'NO'
+and mYes.varname = 'YES'
+go
+insert into maxsyscolumns (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, sameastable, sameascolumn, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, primarykeycolseq)
+select 
+'A_LONGDESCRIPTION', name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, sameastable, sameascolumn, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, primarykeycolseq
+from maxsyscolscfg c
+where c.tbname = 'A_LONGDESCRIPTION' 
+go
+insert into maxsyscolumns2 (tbname, name, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', name, 
+userdefined, translatable, persistent, canautonum, mNo.defaultvalue, mNo.defaultvalue
+from maxsyscolscfg c,  maxvartype mNo
+where c.tbname = 'A_LONGDESCRIPTION' and  mNo.varname = 'NO'
+go
+
+
+
+/************** Freeform Txn -- SqlServer -- part 3 of 5 **************/
+
+/* ----------------------------------------------------------------------
+   Column metadata MAXSYSCOLSCFG for A_LONGDESCRIPTION for the special audit columns
+   ----------------------------------------------------------------------
+*/
+
+insert into maxsyscolscfg (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITUSERNAME', 'EAUDITUSERNAME', 5, 'UPPER', 18, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'User who modified the value', mNo.defaultvalue, 'e-Audit User Name', 999,
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from maxvartype mNo, maxvartype mYes
+where mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolscfg (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTIMESTAMP', 'EAUDITTIMESTAMP', 6, 'DATETIME', 10, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Timestamp when value was modified', mNo.defaultvalue, 'e-Audit Timestamp', 999,
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from  maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolscfg (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTYPE', 'EAUDITTYPE', 7, 'UPPER', 1, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Indicator for Insert/Update/Delete', mNo.defaultvalue, 'e-Audit Type', 999,
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from maxvartype mNo, maxvartype mYes
+where mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolscfg (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTRANSID', 'EAUDITTRANSID', 8, 'ALN', 40, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Links e-Audit records across tables for the same transaction', mNo.defaultvalue, 'e-Audit Trans ID', 999,
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+
+
+
+/************** Freeform Txn -- SqlServer -- part 4 of 5 **************/
+
+
+insert into maxsyscolscfg (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'ESIGTRANSID', 'ESIGTRANSID', 9, 'ALN', 40, 0, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Links e-Audit records to the electronic signature', mNo.defaultvalue, 'e-Sig Trans ID', 999,
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from  maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+
+/* ----------------------------------------------------------------------
+   Column metadata MAXSYSCOLUMNS for A_LONGDESCRIPTION for the special audit columns
+   ----------------------------------------------------------------------
+*/
+
+insert into maxsyscolumns (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder)
+select 
+'A_LONGDESCRIPTION', 'EAUDITUSERNAME', 'EAUDITUSERNAME', 5, 'UPPER', 18, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'User who modified the value', mNo.defaultvalue, 'e-Audit User Name', 999
+from maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolumns (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTIMESTAMP', 'EAUDITTIMESTAMP', 6, 'DATETIME', 10, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Timestamp when value was modified', mNo.defaultvalue, 'e-Audit Timestamp', 999
+from maxvartype mNo, maxvartype mYes
+where mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolumns (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTYPE', 'EAUDITTYPE', 7, 'UPPER', 1, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Indicator for Insert/Update/Delete', mNo.defaultvalue, 'e-Audit Type', 999
+from maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+
+
+
+/************** Freeform Txn -- SqlServer -- part 5 of 5 **************/
+
+
+insert into maxsyscolumns (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTRANSID', 'EAUDITTRANSID', 8, 'ALN', 40, 0, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Links e-Audit records across tables for the same transaction', mNo.defaultvalue, 'e-Audit Trans ID', 999
+from maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolumns (tbname, name, colalias, colno, maxtype, length, scale, nulls, isldowner, isldkey, mustbe, changed, ispositive,
+remarks, nullwithdefault, columntitle, dlfilterlistorder)
+select 
+'A_LONGDESCRIPTION', 'ESIGTRANSID', 'ESIGTRANSID', 9, 'ALN', 40, 0, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, 'N', mNo.defaultvalue,
+'Links e-Audit records to the electronic signature', mNo.defaultvalue, 'e-Sig Trans ID', 999
+from maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+
+/* ----------------------------------------------------------------------
+   Column metadata MAXSYSCOLUMNS2 for A_LONGDESCRIPTION for the special audit columns
+   ----------------------------------------------------------------------
+*/
+
+insert into maxsyscolumns2 (tbname, name, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITUSERNAME', 
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from maxvartype mNo, maxvartype mYes
+where mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolumns2 (tbname, name, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTIMESTAMP', 
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from  maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolumns2 (tbname, name,
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTYPE',
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from maxvartype mNo, maxvartype mYes
+where mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolumns2 (tbname, name, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'EAUDITTRANSID',
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+insert into maxsyscolumns2 (tbname, name, 
+userdefined, translatable, persistent, canautonum, esigenabled, eauditenabled)
+select 
+'A_LONGDESCRIPTION', 'ESIGTRANSID', 
+mNo.defaultvalue, mNo.defaultvalue, mYes.defaultvalue, mNo.defaultvalue, mNo.defaultvalue, mNo.defaultvalue
+from  maxvartype mNo, maxvartype mYes
+where  mNo.varname = 'NO' and mYes.varname = 'YES'
+go
+
+
+/*
+	Date Submitted: Mon Oct 21 16:12:39 EDT 2002
+	Script Name:  C:\Temp\FinCntrl5.1.0.sql
+	Description : Modify the table FINCNTRL according to the new Financial Control spec for Release 5.1.0 . 
+		Delete columns: parentbudgetid, parentprojectid, parenttaskid, 
+			budgetref, budgetlineref, projectref, taskref, wonum, glaccount,
+ 			budgetoverride, capitalized, billable.
+		Add columns: fcstatus, externalrefid.
+		Attach valuelist to columns fctype, fcstatus.
+		Set column fincntrlid as autokey.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+/*
+	Date Submitted: Mon Oct 28 10:44:48 EST 2002
+	Script Name:  C:\Temp\FinCntrl5.1.0 and RavenFinCntrlChanges.sql
+	Description : Remove registered field validation class for FINCNTRL columns: taskid, budgetid, budgetlineid.
+Modify registered field validation class for FINCNTRL.projectid.
+Register field validation class for WORKORDER.fincntrlid column.
+Add column sendersysid to FINCNTRL.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+/* THE LOGIC BELOW IS HANDLED VIA THE JAVA CLASS */
+
+/*
+rename FINCNTRL to FINCNTRLTEMP
+go
+*/
+/*
+create table fincntrl (
+fincntrlid varchar2 (8) not null,
+description varchar2 (50),
+ldkey integer,
+budgetid varchar (25),
+budgetlineid varchar (25),
+projectid varchar (25),
+taskid varchar (25),
+budgettype varchar (35),
+budgetlinetype varchar (30),
+projecttype varchar (30),
+tasktype varchar (30),
+parentfincntrlid varchar (8),
+tasklevel integer,
+budgetcost decimal (10,2),
+actualcost decimal (10,2),
+burdenedcost decimal (10,2),
+allocatedcost decimal (10,2),
+committedcost decimal (10,2),
+remainingcost decimal (10,2),
+asofdate datetime ,
+startdate datetime,
+enddate datetime,
+fctype varchar (8),
+disabled varchar (1) not null,
+issummary varchar (1) not null,
+ischargeable varchar (1) not null,
+templateid varchar (25),
+sourcesysid varchar (10),
+ownersysid varchar (10),
+changedate datetime not null,
+changeby varchar (18) not null,
+fc01 varchar (1),
+fc02 varchar (1),
+fc03 varchar (1),
+fc04 varchar (1),
+fc05 varchar (1),
+fc06 varchar (1),
+fc07 varchar (1),
+fc08 varchar (1),
+fc09 varchar (1),
+fc10 varchar (1),
+fc11 varchar (1),
+fc12 varchar (1),
+fc13 varchar (1),
+fc14 varchar (1),
+fc15 varchar (1),
+sourceid varchar (25),
+apiseq varchar (50),
+siteid varchar (8) not null,
+orgid varchar (8) not null,
+rowstamp timestamp
+)
+go
+*/
+/*
+update maxsyscolumns set sameastable = null, sameascolumn = null where sameastable = 'FINCNTRL' and sameascolumn in ('BUDGETREF','BUDGETLINEREF','PROJECTREF','TASKREF','PARENTBUDGETID','PARENTPROJECTID','PARENTTASKID','GLACCOUNT','BUDGETOVERRIDE','CAPITALIZED','BILLABLE','WONUM')
+go
+update maxsyscolscfg set sameastable = null, sameascolumn = null where sameastable = 'FINCNTRL' and sameascolumn in ('BUDGETREF','BUDGETLINEREF','PROJECTREF','TASKREF','PARENTBUDGETID','PARENTPROJECTID','PARENTTASKID','GLACCOUNT','BUDGETOVERRIDE','CAPITALIZED','BILLABLE','WONUM')
+go
+delete from maxsyscolumns where tbname = 'FINCNTRL' and name in ('BUDGETREF','BUDGETLINEREF','PROJECTREF','TASKREF','PARENTBUDGETID','PARENTPROJECTID','PARENTTASKID','GLACCOUNT','BUDGETOVERRIDE','CAPITALIZED','BILLABLE','WONUM')
+go
+delete from maxsyscolumns2 where tbname = 'FINCNTRL' and name in ('BUDGETREF','BUDGETLINEREF','PROJECTREF','TASKREF','PARENTBUDGETID','PARENTPROJECTID','PARENTTASKID','GLACCOUNT','BUDGETOVERRIDE','CAPITALIZED','BILLABLE','WONUM')
+go
+delete from maxsyscolscfg where tbname = 'FINCNTRL' and name in ('BUDGETREF','BUDGETLINEREF','PROJECTREF','TASKREF','PARENTBUDGETID','PARENTPROJECTID','PARENTTASKID','GLACCOUNT','BUDGETOVERRIDE','CAPITALIZED','BILLABLE','WONUM')
+go
+delete from autokey where tbname = 'FINCNTRL' and name in ('BUDGETREF','BUDGETLINEREF','PROJECTREF','TASKREF','PARENTBUDGETID','PARENTPROJECTID','PARENTTASKID','GLACCOUNT','BUDGETOVERRIDE','CAPITALIZED','BILLABLE','WONUM')
+go
+*/
+/*
+update maxsyscolumns  set colno = 1 where tbname = 'FINCNTRL' and name = 'FINCNTRLID'
+go
+update maxsyscolscfg  set colno = 1 where tbname = 'FINCNTRL' and name = 'FINCNTRLID'
+go
+update maxsyscolumns  set colno = 2 where tbname = 'FINCNTRL' and name = 'DESCRIPTION'
+go
+update maxsyscolscfg  set colno = 2 where tbname = 'FINCNTRL' and name = 'DESCRIPTION'
+go
+update maxsyscolumns  set colno = 3 where tbname = 'FINCNTRL' and name = 'LDKEY'
+go
+update maxsyscolscfg  set colno = 3 where tbname = 'FINCNTRL' and name = 'LDKEY'
+go
+update maxsyscolumns  set colno = 4 where tbname = 'FINCNTRL' and name = 'BUDGETID'
+go
+update maxsyscolscfg  set colno = 4 where tbname = 'FINCNTRL' and name = 'BUDGETID'
+go
+update maxsyscolumns  set colno = 5 where tbname = 'FINCNTRL' and name = 'BUDGETLINEID'
+go
+update maxsyscolscfg  set colno = 5 where tbname = 'FINCNTRL' and name = 'BUDGETLINEID'
+go
+update maxsyscolumns  set colno = 6 where tbname = 'FINCNTRL' and name = 'PROJECTID'
+go
+update maxsyscolscfg  set colno = 6 where tbname = 'FINCNTRL' and name = 'PROJECTID'
+go
+update maxsyscolumns  set colno = 7 where tbname = 'FINCNTRL' and name = 'TASKID'
+go
+update maxsyscolscfg  set colno = 7 where tbname = 'FINCNTRL' and name = 'TASKID'
+go
+update maxsyscolumns  set colno = 8 where tbname = 'FINCNTRL' and name = 'BUDGETTYPE'
+go
+update maxsyscolscfg  set colno = 8 where tbname = 'FINCNTRL' and name = 'BUDGETTYPE'
+go
+update maxsyscolumns  set colno = 9 where tbname = 'FINCNTRL' and name = 'BUDGETLINETYPE'
+go
+update maxsyscolscfg  set colno = 9 where tbname = 'FINCNTRL' and name = 'BUDGETLINETYPE'
+go
+update maxsyscolumns  set colno = 10 where tbname = 'FINCNTRL' and name = 'PROJECTTYPE'
+go
+update maxsyscolscfg  set colno = 10 where tbname = 'FINCNTRL' and name = 'PROJECTTYPE'
+go
+update maxsyscolumns  set colno = 11 where tbname = 'FINCNTRL' and name = 'TASKTYPE'
+go
+update maxsyscolscfg  set colno = 11 where tbname = 'FINCNTRL' and name = 'TASKTYPE'
+go
+update maxsyscolumns  set colno = 12 where tbname = 'FINCNTRL' and name = 'PARENTFINCNTRLID'
+go
+update maxsyscolscfg  set colno = 12 where tbname = 'FINCNTRL' and name = 'PARENTFINCNTRLID'
+go
+update maxsyscolumns  set colno = 13 where tbname = 'FINCNTRL' and name = 'TASKLEVEL'
+go
+update maxsyscolscfg  set colno = 13 where tbname = 'FINCNTRL' and name = 'TASKLEVEL'
+go
+update maxsyscolumns  set colno = 14 where tbname = 'FINCNTRL' and name = 'BUDGETCOST'
+go
+update maxsyscolscfg  set colno = 14 where tbname = 'FINCNTRL' and name = 'BUDGETCOST'
+go
+update maxsyscolumns  set colno = 15 where tbname = 'FINCNTRL' and name = 'ACTUALCOST'
+go
+update maxsyscolscfg  set colno = 15 where tbname = 'FINCNTRL' and name = 'ACTUALCOST'
+go
+update maxsyscolumns  set colno = 16 where tbname = 'FINCNTRL' and name = 'BURDENEDCOST'
+go
+update maxsyscolscfg  set colno = 16 where tbname = 'FINCNTRL' and name = 'BURDENEDCOST'
+go
+update maxsyscolumns  set colno = 17 where tbname = 'FINCNTRL' and name = 'ALLOCATEDCOST'
+go
+update maxsyscolscfg  set colno = 17 where tbname = 'FINCNTRL' and name = 'ALLOCATEDCOST'
+go
+update maxsyscolumns  set colno = 18 where tbname = 'FINCNTRL' and name = 'COMMITTEDCOST'
+go
+update maxsyscolscfg  set colno = 18 where tbname = 'FINCNTRL' and name = 'COMMITTEDCOST'
+go
+update maxsyscolumns  set colno = 19 where tbname = 'FINCNTRL' and name = 'REMAININGCOST'
+go
+update maxsyscolscfg  set colno = 19 where tbname = 'FINCNTRL' and name = 'REMAININGCOST'
+go
+update maxsyscolumns  set colno = 20 where tbname = 'FINCNTRL' and name = 'ASOFDATE'
+go
+update maxsyscolscfg  set colno = 20 where tbname = 'FINCNTRL' and name = 'ASOFDATE'
+go
+update maxsyscolumns  set colno = 21 where tbname = 'FINCNTRL' and name = 'STARTDATE'
+go
+update maxsyscolscfg  set colno = 21 where tbname = 'FINCNTRL' and name = 'STARTDATE'
+go
+update maxsyscolumns  set colno = 22 where tbname = 'FINCNTRL' and name = 'ENDDATE'
+go
+update maxsyscolscfg  set colno = 22 where tbname = 'FINCNTRL' and name = 'ENDDATE'
+go
+update maxsyscolumns  set colno = 23 where tbname = 'FINCNTRL' and name = 'FCTYPE'
+go
+update maxsyscolscfg  set colno = 23 where tbname = 'FINCNTRL' and name = 'FCTYPE'
+go
+update maxsyscolumns  set colno = 24 where tbname = 'FINCNTRL' and name = 'DISABLED'
+go
+update maxsyscolscfg  set colno = 24 where tbname = 'FINCNTRL' and name = 'DISABLED'
+go
+update maxsyscolumns  set colno = 25 where tbname = 'FINCNTRL' and name = 'ISSUMMARY'
+go
+update maxsyscolscfg  set colno = 25 where tbname = 'FINCNTRL' and name = 'ISSUMMARY'
+go
+update maxsyscolumns  set colno = 26 where tbname = 'FINCNTRL' and name = 'ISCHARGEABLE'
+go
+update maxsyscolscfg  set colno = 26 where tbname = 'FINCNTRL' and name = 'ISCHARGEABLE'
+go
+update maxsyscolumns  set colno = 27 where tbname = 'FINCNTRL' and name = 'TEMPLATEID'
+go
+update maxsyscolscfg  set colno = 27 where tbname = 'FINCNTRL' and name = 'TEMPLATEID'
+go
+update maxsyscolumns  set colno = 28 where tbname = 'FINCNTRL' and name = 'SOURCESYSID'
+go
+update maxsyscolscfg  set colno = 28 where tbname = 'FINCNTRL' and name = 'SOURCESYSID'
+go
+update maxsyscolumns  set colno = 29 where tbname = 'FINCNTRL' and name = 'OWNERSYSID'
+go
+update maxsyscolscfg  set colno = 29 where tbname = 'FINCNTRL' and name = 'OWNERSYSID'
+go
+update maxsyscolumns  set colno = 30 where tbname = 'FINCNTRL' and name = 'CHANGEDATE'
+go
+update maxsyscolscfg  set colno = 30 where tbname = 'FINCNTRL' and name = 'CHANGEDATE'
+go
+update maxsyscolumns  set colno = 31 where tbname = 'FINCNTRL' and name = 'CHANGEBY'
+go
+update maxsyscolscfg  set colno = 31 where tbname = 'FINCNTRL' and name = 'CHANGEBY'
+go
+update maxsyscolumns  set colno = 32 where tbname = 'FINCNTRL' and name = 'FC01'
+go
+update maxsyscolscfg  set colno = 32 where tbname = 'FINCNTRL' and name = 'FC01'
+go
+update maxsyscolumns  set colno = 33 where tbname = 'FINCNTRL' and name = 'FC02'
+go
+update maxsyscolscfg  set colno = 33 where tbname = 'FINCNTRL' and name = 'FC02'
+go
+update maxsyscolumns  set colno = 34 where tbname = 'FINCNTRL' and name = 'FC03'
+go
+update maxsyscolscfg  set colno = 34 where tbname = 'FINCNTRL' and name = 'FC03'
+go
+update maxsyscolumns  set colno = 35 where tbname = 'FINCNTRL' and name = 'FC04'
+go
+update maxsyscolscfg  set colno = 35 where tbname = 'FINCNTRL' and name = 'FC04'
+go
+update maxsyscolumns  set colno = 36 where tbname = 'FINCNTRL' and name = 'FC05'
+go
+update maxsyscolscfg  set colno = 36 where tbname = 'FINCNTRL' and name = 'FC05'
+go
+update maxsyscolumns  set colno = 37 where tbname = 'FINCNTRL' and name = 'FC06'
+go
+update maxsyscolscfg  set colno = 37 where tbname = 'FINCNTRL' and name = 'FC06'
+go
+update maxsyscolumns  set colno = 38 where tbname = 'FINCNTRL' and name = 'FC07'
+go
+update maxsyscolscfg  set colno = 38 where tbname = 'FINCNTRL' and name = 'FC07'
+go
+update maxsyscolumns  set colno = 39 where tbname = 'FINCNTRL' and name = 'FC08'
+go
+update maxsyscolscfg  set colno = 39 where tbname = 'FINCNTRL' and name = 'FC08'
+go
+update maxsyscolumns  set colno = 40 where tbname = 'FINCNTRL' and name = 'FC09'
+go
+update maxsyscolscfg  set colno = 40 where tbname = 'FINCNTRL' and name = 'FC09'
+go
+update maxsyscolumns  set colno = 41 where tbname = 'FINCNTRL' and name = 'FC10'
+go
+update maxsyscolscfg  set colno = 41 where tbname = 'FINCNTRL' and name = 'FC10'
+go
+update maxsyscolumns  set colno = 42 where tbname = 'FINCNTRL' and name = 'FC11'
+go
+update maxsyscolscfg  set colno = 42 where tbname = 'FINCNTRL' and name = 'FC11'
+go
+update maxsyscolumns  set colno = 43 where tbname = 'FINCNTRL' and name = 'FC12'
+go
+update maxsyscolscfg  set colno = 43 where tbname = 'FINCNTRL' and name = 'FC12'
+go
+update maxsyscolumns  set colno = 44 where tbname = 'FINCNTRL' and name = 'FC13'
+go
+update maxsyscolscfg  set colno = 44 where tbname = 'FINCNTRL' and name = 'FC13'
+go
+update maxsyscolumns  set colno = 45 where tbname = 'FINCNTRL' and name = 'FC14'
+go
+update maxsyscolscfg  set colno = 45 where tbname = 'FINCNTRL' and name = 'FC14'
+go
+update maxsyscolumns  set colno = 46 where tbname = 'FINCNTRL' and name = 'FC15'
+go
+update maxsyscolscfg  set colno = 46 where tbname = 'FINCNTRL' and name = 'FC15'
+go
+update maxsyscolumns  set colno = 47 where tbname = 'FINCNTRL' and name = 'SOURCEID'
+go
+update maxsyscolscfg  set colno = 47 where tbname = 'FINCNTRL' and name = 'SOURCEID'
+go
+update maxsyscolumns  set colno = 48 where tbname = 'FINCNTRL' and name = 'APISEQ'
+go
+update maxsyscolscfg  set colno = 48 where tbname = 'FINCNTRL' and name = 'APISEQ'
+go
+update maxsyscolumns  set colno = 49 where tbname = 'FINCNTRL' and name = 'SITEID'
+go
+update maxsyscolscfg  set colno = 49 where tbname = 'FINCNTRL' and name = 'SITEID'
+go
+update maxsyscolumns  set colno = 50 where tbname = 'FINCNTRL' and name = 'ORGID'
+go
+update maxsyscolscfg  set colno = 50 where tbname = 'FINCNTRL' and name = 'ORGID'
+go
+*/
+/*
+insert into fincntrl
+( fincntrlid, description, ldkey, budgetid, budgetlineid, 
+projectid, taskid, budgettype, budgetlinetype, projecttype, 
+tasktype, parentfincntrlid, tasklevel, budgetcost, actualcost, 
+burdenedcost, allocatedcost, committedcost, remainingcost, asofdate, 
+startdate, enddate, fctype, disabled, issummary, 
+ischargeable, templateid, sourcesysid, ownersysid, changedate, 
+changeby, fc01, fc02, fc03, fc04, 
+fc05, fc06, fc07, fc08, fc09, 
+fc10, fc11, fc12, fc13, fc14, 
+fc15, sourceid, apiseq, siteid, orgid, rowstamp) select fincntrlid, description, ldkey, budgetid, budgetlineid, 
+projectid, taskid, budgettype, budgetlinetype, projecttype, 
+tasktype, parentfincntrlid, tasklevel, budgetcost, actualcost, 
+burdenedcost, allocatedcost, committedcost, remainingcost, asofdate, 
+startdate, enddate, fctype, disabled, issummary, 
+ischargeable, templateid, sourcesysid, ownersysid, changedate, 
+changeby, fc01, fc02, fc03, fc04, 
+fc05, fc06, fc07, fc08, fc09, 
+fc10, fc11, fc12, fc13, fc14, 
+fc15, sourceid, apiseq, siteid, orgid, rowstamp from fincntrltemp
+go
+create index fincntrl_ndx2 on fincntrl (orgid,budgetid,budgetlineid,projectid,taskid)
+go
+create unique index fincntrl_ndx1 on fincntrl (orgid,fincntrlid)
+go
+*/
+
+/* DONE REMOVING OBSOLETE COLUMNS, NOW ADD NEW COLUMNS TO FINCNTRL */
+
+/************** Add Columns FCSTATUS and EXTERNALREFID to FINCNTRL Table **************/
+/* This script sets colno = 990+ and the java class adjusts it for the proper value */
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ('FINCNTRL','FCSTATUS','FCSTATUS',990,'UPPER',8,0,'Y','FCSTATUS',4,'N','N',null,null,'Y','N','N',
+'Status of the financial control entity','N',null,'FC Status',999,null)
+go
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ('FINCNTRL','EXTERNALREFID','EXTERNALREFID',991,'ALN',10,0,'Y',null,null,'N','N',null,null,'N','N','N',
+'External Reference ID','N',null,'External Reference ID',999,null)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ('FINCNTRL','FCSTATUS','FCSTATUS',990,'UPPER',8,0,'Y','FCSTATUS',4,'N','N',null,null,'Y','N','N',
+'Status of the financial control entity','N',null,'FC Status',999,null ,'Y','N',null,null,'N',null,'N','N','N')
+go
+
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ('FINCNTRL','EXTERNALREFID','EXTERNALREFID',991,'ALN',10,0,'Y',null,null ,'N','N',null,null,'N','N','N',
+'External Reference ID','N',null,'External Reference ID',999,null ,'Y','N',null,null,'N',null,'N','N','N')
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('FINCNTRL','FCSTATUS',null,null,'Y',null,'N','N','N','N','N')
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('FINCNTRL','EXTERNALREFID',null,null,'Y',null,'N','N','N','N','N')
+go
+
+
+
+alter table  fincntrl add fcstatus varchar(8)
+go
+
+
+/* The following line is per Satish */
+
+update fincntrl set fcstatus = 'APPR' where fcstatus is null
+go
+
+
+alter table  fincntrl add externalrefid varchar(10)
+go
+
+
+
+
+/************** Modify Column on FINCNTRL Table **************/
+
+
+
+update maxsyscolumns set  maxvlname = 'FCTYPE', maxvltype = 4 where tbname = 'FINCNTRL' and name = 'FCTYPE'
+go
+
+
+update maxsyscolscfg set maxvlname = 'FCTYPE', maxvltype = 4 where tbname = 'FINCNTRL' and name = 'FCTYPE'
+go
+
+
+
+
+
+/************** Freeform Txn -- Set the FINCNTRLID column to be autokeyed. **************/
+
+
+update maxsyscolumns2 set objectdefaultvalue = '&AUTOKEY&' where tbname = 'FINCNTRL' and name = 'FINCNTRLID'
+go
+
+
+
+
+
+
+/*
+	Date Submitted: Mon Oct 28 10:44:48 EST 2002
+	Script Name:  C:\Temp\RavenFinCntrlChanges.sql
+	Description : Remove registered field validation class for FINCNTRL columns: taskid, budgetid, budgetlineid.
+Modify registered field validation class for FINCNTRL.projectid.
+Register field validation class for WORKORDER.fincntrlid column.
+Add column sendersysid to FINCNTRL.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Modify Column on FINCNTRL Table **************/
+
+
+
+update maxsyscolscfg set customclassname = 'psdi.app.financial.FldFinControlProjectID' where tbname = 'FINCNTRL' and name = 'PROJECTID'
+go
+
+
+update maxsyscolumns2 set customclassname = 'psdi.app.financial.FldFinControlProjectID' where tbname = 'FINCNTRL' and name = 'PROJECTID'
+go
+
+
+
+
+/************** Modify Column on FINCNTRL Table **************/
+
+
+
+update maxsyscolscfg set customclassname = null where tbname = 'FINCNTRL' and name = 'BUDGETLINEID'
+go
+
+
+update maxsyscolumns2 set customclassname = null where tbname = 'FINCNTRL' and name = 'BUDGETLINEID'
+go
+
+
+
+
+/************** Modify Column on FINCNTRL Table **************/
+
+
+
+update maxsyscolscfg set customclassname = null where tbname = 'FINCNTRL' and name = 'TASKID'
+go
+
+
+update maxsyscolumns2 set customclassname = null where tbname = 'FINCNTRL' and name = 'TASKID'
+go
+
+
+
+
+/************** Modify Column on FINCNTRL Table **************/
+
+
+
+update maxsyscolscfg set customclassname = null where tbname = 'FINCNTRL' and name = 'BUDGETID'
+go
+
+
+update maxsyscolumns2 set customclassname = null where tbname = 'FINCNTRL' and name = 'BUDGETID'
+go
+
+
+
+
+/************** Add Column SENDERSYSID to FINCNTRL Table **************/
+/* This script sets colno = 990+ and the java class adjusts it for the proper value */
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ('FINCNTRL','SENDERSYSID','SENDERSYSID',992,'ALN',50,0,'Y',null,null ,'N','N',null,null,'N','N','N',
+'Column used by ERP-Integration (APIs)','N',null,'Sender System ID',999, null)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ('FINCNTRL','SENDERSYSID','SENDERSYSID',992,'ALN',50,0,'Y',null,null ,'N','N',null,null,'N','N','N',
+'Column used by ERP-Integration (APIs)','N',null,'Sender System ID',999,null ,'Y','N',null,null,'N',null,'N','N','N')
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('FINCNTRL','SENDERSYSID',null,null,'Y',null,'N','N','N','N','N')
+go
+
+
+
+alter table  fincntrl add sendersysid varchar(50)
+go
+
+
+
+/************** Modify Column on WORKORDER Table **************/
+
+
+
+update maxsyscolscfg set customclassname = 'psdi.app.workorder.FldWOFinControlID' where tbname = 'WORKORDER' and name = 'FINCNTRLID'
+go
+
+
+update maxsyscolumns2 set customclassname = 'psdi.app.workorder.FldWOFinControlID' where tbname = 'WORKORDER' and name = 'FINCNTRLID'
+go
+
+
+/*
+	Date Submitted: Tue Nov 05 10:21:24 EST 2002
+	Script Name:  C:\Temp\FINCNTRL_OFF.sqs
+	Description : Disable cost management
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+/************** Freeform Txn -- disable cost management **************/
+
+update maxuserauth set optionvalue = 0 where app = 'FINCNTRL'  and optionname = 'FINCNTRL'
+go
+
+/*
+	Date Submitted: Thu Nov 07 12:26:04 EST 2002
+	Script Name:  C:\Temp\FINCNTRL_delsig.sqs
+	Description : modify the delete action
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+/************** Modify DELETE Sig Option on app FINCNTRL **************/
+
+
+update sigoption set menugroup = '7', menuposition = '2' where app='FINCNTRL' and optionname='DELETE'
+go
+
+
+/*
+	Date Submitted: Thu Nov 07 12:25:22 EST 2002
+	Script Name:  C:\Temp\FINCNTRL_addsig.sqs
+	Description : add add to bookmarks and run reports to sigoption tbl
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Add RUNREPORTS sig option on app FINCNTRL **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('FINCNTRL','RUNREPORTS','MENUALL','Run Reports',7,1,NULL,NULL,NULL,'N',NULL,'N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'FINCNTRL','RUNREPORTS','1',grpname  from maxgroups
+go
+
+/*
+	Date Submitted: Tue Nov 12 11:48:38 EST 2002
+	Script Name:  C:\Temp\deletebookmark.sqs
+	Description : This script will remove bookmark and serv entries from the maxuserauth table which have no sigoption entries.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+/************** Freeform Txn -- Script to remove boomkark entries. **************/
+
+delete from maxuserauth where app = 'INVENTOR' and optionname = 'BOOKMARK'
+go
+delete from maxuserauth where app = 'RFQ' and optionname = 'SERV'
+go
+
+
+/*
+	Date Submitted: Tue Nov 12 11:49:11 EST 2002
+	Script Name:  C:\Temp\ReceiptInputFimd.sqs
+	Description : Modify maxtables2 to set the correct value for classname
+	Specification Name/Bug Number(Issue Number) : 027436CR
+*/
+
+/************** Modify RECEIPTINPUTFIND Table **************/
+
+
+
+update maxtables2 set classname = 'psdi.app.po.virtual.ReceiptInputFindSet' where tbname = 'RECEIPTINPUTFIND'
+go
+
+update maxtablescfg set classname = 'psdi.app.po.virtual.ReceiptInputFindSet' where tbname = 'RECEIPTINPUTFIND'
+go
+
+/*
+	Date Submitted: Tue Nov 12 11:50:05 EST 2002
+	Script Name:  C:\Temp\EsigLDRaven.sqs
+	Description : Esig for long descriptions.  (Similar in concept to earlier script done for eaudit.)
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+/************** Freeform Txn -- esig longdescription **************/
+
+update maxsyscolscfg set esigenabled = (select defaultvalue from maxvartype where varname = 'YES')
+where tbname = 'LONGDESCRIPTION' and name = 'LDTEXT'
+go
+update maxsyscolumns2 set esigenabled = (select defaultvalue from maxvartype where varname = 'YES')
+where tbname = 'LONGDESCRIPTION' and name = 'LDTEXT'
+go
+
+
+
+/*
+	Date Submitted: Thu Nov 21 11:35:58 EST 2002
+	Script Name:  C:\Temp\wotrackmoveeq.sqs
+	Description : This script will add the Move Equipment Dialog to the WorkOrder Application.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+/************** Add MOVEEQ sig option on app WOTRACK **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('WOTRACK','MOVEEQ','MENUOPTION','Move Equipment',2,5,NULL,NULL,NULL,'N',NULL,'N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'WOTRACK','MOVEEQ','1',grpname  from maxgroups
+go
+
+/*
+	Date Submitted: Thu Nov 21 11:35:37 EST 2002
+	Script Name:  C:\Temp\POMOVEEQ.sqs
+	Description : Need to add the Move Equipment Action to PO.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+/************** Add MOVEEQ sig option on app PO **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+Values ('PO','MOVEEQ','MENUOPTION','Move Equipment',8,3,NULL,NULL,NULL,'N',NULL,'N')
+go
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'PO','MOVEEQ','1',grpname  from maxgroups
+go
+
+
+
+/*
+	Date Submitted: Tue Dec 03 12:52:53 EST 2002
+	Script Name:  C:\Temp\EQTRANSKP.sqs
+	Description : Change tabletype to 'ORGSITE' for 'EQTRANS' table
+	Specification Name/Bug Number(Issue Number) : 027876
+*/
+
+/************** Freeform Txn -- Change tabletype for EQTRANS to 'ORGSITE' **************/
+
+update maxtables2 set siteorgtype = 'ORGSITE' where tbname = 'EQTRANS'
+go
+update maxtablescfg set siteorgtype = 'ORGSITE' where tbname = 'EQTRANS'
+go
+
+/*
+ Date Submitted: Tue Dec 10 10:47:15 EST 2002
+ Script Name:  C:\Temp\AddMaxVLName.ora
+ Description : Add the MAXVLNAME to the  MAXSYSCOLSCFG table for the PCARDTYPE columns in MR and PR.
+ Specification Name/Bug Number(Issue Number) : 028250CR
+*/
+
+/************** Freeform Txn -- Add MAXVALNAME to MAXSYSCOLSCFG **************/
+
+
+update maxsyscolscfg set maxvlname = 'PCARDTYPE' where tbname = 'MR' and name = 'PCARDTYPE'
+go
+update maxsyscolscfg set maxvlname = 'PCARDTYPE' where tbname = 'PR' and name = 'PCARDTYPE'
+go
+
+
+/*
+	Date Submitted: Mon Oct 14 15:36:24 EDT 2002
+	Script Name:  C:\Java\DB_Scripts\RavenDeleteVLFCTYPE.sql
+	Description : Delete valuelist FCTYPE as it will be added later as a type 4 list.
+	Specification Name/Bug Number(Issue Number) : 
+*/
+
+
+/************** Delete Valuelist FCTYPE **************/
+
+
+delete from valuelist where listname = 'VLLIST' and value = 'FCTYPE'
+go
+
+delete from valuelist where listname = 'FCTYPE'
+go
+
+delete from valuelistdomain where domainid in 
+(select domainid from maxdomain where domainid = 'FCTYPE' 
+ and domaintype in (select value from valuelist where maxvalue = 'VALUELIST'))
+go
+
+delete from maxdomain where domainid = 'FCTYPE' 
+ and domaintype in (select value from valuelist where maxvalue = 'VALUELIST')
+go
+
+/************** Add Valuelist FCTYPE **************/
+
+
+insert into valuelist
+ (listname, value, maxvalue, valdesc, defaults, type)
+Values ('FCTYPE','PROJECT','PROJECT','Project','Y',4)
+go
+
+insert into valuelist
+ (listname, value, maxvalue, valdesc, defaults, type)
+Values ('FCTYPE','TASK','TASK','Task','Y',4)
+go
+
+
+insert into maxdomain
+ (domainid, description, domaintype)
+ select 'FCTYPE', 'FCTYPE', value 
+ from valuelist where listname = 'DOMTYPE' and maxvalue = 'VALUELIST'
+go
+
+
+
+/************** Freeform Txn -- Insert FCTYPE information into valuelistdomain. **************/
+
+
+insert into valuelistdomain (domainid,maxtype,length,vltype,changed,scale) 
+values('FCTYPE','ALN','8','4','N','0')
+go
+
+
+/************** Freeform Txn -- Update fincntrl.fctype **************/
+
+update fincntrl set fctype = null where projectid is null
+go
+
+update fincntrl set fctype = 'PROJECT' where projectid is not null and taskid is null
+go
+
+update fincntrl set fctype = 'TASK' where projectid is not null and taskid is not null
+go
+
+
+

@@ -1,0 +1,28 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:20D6BC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:28 GMT"  isRoot="false"  isAbstract="false"  editable="true"  creationDate="16 Jul 2010 02:45:16 GMT"  isLeaf="false"  visible="false"  name="jdbc" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:44D1BC942F7E2A010000292554006708B40A#1"  visibility="public_vis"  isAbstract="true"  editable="true"  creationDate="16 Jul 2010 02:45:16 GMT"  isLeaf="false"  implicit="true"  bindingMode="single"  visible="false"  isRoot="false"  lastModificationDate="17 Aug 2010 06:12:33 GMT"  isSingleton="false"  name="OracleResultSet" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ResultSet"  href="ilr:5DD1BC942F7E2A010000292554006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a3"  xmi.uuid="ilr:EED1BC942F7E2A010000292554006708B40A#1"  visibility="public_vis"  isAbstract="true"  editable="true"  creationDate="16 Jul 2010 02:45:16 GMT"  isLeaf="false"  implicit="true"  bindingMode="single"  visible="false"  isRoot="false"  lastModificationDate="17 Aug 2010 06:12:33 GMT"  isSingleton="false"  name="OracleResultSetMetaData" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ResultSetMetaData"  href="ilr:4FD2BC942F7E2A010000292554006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

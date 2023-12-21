@@ -1,0 +1,31 @@
+<?xml version="1.0" standalone="yes"?>
+<Statuses>
+	<Status ID="APPR">
+		<EMAS>ACK</EMAS>
+		<TLS>ACK</TLS>
+		<Default>ACK</Default>
+	</Status>
+	<Status ID="ACK">
+		<EMAS>INPRG</EMAS>
+		<TLS>INPRG</TLS>
+		<Default>JOBDONE|FLTFOUND</Default>
+	</Status>
+	<Status ID="INPRG">
+		<Default>JOBDONE|FLTFOUND</Default>
+	</Status>
+	<Status ID="EOT">
+		<EMAS>INPRG</EMAS>
+		<TLS>INPRG</TLS>
+		<Default>JOBDONE|FLTFOUND</Default>
+	</Status>
+	<Status ID="RJEOT">
+		<EMAS>INPRG</EMAS>
+		<TLS>INPRG</TLS>
+		<Default>JOBDONE|FLTFOUND</Default>
+	</Status>
+	<Status ID="REJECT">
+		<EMAS>INPRG</EMAS>
+		<TLS>INPRG</TLS>
+		<Default>JOBDONE|FLTFOUND</Default>
+	</Status>
+</Statuses>

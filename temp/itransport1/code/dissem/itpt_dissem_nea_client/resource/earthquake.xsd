@@ -1,0 +1,196 @@
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="channel">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element type="xs:string" name="title"/>
+        <xs:element type="xs:string" name="source"/>
+        <xs:element name="item">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element type="xs:string" name="title"/>
+              <xs:element type="xs:string" name="update"/>
+              <xs:element type="xs:string" name="note"/>
+              <xs:element name="details">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="report"/>
+                    <xs:element name="earthquake_details">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:float" name="magnitude"/>
+                          <xs:element type="xs:string" name="coordinate_of_epicenter"/>
+                          <xs:element type="xs:string" name="estimated_depth"/>
+                          <xs:element type="xs:string" name="location"/>
+                          <xs:element type="xs:string" name="detected_at"/>
+                          <xs:element type="xs:string" name="assessment"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="image">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:base64Binary" name="metadata"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="external_links">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="tsunami_bulletins">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ptwc">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute type="xs:string" name="name"/>
+                                  <xs:attribute type="xs:anyURI" name="url"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="jma">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute type="xs:string" name="name"/>
+                                  <xs:attribute type="xs:anyURI" name="url"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="bom">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute type="xs:string" name="name"/>
+                                  <xs:attribute type="xs:anyURI" name="url"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="esso">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute type="xs:string" name="name"/>
+                                  <xs:attribute type="xs:anyURI" name="url"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="indotews">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute type="xs:string" name="name"/>
+                                  <xs:attribute type="xs:anyURI" name="url"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="earthquake_bulletins">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="us_geo_survey">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute type="xs:string" name="name"/>
+                                  <xs:attribute type="xs:anyURI" name="url"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="earthquake_safety_tips">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute type="xs:string" name="name"/>
+                            <xs:attribute type="xs:anyURI" name="url"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="tsunami_safety_tips">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute type="xs:string" name="name"/>
+                            <xs:attribute type="xs:anyURI" name="url"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="recent_reported_earthquake">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="report">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute type="xs:string" name="description"/>
+                            <xs:attribute type="xs:byte" name="north"/>
+                            <xs:attribute type="xs:byte" name="south"/>
+                            <xs:attribute type="xs:byte" name="east_from"/>
+                            <xs:attribute type="xs:short" name="east_to"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="details" maxOccurs="unbounded" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="region"/>
+                          <xs:element type="xs:float" name="magnitude"/>
+                          <xs:element name="latitude">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element type="xs:float" name="degrees"/>
+                                <xs:element type="xs:string" name="direction"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="longitude">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element type="xs:float" name="degrees"/>
+                                <xs:element type="xs:string" name="direction"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element type="xs:string" name="singapore_time"/>
+                          <xs:element type="xs:string" name="pixel_values"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="image">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:base64Binary" name="metadata"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element type="xs:string" name="update_datentime"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.entity.Worktype" table="WORKTYPE" schema="MAXIMO">
+        <id name="worktype" type="string" column="WORKTYPE" length="5">
+           <generator class="assigned" />
+        </id>
+        <property name="wtypedesc" type="string" column="WTYPEDESC" length="30" />
+        <property name="promptfail" type="string" column="PROMPTFAIL" length="1" />
+        <property name="promptdown" type="string" column="PROMPTDOWN" length="1" />
+        <property name="orgid" type="string" column="ORGID" length="8" />
+        <property name="rowstamp" type="string" column="ROWSTAMP" length="40" />
+    </class>
+</hibernate-mapping>

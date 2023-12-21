@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<helpConfiguration version="2.0" xmlns="http://xmlns.oracle.com/help/web/config">
+  <brandings>
+    <brandingFromResource resource="oracle.discoverer.applications.viewer.resources.ApplicationResources" textKey="ohw.branding" />
+  </brandings>
+  <locales>
+    <locale language="ar" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_ar" jar="../../../../../discoverer/doc/ar/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_ar" jar="../../../../../discoverer/doc/ar/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_ar" jar="../../../../../discoverer/doc/ar/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="cs" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_cs" jar="../../../../../discoverer/doc/cs/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_cs" jar="../../../../../discoverer/doc/cs/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_cs" jar="../../../../../discoverer/doc/cs/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="da" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_da" jar="../../../../../discoverer/doc/da/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_da" jar="../../../../../discoverer/doc/da/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_da" jar="../../../../../discoverer/doc/da/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="de" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_de" jar="../../../../../discoverer/doc/de/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_de" jar="../../../../../discoverer/doc/de/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_de" jar="../../../../../discoverer/doc/de/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="el" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_el" jar="../../../../../discoverer/doc/el/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_el" jar="../../../../../discoverer/doc/el/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_el" jar="../../../../../discoverer/doc/el/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="en" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_en" jar="../../../../../discoverer/doc/en/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_en" jar="../../../../../discoverer/doc/en/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_en" jar="../../../../../discoverer/doc/en/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="es" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_es" jar="../../../../../discoverer/doc/es/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_es" jar="../../../../../discoverer/doc/es/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_es" jar="../../../../../discoverer/doc/es/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="es" country="ES" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_es_ES" jar="../../../../../discoverer/doc/es_ES/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_es_ES" jar="../../../../../discoverer/doc/es_ES/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_es_ES" jar="../../../../../discoverer/doc/es_ES/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="fi" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_fi" jar="../../../../../discoverer/doc/fi/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_fi" jar="../../../../../discoverer/doc/fi/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_fi" jar="../../../../../discoverer/doc/fi/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="fr" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_fr" jar="../../../../../discoverer/doc/fr/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_fr" jar="../../../../../discoverer/doc/fr/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_fr" jar="../../../../../discoverer/doc/fr/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="fr" country="CA" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_fr_CA" jar="../../../../../discoverer/doc/fr_CA/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_fr_CA" jar="../../../../../discoverer/doc/fr_CA/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_fr_CA" jar="../../../../../discoverer/doc/fr_CA/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="hu" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_hu" jar="../../../../../discoverer/doc/hu/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_hu" jar="../../../../../discoverer/doc/hu/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_hu" jar="../../../../../discoverer/doc/hu/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="it" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_it" jar="../../../../../discoverer/doc/it/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_it" jar="../../../../../discoverer/doc/it/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_it" jar="../../../../../discoverer/doc/it/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="iw" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_iw" jar="../../../../../discoverer/doc/iw/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_iw" jar="../../../../../discoverer/doc/iw/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_iw" jar="../../../../../discoverer/doc/iw/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="ja" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_ja" jar="../../../../../discoverer/doc/ja/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_ja" jar="../../../../../discoverer/doc/ja/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_ja" jar="../../../../../discoverer/doc/ja/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="ko" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_ko" jar="../../../../../discoverer/doc/ko/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_ko" jar="../../../../../discoverer/doc/ko/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_ko" jar="../../../../../discoverer/doc/ko/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="nl" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_nl" jar="../../../../../discoverer/doc/nl/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_nl" jar="../../../../../discoverer/doc/nl/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_nl" jar="../../../../../discoverer/doc/nl/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="no" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_no" jar="../../../../../discoverer/doc/no/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_no" jar="../../../../../discoverer/doc/no/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_no" jar="../../../../../discoverer/doc/no/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="pl" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_pl" jar="../../../../../discoverer/doc/pl/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_pl" jar="../../../../../discoverer/doc/pl/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_pl" jar="../../../../../discoverer/doc/pl/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="pt" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_pt" jar="../../../../../discoverer/doc/pt/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_pt" jar="../../../../../discoverer/doc/pt/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_pt" jar="../../../../../discoverer/doc/pt/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="pt" country="BR" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_pt_BR" jar="../../../../../discoverer/doc/pt_BR/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_pt_BR" jar="../../../../../discoverer/doc/pt_BR/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_pt_BR" jar="../../../../../discoverer/doc/pt_BR/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="ro" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_ro" jar="../../../../../discoverer/doc/ro/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_ro" jar="../../../../../discoverer/doc/ro/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_ro" jar="../../../../../discoverer/doc/ro/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="ru" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_ru" jar="../../../../../discoverer/doc/ru/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_ru" jar="../../../../../discoverer/doc/ru/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_ru" jar="../../../../../discoverer/doc/ru/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="sk" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_sk" jar="../../../../../discoverer/doc/sk/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_sk" jar="../../../../../discoverer/doc/sk/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_sk" jar="../../../../../discoverer/doc/sk/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="sv" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_sv" jar="../../../../../discoverer/doc/sv/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_sv" jar="../../../../../discoverer/doc/sv/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_sv" jar="../../../../../discoverer/doc/sv/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="th" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_th" jar="../../../../../discoverer/doc/th/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_th" jar="../../../../../discoverer/doc/th/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_th" jar="../../../../../discoverer/doc/th/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="tr" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_tr" jar="../../../../../discoverer/doc/tr/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_tr" jar="../../../../../discoverer/doc/tr/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_tr" jar="../../../../../discoverer/doc/tr/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="zh" country="CN" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_zh_CN" jar="../../../../../discoverer/doc/zh_CN/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_zh_CN" jar="../../../../../discoverer/doc/zh_CN/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_zh_CN" jar="../../../../../discoverer/doc/zh_CN/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+    <locale language="zh" country="TW" controlFileEncoding="UTF-8">
+      <books>
+        <helpset id="disco_vw_zh_TW" jar="../../../../../discoverer/doc/zh_TW/help/disco_vw_help.jar" location="viewerug.hs" />
+        <helpset id="disco_vw_conn_zh_TW" jar="../../../../../discoverer/doc/zh_TW/help/disco_conn_help.jar" location="disco_conn_help.hs" />
+        <helpset id="disco_pp_zh_TW" jar="../../../../../discoverer/doc/zh_TW/help/discopp_help.jar" location="disco_pp.hs" />
+      </books>
+    </locale>
+  </locales>
+  <navigatorAliases>
+    <alias name="oracle.help.navigator.tocNavigator.TOCNavigator" value="oracle.help.web.navigator.tocNavigator.TOCTreeNavigator" />
+  </navigatorAliases>
+</helpConfiguration>

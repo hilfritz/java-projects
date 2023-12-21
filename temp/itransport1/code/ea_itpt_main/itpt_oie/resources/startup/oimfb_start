@@ -1,0 +1,59 @@
+#!/bin/ksh
+#stty istrip
+
+PREVIOUS_MODE="P2F"
+NAMESERVER_PORT=""
+NAMESERVER_IP=""
+
+if [ $# -eq 3 ]; then
+	PREVIOUS_MODE=$1
+	NAMESERVER_IP=$2
+	NAMESERVER_PORT=$3	
+fi 
+
+if [ $# -eq 1 ]; then
+	PREVIOUS_MODE=$1
+fi 
+
+echo Previous Mode : $PREVIOUS_MODE
+echo Nameserver IP : $NAMESERVER_IP
+echo Nameserver Port : $NAMESERVER_PORT
+
+. ./setenv.sh
+
+killProcess() {
+	process=`/usr/bin/ps -edf | grep $1 | grep -v grep`
+	pr_id=`echo $process | cut -f2 -d' '`
+	if [ "$pr_id" != "" ]; then
+		echo "killing process $pr_id ($1)"
+		kill $pr_id
+		sleep 10
+	fi
+
+	process=`/usr/bin/ps -edf | grep $1 | grep -v grep`
+	pr_id=`echo $process | cut -f2 -d' '`
+	if [ -n "$pr_id" ]; then
+		echo "Force kill for process $pr_id ($1)"
+		kill -9 $pr_id
+	fi
+}
+
+############################
+#   SHUTDOWN EVERYTHING ...
+echo Stopping OIM ...
+killProcess Emas1Interface
+killProcess GlideInterface
+killProcess STInterface
+killProcess EAInterface
+killProcess OIEngineMain
+
+############################
+#    STARTUP EVERYTHING ...
+
+echo Starting OIE ...
+nohup ./oiengine_start $PREVIOUS_MODE $NAMESERVER_IP $NAMESERVER_PORT -print > /dev/null & 
+nohup ./glideintf_start $PREVIOUS_MODE $NAMESERVER_IP $NAMESERVER_PORT -print > /dev/null &
+nohup ./emasintf_start $PREVIOUS_MODE $NAMESERVER_IP $NAMESERVER_PORT -print > /dev/null &
+nohup ./stintf_start $PREVIOUS_MODE $NAMESERVER_IP $NAMESERVER_PORT -print > /dev/null &
+nohup ./eaintf_start $PREVIOUS_MODE $NAMESERVER_IP $NAMESERVER_PORT -print > /dev/null &
+

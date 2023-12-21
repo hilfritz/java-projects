@@ -1,0 +1,41 @@
+// transaction server messages
+//
+insubject=Error in inbound transaction.
+inmessagetext=An error was detected while trying to read a transaction.
+inmessagetext=The transaction has been stored in the file {0} in the error log directory.
+outsubject=Error on outbound transaction.
+outmessagetext=An error was detected while trying to send a transaction.
+exceptiontext=\n\n\nThe error is as follows :
+exceptiontext=\n{0}
+exceptiontext=\n\n\nThe stack trace is :
+exceptiontext=\n{1}
+email=The server was unable to send an email to the administrator.
+nodir=The error log directory was not found.
+nowrite=Unable to write to the error log directory.
+file=Unable to write file to the error log directory.
+commit=Error commiting message to MQ Series.
+rollback=Error rolling back transaction in MQ Series.
+disconnect=Error disconnecting from MQ Series.
+b2binit=Error initializing B2B Server connection.
+b2bput=Error invoking B2B service.
+b2bconnect=Error connecting to B2B server.
+b2bdisconnect=Error disconnecting from B2B server.
+retrysubject=Error in transaction retry.
+retrymessage=There was an error while trying to submit a transaction for reprocessing.
+missingfields=The following fields are missing data for the purchase order ({0}) : {1}.
+notanmnetmessage=Incomming message is not an ECom/XML message.
+wrongbod=Wrong BOD received in {0} transaction.
+missingdata=The required data in field {0} is missing.
+nopo=Purchase order {0}, Organization {1} does not exist in the database.
+missingdataps=The following fields are missing data for the product inquiry : {0}.
+catregnotfound=Catalog registry entry ({0}) not found.
+invaliddata=Transaction has invalid data in field : {0}.
+doesnotexist={0} does not exist in {1}.
+SiteEComNotFoundByMktplceId=ECommerce information for marketplace id {0} not found.
+SiteEComNotFound=ECommerce relationship between site {0} and vendor {1} does not exist.
+unacknowledgedPO=PO {1} of Organization {0} has not received an acknowledgement after {2} minute(s).
+//
+// development messages
+//
+notregistered=Message handler {0} not registered with MessageService.
+nohandler=No handler registered for this BSR {0} {1} {2}.

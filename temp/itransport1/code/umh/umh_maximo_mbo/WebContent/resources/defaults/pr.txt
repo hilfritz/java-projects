@@ -1,0 +1,50 @@
+// All messages for PR
+// User Messages
+// Status change messages
+StatusChangeSuccess=PR {0} status changed to {1}.
+StatusChangeFailure=Could not change PR {0} status to {1}.
+invalidstatus=The specified status does not exist.
+unapprove=Cannot unapprove a purchase requisition of this status.
+approve=Cannot approve a purchase requisition of this status.
+close=Cannot close a purchase requisition of this status.
+cancel=Cannot cancel a purchase requisition of this status.
+statusdate=The new status date cannot be before the last status date.
+// To approve a PR, the total cost cannot be more than the prlimit
+approveamountexceeded=Amount of order exceeds purchasing limits.
+eqwolocglNull=A gl account, work order number, equipment number or location is required.
+storeLocNull=Please enter storeroom.
+AllowWapprToClose=Status is allowed to change from {0} to {1}.
+LinesNotAssignedToPO=Cannot close a purchase requisition whose lines have not been assigned to a purchase order.
+cannotcreatepo=Cannot create a purchase order. The status should be {0}.
+sameLineNumber=Two purchase requisition lines cannot have the same line number.
+
+// delete message
+cannotDelete=Can only delete line if status is WAPPR.
+alreadyinPO=Line {0} cannot be deleted because it has been assigned to a PO.
+alreadyinRFQ=Line {0} cannot be deleted because it has been assigned to an RFQ.
+
+// workflow message
+wfsaveconf= Purchase requisition {0} has been saved and routed.
+PONumAlreadyPresent=The following purchase order(s) already exist {0}. Enter new purchase order(s).
+invalidstatuschange=This status change is invalid.
+atLeastOnePRCost=Purchase requisition line # {0} must have at least one purchase requisition cost line associated with it.
+prcostsuminvalid=The cost on the purchase requisition line # {0} is not fully distributed.
+cannotCreatePRCostForRot=Cannot distribute costs for rotating items.
+cannotCreatePRCost=Cannot distribute costs for purchase requisition lines that are not direct issue.
+cannotDistIfNotWappr=Status must be {0} to distribute costs.
+cannotCreatePRCostForProrate=Cannot distribute service lines that are prorated.
+cannotAdd=Lines can only be added to a purchase requisition with a status of {0}.
+
+// Development Messages
+addstatus=A status object can only be created by the purchase requisition object.
+addprline=A line item can only be created by the purchase requisition object.
+OwnerMustBePR=Cannot undelete a purchase requisition line if the owner is not a purchase requisition.
+vendorIsNull=A vendor is required to select vendor items. Please enter a vendor.
+CannotApproveIfNoLines=Cannot approve a purchase requisition with no lines.
+
+// Create PO from PR
+poalreadyexists=PO {0} already exists.
+noponum=PR {0} has no PO assigned to it.
+noMaterialOnInternal=Materials or services cannot be added to internal purchase requisitions.
+prmustbeappr=PR must be in the approved status to create a PO.
+pocreated=All PR lines have been created into Purchase Orders.

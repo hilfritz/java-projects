@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="RVMS" id="0" name="RVMS-Blank">
+	<size height="64" width="128" />
+	<background id="0" />
+	<textlines>
+	</textlines>
+	<pictures>
+	</pictures>
+</template>

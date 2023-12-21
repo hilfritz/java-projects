@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<!DOCTYPE web-app PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.2//EN" "http://java.sun.com/j2ee/dtds/web-app_2_2.dtd">
+<!-- $Id: web.xml 19-may-2005.09:25:21 supadhya Exp $
+ Name
+   web.xml
+ Purpose
+   Forms web application (WAR) configuration file
+-->
+
+<web-app>
+   <display-name>Forms Services</display-name>
+   <description>Oracle AS: Forms Services</description>
+
+   <welcome-file-list>
+      <welcome-file>lservlet</welcome-file>
+   </welcome-file-list>
+
+   <!-- Forms page generator servlet -->
+   <servlet>
+      <servlet-name>frmservlet</servlet-name>
+      <servlet-class>oracle.forms.servlet.FormsServlet</servlet-class>
+      <load-on-startup>1</load-on-startup>
+      <!-- During product installation the configFileName parameter is
+           specified in the orion-web.xml file as a context parameter
+           override (in iDS), or as a Java system property (in iAS).  
+           It is set to <oracle_home>/forms/server/formsweb.cfg.
+           You can override that value here by editing and uncommenting the
+           following servlet parameter setting: -->
+      <!--
+        <init-param>
+           <param-name>configFileName</param-name>
+           <param-value><your configuration file name goes here></param-value>
+        </init-param> 
+      --> 
+      <init-param>
+         <!-- Turn on or off sensitive options on the frmservlet/admin page. 
+              For security reasons this should be set to false for 
+              production sites.
+         -->
+         <param-name>testMode</param-name>
+         <param-value>false</param-value>
+      </init-param>
+   </servlet>  
+   
+   <!-- Forms listener servlet -->
+   <servlet>
+      <servlet-name>lservlet</servlet-name>
+      <servlet-class>oracle.forms.servlet.ListenerServlet</servlet-class>
+   </servlet>  
+
+   <!-- Forms servlet mappings. Allow these paths to the servlets:
+           /forms/frmservlet or /forms/frmservlet/*: FormsServlet
+           /forms/lservlet or /forms/lservlet/*: ListenerServlet 
+   -->
+   <servlet-mapping>
+      <servlet-name>frmservlet</servlet-name>
+      <url-pattern>/frmservlet*</url-pattern>
+   </servlet-mapping>
+   <servlet-mapping>
+      <servlet-name>lservlet</servlet-name>
+      <url-pattern>/lservlet*</url-pattern>
+   </servlet-mapping>
+
+   <!--  Define application specific security roles
+      --> 
+   <security-role>
+      <role-name>administrators</role-name> 
+   </security-role>
+
+   <!--  Define security constraints to limit access to defined url to a 
+   particular role -->
+   <security-constraint>
+      <web-resource-collection>
+         <web-resource-name>TraceLog</web-resource-name> 
+         <url-pattern>/frmservlet/trace</url-pattern> 
+      </web-resource-collection>
+      <auth-constraint>
+         <role-name>administrators</role-name> 
+      </auth-constraint>
+   </security-constraint>
+
+   <!-- The following context parameter is only defined here so it can be 
+        overriden by the (site-specific) value in the orion-web.xml file.  
+    -->
+    <context-param>
+       <param-name>configFileName</param-name>
+       <param-value></param-value>
+    </context-param>
+</web-app>

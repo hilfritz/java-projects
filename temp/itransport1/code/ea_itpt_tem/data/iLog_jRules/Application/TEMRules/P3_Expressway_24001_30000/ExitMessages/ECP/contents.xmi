@@ -1,0 +1,138 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.RulePackage xmi.id="a1"  xmi.uuid="ilr:C0CDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:17 GMT"  isRoot="false"  isAbstract="false"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  isLeaf="false"  name="ECP" >
+<Model.Namespace.contents>
+<Rule.DefaultRule xmi.id="a2"  xmi.uuid="ilr:A6CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_ECP_CHANGI__7A" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a3"  xmi.uuid="ilr:4DCEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;7A&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setUpToExit_ECP_CHANGI__7A was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;BAYSHORE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a4"  xmi.uuid="ilr:85CDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_ECP_CHANGI__STILL_RD" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a5"  xmi.uuid="ilr:54CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;STILL RD&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setUpToExit_ECP_CHANGI__STILL_RD was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;M VISTA&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a6"  xmi.uuid="ilr:70CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_ECP_CHANGI__CHANGI" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a7"  xmi.uuid="ilr:FFCEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;CHANGI&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setUpToExit_ECP_CHANGI__CHANGI was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;PIE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a8"  xmi.uuid="ilr:94CDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_ECP_CHANGI__CHANGI" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a9"  xmi.uuid="ilr:D2CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;CHANGI&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setAtAftExit_ECP_CHANGI__CHANGI was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;TAMPINES&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a10"  xmi.uuid="ilr:B0CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_ECP_CHANGI__7A" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a11"  xmi.uuid="ilr:38CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;7A&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setAtAftExit_ECP_CHANGI__7A was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;BEDOK&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a12"  xmi.uuid="ilr:A2CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_ECP_CHANGI__AIRPORT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a13"  xmi.uuid="ilr:B3CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;AIRPORT&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setAtAftExit_ECP_CHANGI__AIRPORT was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;PIE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a14"  xmi.uuid="ilr:DBCBBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_ECP_AYE__NULL_dir1" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a15"  xmi.uuid="ilr:C1CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); (?config.getReferedUpToExit().equalsIgnoreCase(&quot;NULL&quot;) || ?config.getReferedUpToExit().equalsIgnoreCase(&quot;AYE&quot;)); ?iFMBase.getDir() == 1);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setUpToExit_ECP_AYE__NULL_dir1 was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;KEPPEL&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a16"  xmi.uuid="ilr:8DCDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_ECP_AYE__7AECPSVC" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a17"  xmi.uuid="ilr:41CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); (?config.getReferedUpToExit().equalsIgnoreCase(&quot;7A&quot;) || ?config.getReferedUpToExit().equalsIgnoreCase(&quot;ECP SVC RD&quot;)); ?iFMBase.getDir() == 1);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setUpToExit_ECP_AYE_7AECPSVC was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;BEDOK&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a18"  xmi.uuid="ilr:B7CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_ECP_CHANGI__STILL_RD" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a19"  xmi.uuid="ilr:22CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;STILL RD&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setAtAftExit_ECP_CHANGI__STILL_RD was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;M PARADE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a20"  xmi.uuid="ilr:37CDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setBefUpToExit_ECP_AYE__CF__F3" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a21"  xmi.uuid="ilr:35CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event: TEMEventDetail(getLocCode() == 0);&#10;  ?config: Config(?uptoInfoArray: getEventUpToInfoArray(); ?exitA: getExitA(); ?exitARef: getExitARef(); (?exitA.equals(&quot;CF \&apos;F3\&apos;&quot;) || ?exitA.equals(&quot;CP \&apos;F3\&apos;&quot;)); ?uptoInfoArray[0&#93; .equals(&quot;TO&quot;); (?uptoInfoArray[1&#93; .equals(&quot;CF \&apos;F3\&apos;&quot;) || ?uptoInfoArray[1&#93; .equals(&quot;CP \&apos;F3\&apos;&quot;)));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setBefUpToExit_ECP_AYE__CF__F3 was fired.&quot;);&#10;  modify ?config&#10;  {&#10;    setExitA(&quot;BEDOK&quot;);&#10;    setExitARef(7.15);&#10;    setEventUpToInfoArray(&quot;TO&quot;,&quot;BEDOK&quot;);&#10;  }&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a22"  xmi.uuid="ilr:BBCBBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_ECP_ECP__NULL_dir2" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a23"  xmi.uuid="ilr:70CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;NULL&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setUpToExit_ECP_ECP__NULL_dir2 was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;AIRPORT&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a24"  xmi.uuid="ilr:3ACDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_ECP_AYE__7AECPSVC" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a25"  xmi.uuid="ilr:75CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;ECP&quot;); (?config.getReferedAtAftExit().equalsIgnoreCase(&quot;7A&quot;) || ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;ECP SVC RD&quot;)); ?iFMBase.getDir() == 1);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.ECP.R29835_setAtAftExit_ECP_AYE__7AECPSVC was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;CHANGI&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+</Model.Namespace.contents>
+</Rule.RulePackage>
+</XMI.content>
+</XMI>

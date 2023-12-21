@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.entity.Site" table="SITE" schema="MAXIMO">
+        <id name="siteid" type="string" column="SITEID" length="8">
+           <generator class="assigned" />
+        </id>
+        <property name="description" type="string" column="DESCRIPTION" length="50" />
+        <property name="disabled" type="string" column="DISABLED" length="1" />
+        <property name="ldkey" type="integer" column="LDKEY" precision="22" scale="0" />
+        <property name="enterby" type="string" column="ENTERBY" length="18" />
+        <property name="enterdate" type="date" column="ENTERDATE" length="7" />
+        <property name="changeby" type="string" column="CHANGEBY" length="18" />
+        <property name="changedate" type="date" column="CHANGEDATE" length="7" />
+        <property name="orgid" type="string" column="ORGID" length="8" />
+        <property name="shiptolaborcode" type="string" column="SHIPTOLABORCODE" length="20" />
+        <property name="billtolaborcode" type="string" column="BILLTOLABORCODE" length="20" />
+        <property name="shiptoaddresscode" type="string" column="SHIPTOADDRESSCODE" length="12" />
+        <property name="billtoaddresscode" type="string" column="BILLTOADDRESSCODE" length="12" />
+        <property name="primarysystem" type="string" column="PRIMARYSYSTEM" length="8" />
+        <property name="rowstamp" type="string" column="ROWSTAMP" length="40" />
+
+    </class>
+</hibernate-mapping>

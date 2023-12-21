@@ -1,0 +1,1 @@
+For information on how to integrate your web or application server with Actuate products, please refer to Chapter 15, Deploying Active Portal for JSP and Management Console to a server, in Installing Actuate iServer System.

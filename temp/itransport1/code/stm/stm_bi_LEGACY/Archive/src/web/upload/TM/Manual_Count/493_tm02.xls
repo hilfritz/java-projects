@@ -1,0 +1,1102 @@
+
+
+
+
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 9">
+
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:1.0in .75in 1.0in .75in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+.style0
+	{mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	white-space:nowrap;
+	mso-rotate:0;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial;
+	mso-generic-font-family:auto;
+	mso-font-charset:0;
+	border:none;
+	mso-protection:locked visible;
+	mso-style-name:Normal;
+	mso-style-id:0;}
+td
+	{mso-style-parent:style0;
+	padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial;
+	mso-generic-font-family:auto;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl24
+	{mso-style-parent:style0;
+	text-align:center;
+	border:.5pt solid windowtext;}
+
+.xl25
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	border:.5pt solid windowtext;}
+
+.xl26
+	{mso-style-parent:style0;
+	text-align:center;}
+
+.xl27
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	border:.5pt solid windowtext;
+	white-space:normal;}
+
+.xl28
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	border:.5pt solid windowtext;
+	white-space:normal;}
+.xl29
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+    white-space:normal;}
+
+.xl30
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	border:.5pt solid windowtext;
+    background:#FFCC99;
+    mso-pattern:auto none;}
+
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet1</x:Name>
+    <x:WorksheetOptions>
+     <x:Print>
+      <x:ValidPrinterInfo/>
+      <x:HorizontalResolution>-4</x:HorizontalResolution>
+      <x:VerticalResolution>0</x:VerticalResolution>
+     </x:Print>
+     <x:Selected/>
+     <x:Panes>
+      <x:Pane>
+       <x:Number>3</x:Number>
+       <x:ActiveRow>6</x:ActiveRow>
+       <x:ActiveCol>1</x:ActiveCol>
+      </x:Pane>
+     </x:Panes>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet2</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet3</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+  <x:WindowHeight>8085</x:WindowHeight>
+  <x:WindowWidth>15180</x:WindowWidth>
+  <x:WindowTopX>120</x:WindowTopX>
+  <x:WindowTopY>90</x:WindowTopY>
+  <x:AcceptLabelsInFormulas/>
+  <x:ProtectStructure>False</x:ProtectStructure>
+  <x:ProtectWindows>False</x:ProtectWindows>
+ </x:ExcelWorkbook>
+ <x:ExcelName>
+  <x:Name>HTML_CodePage</x:Name>
+  <x:Hidden/>
+  <x:Formula>=1252</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_Control</x:Name>
+  <x:Hidden/>
+  <x:Formula>={&quot;'Sheet1'!$D$8&quot;}</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_Description</x:Name>
+  <x:Hidden/>
+  <x:Formula>=&quot;&quot;</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_Email</x:Name>
+  <x:Hidden/>
+  <x:Formula>=&quot;&quot;</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_Header</x:Name>
+  <x:Hidden/>
+  <x:Formula>=&quot;&quot;</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_LastUpdate</x:Name>
+  <x:Hidden/>
+  <x:Formula>=&quot;28/08/2003&quot;</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_LineAfter</x:Name>
+  <x:Hidden/>
+  <x:Formula>=FALSE</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_LineBefore</x:Name>
+  <x:Hidden/>
+  <x:Formula>=FALSE</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_Name</x:Name>
+  <x:Hidden/>
+  <x:Formula>=&quot;Land Transport Authority&quot;</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_OBDlg2</x:Name>
+  <x:Hidden/>
+  <x:Formula>=TRUE</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_OBDlg4</x:Name>
+  <x:Hidden/>
+  <x:Formula>=TRUE</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_OS</x:Name>
+  <x:Hidden/>
+  <x:Formula>=0</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_PathFile</x:Name>
+  <x:Hidden/>
+  <x:Formula>=&quot;Z:\Shirleen\excel\TM5.4.htm&quot;</x:Formula>
+ </x:ExcelName>
+ <x:ExcelName>
+  <x:Name>HTML_Title</x:Name>
+  <x:Hidden/>
+  <x:Formula>=&quot;TM5&quot;</x:Formula>
+ </x:ExcelName>
+</xml><![endif]-->
+</head>
+
+<body link=blue vlink=purple>
+
+<table x:str border=0 cellpadding=0 cellspacing=0 width=721 style='border-collapse:
+ collapse;table-layout:fixed;width:542pt'>
+ <col width=60 style='mso-width-source:userset;mso-width-alt:2194;width:45pt'>
+ <col width=169 style='mso-width-source:userset;mso-width-alt:6180;width:127pt'>
+ <col width=138 style='mso-width-source:userset;mso-width-alt:5046;width:104pt'>
+ <col width=142 style='mso-width-source:userset;mso-width-alt:5193;width:107pt'>
+ <col width=212 style='mso-width-source:userset;mso-width-alt:7753;width:159pt'>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 class=xl26 width=60 style='height:12.75pt;width:45pt'></td>
+  <td colspan=4 class=xl29 width=661 style='width:497pt;text-align:left'>TRAFFIC CONDITIONS</td>
+ </tr>
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 colspan=5 style='height:12.75pt;mso-ignore:colspan'></td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'> 
+  <td height=17 class=xl26 width=60 style='height:12.75pt;width:45pt'></td>
+  <td colspan=4 class=xl29 >COMPARISON OF TRAFFIC VOLUME ENTERING ORCHARD</td>
+ </tr>
+ 
+ <tr height=17 style='height:12.75pt'> 
+ <td height=17 class=xl26 width=60 style='height:12.75pt;width:45pt'></td>
+ <td colspan=4 class=xl29 >FOR THE MONTH OF September 2011 AND 
+  October   2011</td>
+ </tr>
+ 
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 colspan=5 style='height:12.75pt;mso-ignore:colspan'></td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl30>Time Slot</td>
+  <td class=xl30 style='border-left:none'>September 2011</td>
+  <td class=xl30 style='border-left:none'>October   2011</td>
+  <td class=xl30 style='border-left:none'>Percentage Change</td>
+ </tr>
+ 
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>00:00-00:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>00:15-00:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>00:30-00:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>00:45-01:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>01:00-01:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>01:15-01:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>01:30-01:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>01:45-02:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>02:00-02:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>02:15-02:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>02:30-02:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>02:45-03:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>03:00-03:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>03:15-03:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>03:30-03:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>03:45-04:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>04:00-04:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>04:15-04:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>04:30-04:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>04:45-05:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>05:00-05:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>05:15-05:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>05:30-05:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>05:45-06:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>06:00-06:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>06:15-06:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>06:30-06:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>06:45-07:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>07:00-07:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>07:15-07:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>07:30-07:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>07:45-08:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>08:00-08:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>08:15-08:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>08:30-08:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>08:45-09:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>09:00-09:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>09:15-09:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>09:30-09:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl24 style='border-top:none'>09:45-10:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=34 style='height:25.5pt'>
+  <td height=34 style='height:25.5pt'></td>
+  <td class=xl27 width=169 style='border-top:none;width:127pt'>Morning Peak
+  Sub-Total (00:00 - 10:00)</td>
+
+ 
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ 
+
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>10:00-10:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>10:15-10:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>10:30-10:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>10:45-11:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>11:00-11:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>11:15-11:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>11:30-11:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>11:45-12:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>12:00-12:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>12:15-12:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>12:30-12:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>12:45-13:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>13:00-13:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>13:15-13:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>13:30-13:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>13:45-14:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>14:00-14:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>14:15-14:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>14:30-14:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>14:45-15:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>15:00-15:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>15:15-15:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>15:30-15:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>15:45-16:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>16:00-16:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>16:15-16:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>16:30-16:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>16:45-17:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=34 style='height:25.5pt'>
+  <td height=34 style='height:25.5pt'></td>
+  <td class=xl27 width=169 style='border-top:none;width:127pt'>Off-Peak
+  Sub-Total<span style="mso-spacerun: yes">   </span>(10:00 - 17:00)</td>
+
+
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+
+
+ </tr>
+
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>17:00-17:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>17:15-17:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>17:30-17:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>17:45-18:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>18:00-18:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>18:15-18:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>18:30-18:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>18:45-19:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>19:00-19:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>19:15-19:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>19:30-19:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>19:45-20:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>20:00-20:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>20:15-20:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>20:30-20:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>20:45-21:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>21:00-21:15</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>21:15-21:30</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>21:30-21:45</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+ <tr height=17 style='height:12.75pt'>
+  <td height=17 style='height:12.75pt'></td>
+  <td class=xl28 width=169 style='border-top:none;width:127pt'>21:45-22:00</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+ </tr>
+
+
+ <tr height=34 style='height:25.5pt'>
+  <td height=34 style='height:25.5pt'></td>
+  <td class=xl27 width=169 style='border-top:none;width:127pt'>Evening Peak
+  Sub-Total (17:00 - 22:00)</td>
+
+
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+
+
+ </tr>
+ <tr height=19 style='mso-height-source:userset;height:14.25pt'>
+  <td height=19 style='height:14.25pt'></td>
+  <td class=xl25 style='border-top:none'>Total (00:00 - 22:00)</td>
+
+
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none' x:num>&nbsp;</td>
+  <td class=xl24 style='border-top:none;border-left:none;mso-number-format:"0\.0%"' x:num>&nbsp;</td>
+
+
+ </tr>
+ <![if supportMisalignedColumns]>
+ <tr height=0 style='display:none'>
+  <td width=60 style='width:45pt'></td>
+  <td width=169 style='width:127pt'></td>
+  <td width=138 style='width:104pt'></td>
+  <td width=142 style='width:107pt'></td>
+  <td width=212 style='width:159pt'></td>
+ </tr>
+ <![endif]>
+</table>
+
+</body>
+
+</html>
+
+

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui" bindingLanguage="el"
+                    expressionLanguage="el"
+                    xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+                    xmlns:html="http://www.w3.org/TR/REC-html40"
+                    xmlns:ui="http://xmlns.oracle.com/uix/ui"
+                    targetNamespace="http://www.oracle.com/discoverer/portletprovider"
+                    localName="show_refresh_dates_template">
+  <type>    
+    <attribute name="lastRefreshDate" javaType="java.lang.String"/>
+    <attribute name="nextRefreshDate" javaType="java.lang.String"/>
+    <attribute name="refreshError" javaType="boolean"/>
+  </type>
+  <content>
+    <dataScope>
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+      </provider>
+      <contents>                          
+        <rowLayout>
+          <contents>
+            <styledText styleClass="OraInstructionText"
+                        text="${uix.data.nls.last_refresh_date_prompt}"/>                  
+            <spacer width="4"/>
+            <styledText styleClass="OraDataText"
+                        text="${uix.rootAttr.lastRefreshDate}"/>              
+          </contents>
+        </rowLayout>
+        <rowLayout>
+          <contents>
+            <styledText styleClass="OraInstructionText"
+                        text="${uix.data.nls.next_refresh_date_prompt}"/>
+            <spacer width="4"/>
+            <styledText styleClass="OraDataText"
+                        text="${uix.rootAttr.nextRefreshDate}"/>                                                       
+          </contents>
+        </rowLayout>
+        <rowLayout>
+          <contents>
+            <link destination="${uix.rootAttr.refreshErrorURL}"
+                  rendered="${uix.rootAttr.refreshError}"
+                  shortDesc="${uix.data.nls.last_refresh_failed}">
+              <contents>
+                <styledText styleClass="OraErrorText"
+                            text="${uix.data.nls.last_refresh_failed}"/>
+              </contents>
+            </link>
+          </contents>
+        </rowLayout>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

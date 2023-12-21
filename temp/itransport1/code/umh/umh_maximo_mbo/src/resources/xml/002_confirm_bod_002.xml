@@ -1,0 +1,98 @@
+<?xml version="1.0" standalone="no"?>
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!--
+    $Revision: 6.1.0 $
+    $Date: 19 June 1999 $
+    Open Applications Group Sample XML Data
+    Copyright 1998-1999, All Rights Reserved
+
+    $Name: 002_confirm_bod_002.xml $
+
+Kurt	6.0.0   06/24/98    Initial Release
+Kurt	6.0.1	10/31/98	Rename DOCUMENT root to DATAAREA
+Rowell	6.1.0	06/19/99	Update to match DTD bug fix
+
+-->
+<!DOCTYPE CONFIRM_BOD_002 SYSTEM "002_confirm_bod_002.dtd">
+<CONFIRM_BOD_002>
+	<CNTROLAREA>
+		<BSR>
+			<VERB>CONFIRM</VERB>
+			<NOUN>BOD</NOUN>
+			<!--Transaction Version = REVISION-->
+			<REVISION>002</REVISION>
+		</BSR>
+		<SENDER>
+			<!--Transaction Sender ID = LOGICALID-->
+			<LOGICALID>MRO.COM</LOGICALID>
+			<COMPONENT>MKTPLACE</COMPONENT>
+			<TASK>REPLY</TASK>
+			<!--Transaction Session ID = REFERENCD ID-->
+			<REFERENCEID>12345</REFERENCEID>
+			<CONFIRMATION>0</CONFIRMATION>
+			<LANGUAGE>ENG</LANGUAGE>
+			<CODEPAGE>ISO8859-1</CODEPAGE>
+			<AUTHID>MARKM</AUTHID>
+		</SENDER>
+		<!--Date/Time Created = DATETIME.CREATION-->
+		<DATETIME qualifier="CREATION">
+			<YEAR>1998</YEAR>
+			<MONTH>12</MONTH>
+			<DAY>31</DAY>
+			<HOUR>17</HOUR>
+			<MINUTE>59</MINUTE>
+			<SECOND>00</SECOND>
+			<SUBSECOND>0000</SUBSECOND>
+			<TIMEZONE>-0500</TIMEZONE>
+		</DATETIME>
+	</CNTROLAREA>
+	<DATAAREA>
+		<CONFIRM_BOD>
+			<CONFIRM>
+				<!--CNTROLAREA of the previously received transaction-->
+				<CNTROLAREA>
+					<BSR>
+						<VERB>UPDATE</VERB>
+						<NOUN>INVENTORY</NOUN>
+						<REVISION>002</REVISION>
+					</BSR>
+					<SENDER>
+						<LOGICALID>XX141HG09</LOGICALID>
+						<COMPONENT>INVENTORY</COMPONENT>
+						<TASK>RECEIPT</TASK>
+						<REFERENCEID>95129945823449</REFERENCEID>
+						<CONFIRMATION>0</CONFIRMATION>
+						<LANGUAGE>EN</LANGUAGE>
+						<CODEPAGE>CP001</CODEPAGE>
+						<AUTHID>KURTC</AUTHID>
+					</SENDER>
+					<DATETIME qualifier="CREATION">
+						<YEAR>1998</YEAR>
+						<MONTH>06</MONTH>
+						<DAY>15</DAY>
+						<HOUR>08</HOUR>
+						<MINUTE>14</MINUTE>
+						<SECOND>00</SECOND>
+						<SUBSECOND>0000</SUBSECOND>
+						<TIMEZONE>-0600</TIMEZONE>
+					</DATETIME>
+				</CNTROLAREA>
+				<STATUSLVL>00</STATUSLVL>
+				<!--Message (Explanation) = DESCRIPTN-->
+				<DESCRIPTN>THIS BOD HAS BEEN PROCESSED WITHOUT ERRORS</DESCRIPTN>
+				<USERAREA>
+					<PSDI.CONFIRM_BOD_002.CONFIRM.USERAREA>
+						<!--Allow Retry = PSDI.ALLOWRETRY-->
+						<PSDI.ALLOWRETRY>Y</PSDI.ALLOWRETRY>
+						<!--Return Code = PSDI.RETRNCODE-->
+						<PSDI.RETRNCODE>02</PSDI.RETRNCODE>
+					</PSDI.CONFIRM_BOD_002.CONFIRM.USERAREA>
+				</USERAREA>
+				<CONFIRMMSG>
+					<!--Message (System)= DESCRIPTN-->
+					<DESCRIPTN>SYSTEM X SCREEN 123 OK 0.234SEC</DESCRIPTN>
+				</CONFIRMMSG>
+			</CONFIRM>
+		</CONFIRM_BOD>
+	</DATAAREA>
+</CONFIRM_BOD_002>

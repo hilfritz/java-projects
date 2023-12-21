@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui" bindingLanguage="el"
+                    expressionLanguage="el"
+                    xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+                    xmlns:html="http://www.w3.org/TR/REC-html40"
+                    xmlns:ui="http://xmlns.oracle.com/uix/ui"
+                    targetNamespace="http://www.oracle.com/discoverer/portletprovider"
+                    localName="display_customize_portlet_options_template">
+  <type>
+    <attribute name="showButtons" javaType="boolean"/>
+  </type>
+  <content>
+    <dataScope>
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+      </provider>
+      <contents>
+        <rowLayout width="100%">
+          <contents>
+            <cellFormat hAlign="left">
+              <contents>
+                <styledText styleClass="OraInstructionText"
+                            text="${uix.data.nls.portlet_options_desc}"/>
+              </contents>
+            </cellFormat>
+            <cellFormat hAlign="right">
+              <contents>
+                <submitButton textAndAccessKey="${uix.data.nls.update_button_prompt}"
+                              rendered="${uix.rootAttr.showButtons}"
+                              event="UpdatePortletOptions"/>
+              </contents>
+            </cellFormat>
+          </contents>
+        </rowLayout>
+        <labeledFieldLayout columns="1" width="80%">
+          <contents childData="${uix.eventResult.portletOptions}">
+            <styledText styleClass="OraInstructionText"
+                        text="${uix.current.portletOptionKey}"/>
+            <styledText styleClass="OraDataText"
+                        text="${uix.current.portletOptionValue}"/>
+          </contents>
+        </labeledFieldLayout>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

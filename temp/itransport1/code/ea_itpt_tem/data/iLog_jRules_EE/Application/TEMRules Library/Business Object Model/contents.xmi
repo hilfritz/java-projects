@@ -1,0 +1,312 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:16CBCA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Basics.BOM xmi.id="a1"  xmi.uuid="ilr:07CC22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="Business Object Model"  isLeaf="false"  isRoot="false"  historyVersion="false"  isAbstract="false"  autoUpdateElements="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.PrimitiveType xmi.id="a2"  xmi.uuid="ilr:65DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="void"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a3"  xmi.uuid="ilr:66DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="boolean"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a4"  xmi.uuid="ilr:67DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="byte"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+ arrayClass="a5" <DefaultBusinessModel.Type.arrayClass>
+<DefaultBusinessModel.Class name="byte[&#93;"  xmi.idref="a5"  xmi.uuid="ilr:68DA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Type.arrayClass>
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a6"  xmi.uuid="ilr:69DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="char"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+ arrayClass="a7" <DefaultBusinessModel.Type.arrayClass>
+<DefaultBusinessModel.Class name="char[&#93;"  xmi.idref="a7"  xmi.uuid="ilr:6ADA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Type.arrayClass>
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a8"  xmi.uuid="ilr:6BDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="float"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+ arrayClass="a9" <DefaultBusinessModel.Type.arrayClass>
+<DefaultBusinessModel.Class name="float[&#93;"  xmi.idref="a9"  xmi.uuid="ilr:6CDA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Type.arrayClass>
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a10"  xmi.uuid="ilr:6DDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="double"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a11"  xmi.uuid="ilr:6EDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="short"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a12"  xmi.uuid="ilr:6FDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="int"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+ arrayClass="a13" <DefaultBusinessModel.Type.arrayClass>
+<DefaultBusinessModel.Class name="int[&#93;"  xmi.idref="a13"  xmi.uuid="ilr:70DA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Type.arrayClass>
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a14"  xmi.uuid="ilr:71DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="false"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="long"  isLeaf="false"  isRoot="false"  isAbstract="false"  visible="true" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.Package name="java"  href="ilr:06CC22AE09C4400100002C1BE5005608B40A#1" />
+<DefaultBusinessModel.Class xmi.id="a5"  xmi.uuid="ilr:68DA22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="byte[&#93;"  isLeaf="false"  visibility="public_vis"  bindingMode="single"  isRoot="false"  visible="true"  isSingleton="false"  creationDate="28 Aug 2013 08:35:50 GMT"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  isAbstract="true" >
+ componentType="a4" <DefaultBusinessModel.Class.componentType>
+<DefaultBusinessModel.PrimitiveType name="byte"  xmi.idref="a4"  xmi.uuid="ilr:67DA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Class.componentType>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Properties xmi.id="a15"  xmi.uuid="ilr:72DA22AE09C4400100002C1BE5005608B40A#1"  tagId="ilog.rules.bom.modifiers"  editable="true"  values="final"  name="Properties"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="byte[&#93;"  xmi.idref="a5"  xmi.uuid="ilr:68DA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a7"  xmi.uuid="ilr:6ADA22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="char[&#93;"  isLeaf="false"  visibility="public_vis"  bindingMode="single"  isRoot="false"  visible="true"  isSingleton="false"  creationDate="28 Aug 2013 08:35:50 GMT"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  isAbstract="true" >
+ componentType="a6" <DefaultBusinessModel.Class.componentType>
+<DefaultBusinessModel.PrimitiveType name="char"  xmi.idref="a6"  xmi.uuid="ilr:69DA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Class.componentType>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Properties xmi.id="a16"  xmi.uuid="ilr:73DA22AE09C4400100002C1BE5005608B40A#1"  tagId="ilog.rules.bom.modifiers"  editable="true"  values="final"  name="Properties"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="char[&#93;"  xmi.idref="a7"  xmi.uuid="ilr:6ADA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Package name="itransport"  href="ilr:6CCC22AE09C4400100002C1BE5005608B40A#1" />
+<DefaultBusinessModel.Package name="ilog"  href="ilr:7ACC22AE09C4400100002C1BE5005608B40A#1" />
+<Model.Association xmi.id="a17"  xmi.uuid="ilr:74DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="temRulesetAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a18"  xmi.uuid="ilr:75DA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="TEMPpty" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMPpty"  href="ilr:7BCC22AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a19"  xmi.uuid="ilr:76DA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="IlrRuleset" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="IlrRuleset"  href="ilr:77CC22AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<DefaultBusinessModel.Class xmi.id="a13"  xmi.uuid="ilr:70DA22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="int[&#93;"  isLeaf="false"  visibility="public_vis"  bindingMode="single"  isRoot="false"  visible="true"  isSingleton="false"  creationDate="28 Aug 2013 08:35:50 GMT"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  isAbstract="true" >
+ componentType="a12" <DefaultBusinessModel.Class.componentType>
+<DefaultBusinessModel.PrimitiveType name="int"  xmi.idref="a12"  xmi.uuid="ilr:6FDA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Class.componentType>
+ arrayClass="a20" <DefaultBusinessModel.Type.arrayClass>
+<DefaultBusinessModel.Class name="int[&#93;[&#93;"  xmi.idref="a20"  xmi.uuid="ilr:77DA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Type.arrayClass>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Properties xmi.id="a21"  xmi.uuid="ilr:78DA22AE09C4400100002C1BE5005608B40A#1"  tagId="ilog.rules.bom.modifiers"  editable="true"  values="final"  name="Properties"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="int[&#93;"  xmi.idref="a13"  xmi.uuid="ilr:70DA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a20"  xmi.uuid="ilr:77DA22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="int[&#93;[&#93;"  isLeaf="false"  visibility="public_vis"  bindingMode="single"  isRoot="false"  visible="true"  isSingleton="false"  creationDate="28 Aug 2013 08:35:50 GMT"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  isAbstract="true" >
+ componentType="a13" <DefaultBusinessModel.Class.componentType>
+<DefaultBusinessModel.Class name="int[&#93;"  xmi.idref="a13"  xmi.uuid="ilr:70DA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Class.componentType>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Properties xmi.id="a22"  xmi.uuid="ilr:79DA22AE09C4400100002C1BE5005608B40A#1"  tagId="ilog.rules.bom.modifiers"  editable="true"  values="final"  name="Properties"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="int[&#93;[&#93;"  xmi.idref="a20"  xmi.uuid="ilr:77DA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<Model.Association xmi.id="a23"  xmi.uuid="ilr:7ADA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="MUL_EVENT_SETAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a24"  xmi.uuid="ilr:7BDA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="Config" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Config"  href="ilr:D3CD22AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a25"  xmi.uuid="ilr:7CDA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="int[&#93;[&#93;" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+ type="a20" <Model.TypedElement.type>
+<DefaultBusinessModel.Class name="int[&#93;[&#93;"  xmi.idref="a20"  xmi.uuid="ilr:77DA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<DefaultBusinessModel.Class xmi.id="a9"  xmi.uuid="ilr:6CDA22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="float[&#93;"  isLeaf="false"  visibility="public_vis"  bindingMode="single"  isRoot="false"  visible="true"  isSingleton="false"  creationDate="28 Aug 2013 08:35:50 GMT"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  isAbstract="true" >
+ componentType="a8" <DefaultBusinessModel.Class.componentType>
+<DefaultBusinessModel.PrimitiveType name="float"  xmi.idref="a8"  xmi.uuid="ilr:6BDA22AE09C4400100002C1BE5005608B40A#1" />
+</DefaultBusinessModel.Class.componentType>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Properties xmi.id="a26"  xmi.uuid="ilr:7DDA22AE09C4400100002C1BE5005608B40A#1"  tagId="ilog.rules.bom.modifiers"  editable="true"  values="final"  name="Properties"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="float[&#93;"  xmi.idref="a9"  xmi.uuid="ilr:6CDA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<Model.Association xmi.id="a27"  xmi.uuid="ilr:7EDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="inAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a28"  xmi.uuid="ilr:7FDA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="System" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="System"  href="ilr:5CD122AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a29"  xmi.uuid="ilr:80DA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="InputStream" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="InputStream"  href="ilr:5BD122AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<Model.Association xmi.id="a30"  xmi.uuid="ilr:81DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="outAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a31"  xmi.uuid="ilr:82DA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="System" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="System"  href="ilr:5CD122AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a32"  xmi.uuid="ilr:83DA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="PrintStream" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="PrintStream"  href="ilr:57D122AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<Model.Association xmi.id="a33"  xmi.uuid="ilr:84DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="errAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a34"  xmi.uuid="ilr:85DA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="System" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="System"  href="ilr:5CD122AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a35"  xmi.uuid="ilr:86DA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="PrintStream" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="PrintStream"  href="ilr:57D122AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<Model.Association xmi.id="a36"  xmi.uuid="ilr:87DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:50 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:50 GMT"  name="outAssoc_2"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a37"  xmi.uuid="ilr:88DA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="IlrContext" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="IlrContext"  href="ilr:50D022AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a38"  xmi.uuid="ilr:89DA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="PrintWriter" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="PrintWriter"  href="ilr:90D122AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<Model.Association xmi.id="a39"  xmi.uuid="ilr:8ADA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:51 GMT"  name="dataSourceAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a40"  xmi.uuid="ilr:8BDA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="SitePlanGenerator" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="SitePlanGenerator"  href="ilr:85D422AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a41"  xmi.uuid="ilr:8CDA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="IlrDbDataSource" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="IlrDbDataSource"  href="ilr:CBCF22AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<Model.Association xmi.id="a42"  xmi.uuid="ilr:8DDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:51 GMT"  name="splitPlanValueAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a43"  xmi.uuid="ilr:8EDA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="SitePlanGenerator" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="SitePlanGenerator"  href="ilr:85D422AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a44"  xmi.uuid="ilr:8FDA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="int[&#93;[&#93;" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+ type="a20" <Model.TypedElement.type>
+<DefaultBusinessModel.Class name="int[&#93;[&#93;"  xmi.idref="a20"  xmi.uuid="ilr:77DA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+<Model.Association xmi.id="a45"  xmi.uuid="ilr:90DA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:51 GMT"  name="stretchPhaseListAssoc"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Model.AssociationEnd xmi.id="a46"  xmi.uuid="ilr:91DA22AE09C4400100002C1BE5005608B40A#1"  navigable="false"  aggregation="none"  editable="true"  isChangeable="true"  name="SitePlanGenerator" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="SitePlanGenerator"  href="ilr:85D422AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+<Model.AssociationEnd xmi.id="a47"  xmi.uuid="ilr:92DA22AE09C4400100002C1BE5005608B40A#1"  navigable="true"  aggregation="none"  editable="true"  isChangeable="true"  name="char[&#93;" >
+<Model.AssociationEnd.multiplicity>
+<Model.MultiplicityType lower="1"  isUnique="true"  isOrdered="false"  upper="1" >
+</Model.MultiplicityType>
+</Model.AssociationEnd.multiplicity>
+ type="a7" <Model.TypedElement.type>
+<DefaultBusinessModel.Class name="char[&#93;"  xmi.idref="a7"  xmi.uuid="ilr:6ADA22AE09C4400100002C1BE5005608B40A#1" />
+</Model.TypedElement.type>
+</Model.AssociationEnd>
+</Model.Namespace.contents>
+</Model.Association>
+</Model.Namespace.contents>
+</Basics.BOM>
+</XMI.content>
+</XMI>

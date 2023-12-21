@@ -1,0 +1,60 @@
+#include "oi_kpe_data.idl"
+#include "oi_kpe_itpms.idl"
+#include "itransportIDL_ea.idl"
+#include "sysaw_tim.idl"
+
+module itransport
+{
+module oim
+{
+module oie
+{
+module corba
+{
+interface DEM_OIE
+{
+
+boolean DO_IP (in long ir_id, in long ip_id, in itransport::IPCmdList cmd_list, in long glideRelatedIPFlag);
+
+boolean DO_RIMS_Map_Upload_Adhoc_Req (in itransport::PointList points, in itransport::StringList layer_names, in string upload_date);
+
+boolean DO_RIMS_Map_Upload_Ack (in long msg_type, in long mode, in long status);
+
+boolean DO_JE3_Map_Upload_Ack (in octet retrieval_result);
+
+boolean DO_Map_Update (in long update_type, in itransport::StringList file_names);
+
+boolean DO_TEMStatus (in boolean status);
+
+boolean DO_SIMStatus (in boolean status);
+
+boolean DO_Traffic_Measure_Fused_Notify();
+
+boolean DO_GIS_Pre_Compress(in itransport::StringList tableList);
+
+boolean DO_GIS_Post_Compress(in boolean flag);
+
+boolean DO_Travel_Time(in long long dateTime, in ITransportKPE::TravelTimeDataSeq ttlist);
+
+boolean DO_KPE_MCE_Fused_Data(in long long dateTime, in ITransportKPE::TrafficDataSeq datalist);
+
+
+// RP147 - updates for EA
+
+// notify OIE to reload the property file
+boolean DO_Reload_PptyFile (in string fileName, in OctetList pptyFile);
+
+// send the fused data to OIE
+boolean DO_Fused_Speed(in itransport::ea::FusedLinkSpeedSeq fusedSpeedList);
+
+// get the property file from OIE
+boolean DO_Get_PptyFile (in string fileName, out itransport::OctetList pptyFile);
+
+// send application updates to OIE from Sysaw (via TIM)
+boolean DO_AppUpgrade(in string destination, in OctetList appFile);
+
+};
+};
+};
+};
+};

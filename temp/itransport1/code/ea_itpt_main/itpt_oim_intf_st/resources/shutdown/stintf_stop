@@ -1,0 +1,5 @@
+#!/bin/ksh
+
+ps -ef | grep STInterface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/stpid
+
+kill -9 `cat /usr/local/itransport/shutdown/stpid`

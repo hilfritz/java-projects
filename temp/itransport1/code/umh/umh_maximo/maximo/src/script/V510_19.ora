@@ -1,0 +1,22 @@
+/*
+
+	Date Submitted: Wed Sep 18 14:45:36 EDT 2002
+	Project Name: V510
+	Script Name:  V510_19.ora
+	Description : Add field validation for workorder's wonum field
+	Specification Name/Bug Number(Issue Number) : 026273
+	Status : BUILT
+	Create Index : No
+*/
+
+/************** Modify Column on WORKORDER Table **************/
+
+
+update maxsyscolscfg set customclassname = 'psdi.app.workorder.FldWOWONum' where tbname = 'WORKORDER' and name = 'WONUM'
+;
+
+
+update maxsyscolumns2 set customclassname = 'psdi.app.workorder.FldWOWONum' where tbname = 'WORKORDER' and name = 'WONUM'
+;
+
+

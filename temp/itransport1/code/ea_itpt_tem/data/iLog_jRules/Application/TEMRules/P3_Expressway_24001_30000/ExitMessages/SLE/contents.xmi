@@ -1,0 +1,89 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.RulePackage xmi.id="a1"  xmi.uuid="ilr:A3CDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:18 GMT"  isRoot="false"  isAbstract="false"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  isLeaf="false"  name="SLE" >
+<Model.Namespace.contents>
+<Rule.DefaultRule xmi.id="a2"  xmi.uuid="ilr:8CCCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_SLE_BKE__NULL_dir1" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a3"  xmi.uuid="ilr:21CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;NULL&quot;); ?iFMBase.getDir() == 1);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.SLE.R29835_setUpToExit_SLE_BKE__NULL_dir1 was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;BKE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a4"  xmi.uuid="ilr:83CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_SLE_TPE__CTE" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a5"  xmi.uuid="ilr:45CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;CTE&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.SLE.R29835_setAtAftExit_SLE_TPE__CTE was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;YIO CHU KANG&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a6"  xmi.uuid="ilr:9DCCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_SLE_BKE__TPE_PIE_" >
+<Model.ModelElement.annotation>Updated on 8&#47;Mar&#47;2006:&#13;&#10;add condition:&#13;&#10;and ?iFMBase.getDir()=1 to evaluate clause&#13;&#10;(due to exit YISHUN is on direction 1)</Model.ModelElement.annotation>
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a7"  xmi.uuid="ilr:71CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;TPE(PIE)&quot;); ?iFMBase.getDir() == 1);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.SLE.R29835_setUpToExit_SLE_BKE__TPE_PIE_ was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;YISHUN&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a8"  xmi.uuid="ilr:DDCBBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_SLE_BKE__BKE" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a9"  xmi.uuid="ilr:2BCFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); (?config.getReferedAtAftExit().equalsIgnoreCase(&quot;BKE(W\&apos;LANDS)&quot;) || ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;BKE(PIE)&quot;)));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.SLE.R29835_setAtAftExit_SLE_BKE__BKE was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;W\&apos;LANDS&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a10"  xmi.uuid="ilr:31CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_SLE_BKE__BKE" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a11"  xmi.uuid="ilr:A3CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;BKE(W\&apos;LANDS)&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.SLE.R29835_setUpToExit_SLE_BKE__BKE was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;BKE(PIE)&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a12"  xmi.uuid="ilr:19CDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_SLE_TPE__NULL_dir2" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a13"  xmi.uuid="ilr:7CCFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;NULL&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.SLE.R29835_setUpToExit_SLE_TPE__NULL_dir2 was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;CTE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a14"  xmi.uuid="ilr:2FCCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  creationDate="16 Jul 2010 01:50:57 GMT"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_SLE_BKE__TPE_PIE_" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a15"  xmi.uuid="ilr:FBCEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;TPE(PIE)&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.SLE.R29835_setAtAftExit_SLE_BKE__TPE_PIE_ was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;TPE(PIE)&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+</Model.Namespace.contents>
+</Rule.RulePackage>
+</XMI.content>
+</XMI>

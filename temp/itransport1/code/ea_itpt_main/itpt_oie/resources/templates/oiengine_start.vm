@@ -1,0 +1,30 @@
+#!/bin/ksh
+#stty istrip
+
+. ./setenv.sh
+
+PREVIOUS_MODE=""
+CONFIGDIR=$IT_HOME/data
+
+if [ $# -gt 1 ]; then
+	if [ "$1" == "F2F" ]; then
+		CONFIGDIR=$IT_HOME/data/fallback
+		PREVIOUS_MODE="-J-DRunningMode_Previous=1"
+	else 
+		if [ "$1" == "P2F" ]; then
+			CONFIGDIR=$IT_HOME/data/fallback
+			PREVIOUS_MODE="-J-DRunningMode_Previous=0"
+		fi
+	fi
+fi 
+
+OPT=""
+if [ $# -gt 3 ]; then
+	OPT="-J-DNameServerAddress=$2 -J-DNameServerPort=$3"
+fi
+
+echo Previous mode : $PREVIOUS_MODE
+echo Config dir : $CONFIGDIR
+echo OPT : $OPT
+
+$VISI_PATH/bin/vbj $OPT -J-Dlog4j.configuration=file://$CONFIGDIR/oiengine.properties -VBJjavavm $JAVA_HOME/bin/java -J-Xms512M -J-Xmx1536M -J-XX:+JavaMonitorsInStackTrace $PREVIOUS_MODE -VBJclasspath $calculatedClasspath itransport.oim.oie.OIEngineMain $CONFIGDIR/oiengine.properties

@@ -1,0 +1,268 @@
+#include "oi_emas2_data.idl"
+module itransport{
+module oim{
+module emasintf2{
+module corba{
+interface OI_EMAS_Interface2{
+
+      long   OE_ELS_Creation(
+                    in T_ELS ELS);
+
+      long       OE_ELS_Deletion(
+                    in long long ELS_Number);
+
+      long       OE_UpdateELS(
+                    in T_ELS ELS);
+
+      long       OE_SetVMS(
+                    in string  VMSType,
+                    in long  ExpresswayCode,
+                    in long  CategoryLabel,
+                    in long  OperationMode,
+                    in ANYSeq  vmsSeq);
+
+      long       OE_SetVMS_TID(
+                    in long  ExpresswayCode,
+                    in long  CategoryLabel,
+                    in long  OperationMode,
+                    in T_TID_Seq  vmsSeq);
+
+      long       OE_SetVMS_TMD(
+                    in long  ExpresswayCode,
+                    in long  CategoryLabel,
+                    in long  OperationMode,
+                    in T_TMD_Seq  vmsSeq);
+
+      long       OE_SetVMS_TED(
+                    in long  ExpresswayCode,
+                    in long  CategoryLabel,
+                    in long  OperationMode,
+                    in T_TED_Seq  vmsSeq);
+
+      long       OE_SetVMS_TTD(
+                    in long  ExpresswayCode,
+                    in long  CategoryLabel,
+                    in long  OperationMode,
+                    in T_TTD_Seq  vmsSeq);
+
+      long       OE_InsertVMSCategory(
+                    in long CategoryLabel,
+                    in string CategoryName);
+
+      long       OE_UpdateVMSCategory (
+                    in long CategoryLabel,
+                    in string CategoryName);
+
+      long       OE_DeleteVMSCategory(
+                    in long CategoryLabel);
+
+      long       OE_InsertScenario(
+                    in long FireMode,
+                    in long DeactivationFlag,
+                    in long InhibitionState,
+                    in string  ScenarioName,
+                    in T_CMD_Seq cmdseq);
+
+      long       OE_UpdateScenario (
+                    in long scn_id,
+                    in long FireMode,
+                    in long DeactivationFlag,
+                    in long InhibitionState,
+                    in string  ScenarioName,
+                    in T_CMD_Seq cmdseq );
+
+      long       OE_DeleteScenario(
+                    in long SCNID);
+
+      long       OE_SetScheduleScn(
+                    in long  ScheduleID,
+                    in long  ScenarioID,
+                    in long long  ScheduleDate,
+                    in long FrequencyType,
+                    in long  Frequency);
+
+      long       OE_DeleteScheduledScn(
+                    in long ScheduleID);
+
+      long OE_GetPastAndCurrentELS(
+          in long long StartDate,
+          in long long EndDate,
+          out T_ELS_Seq  T_ELS_Sequence);
+
+      long OE_GetScheduledScenario(
+          out T_SCN_PROG_Seq scn_prog);
+
+      long OE_GetSenario(
+          in long scntype,
+          in long scndeactivation,
+          out T_SCN_Seq scn_result);
+
+      long OE_GetVMS(
+          in string vmstype,
+          in long ExCode,
+          in long LabelNo,
+          out ANYSeq vms_result);
+
+      long OE_GetVMS_TID(
+          in long ExCode,
+          in long LabelNo,
+          out T_TID_Seq vms_result);
+
+      long OE_GetVMS_TED(
+          in long ExCode,
+          in long LabelNo,
+          out T_TED_Seq vms_result);
+
+      long OE_GetVMS_TMD(
+          in long ExCode,
+          in long LabelNo,
+          out T_TMD_Seq vms_result);
+
+      long OE_GetVMS_TTD(
+          in long ExCode,
+          in long LabelNo,
+          out T_TTD_Seq vms_result);
+
+      long OE_GetELS(
+          in long ELSID,
+          out T_ELS ELS_result);
+
+      long OE_GetCurrentAlarms(
+          out Tech_Alarm_EMAS_Seq alarms);
+
+      long OE_GetPastStatusChanges(
+          in long long beginning_date,
+          in long long ending_date,
+          out SatusChangeSeq status_result);
+
+      long OE_GetPastTechnicalAlarms(
+          in long long beginning_date,
+          in long long ending_date,
+          out Tech_Alarm_EMAS_Seq alarms);
+
+      long OE_GetCurrentAlerts(
+          out Traffic_Alert_EMAS_Seq alerts);
+
+      long OE_GetPastPMCSMeasures(
+          in long long beginning_date,
+          in long long Ending_date,
+          out  PMCSSeq PMCS_result);
+
+      long OE_GetPastTrafficAlerts(
+          in long long beginning_date,
+          in long long Ending_date,
+          out Traffic_Alert_EMAS_Seq alerts);
+
+      long OE_GetPastTrfficMeasures(
+          in long long beginning_date,
+          in long long Ending_date,
+          out  EMASTrafficMeasureSeq traffic_measure_result);
+
+      long OE_Get1MinPastLaneTrafficMeasures(
+          in long long beginning_date,
+          in long long Ending_date,
+          out  EMASLaneTrafficMeasureSeq traffic_measure_result);
+
+      long OE_Get5MinPastLaneTrafficMeasures(
+          in long long beginning_date,
+          in long long Ending_date,
+          out  EMASLaneTrafficMeasureSeq traffic_measure_result);
+
+     //next functions are for IR label configuration
+     long OE_GetConfig_IR_Label(
+          in long label_type,
+          out IR_Label_Struct_Seq seq
+     );
+
+     long OE_UpdateList_IR_Label(
+          in long label_type,
+          in IR_Label_Struct_Seq seq
+     );
+
+     long OE_CreateNewLabel(
+          in long label_type,
+          in long label_id,
+          in string label,
+          in long label_position
+      );
+
+      long OE_DeleteLabel(
+          in long label_type,
+          in long label_id
+      );
+
+      long OE_ModifyLabel(
+          in long label_type,
+          in long label_id,
+          in string label,
+          in long label_position
+      );
+
+      long OE_ReadRecipients(
+          out Recipient_Struct_Seq seq
+      );
+      
+      long OE_SetVMS_TTP(
+      		in long  ExpresswayCode,
+      		in long  CategoryLabel,
+      		in long  OperationMode,
+			in T_TTP_Seq  vmsSeq);
+
+      long OE_SetVMS_TEP(
+      		in long  ExpresswayCode,
+      		in long  CategoryLabel,
+      		in long  OperationMode,
+			in T_TEP_Seq  vmsSeq);
+
+      long OE_SetVMS_TSP(
+      		in long  ExpresswayCode,
+      		in long  CategoryLabel,
+      		in long  OperationMode,
+			in T_TSP_Seq  vmsSeq);
+
+      long OE_SetVMS_TIP(
+      		in long  ExpresswayCode,
+      		in long  CategoryLabel,
+      		in long  OperationMode,
+			in T_TIP_Seq  vmsSeq);
+
+      long OE_SetVMS_TIC(
+      		in long  ExpresswayCode,
+      		in long  CategoryLabel,
+      		in long  OperationMode,
+			in T_TIC_Seq  vmsSeq);
+
+      long OE_GetVMS_TTP(
+          in long ExCode,
+          in long LabelNo,
+          out T_TTP_Seq vms_result);
+
+      long OE_GetVMS_TIP(
+          in long ExCode,
+          in long LabelNo,
+          out T_TIP_Seq vms_result);
+
+      long OE_GetVMS_TEP(
+          in long ExCode,
+          in long LabelNo,
+          out T_TEP_Seq vms_result);
+
+      long OE_GetVMS_TSP(
+          in long ExCode,
+          in long LabelNo,
+          out T_TSP_Seq vms_result);
+
+      long OE_GetVMS_TIC(
+          in long ExCode,
+          in long LabelNo,
+          out T_TIC_Seq vms_result);
+
+      long OE_Ping();
+      long OE_SelfPing();
+      oneway void OE_Shutdown();
+
+};
+};
+};
+};
+};

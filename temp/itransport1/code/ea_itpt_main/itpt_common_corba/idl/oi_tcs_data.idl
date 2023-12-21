@@ -1,0 +1,31 @@
+module itransport
+{
+	struct Tech_Alarm_TCS {
+		string alarmId;
+		string equipId;
+		string alarmCode;
+		long long detectDate;
+		long long clearDate;
+	};
+	typedef sequence<Tech_Alarm_TCS> Tech_Alarm_TCSSeq;
+	
+	struct TCSTrafficMeasure{
+            string equipID;
+            long    linkId;
+            long long dateTime;
+            short dir;
+            short laneID;
+            float averageSpeed;
+            unsigned long volume;
+            unsigned short averageOccupancy;
+			float averageHeadway;
+			unsigned short classCount1;
+			unsigned short classCount2;
+			unsigned short classCount3;
+			unsigned short classCount4;
+			unsigned short classCount5;
+			short measureType;
+	};
+    typedef sequence<TCSTrafficMeasure> TCSTrafficMeasureSeq;
+    
+};

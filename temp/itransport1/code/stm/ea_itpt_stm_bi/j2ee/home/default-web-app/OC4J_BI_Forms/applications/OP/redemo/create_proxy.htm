@@ -1,0 +1,103 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+<TITLE>CreateProxy</TITLE>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<SCRIPT SRC="manip.js">
+</SCRIPT>
+</head>
+<body>
+<!-- Insert HTML here -->
+<form name="reapiDemoForm" method="post" action=/redemo/reapidemo>
+<!-- form name="reapiDemoForm" method="post" action="&{ACT_NAME};" -->
+<center><font face="Arial,Helvetica">
+<table width=600 align=left bgColor=#ffffff border=0>
+  <tr>
+    <td valign=top align=left width="100%" bgColor=#ffffff>
+      <center><font face=Arial size=5>
+      	<strong>Create REProxyRT Object</strong>
+      </font></center>
+    </td>
+  </tr>
+  <tr>
+		<td valign=top align=left width="100%" bgColor=#ffffff>
+			<p dir=ltr>
+			<font face="Times New Roman">Enter the following details for a new REProxyRT object</font>
+      <hr width="100%" size=2>
+    </td>
+  </tr>
+  <tr>
+    <td valign=top>
+			<table cols=2 width="100%" align=left>
+				<tr>
+					<td width="20%">
+						<div align="right">RE Name</div>
+					</td>
+					<td width="80%">
+						<input id=Text1 type=text size=30 name=reName>
+					</td>
+				</tr>
+				<tr>
+					<td width="20%">
+						<div align="right">JDBC URL</div>
+					</td>
+					<td width="80%">
+						<input id=Text2 type=text size=30 value="jdbc:oracle:thin:@<host>:<port>:<sid>" name=reJdbcUrl>
+					</td>
+				</tr>
+				<tr>
+					<td width="20%">
+						<div align="right">User name</div>
+					</td>
+					<td width="80%">
+						<input id=Text3 type=text size=30 name=reUserName>
+					</td>
+				</tr>
+				<tr>
+					<td width="20%">
+						<div align="right">Password</div>
+					</td>
+					<td width="80%">
+						<input id=Password1 type=password size=30 name=rePassword>
+					</td>
+				</tr>
+				<tr>
+					<td width="20%">
+						<div align="right">Cache size</div>
+					</td>
+					<td width="80%">
+						<input id=Text4 type=text size=30 value=3242 name=reCacheSize> (Kbytes)
+					</td>
+				</tr>
+				<tr>
+					<td width="20%">
+						<div align="right">Archive Interval </div>
+					</td>
+					<td width="80%">
+						<input id=Text5 type=text size=30 value=10000 name=reArchiveIntvl> (millisec)
+					</td>
+				</tr>
+				<tr>
+					<td width="20%"></td>
+				</tr>
+			</table>
+    </td>
+  </tr>
+  <tr>
+    <td valign=top>
+			<input id=Hidden1 type=hidden value=createREProxy name=pageAction>
+		</td>
+	</tr>
+  <tr>
+    <td valign=top>
+      <center>
+      	<hr width="100%" size=2>
+				<input id=Submit1 type=submit value="Create RE Proxy" name=createREProxy>
+			</center>
+		</td>
+	</tr>
+</table>
+</font></center>
+</form>
+</body>
+</html>

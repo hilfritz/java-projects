@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="ttp" id="117" name="TTP (2 picto)">
+<size height="64" width="128" />
+<background id="0" />
+<textlines>
+<textline id="1" align="left">
+<fontsize height="7" width="5" />
+<linespace></linespace>
+<characterspace>2</characterspace>
+<position x="2" y="0" />
+<characters>18</characters>
+</textline>
+<textline id="2" align="left">
+<fontsize height="7" width="5" />
+<linespace></linespace>
+<characterspace>2</characterspace>
+<position x="2" y="45" />
+<characters>18</characters>
+</textline>
+<textline id="3" align="left">
+<fontsize height="7" width="5" />
+<linespace></linespace>
+<characterspace>2</characterspace>
+<position x="2" y="56" />
+<characters>18</characters>
+</textline>
+</textlines>
+<pictures>
+<picture id="1">
+<size height="30" width="30" />
+<position x="27" y="11" />
+</picture>
+<picture id="2">
+<size height="30" width="30" />
+<position x="71" y="11" />
+</picture>
+</pictures>
+</template>

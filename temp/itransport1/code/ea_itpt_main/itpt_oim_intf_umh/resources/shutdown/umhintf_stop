@@ -1,0 +1,5 @@
+#!/bin/ksh
+
+ps -ef | grep UMHInterface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/umhpid
+
+kill -9 `cat /usr/local/itransport/shutdown/umhpid`

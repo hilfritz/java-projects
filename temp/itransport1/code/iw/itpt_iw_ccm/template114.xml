@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="ttp" id="114" name="TTP (all text)">
+<size height="64" width="128" />
+<background id="0" />
+<textlines>
+<textline id="1" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="3" y="3" />
+<characters>9</characters>
+</textline>
+<textline id="2" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="3" y="25" />
+<characters>9</characters>
+</textline>
+<textline id="3" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="3" y="47" />
+<characters>9</characters>
+</textline>
+</textlines>
+<pictures>
+</pictures>
+</template>

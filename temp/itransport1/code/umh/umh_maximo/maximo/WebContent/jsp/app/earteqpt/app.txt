@@ -1,0 +1,3 @@
+QUERYALL=All Equipment
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search

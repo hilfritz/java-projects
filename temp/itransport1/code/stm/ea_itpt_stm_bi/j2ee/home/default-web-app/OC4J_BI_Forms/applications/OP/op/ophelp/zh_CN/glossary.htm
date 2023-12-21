@@ -1,0 +1,250 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312">
+<title>帮助：词汇表
+</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">目录</a></div>
+
+
+<h2>
+词汇表</h2>
+
+<dt><b>管理 UI (Administrative UI，Admin UI)</b></dt>
+<dd>用于管理 OracleAS Personalization 的图形用户界面，其中包括 (1) 计划包的构建和应用以及报告的生成；(2) 管理建议案引擎 (RE) 和 RE 场的创建与使用。</dd>
+<p>
+
+<dt><a name="aggregatedmodel"><b>聚集模型 (Aggregated Model)</b></a></dt>
+<dd>此类模型用于除交叉销售以外的所有建议案。它还允许将所有数据源类型作为预测任何喜好度的输入。另请参阅<a href="#cross-sell">交叉销售模型</a>。
+<p>
+
+<dt><b>算法 (Algorithm)</b></dt>
+<dd>请参阅<a href="glossary.htm#recmalg">建议案算法</a>。
+<p>
+
+
+<dt><b>类别 (Category)</b></dt>
+<dd>分类系统中的元素；一组项目或类别的抽象表示。在 OP 中，任何项目或类别都可以从属于一个或多个其它类别。另请参阅<a href="#taxonomy">分类系统</a>。
+<p>
+
+<dt><b>类别成员资格 (Category Membership)</b></dt>
+<dd>类别成员资格指定项目和类别与其它类别之间的关系。例如，如果某个项目从属于某个类别，那么该项目与该类别之间的关系就是 SUBTREELEAF。同样，一个类别与另一个类别之间也可以具有 SUBTREENODE 或 LEVEL 关系。另请参阅<a href="#taxonomy">分类系统</a>。</dd>
+<p>
+
+
+<dt><a name="cross-sell"><b>交叉销售模型 (Cross-Sell Model)</b></a></dt>
+<dd>此类模型仅在交叉销售方案中使用。它只允许将浏览类或购买类数据源作为输入，并且要求喜好度与输入数据源之间具有直接关系。另请参阅<a href="#aggregatedmodel">聚集模型</a>。</dd>
+<p>
+
+
+<dt><b>数据源类型 (Data Source Type)</b></dt>
+<dd>OP 使用四类数据源：评价、购买、浏览和人数统计。</dd>
+<p>
+
+<dt>
+<b>人数统计 (Demographics)</b></dt>
+<dd>人口和群体的一般特征，如数量、增长、密度、分布以及人口统计，特别是当用于确定消费者市场时。通常，此数据从客户数据库获得。
+<p>
+下面列出了与 OP 相关的特定人数统计属性。这些属性存储在 CUSTOMER 的表 (或) 视图的 MTR 中。该表 (或) 视图由下列字段组成。请注意：客户既可以是个人，也可以是公司。</dd>
+<ul><li>CUSTOMER_ID</li>
+    <li>NAME</li>
+    <li>GENDER</li>
+    <li>AGE</li>
+    <li>MARITAL_STATUS</li>
+    <li>PERSONAL_INCOME</li>
+    <li>HEAD_OF_HOUSEHOLD_FLAG</li>
+    <li>HOUSEHOLD_INCOME</li>
+    <li>HOUSE_HOLD SIZE</li>
+    <li>RENT_OWN_INDICATOR</li>
+    <li>ATTRIBUTE1 - ATTRIBUTE50：这些是通用属性，可以映射到客户数据库中的任何列，也可以为空。它们提供了更大灵活性。前 25 个属性用于字符型 (VARCHAR2) 数据；后 25 个用于数字型数据。</li>
+</ul>
+
+<dt><b>应用 (Deployment)</b></dt>
+<dd>在构建模型后，将定义模型的表传递到一个或多个建议案引擎的过程。在应用过程中，还会在建议案引擎与 MTR 之间建立必要的连接。</dd>
+<p>
+
+<dt><b>场 (Farm)</b></dt>
+<dd>请参阅<a href="#refarm">建议案引擎场 (RE 场)</a>。</dd>
+<p>
+
+<dt><a name="gloss26"></a><b>热卖品 (Hot Pick)</b></dt>
+<dd><a name="gloss27"></a>在某些电子商务网站上，销售商会促销某些产品，称为“热卖品”；例如，热卖品可能是本周特卖等。热卖品都集中在<i>特卖场</i>中。热卖品和热卖场由 OP 管理员指定并维护。</dd>
+<p>
+
+<dt><b>I-I</b></dt>
+<dd>在某些详细的错误消息中，可能会遇到术语 I-I。它代表“项目到项目”(Item-to-Item)。该术语已经过时，现在称为交叉销售。请参阅<a href="#cross-sell">交叉销售模型</a>。</dd>
+<p>
+
+<dt><a name="gloss100"></a><b>喜好度 (Interest Dimension)</b></dt>
+<dd><a name="gloss101"></a>指定喜好度，应根据喜好度对项目进行分类。OP 中支持的喜好度包括“评价”、“购买”和“浏览”。</dd>
+<p>
+
+<dt><a NAME="gloss28"></a><b>挖掘对象资料档案库 (Mining Object Repository, MOR)</b></dt>
+<dd><a NAME="gloss29"></a>MOR 是一个 Oracle 数据库，它维护由 OracleAS Personalization 数据挖掘方案定义的挖掘元数据，并作为登录数据挖掘系统、注销，以及为 MOR 和数据挖掘功能验证用户等活动的中心。此外还提供核心数据挖掘算法功能。</dd>
+<p>
+
+<dt><a NAME="gloss30"></a><b>挖掘表资料档案库 (Mining Table Repository, MTR)</b></dt>
+<dd><a NAME="gloss31"></a>MTR 包含用于数据挖掘的方案和数据。对于 OP 而言，MTR 具有一个固定的方案，设计用于支持构建特定的模型，而这些模型支持生成客户/访问者建议案。MTR 还存储通过 REAPI 收集的客户数据。</dd>
+<p>
+
+<dt><b>模型 (Model)</b></dt>
+<dd>请参阅<a href="#recmalg">建议案算法</a>。
+<p>
+
+<dt><b>OP</b></dt>
+<dd>OracleAS Personalization。</dd>
+<p>
+ 
+<dt><a NAME="gloss32"></a><b>包 (Package)</b></dt>
+<dd><a NAME="gloss33"></a>使用 Admin UI 创建的一个对象，该对象控制模型的构建和应用。包指定构建设置和其它控制模型构建方式的属性，以及将应用模型的 RE 场。构建完成后，它包含应用到建议案引擎的规则表。</dd>
+<p> 
+
+<dt><b>Personalization 索引 (Personalization Index) </b></dt>
+<dd>OP 建议案中所需要的个性化程度的相对等级。如果设置为高，将生成个性化程度最高的建议案，这些建议案与给定的用户配置文件密切相关。如果设置为低，将为给定的用户配置文件生成最流行、最普通的建议案。低设置将生成“畅销”型的建议案，而高设置所生成的建议案可能并不适合于许多人，但这些建议案却具有较高的创造性。</dd>
+<p>
+
+<dt><b>P-I</b></dt>
+<dd>在某些详细的错误消息中，可能会遇到术语 P-I。它代表“人到项目”(Person-to-Item)。该术语已经过时，目前在聚集模型中有所涉及。请参阅<a href="#aggregatedmodel">聚集模型</a>。</dd>
+<p>
+
+<dt><a name="gloss98"></a><b>概要文件 (Profile)</b></dt>
+<dd><a name="gloss99"></a>关于某一用户的可用数据元素的集合。概要文件存储在 MTR 中，或缓存在 RE 中。
+<p>
+<dt><a name=ratings"></a><b>评价等级 (Rating scale)</b></dt>
+<dd>OP 的评价等级应按“喜好程度”升序排列。也就是说，如果按照这个等级排列，项目的等级越高，表示用户越喜欢这个项目。
+<p>
+
+<dt><a NAME="recmalg"></a><b>建议案算法 (Recommendation Algorithm)</b></dt>
+<dd><a NAME="gloss35"></a>OracleAS Personalizer 建议案的构建基础是以下两个算法之一：预测联想规则和交易性单纯贝叶斯规则：</dd>
+<p>
+
+<ul><a NAME="gloss41"></a><b>预测关联规则</b>
+<ul><li><a NAME="gloss42"></a>模型基于关联规则。</li>
+    <li><a NAME="gloss43"></a>在数据库内部构建模型，并对数据集评分</li>
+    <li><a NAME="gloss44"></a>挖掘规则存储在数据库表中</li>
+    <li><a NAME="gloss45"></a>将使用一个排名函数对规则结果进行合并和排序</li>
+    <li><a NAME="gloss46"></a>将返回级别较高的结果作为建议案</li>
+</ul><p>
+<a NAME="gloss36"></a><b>交易性单纯贝叶斯规则</b>
+<ul><li><a NAME="gloss37"></a>模型基于条件概率</li>
+    <li><a NAME="gloss38"></a>在数据库内部构建模型，并对数据集评分</li>
+    <li><a NAME="gloss39"></a>根据贝叶斯定理合并概率，并计算分数</li>
+    <li><a NAME="gloss40"></a>将返回分数较高的产品作为建议案</li>
+</ul><p>
+
+</ul></ul>
+<a NAME="gloss47"></a>有关这些算法的更完整的说明，请参阅<a href="assocrls.htm">预测关联规则</a>和<a href="bayes.htm">交易性单纯贝叶斯规则</a>。
+<p>
+
+<dt><a NAME="gloss48"></a><b>建议案引擎 (Recommendation Engine, RE)</b></dt>
+<dd><a name="gloss49"></a>OracleAS Personalization 的前端。RE 通过 REAPI (建议案引擎应用程序编程接口) 在与调用 Web 应用程序相关联的 Web 服务器上提供以下服务：
+<ul><li><a name="gloss50"></a>收集用户的概要文件数据，并对其进行预处理
+    <li><a name="gloss51"></a>返回个性化建议案
+</ul>
+<p>
+
+<dt><a NAME="gloss52"></a><b>建议案引擎 API (Recommendation Engine API, REAPI)</b></dt>
+<dd><a NAME="gloss53"></a>由一组类组成。利用这些类，用 Java 编写的 Web 应用程序可以收集用于构建 OP 模型的数据并对其进行预处理，还可以从 OP 获取建议案 (也就是说，对 OP 模型进行<a href="#score">评分</a>)。</dd>
+<p>
+
+<dt><a NAME="refarm"></a><b>建议案引擎场 (Recommendation Engine Farm, RE 场)</b></dt>
+<dd><a NAME="gloss55"></a>一组安装了相关 OP 建议案引擎的系统。将包应用到一个 RE 场时，它将被应用到该 RE 场的所有成员。另请参阅 <a href="#webfarm">Web 场</a>。</dd>
+<p>
+
+<dt><a NAME="gloss64"></a><b>建议案 (Recommendation)</b></dd>
+<dd>OracleAS Personalization 生成建议案的方式如下：</dd>
+<ul><ul><li><a NAME="gloss65"></a>使用来源于项目的人数统计、分类系统、会话数据历史记录、当前会话数据、关键字或概念</li>
+    <li><a NAME="gloss66"></a>数据不必完整</li>
+    <li><a NAME="gloss67"></a>执行有效、可比的评分</li>
+    <li><a NAME="gloss68"></a>脱机构建模型</li>
+    <li><a NAME="gloss69"></a>处理注册客户和访问者</li>
+    <li><a NAME="gloss70"></a>对于给定的建议案任务和上下文，自动选择算法 (<a href="bayes.htm">交易性单纯贝叶斯规则</a>或<a href="assocrls.htm">预测关联规则</a>)</li>
+</ul></ul>
+<p>
+
+<dt><a name="gloss104"></a><b>RE 场 (RE Farm)</b></dt>
+<dd><a name="gloss105"></a>请参阅<a href="#refarm">建议案引擎场 (RE 场)</a>。</dd>
+<p>
+
+<dt><b>计划项 (Schedule Item)</b></dt>
+<dd>使用 Admin UI 创建的一个对象，用于控制何时构建或应用包所指定的模型，或何时生成报告。</dd>
+<p>
+
+<dt><b><a name="score">分数</a>、评分 (Score, scoring)</b></dt>
+<dd>就将预测性模型应用到新数据而言，评分就是指根据一条特定记录属于某个类的可能性来打分。</dd>
+<p>
+
+<dt><a name="gloss75"></a><b>会话 (Session)</b></dt>
+<dd><a name="gloss76"></a>会话用于组织用户活动。一个会话对应于用户在“一次会议”中所执行的一组活动。每个会话与一个用户唯一关联，并且有 start_time (开始时间) 和 end_time (结束时间)。特定用户在这一时间间隔 (start_time, end_time) 内执行的所有活动都被视为该会话的一部分。</dd>
+<p>
+
+<dt><a name="gloss77"></a><b>会话型应用程序和无会话应用程序 (Sessionful and Sessionless Application)</b></dt>
+<dd><a name="gloss78"></a>这两个术语适用于主机 Web 应用程序，表示应用程序是否自己进行会话管理。在这两种情况下，OP 都具有其自身的内部会话管理。对于会话型应用程序，OP 在其内部会话与应用程序会话之间维持映射。对于无会话应用程序，OP 的会话在用户执行第一个活动时开始，并在用户持续处于不活动状态达到预先指定的一段时间后结束。另请参阅 <a href="#webappsess">Web 应用程序会话与 OP 会话</a>。</dd>
+<p>
+
+<dt><a name="sid"></a><b>SID</b></dt>
+<dd>请参阅<a href="#systemID">系统标识符</a>。</dd>
+<p>
+
+
+<dt><b>状态 (建议案引擎) (Status (of recommendation engine))</b></dt>
+<dd><a NAME="gloss57"></a>建议案引擎可以处于以下任何一个状态：</dd>
+<ul><ul><li><a NAME="gloss58"></a><b>未加载：</b>刚刚创建 RE，并且未将任何包应用到该 RE。</li>
+    <li><a NAME="gloss59"></a><b>已加载：</b>将包应用到 RE。</li>
+    <li><a NAME="gloss60"></a><b>联机：</b>RE 已准备就绪，可以提供建议案。</li>
+    <li><a NAME="gloss61"></a><b>脱机：</b>RE 未准备就绪，不能提供建议案。</li>
+    <li><a NAME="gloss62"></a><b>正在更新：</b>联机，但正处于将包应用到 RE 的过程中。</li>
+    <li><a NAME="gloss63"></a><b>正在切换：</b>脱机；状态正在更改。</li>
+</ul></ul>
+<p>
+
+<dt><a name="systemID"></a><b>系统标识符 (System Identifier)</b></dt>
+<dd><a name="gloss72"></a>Oracle 数据库例程的标识符。在 OP 中，指分配给每个与 MOR 相关联的系统的唯一标识符。对于每个挂接到 MOR 的系统，必须在其概要文件中指定一个唯一标识符。</dd>
+<p>
+
+<dt><a NAME="taxonomy"></a><b>分类系统 (Taxonomy)</b></dt>
+<dd><a NAME="gloss84"></a>在 OP 上下文中，此术语指项目在公司的目录或站点中的组织结构。通常，目录和 (或) 站点具有层次结构，类似一棵树或一个树系 (从上部范围较广的组，一直向下分支到叶位置上的各个项目)。项目可以属于多个类别和不同的结构级别。OP 分类系统的结构为 DAG (直接非环式图表)，可以包含多个顶级节点。分类系统的不同部分也可以分开。任何节点都可以与任何其它节点相连，但不能有路径将某个节点的子结构连接回该节点本身。OP 还支持多个分类系统 (不同的项目组织方式)。分类系统通过一组表实施 (这些表均由客户在安装时指定)：</dd>
+
+<ul><li><a NAME="gloss85"></a>MTR-TAXONOMY：列出客户使用的不同分类系统。</li>
+    <li><a NAME="gloss86"></a>MTR-TAXONOMY_CATEGORY：指定不同的系统中分别包含哪些类别。(一个类别可以属于多个分类系统；但在一个给定的分类系统中，任何类别都只能有一个实例。)</li>
+    <li><a NAME="gloss87"></a>MTR-TAXONOMY_CATEGORY_ITEM：指定哪些项目属于给定的分类系统、类别对。</li>
+    <li><a NAME="gloss88"></a>MTR-CATEGORY：指定用户所使用的不同类别。</li>
+</ul>
+<p>
+
+<dt><a name="gloss95"></a><b>用户 (OP) (User (of OP))</b></dt>
+<dd>OracleAS Personalization 的用户为 DBA、系统管理员或 Java 程序员，也可能包括以上三者。请不要将此用户与使用 OP 的 web 站点的用户相混淆。</dd>
+
+<p>
+
+
+<dt><a NAME="gloss89"></a><b>用户 (Web 站点) (User (of Web site))</b></dt>
+<dd><a NAME="gloss90"></a>任何访问或登录 Web 站点的人。有两类用户：
+<ul><ul><li><a name="gloss91"></a>客户 -- Web 站点的注册用户 (通常，Web 站点存储有关这些用户的信息 (购买历史记录、好恶，等等))。
+    <li><a name="gloss92"></a>访问者 -- <i>未</i>注册的 Web 站点用户 (通常，Web 站点中存储的有关访问者的信息要少于有关客户的信息)。在许多情况下，访问者的唯一信息就是直接 Web 浏览。OP 同步访问者数据，但不将其加载回来以进行评分。
+</ul></ul>
+<p>
+<a name="gloss93"</a>对于这两类用户，Web 应用程序均会为其分配一个用户 ID。
+<p>
+<a name="gloss94"></a>有时，也将 Web 站点用户称作<i>最终用户</i>，以区别于 OP 的用户。
+<p>
+
+
+<dt><a name="webappsess"></a><b>Web 应用程序会话与 OP 会话 (Web Application Session versus OP Session)</b></dt>
+<dd><a NAME="gloss80"></a>有些 Web 应用程序会跟踪会话。会话提供 Web 服务器与 Web 客户机之间的关联。这个关联在给定的时间内会持续存在，跨越多个连接和/或请求。
+<p>
+<a NAME="gloss81"></a>会话用于在多个页请求中保持状态和用户标识。Web 应用程序以不同的方式保持会话信息，例如，使用 cookie、重写 URL，或通过 HttpSession 对象之类的隐藏变量。如果一个 Web 应用程序跟踪会话，则该程序为会话型应用程序，否则为无会话应用程序。
+<p>
+<a NAME="gloss82"></a>OP 具有自己的会话管理。OP 会话映射最终用户在某段时间中的活动，例如，从第一项活动开始，直到该会话超时或被主机应用程序关闭为止。无论主机 Web 应用程序属于会话型还是无会话型，OP 总会对其会话进行管理，从而提供更好的预测。对于会话型应用程序，OP 会话完全映射到主机应用程序会话。对于无会话应用程序，OP 将自行跟踪会话，这对主机应用程序没有任何影响。</dd>
+
+<p>
+<dt><a name="webfarm"></a><b>Web 场 (Web Farm)</b></dt>
+<dd>Web 场使用两台或更多的服务器为同一站点提供服务。通常，将使用适当的方案 (如循环法路由) 把 HTTP 请求路由到每台服务器，由这些服务器分担负载，从而使站点能够及时地处理更多请求。
+<p>
+在一个给定会话中，建议案请求将转到建议案引擎，因为在将信息同步回 MTR 之前，信息暂时存储在那里。</dd>
+<p>
+
+</body>
+</html>

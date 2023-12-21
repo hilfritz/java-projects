@@ -1,0 +1,57 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+   <title>Aide : Créer un groupe de moteurs de recommandations
+</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Sommaire</a></div>
+
+<h2> <a NAME="refcreat01"></a>Créer un groupe de moteurs de recommandations</h2> <a NAME="refcreat02"></a>Utilisez cette page pour créer un nouveau groupe de moteurs de recommandations (RE).
+<ul>
+<li> <a NAME="refcreat03"></a>Entrez un nom (obligatoire) et une description (facultatif) pour le nouveau groupe de moteurs de recommandations.</li>
+
+<li> <a NAME="refcreat04"></a>Le nouveau groupe de moteurs de recommandations est créé lorsque vous cliquez sur <b>OK</b>.</li>
+
+<li> <a NAME="refcreat05"></a>Pour ajouter un moteur de recommandations à un groupe correspondant, cliquez sur l'option <b>Ajouter un moteur de recom.</b> située dans le coin inférieur droit afin d'afficher la page du <a href="readd.htm">même nom</a>.</li>
+
+<li> <a NAME="refcreat06"></a>Après avoir complété la boîte de dialogue <b>Ajouter un moteur de recommandations</b>, cliquez sur <b>OK</b> pour revenir à cette page (boîte de dialogue <b>Créer un groupe de moteurs de recommandations</b>). Les modifications apportées aux moteurs de recommandations dans le nouveau groupe ne s'appliquent que si vous cliquez sur <b>OK</b>.</li>
+
+<li> Pour modifier ou afficher les détails d'un moteur de recommandations répertorié, cliquez sur l'icône <a href="reedit.htm">Modifier</a> correspondante.</li>
+
+<li> Pour supprimer un moteur de recommandations du groupe, sélectionnez-le et cliquez sur <b>Supprimer</b>.</li>
+</ul> Cette page contient des informations sur les moteurs de recommandations contenus dans ce groupe :
+<ul>
+<li> <a NAME="refcreat10"></a>nom du moteur de recommandations ;</li>
+
+<li> <a NAME="refcreat11"></a>nom du package actuellement déployé vers ce moteur de recommandations ;</li>
+
+<li> <a NAME="refcreat12"></a>date à laquelle le package a été déployé ;</li>
+
+<li> <a NAME="refcreat13"></a>état de ce moteur de recommandations. Un moteur de recommandations peut avoir l'un des états suivants :</li>
+
+<ul>
+<li> <a NAME="refcreat14"></a>Unloaded (non chargé) : nouveau moteur de recommandations vers lequel aucun package n'a jamais été déployé,</li>
+
+<li> <a NAME="refcreat15"></a>Loaded (chargé) : moteur de recommandations vers lequel un package au moins est déployé,</li>
+
+<li> <a NAME="refcreat16"></a>Online (en ligne) : moteur de recommandations contenant un package déployé ayant été activé,</li>
+
+<li> <a NAME="refcreat17"></a>Offline (hors ligne) : moteur de recommandations pouvant être chargé ou non (l'état Offline empêche toute interaction avec le moteur par l'API de moteur de recommandations),</li>
+
+<li> <a NAME="refcreat18"></a>Updating (en cours de mise à jour) : indicateur de progression : opération en cours d'exécution sur le moteur de recommandations (le moteur de recommandations prend cet état chaque fois qu'un déploiement s'effectue vers lui),</li>
+
+<li> <a NAME="refcreat19"></a>Indicateur de progression : lorsqu'un package est activé, le moteur de recommandations est momentanément mis hors ligne afin que les synonymes de base de données pointent vers les tables de règles dans le nouveau package ;</li>
+</ul>
+
+<li> <a NAME="refcreat20"></a>Le débit est le nombre de recommandations par unité de temps. Le nombre de recommandations correspond au nombre de fois où un appel de recommandation a été envoyé par l'API de moteur de recommandations à un moteur de recommandations à partir d'une application Web.</li>
+
+</ul> <a NAME="refcreat22"></a><b>Filtrer par :</b> la liste des moteurs de recommandations peut être filtrée par état. Cliquez sur <b>Exécuter</b> pour appliquer le filtre sélectionné.
+<p> <a href="testconx.htm">Tester les connexions</a> : cliquez sur ce bouton pour valider les connexions au schéma de base de données RE pour tous les moteurs de recommandations contenus dans le groupe.
+<p> <a href="advfarm.htm">Paramètres avancés</a> : cliquez sur ce bouton pour définir le délai imparti aux sessions ainsi que l'intervalle de synchronisation permettant de synchroniser à nouveau les données avec le référentiel de tables de data mining (MTR).
+<p> Cliquez sur <b>OK</b> pour valider les modifications, ou sur <b>Annuler</b> pour les ignorer.
+</body>
+</html>

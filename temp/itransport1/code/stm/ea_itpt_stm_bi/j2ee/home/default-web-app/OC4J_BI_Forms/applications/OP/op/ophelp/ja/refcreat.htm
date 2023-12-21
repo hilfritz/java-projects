@@ -1,0 +1,50 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+
+<html>
+
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+   <title>ヘルプ: リコメンデーション・エンジン・ファームの作成
+</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF"> <div align=right><a href="toc.htm">目次へ戻る</a></div>
+
+<h2> <a NAME="refcreat01"></a>リコメンデーション・エンジン・ファームの作成（REファーム）</h2> <a NAME="refcreat02"></a>このページは、新規のリコメンデーション・エンジン・ファームを作成するのに使用します。
+
+
+<ul>
+<li> <a NAME="refcreat03"></a>新規のREファームの名前（必須）と説明（オプション）を入力します。</li>
+<li> <a NAME="refcreat04"></a><b>「OK」</b>をクリックすると、新規ファームが作成されます。</li>
+<li> <a NAME="refcreat05"></a>REファームにリコメンデーション・エンジンを追加するには、右下にある<b>「リコメンデーション・エンジンの追加」</b>をクリックして、<a href="readd.htm">「リコメンデーション・エンジンの追加」</a>ページへ移動します。</li>
+<li> <a NAME="refcreat06"></a><b>「リコメンデーション・エンジンの追加」</b>ダイアログの設定が完了してから<b>「OK」</b>をクリックすると、このページ（<b>「リコメンデーション・エンジン・ファームの作成」</b>ダイアログ）に戻ります。新規ファーム内のREに対する変更は、<b>「OK」</b>をクリックしないと有効になりません。</li>
+<li> リストされているREの詳細を編集または表示するには、REの<a href="reedit.htm">「編集」</a>アイコンをクリックします。</li>
+<li> REをREファームから削除するには、REを選択してから<b>「削除」</b>をクリックします。</li>
+</ul> このページにはファーム内のリコメンデーション・エンジンに関する次の情報が表示されます。
+
+
+<ul>
+<li> <a NAME="refcreat10"></a>リコメンデーション・エンジンの名前。</li>
+<li> <a NAME="refcreat11"></a>リコメンデーション・エンジンに現在配布されているパッケージの名前。</li>
+<li> <a NAME="refcreat12"></a>パッケージが配布された日付。</li>
+<li> <a NAME="refcreat13"></a>REのステータス。リコメンデーション・エンジンのステータスは次のいずれかになります。</li>
+
+
+<ul>
+<li> <a NAME="refcreat14"></a>Unloaded: まだ1度もパッケージを配布されたことがない、新規に作成されたREです。</li>
+<li> <a NAME="refcreat15"></a>Loaded: 少なくとも1つのパッケージを配布されたことのあるREです。</li>
+<li> <a NAME="refcreat16"></a>Online: パッケージを配布され、アクティブ化されたことのあるREです。</li>
+<li> <a NAME="refcreat17"></a>Offline: ロードされているかどうか不明のREです。オフライン状態では、REAPIによるREとの相互作用はすべて不可能になります。</li>
+<li> <a NAME="refcreat18"></a>Updating: InProgressフラグ: REは動作中です。REは配布されると常に動作状態になります。</li>
+<li> <a NAME="refcreat19"></a>InProgressフラグ: パッケージがアクティブ化されると、データベース・シノニムを新規パッケージ内で規則表のある位置に調整するためにREは瞬間的にオフラインになります。</li>
+</ul>
+<li> <a NAME="refcreat20"></a>スループットとは、単位時間当たりのリコメンデーションの数のことです。リコメンデーションの数とは、WebアプリケーションからREに対して、REAPIのリコメンデーション呼出しが行われた回数を意味します。</li>
+</ul> <a NAME="refcreat22"></a><b>フィルタ方法: </b>リコメンデーション・エンジンのリストは、ステータスによってフィルタをかけることができます。選択したフィルタを適用するには、<b>「実行」</b>をクリックしてください。
+
+<p> <a href="testconx.htm">接続のテスト</a>: このボタンをクリックすると、REファーム内のすべてのリコメンデーション・エンジンについて、REデータベース・スキーマの接続が検証されます。
+
+<p> <a href="advfarm.htm">拡張設定</a>: このボタンをクリックすると、MTRに同期データを戻す間隔とセッションをタイムアウトするまでの間隔を指定できます。
+
+<p> <b>「OK」</b>をクリックして変更内容を登録するか、あるいは<b>「取消」</b>をクリックして変更を取り消します。
+</body>
+</html>

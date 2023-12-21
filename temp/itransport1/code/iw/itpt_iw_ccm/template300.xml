@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="RVMS" id="300" name="Mixed Font Event Msg">
+<size height="64" width="128" />
+<background id="0" />
+<textlines>
+<textline id="1">
+<fontsize height="14" width="10" />
+<linespace>8</linespace>
+<characterspace>4</characterspace>
+<position x="2" y="1" />
+<characters>7</characters>
+</textline>
+<textline id="2">
+<fontsize height="7" width="5" />
+<linespace>4</linespace>
+<characterspace>2</characterspace>
+<position x="2" y="23" />
+<characters>14</characters>
+</textline>
+<textline id="3">
+<fontsize height="7" width="5" />
+<linespace>4</linespace>
+<characterspace>2</characterspace>
+<position x="2" y="34" />
+<characters>18</characters>
+</textline>
+<textline id="4">
+<fontsize height="7" width="5" />
+<linespace>4</linespace>
+<characterspace>2</characterspace>
+<position x="2" y="45" />
+<characters>18</characters>
+</textline>
+<textline id="5">
+<fontsize height="7" width="5" />
+<linespace>4</linespace>
+<characterspace>2</characterspace>
+<position x="2" y="56" />
+<characters>18</characters>
+</textline>
+</textlines>
+<pictures>
+<picture id="1">
+<size height="30" width="30" />
+<position x="98" y="0" />
+</picture>
+</pictures>
+</template>

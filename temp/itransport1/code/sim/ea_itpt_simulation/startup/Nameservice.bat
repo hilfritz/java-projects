@@ -1,0 +1,2 @@
+vbj -Dborland.enterprise.licenseDir=C:/BES/var/servers/WeeSimHo/adm  -DORBInitRef=NameService=corbaloc:iiop:WeeSimHo:20009/NameService -Dvbroker.se.iiop_tp.scm.iiop_tp.listener.port=20009 -Dvbroker.agent.enableLocator=false com.inprise.vbroker.naming.ExtFactory 
+pause

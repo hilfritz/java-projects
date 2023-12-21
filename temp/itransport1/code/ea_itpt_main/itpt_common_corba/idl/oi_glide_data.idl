@@ -1,0 +1,497 @@
+
+module itransport{
+     typedef sequence< unsigned short > WordSeq;
+     typedef sequence< long > LongSeq;
+     typedef sequence< unsigned long, 8> ssBitmapSeq;
+     typedef sequence<octet> octetSeq;
+     typedef sequence<string> StringSeq;
+
+     struct SiteSSStruct {
+			long siteId;
+			unsigned short ssNo;
+     };
+     typedef sequence<SiteSSStruct> SiteSSStructSeq;
+
+	struct GreenWindowReqStruct {
+		long siteId;
+		unsigned short startTime;
+		unsigned short duration;
+		unsigned short phaseMask;
+	};
+typedef sequence<GreenWindowReqStruct>
+GreenWindowReqStructSeq;
+
+//     struct TSMFault_Detail{
+//                    string component_type;
+//                    string fault_type;
+//                    string control_id;
+//                    long long control_notify_date;
+//                    string work_status;
+//                    string fault_one_site; // should be fault_on_site!
+//                    long long wrk_start_date;	//date and time
+//                    long long wrk_end_date;	//date and time
+//                    string action_taken;
+//                    octet eqt_fault_ind;
+//      };
+//      typedef sequence<TSMFault_Detail> TSMFault_Detail_Seq;
+//
+//      struct TSMFault{
+//                    string alarm_id;
+//                    string frn;
+//                    octet frn_type;
+//                    short Submit;
+//                    string traffic_sgnl_id;
+//                    string rpt_Party;
+//                    string remark;
+//
+//                    long long clearDate;
+//                    long long rpt_time;
+//
+//                    string status;
+//                    string status_tsm;
+//                    string userId;
+//                    octet zoneId;
+//                    TSMFault_Detail_Seq detail;
+//      };
+//      typedef sequence<TSMFault> TSMFault_Seq;
+//
+      struct Tech_Alarm_GLIDE{
+                string alarm_id;
+                long source_id;//source_id==site_id
+                long node_id;
+                long alarm_type;
+                string frn;
+//                TSMFault tsm_fault;//removed Dec. 13, Chen Gang
+
+                octet zoneId;
+                string status;
+
+                long long ackDate;
+                long long detectDate;
+                long long clearDate;
+
+                short count;
+                string userId;
+                octet glid_userid;
+//                short areaId;
+                unsigned long raw_alarm_id;
+                string remarks;
+
+                string desc;
+               //added by Wang Dongyun on 20050120 for UMH
+                string UMH_send_flag;
+                long long  report_time;
+                octet work_order_priority;
+
+                string reported_failure_class;
+                string UMH_remarks;
+                string reported_by;
+
+                string caller_name;
+                string caller_contact_no;
+                long long caller_time;
+                string cso_name;
+
+                 boolean dup;
+
+                 unsigned short caller_Origin; // ver 6.26 MJR-94
+      };
+      typedef sequence<Tech_Alarm_GLIDE> Tech_Alarm_GLIDE_Seq;
+
+//	struct AlarmMgrAlarmStruct {
+//                unsigned long sourceId;
+//                unsigned long alarmType;
+//
+//		long long alarmDate;
+//		long long ackDate;
+//
+//		octet state;
+//		unsigned short count;
+//		octet userId;
+//		short areaId;
+//		string remarks;
+//	};
+//	typedef sequence<AlarmMgrAlarmStruct>
+// 	AlarmMgrAlarmStructSeq;
+
+	struct DetectorCountStruct {
+		octet detId;
+//WSJ(GLIDE ICD CHANGE)	octet detCount;
+		short detCount;
+	};
+      typedef sequence<DetectorCountStruct> DetectorCountSeq;
+
+	struct SiteDetectorCountStruct {
+		long siteId;
+		DetectorCountSeq detCounts;
+	};
+
+ //       struct DetectorVolStruct {
+  //              octet detId;
+ //               long detVol;
+  //      };
+//      typedef sequence<DetectorVolStruct> DetectorVolSeq;
+// Yang xiaobo modified May 2005
+
+        struct SiteVolStruct {
+                long linkId;
+                long linkVol;
+             // DetectorVolSeq detInfo;
+        };
+        typedef sequence<SiteVolStruct> SiteVolSeq;
+
+        struct LinkSAVStruct {
+                long linkId;
+                octet saNo;
+                long saLevelV;
+        };
+        typedef sequence<LinkSAVStruct> LinkSAVSeq;
+
+        struct SADSStruct {
+                octet saNo;
+                octet saDs;
+        };
+        typedef sequence<SADSStruct> SADSSeq;
+
+        struct SSSMDStruct {
+                octet ssNo;
+                octet spNo;
+                octet lpNo;
+                unsigned short cycleTime;
+                SADSSeq sadsInfo;
+                LinkSAVSeq linksaInfo;
+        };
+        typedef sequence<SSSMDStruct> SSSMDSeq;
+
+        struct RegionSMDStruct {
+                string RegionName;
+                long long SMDDate;
+                SSSMDSeq SS_SMD_List;
+        };
+
+        struct RegionSADSStruct {
+                string RegionName;
+                SADSSeq sadsInfo;
+        };
+
+	struct SMHeaderStruct {
+		octet ssNo;
+		octet ds;
+		unsigned short nomCL;
+		unsigned short actCL;
+		unsigned short rl;
+		unsigned short repSA;
+		octet byte1;
+		octet byte3;
+		octet byte4;
+		octet byte5;
+		octet byte6;
+		octet byte7;
+		octet byte8;
+		octet byte9;
+		octet byte10;
+	};
+
+	struct SMLaneDataStruct {
+		octet ds;
+		unsigned short volume;
+	};
+
+	struct SMSALKDataStruct {
+		long siteID;
+		unsigned short salkNo;
+		octet phaseTime;
+		octet voteValue;
+		octet byte1;
+		octet byte6;
+		octet byte7;
+		sequence<SMLaneDataStruct> laneData;
+	};
+
+	struct SMPlan0DataStruct {
+		sequence<octet> phaseTimes;
+	};
+
+	struct SMStruct {
+		string regionName;
+		SMHeaderStruct header;
+		sequence<SMSALKDataStruct> salkData;
+		SMPlan0DataStruct plan0;
+	};
+
+	struct SiteSummaryStatusStruct {
+		long siteId;
+		unsigned short siteSts;
+	};
+	typedef sequence<SiteSummaryStatusStruct>
+SiteSummaryStatusStructSeq;
+
+	struct SiteAlarmStatusStruct {
+		long siteId;
+		unsigned long almFlags;
+		unsigned long detAlmFlags;
+	};
+	typedef sequence<SiteAlarmStatusStruct>
+ 	SiteAlarmStatusStructSeq;
+
+	struct SitePhaseStatusStruct {
+		long siteId;
+		unsigned short phaseData;
+		unsigned short phaseTimes;
+		unsigned short phaseSts;
+	};
+	typedef sequence<SitePhaseStatusStruct>
+ 	SitePhaseStatusStructSeq;
+
+	struct SitePlanStatusStruct {
+		long siteId;
+		octet planNos;
+		octet specialFacilities;
+		octet locks;
+	};
+	typedef sequence<SitePlanStatusStruct> SitePlanStatusStructSeq;
+
+	struct SiteFlagsStatusStruct {
+		long siteId;
+		unsigned short xsfFlags;
+		unsigned short mssFlags;
+		unsigned short rsfFlags;
+		octet zFlags;
+	};
+	typedef sequence<SiteFlagsStatusStruct> SiteFlagsStatusStructSeq;
+
+	struct SiteSignalGroupStatusStruct {
+		long siteId;
+		unsigned long signalGroupData;
+		octet phaseDemands;
+	};
+	typedef sequence<SiteSignalGroupStatusStruct>
+ 	SiteSignalGroupStatusStructSeq;
+
+	struct SiteFullStatusStruct {
+		long siteId;
+		unsigned short siteSts;
+		unsigned long almFlags;
+		unsigned long detAlmFlags;
+		unsigned short phaseData;
+		unsigned short phaseTimes;
+		unsigned short phaseSts;
+		octet planNos;
+		octet specialFacilities;
+		octet locks;
+		unsigned short xsfFlags;
+		unsigned short mssFlags;
+		unsigned short rsfFlags;
+		octet zFlags;
+		unsigned long signalGroupData;
+		octet phaseDemands;
+	};
+	typedef sequence<SiteFullStatusStruct>
+ 	SiteFullStatusStructSeq;
+
+	struct PhaseSplitDetailStruct {
+		char phaseId;
+		unsigned short splitVal;
+		octet features;
+		char nextPhase;
+	};
+
+        struct CyclePlanStruct {
+                unsigned short planNo;
+                unsigned short cl;
+        };
+        typedef sequence<CyclePlanStruct> CyclePlanStructSeq;
+
+	struct SplitPlanStruct {
+		unsigned short planNo;
+		octet flags;
+//WSJ(GLIDE ICD CHANGE)		unsigned short dcl;
+//WSJ(GLIDE ICD CHANGE)		unsigned short lateDemandThreshold;
+		sequence<PhaseSplitDetailStruct> phaseSeq;
+	};
+	typedef sequence<SplitPlanStruct> SplitPlanStructSeq;
+
+//WSJ(GLIDE ICD CHANGE)
+        struct SiteSplitPlanStruct {
+		long siteNo;
+		unsigned short dcl;
+		unsigned short allowLateDemands;
+		unsigned short lateDemandThreshold;
+		SplitPlanStructSeq planSeq;
+        };
+
+	struct LinkPlanStruct {
+		unsigned short PlanNo;
+		unsigned short lcl;
+		unsigned short hcl;
+		long siteId;
+		char phaseId;
+	};
+	typedef sequence<LinkPlanStruct> LinkPlanStructSeq;
+
+//WSJ(GLIDE ICD CHANGE)
+/*
+	struct OffsetPlanStruct {
+		unsigned short planNo;
+		unsigned short lclOffset;
+		unsigned short hclOffset;
+	};
+	typedef sequence<OffsetPlanStruct> OffsetPlanStructSeq;
+*/
+        struct SSOffsetPlanStruct {
+		unsigned short planNo;
+		unsigned short lclOffset;
+		unsigned short hclOffset;
+                octet interpolate;
+        };
+        typedef sequence<SSOffsetPlanStruct> SSOffsetPlanStructSeq;
+
+        struct SiteOffsetPlanStruct {
+		unsigned short planNo;
+		unsigned short lclOffset;
+		unsigned short hclOffset;
+                octet slaveIntersection;
+                char coordinatedPhase;
+                long masterSiteId;
+                unsigned short slaveOffset;
+                char masterPhase;
+        };
+        typedef sequence<SiteOffsetPlanStruct> SiteOffsetPlanStructSeq;
+
+//WSJ(GLIDE ICD CHANGE)
+/*
+	struct SiteDetStruct {
+		long siteId;
+		unsigned short detNo;
+	};
+*/
+	struct SIDetStruct {
+		unsigned short siNo;
+//WSJ(GLIDE ICD CHANGE)		sequence<SiteDetStruct> siDets;
+                long siteId;
+                unsigned long detMask;
+	};
+	typedef sequence<SIDetStruct> SIDetStructSeq;
+
+	struct SASIStruct {
+		unsigned short saNo;
+		unsigned short siNo;
+	};
+	typedef sequence<SASIStruct> SASIStructSeq;
+
+	struct UCDStruct {
+		octet ssNo;
+		octet saNo;
+		long siteId;
+		char direction;
+		octet duration;
+		unsigned long minuteFlags;
+		unsigned long linkId;
+	};
+	typedef sequence<UCDStruct> UCDStructSeq;
+
+        struct Traffic_Alert_GLIDE{
+                     string alert_id;
+                     string userId;
+                     long long detectDate;
+                     octet zoneId;
+                     long long ackDate;
+
+                     string  region_Name;
+                     short ss_No;
+                     short sa_No;
+                     long site_Id;
+                     char dir;
+                     short duration;
+                     string minutes_Flag;
+                     long link_id;
+                     string roadname;
+                     char qualif;
+        };
+	typedef sequence<Traffic_Alert_GLIDE> Traffic_Alert_GLIDE_Seq;
+
+	struct RegionUCDStruct {
+		string regionName;
+		sequence<UCDStruct> ucdData;
+	};
+
+	struct SiteInventStruct {
+		long siteId;
+		string mapRef;
+		string lineId;
+		string controllerType;
+	};
+
+	struct SiteLayoutLocationStruct {
+		string suburb;
+		string division;
+		string mapRef;
+	};
+
+	struct SiteLayoutCoordinatesStruct {
+		unsigned short scale;
+		unsigned short centreX;
+		unsigned short centreY;
+		unsigned short sg1X;
+		unsigned short sg1Y;
+		unsigned short sg2X;
+		unsigned short sg2Y;
+		unsigned long coordX;
+		unsigned long coordY;
+	};
+
+	struct SiteLayoutArmStruct {
+		unsigned short armNo;
+		unsigned short streetIdx;
+		unsigned short angle;
+		unsigned short offset;
+		unsigned short laneConfig;
+		unsigned short pedType;
+		char medianType;
+		char break;
+		unsigned short side1;
+		unsigned short side2;
+		unsigned short entry;
+		unsigned short exit;
+		unsigned short exitArm;
+		unsigned short slipPed;
+		unsigned short pedPos;
+		unsigned short laneArrows;
+		unsigned short nextSite;
+	};
+	typedef sequence<SiteLayoutArmStruct>
+ 	SiteLayoutArmStructSeq;
+
+	struct SiteLayoutSigGrpStruct {
+		string sigGrpNo;
+		unsigned short grpDirnType;
+	};
+	typedef sequence<SiteLayoutSigGrpStruct>
+ 	SiteLayoutSigGrpStructSeq;
+
+	struct SiteLayoutPhaseStruct {
+		string phaseName;
+		sequence <unsigned short> sigGrpNos;
+	};
+	typedef sequence<SiteLayoutPhaseStruct>
+ 	SiteLayoutPhaseStructSeq;
+
+	struct SiteLayoutStreetStruct {
+		unsigned short index;
+		string streetName;
+	};
+	typedef sequence<SiteLayoutStreetStruct>
+ 	SiteLayoutStreetStructSeq;
+
+	struct SiteLayoutDetectorStruct {
+		unsigned short detNo;
+		unsigned short armNo;
+		unsigned short laneNo;
+		unsigned short detPos;
+	};
+	typedef sequence<SiteLayoutDetectorStruct>
+ 	SiteLayoutDetectorStructSeq;
+ 	
+ 	typedef sequence <SMStruct> SMStructSeq;
+ 	
+};

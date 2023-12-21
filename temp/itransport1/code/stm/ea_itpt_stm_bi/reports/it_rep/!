@@ -1,0 +1,41 @@
+<%
+	// web address for overall statistical module application (jsp) files
+	String STATweb		= "http://10.66.19.213:8888/reports/examples/Tools/";
+
+	// local server files directory
+	String SERVERdir	= "e:\\orahome1\\reports\\j2ee\\reports_ids\\web\\examples\\Tools\\";
+
+	// web address for servlet (java & classes) files
+	String CLASSweb		= "http://10.66.19.213:8888/reports/servlet/";
+
+	// web addres for View GIS map
+	String GISweb		= "http://10.66.8.168/website/STMMap/";
+
+	// web address for images used in the web application
+	String IMAGEweb		= "http://10.180.8.141/images/";
+
+	// web address for calling REPORTS files (rdf)
+	String REPORTweb	= "http://10.66.19.213:8888/reports/rwservlet";
+
+	// web address for GIS highlightlinks map
+	String STMGISweb	= "http://10.66.8.168/stmgis/";
+
+	// uploading glide files directory
+	String UPGLIDEdir	= "e:\\upload\\glide\\";
+
+	// uploading tm AUTO COUNT files directory
+	String ServerUpAutoLocalDir = "E:\\OraHome1\\reports\\j2ee\\reports_ids\\web\\examples\\Tools\\upload\\tm\\Auto_Count\\";
+	String ServerUpAutoDir = "/examples/Tools/upload/tm/Auto_Count/";
+	String UPAUTOdir	= "e:\\upload\\tm\\Auto_Count\\";
+
+	// uploading tm MANUAL COUNT files directory
+	String ServerUpManualLocalDir = "E:\\OraHome1\\reports\\j2ee\\reports_ids\\web\\examples\\Tools\\upload\\tm\\Manual_Count\\";
+	String UPMANUALdir	= "e:\\upload\\tm\\Manual_Count\\";
+
+	// uploading tm TRAVEL TIME files directory
+	String ServerUpTravelLocalDir = "E:\\OraHome1\\reports\\j2ee\\reports_ids\\web\\examples\\Tools\\upload\\tm\\Travel_Time\\";
+	String UPTRAVELdir	= "/examples/Tools/upload/tm/Travel_Time/";
+
+	// uploading gis files directory
+	String UPGISdir		= "e:\\upload\\tm\\gis\\";
+%>

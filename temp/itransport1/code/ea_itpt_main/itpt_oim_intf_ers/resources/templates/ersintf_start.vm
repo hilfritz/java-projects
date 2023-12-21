@@ -1,0 +1,5 @@
+#!/bin/ksh
+#stty istrip
+. ./setenv.sh
+
+$VISI_PATH/bin/vbj -VBJjavavm $JAVA_HOME/bin/java -J-Xms148M -J-Xmx512M -Dlog4j.configuration=file://$IT_HOME/data/ersintf.properties -J-XX:+JavaMonitorsInStackTrace -VBJclasspath $calculatedClasspath itransport.oim.intf.ers.ERSInterface $IT_HOME/data/ersintf.properties

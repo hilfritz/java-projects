@@ -1,0 +1,48 @@
+
+#include "oi_umh_data.idl"
+
+module itransport {
+module oim {
+module corba {
+	interface OI_UMH{
+		long OU_Shutdown();
+                //inform umh interface the status of EMAS, GLIDE and Stagging server (after umh link up)
+                long OU_System_Status(in String_Array System_ID_List,in Boolean_Array Status_List);
+                boolean OU_Ping();//return true if UMH link is ok, else false
+				
+		boolean OU_Shutdown_UMH();// To send shut down signal to UMH System.
+	};
+};
+};
+
+module umh{
+module corba {
+       	interface UMH_OI{
+        	//inform OIE the link between UMH and UMH interface is up/down
+		long UO_UMH_Link_Status(in boolean Status);//true--up, false--down
+
+                //inform OIE the status of SMS server (currently no use)
+ 		long UO_SMS_Server_Status(in boolean Status);//true--up, false--down
+ 		long UO_Stagging_Server_Status(in boolean Status);//true--up, false--down
+ 		long UO_Power_Status(in long Status);//1--AC Mode, 2--UPS Mode, 3--Shutdown
+
+		//request alarms from OIE, Buffer_Type-->0 for EMAS alarms, 1 for GLIDE alarms,2, all other
+    		long UO_Request_Message_AlarmOpen(in long Buffer_Type, in long Max_Number_Msg,out ITPT_UMH_ITSAlarmOpen_List Alarm_List);
+		//request closed alarms from OIE, Buffer_Type-->always 1 for GLIDE alarms, 2 other
+    		long UO_Request_Message_AlarmClosed(in long Buffer_Type, in long Max_Number_Msg,out ITPT_UMH_GLAlarmClose_List Alarm_Close_List);
+
+		//inform OIE after Msg successfully sent to UMH. Buffer_Type-->0 for EMAS alarms,
+                //1 for GLIDE alarms, 2 Glide close, 3 other, 4 other close
+      		long UO_Message_Sent(in long Buffer_Type, in Int_Array Msg_ID_List);
+
+                long UO_Duplicate_Alarm(in ITPT_UMH_ITSAlarmOpen Alarm,in String_Array Duplicated_WO_ID_List);
+                long UO_Work_Order(in UMH_ITPT_WO_List WO);
+                boolean UO_Ping();//return true if UMH up, false if down
+                long UO_Static_Data_Changed();//UMH Interface informs OIE after updating static data
+				long UO_SMS_Request(in string SMSNumber, in string SMSContent);
+				long UO_SMS_Link_Status();
+	};
+
+};
+};
+};

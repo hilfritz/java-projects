@@ -1,0 +1,310 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:A599DC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  name="test"  isLeaf="false"  isAbstract="false"  creationDate="28 Nov 2011 08:18:00 GMT"  visible="true"  lastModificationDate="28 Nov 2011 08:18:00 GMT"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:A499DC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  name="TestDbConnection"  isAbstract="false"  bindingMode="single"  editable="true"  isLeaf="false"  visibility="public_vis"  isSingleton="false"  creationDate="28 Nov 2011 08:18:00 GMT"  visible="true"  lastModificationDate="28 Nov 2011 08:18:00 GMT" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Object"  href="ilr:8C84873B19D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a3"  xmi.uuid="ilr:A699DC4AFFE833010000AB2AB601E801420A#1"  name="TestDbConnection"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a4"  xmi.uuid="ilr:A799DC4AFFE833010000AB2AB601E801420A#1"  name="main"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="true"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a5"  xmi.uuid="ilr:18AEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a6"  xmi.uuid="ilr:19AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String[&#93;"  href="ilr:1A9037EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a7"  xmi.uuid="ilr:A899DC4AFFE833010000AB2AB601E801420A#1"  name="lastUpdate"  tagId="lastUpdate"  values="0"  visible="true"  editable="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="TestDbConnection"  xmi.idref="a2"  xmi.uuid="ilr:A499DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a8"  xmi.uuid="ilr:A999DC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  name="TestILOGCtx"  isAbstract="false"  bindingMode="single"  editable="true"  isLeaf="false"  visibility="public_vis"  isSingleton="false"  creationDate="28 Nov 2011 08:18:00 GMT"  visible="true"  lastModificationDate="28 Nov 2011 08:18:00 GMT" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="TEMRuleContext"  href="ilr:E692DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a9"  xmi.uuid="ilr:AA99DC4AFFE833010000AB2AB601E801420A#1"  name="TestILOGCtx"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a10"  xmi.uuid="ilr:1AAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMEventDetail"  href="ilr:3191DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a11"  xmi.uuid="ilr:1BAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMEventDetail"  href="ilr:3191DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a12"  xmi.uuid="ilr:1CAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg3"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a13"  xmi.uuid="ilr:1DAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg4"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Hashtable"  href="ilr:B38537EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a14"  xmi.uuid="ilr:AB99DC4AFFE833010000AB2AB601E801420A#1"  name="TestILOGCtx#2"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a15"  xmi.uuid="ilr:1EAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMEventDetail"  href="ilr:3191DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a16"  xmi.uuid="ilr:1FAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMEventDetail"  href="ilr:3191DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a17"  xmi.uuid="ilr:AC99DC4AFFE833010000AB2AB601E801420A#1"  name="TestILOGCtx#3"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a18"  xmi.uuid="ilr:20AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMEventDetail"  href="ilr:3191DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a19"  xmi.uuid="ilr:21AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMEventDetail"  href="ilr:3191DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a20"  xmi.uuid="ilr:22AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg3"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a21"  xmi.uuid="ilr:AD99DC4AFFE833010000AB2AB601E801420A#1"  name="TestILOGCtx#4"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a22"  xmi.uuid="ilr:23AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMEventDetail"  href="ilr:3191DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a23"  xmi.uuid="ilr:AE99DC4AFFE833010000AB2AB601E801420A#1"  name="TestILOGCtx#5"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a24"  xmi.uuid="ilr:24AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Vector"  href="ilr:048537EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a25"  xmi.uuid="ilr:AF99DC4AFFE833010000AB2AB601E801420A#1"  name="TestILOGCtx#6"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Properties xmi.id="a26"  xmi.uuid="ilr:B099DC4AFFE833010000AB2AB601E801420A#1"  name="lastUpdate"  tagId="lastUpdate"  values="0"  visible="true"  editable="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="TestILOGCtx"  xmi.idref="a8"  xmi.uuid="ilr:A999DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a27"  xmi.uuid="ilr:B399DC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  name="TestMain"  isAbstract="false"  bindingMode="single"  editable="true"  isLeaf="false"  visibility="public_vis"  isSingleton="false"  creationDate="28 Nov 2011 08:18:00 GMT"  visible="true"  lastModificationDate="28 Nov 2011 08:18:00 GMT" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Object"  href="ilr:8C84873B19D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a28"  xmi.uuid="ilr:B499DC4AFFE833010000AB2AB601E801420A#1"  name="TestMain"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a29"  xmi.uuid="ilr:B599DC4AFFE833010000AB2AB601E801420A#1"  name="main"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="true"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a30"  xmi.uuid="ilr:25AEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a31"  xmi.uuid="ilr:26AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String[&#93;"  href="ilr:1A9037EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a32"  xmi.uuid="ilr:B699DC4AFFE833010000AB2AB601E801420A#1"  name="getEventsFromDB"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="true"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a33"  xmi.uuid="ilr:27AEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Hashtable"  href="ilr:B38537EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a34"  xmi.uuid="ilr:28AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String[&#93;"  href="ilr:1A9037EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a35"  xmi.uuid="ilr:B799DC4AFFE833010000AB2AB601E801420A#1"  name="loadPropertyFiles"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="true"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a36"  xmi.uuid="ilr:29AEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a37"  xmi.uuid="ilr:2AAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a38"  xmi.uuid="ilr:2BAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a39"  xmi.uuid="ilr:B899DC4AFFE833010000AB2AB601E801420A#1"  name="setPpty"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="true"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a40"  xmi.uuid="ilr:2CAEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a41"  xmi.uuid="ilr:2DAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMPpty"  href="ilr:B199DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a42"  xmi.uuid="ilr:B999DC4AFFE833010000AB2AB601E801420A#1"  name="getPpty"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="true"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a43"  xmi.uuid="ilr:2EAEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMPpty"  href="ilr:B199DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a44"  xmi.uuid="ilr:BA99DC4AFFE833010000AB2AB601E801420A#1"  name="lastUpdate"  tagId="lastUpdate"  values="0"  visible="true"  editable="false" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="TestMain"  xmi.idref="a27"  xmi.uuid="ilr:B399DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a45"  xmi.uuid="ilr:BB99DC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  name="TestSender"  isAbstract="false"  bindingMode="single"  editable="true"  isLeaf="false"  visibility="public_vis"  isSingleton="false"  creationDate="28 Nov 2011 08:18:00 GMT"  visible="true"  lastModificationDate="28 Nov 2011 08:18:00 GMT" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Object"  href="ilr:8C84873B19D52A010000EB54AB006708B40A#1" />
+<DefaultBusinessModel.Class name="TEMSender"  href="ilr:9A98DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a46"  xmi.uuid="ilr:BC99DC4AFFE833010000AB2AB601E801420A#1"  name="TestSender"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a47"  xmi.uuid="ilr:BD99DC4AFFE833010000AB2AB601E801420A#1"  name="sendPlanToSIM"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a48"  xmi.uuid="ilr:2FAEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a49"  xmi.uuid="ilr:30AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMPlan"  href="ilr:718EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a50"  xmi.uuid="ilr:31AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Vector"  href="ilr:048537EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a51"  xmi.uuid="ilr:BE99DC4AFFE833010000AB2AB601E801420A#1"  name="sendPlan"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a52"  xmi.uuid="ilr:32AEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a53"  xmi.uuid="ilr:33AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMPlan"  href="ilr:718EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a54"  xmi.uuid="ilr:34AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Vector"  href="ilr:048537EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a55"  xmi.uuid="ilr:BF99DC4AFFE833010000AB2AB601E801420A#1"  name="sendPlanWithGlideIPToSIM"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a56"  xmi.uuid="ilr:35AEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a57"  xmi.uuid="ilr:36AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMPlan"  href="ilr:718EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a58"  xmi.uuid="ilr:37AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Vector"  href="ilr:048537EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a59"  xmi.uuid="ilr:C099DC4AFFE833010000AB2AB601E801420A#1"  name="sendPlanWithGlideIP"  isQuery="false"  visibility="public_vis"  visible="true"  final="false"  static="false"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a60"  xmi.uuid="ilr:38AEDC4AFFE833010000AB2AB601E801420A#1"  name="RETURN"  visible="true"  direction="return_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a61"  xmi.uuid="ilr:39AEDC4AFFE833010000AB2AB601E801420A#1"  name="arg1"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="TEMPlan"  href="ilr:718EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a62"  xmi.uuid="ilr:3AAEDC4AFFE833010000AB2AB601E801420A#1"  name="arg2"  visible="true"  direction="in_dir"  editable="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="Vector"  href="ilr:048537EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a63"  xmi.uuid="ilr:C199DC4AFFE833010000AB2AB601E801420A#1"  name="lastUpdate"  tagId="lastUpdate"  values="0"  visible="true"  editable="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="TestSender"  xmi.idref="a45"  xmi.uuid="ilr:BB99DC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!DOCTYPE struts-config PUBLIC
+          "-//Apache Software Foundation//DTD Struts Configuration 1.0//EN"
+          "http://jakarta.apache.org/struts/dtds/struts-config_1_0.dtd">
+
+<!--
+     This is the Struts configuration file for ActivePortal.
+-->
+
+<struts-config>
+
+
+	<!-- ========== Form Bean Definitions =================================== -->
+	<form-beans>
+
+
+	<!-- Logon form bean -->
+	
+    	<form-bean      name="AcLoginForm"
+    	                type="com.actuate.activeportal.forms.AcLoginForm"/>
+    	<form-bean      name="generalFilterActionForm"
+    	                type="com.actuate.activeportal.forms.AcGeneralFilterActionForm"/>
+    	<form-bean      name="userOptionsActionForm"
+    	                type="com.actuate.activeportal.forms.UserOptionsActionForm"/>
+    	<form-bean      name="createQueryActionForm"
+    	                type="com.actuate.activeportal.forms.QueryActionForm"/>
+    	<form-bean      name="runQueryActionForm"
+    	                type="com.actuate.activeportal.forms.QueryActionForm"/>
+    	<form-bean      name="AcSubmitJobActionForm"
+    	                type="com.actuate.activeportal.forms.AcSubmitJobActionForm"/>
+    	<form-bean      name="AcBrowseFileActionForm"
+    	                type="com.actuate.activeportal.forms.AcBrowseFileActionForm"/>
+
+	</form-beans>
+	
+	<!-- ========== Global Forward Definitions ============================== -->
+
+	<global-forwards>
+		<forward   name="logout"               path="/logout.do"/>
+		<forward   name="login"                path="/login.do"/>
+		<forward   name="error"                path="/private/common/errors/errorpage.jsp"/>
+		<forward   name="authexpired"          path="/login.do"/>
+		<forward   name="goto"		       	   path="/private/common/goto.jsp"/>				
+    </global-forwards>
+
+	<!-- ========== Action Mapping Definitions ============================== -->
+	<action-mappings >
+	
+		<!-- Process a user login -->
+		<action    path="/login"
+        	       type="com.actuate.activeportal.actions.AcLoginAction"
+			name="AcLoginForm"
+			scope="request"
+			validate="false"
+			input="/private/login.jsp"> 
+			<forward name="loginform" 	path="/private/login.jsp"/>
+			<forward name="success" 	path="/getfolderitems.do" redirect="true" />   
+		</action>
+
+		<!-- Process a user logout -->
+		<action	path="/logout"
+			type="com.actuate.activeportal.actions.AcLogoutAction">
+   			<forward name="login"  path="/login.do" redirect="true"/>
+ 		</action>
+    
+    		   
+		<!-- Process getfolderitems  -->
+		<action	path="/getfolderitems"
+        		type="com.actuate.activeportal.actions.AcGetFolderItemsAction"
+        		name="generalFilterActionForm"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/filesfolders/filefolderlist.jsp"/>   
+		</action>
+		
+		<!-- Process getfiledetails  -->
+		<action	path="/getfiledetails"
+		        type="com.actuate.activeportal.actions.AcGetFileDetailsAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/filesfolders/filedetail.jsp"/>   
+		</action>
+		
+		<!-- Process deletefile  -->
+		<action	path="/deletefile"
+		        type="com.actuate.activeportal.actions.AcDeleteFileAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/filesfolders/deletefilestatus.jsp"/>   
+		</action>
+				
+		<!-- Displays list of jobs ( completed/scheduled/pending/running)  -->
+		<action	path="/selectjobs"
+			type="com.actuate.activeportal.actions.AcSelectJobsAction"
+			scope="request"
+			name="generalFilterActionForm"
+			validate="false">
+			<forward name="success" path="/private/jobs/selectjobs.jsp"/>   
+		</action>
+		
+		<!-- Process getjobdetails  -->
+		<action	path="/getjobdetails"
+			type="com.actuate.activeportal.actions.AcGetJobDetailsAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/jobs/getjobdetails.jsp"/>   
+		</action>
+		
+		<!-- Process deletejob  -->
+		<action	path="/deletejob"
+			type="com.actuate.activeportal.actions.AcDeleteJobAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/jobs/joboperationstatus.jsp"/>   
+		</action>
+		
+		<!-- Process canceljob  -->
+		<action	path="/canceljob"
+			type="com.actuate.activeportal.actions.AcCancelJobAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/jobs/joboperationstatus.jsp"/>   
+		</action>
+		
+		<!-- Displays list of notices for a given channel  -->
+		<action	path="/selectjobnotices"
+			type="com.actuate.activeportal.actions.AcSelectJobNoticesAction"
+			name="generalFilterActionForm"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/channels/channelnoticelist.jsp"/>   
+		</action>
+
+		<!-- Process createchannel  -->
+		<action	path="/createchannel"
+			type="com.actuate.activeportal.actions.AcCreateChannelAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/channels/channeloperationstatus.jsp"/>   
+		</action>
+
+		<!-- Process updatechannel  -->
+		<action	path="/updatechannel"
+			type="com.actuate.activeportal.actions.AcUpdateChannelAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/channels/channeloperationstatus.jsp"/>   
+		</action>
+		
+		<!-- Process createchannel  -->
+		<action	path="/deletechannel"
+			type="com.actuate.activeportal.actions.AcDeleteChannelAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/channels/channeloperationstatus.jsp"/>   
+		</action>
+		
+		<!-- Process getjobnoticedetails  -->
+		<action	path="/getnoticejobdetails"
+			type="com.actuate.activeportal.actions.AcGetNoticeJobDetailsAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/jobs/getjobdetails.jsp"/>   
+		</action>
+		
+		<!-- Process deletejobNotice  -->
+		<action	path="/deletejobnotice"
+			type="com.actuate.activeportal.actions.AcDeleteJobNoticeAction"
+			scope="request"
+			validate="false">
+			<forward name="success" path="/private/jobs/joboperationstatus.jsp"/>   
+		</action>
+
+		<!-- Process executereport  -->
+		<action	path="/executereport"
+			type="com.actuate.activeportal.actions.AcSubmitJobAction"
+			name="AcSubmitJobActionForm"
+			scope="session"
+			validate="false"
+			input="/private/newrequest/newrequest.jsp">
+			<forward name="viewroi"		path="/viewer/viewframeset.jsp" redirect="true" />   
+			<forward name="viewreport"	path="/servlet/DownloadFile" redirect="true" />   
+			<forward name="wait"		path="/private/newrequest/waitforexecution.jsp" redirect="true" />   
+		</action>
+		
+		<!-- Process submitjob  -->
+		<action	path="/submitjob"
+			type="com.actuate.activeportal.actions.AcSubmitJobAction"
+			name="AcSubmitJobActionForm"
+			scope="session"
+			validate="false"
+			input="/private/newrequest/newrequest.jsp"> 
+			<forward name="query"	path="/query/submit.do"/>   
+			<forward name="success"	path="/private/newrequest/submitjobstatus.jsp"/>   
+		</action>
+		
+		<action	path="/browsefile"
+			type="com.actuate.activeportal.actions.AcBrowseFileAction"
+			name="AcBrowseFileActionForm"
+			scope="request"
+			validate="false"
+			input="/private/newrequest/browse.jsp"> 
+			<forward name="success"	path="/private/newrequest/browse.jsp"/>   
+		</action>
+
+		<!-- Process options  -->
+		<action	path="/options"
+			type="com.actuate.activeportal.actions.AcOptionsAction"
+			name="userOptionsActionForm"
+			scope="session"
+			validate="false"
+			input="/private/options/options.jsp"> 
+			<forward name="success"	path="/private/options/options.jsp"/>   
+			<forward name="saved"	path="/getfolderitems.do" redirect="true"/>
+		</action>
+		<action	path="/options/save"
+			type="com.actuate.activeportal.actions.AcOptionsAction"
+			name="userOptionsActionForm"
+			scope="request"
+			validate="false"
+			input="/private/options/options.jsp"> 
+			<forward name="success"	path="/getfolderitems.do" redirect="true"/>   
+			<forward name="saved"	path="/getfolderitems.do" redirect="true"/>
+		</action>
+		
+		<!-- Query do's: create,execute,submit -->
+		<action	path="/query/create"
+			type="com.actuate.activeportal.actions.AcCreateQueryAction"
+			name="createQueryActionForm"
+			scope="request"
+			validate="false"
+			input="/private/query/create.jsp">
+			<forward name="success"	path="/private/query/create.jsp" />
+			<forward name="cancel"	path="/getfolderitems.do" redirect="true"/>
+		</action>
+		<action	path="/query/execute"
+			type="com.actuate.activeportal.actions.AcRunQueryAction"
+			name="runQueryActionForm"
+			scope="request"
+			validate="false"
+			input="/private/query/execute.jsp">
+			<forward name="success"	path="/private/query/execute.jsp" />
+			<forward name="cancel"	path="/getfolderitems.do" redirect="true"/>
+		</action>
+		<action	path="/query/submit"
+			type="com.actuate.activeportal.actions.AcRunQueryAction"
+			name="runQueryActionForm"
+			scope="request"
+			validate="false"
+			input="/private/query/execute.jsp">
+			<forward name="success"	path="/private/query/execute.jsp" />
+			<forward name="cancel"	path="/getfolderitems.do" redirect="true"/>
+		</action>
+		
+		<!-- other do's -->
+		<action    path="/cancelreport"
+	               type="com.actuate.activeportal.actions.AcCancelReportAction"
+	               scope="request">
+		      <forward name="Succeeded" path="/viewer/closewindow.jsp"/>
+		      <forward name="Failed" path="/viewer/closewindow.jsp?status=failed" />
+		      <forward name="InActive" path="/viewer/closewindow.jsp?status=inactive" />
+	    </action>
+	
+	    <action	path="/waitforreportexecution"
+			type="com.actuate.activeportal.actions.AcWaitForExecuteReportAction"
+			scope="session"
+			input="/private/newrequest/waitforexecution.jsp">
+			<forward name="success" path="/viewer/viewreport.jsp" />
+			<forward name="fail" path="/viewer/closewindow.jsp" />
+	    </action>
+	    
+	    <action	path="/executedocument"
+			type="com.actuate.activeportal.actions.AcExecuteDocumentAction"
+			validate="false">
+			<forward name="success"		path="/executereport.do" redirect="true" />   
+		</action>
+	    
+	</action-mappings>
+
+ 
+</struts-config>

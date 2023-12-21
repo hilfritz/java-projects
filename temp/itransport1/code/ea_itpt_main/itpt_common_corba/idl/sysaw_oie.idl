@@ -1,0 +1,23 @@
+module itransport{
+module oim{
+module oie{
+module corba{
+
+struct SystemSetting {
+	string settingName;
+	string settingValue;
+	long result;
+};
+typedef sequence<SystemSetting> SystemSettingList;
+
+interface SYSAW_OI_Interface{
+
+	long SYSAW_OI_SystemSettings_Get (in string systemName, inout SystemSettingList settings); 
+	long SYSAW_OI_SystemSettings_Set (in string systemName, inout SystemSettingList settings); 
+    
+    long SYSAW_OIE_CORBA_Status_Check();
+}; //end of SYSAW_OI_Interface
+}; // end of corba
+}; // end of oie
+}; // end of oim
+}; // end of itransport

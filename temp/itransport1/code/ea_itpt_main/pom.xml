@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>itransport</groupId>
+	<artifactId>itpt_main</artifactId>
+	<version>RP147-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>itransport</name>
+
+	<properties>
+		<targetJdk>1.6</targetJdk>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		
+		<itpt.home>${ITPT_HOME}</itpt.home>
+		<project.idl.directory>${itpt.home}/itpt_common_corba/idl</project.idl.directory>
+
+		<env-data.dev-steria>${itpt.home}/itpt_data/env-data_dev-steria.properties</env-data.dev-steria>
+		<env-data.dev-itsc>${itpt.home}/itpt_data/env-data_dev-itsc.properties</env-data.dev-itsc>
+		<env-data.prod-itsc>${itpt.home}/itpt_data/env-data_prod-itsc.properties</env-data.prod-itsc>
+
+		<project.fallbackPropertiesFileName>${itpt.home}/itpt_data/fallback.properties</project.fallbackPropertiesFileName>
+	</properties>
+
+	<organization>
+		<name>Steria Asia</name>
+		<url>www.steria.com.sg</url>
+	</organization>
+
+	<modules>
+		<module>itpt_maven_plugins</module>
+		<module>itpt_common</module>
+		<module>itpt_oie</module>
+		<module>itpt_oim_intf_ea</module>
+		<module>itpt_oim_intf_emas1</module>
+		<module>itpt_oim_intf_erp</module>
+		<module>itpt_oim_intf_ers</module>
+		<module>itpt_oim_intf_glide</module>
+		<module>itpt_oim_intf_jeyes</module>
+		<module>itpt_oim_intf_kpe</module>
+<!-- 		<module>itpt_oim_intf_rimsgis</module> -->
+		<module>itpt_oim_intf_rimsro</module>
+		<module>itpt_oim_intf_st</module>
+		<module>itpt_oim_intf_trafficscan</module>
+		<module>itpt_oim_intf_umh</module>
+<!-- 		<module>itpt_simulator_ea</module> -->
+<!-- 		<module>itpt_iw_ssh_connect</module> -->
+		<module>itpt_tim</module>
+		<module>itpt_oim_intf_tcs</module>
+		<module>itpt_sysaw</module>
+	</modules>
+
+	<repositories>
+		<repository>
+			<id>central</id>
+			<name>Central Repository</name>
+			<url>https://repo.maven.apache.org/maven2</url>
+			<layout>default</layout>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
+
+		<repository>
+			<id>Codehaus Releases</id>
+			<!--<url>http://nexus.codehaus.org/content/repositories/releases/</url>-->
+			<url>https://repository-master.mulesoft.org/nexus/content/groups/public/</url>
+
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+		</repository>
+	</repositories>
+
+	<pluginRepositories>
+		<pluginRepository>
+			<id>central</id>
+			<name>Central Repository</name>
+			<url>https://repo.maven.apache.org/maven2</url>
+			<layout>default</layout>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+			<releases>
+				<updatePolicy>never</updatePolicy>
+			</releases>
+		</pluginRepository>
+		<pluginRepository>
+			<id>Codehaus Releases</id>
+			<!--<url>http://nexus.codehaus.org/content/repositories/releases/</url>-->
+			<url>https://repository-master.mulesoft.org/nexus/content/groups/public/</url>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+			<releases>
+				<enabled>true</enabled>
+			</releases>
+		</pluginRepository>
+	</pluginRepositories>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.bouncycastle</groupId>
+			<artifactId>bcprov-jdk16</artifactId>
+			<version>1.45</version>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- logging -->
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j</artifactId>
+			<version>1.2.16</version>
+			<scope>compile</scope>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/uk.org.simonsite/log4j-rolling-appender -->
+		<!-- 
+		<dependency>
+		    <groupId>uk.org.simonsite</groupId>
+		    <artifactId>log4j-rolling-appender</artifactId>
+		    <version>20150607-2059</version>
+		</dependency>
+ 		-->
+		<!--
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j-rolling-appender</artifactId>
+			<version>20110725-1953-1.2.15</version>
+			<scope>compile</scope>
+		</dependency>
+		-->
+
+		<!-- Visibroker -->
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbcdev</artifactId>
+			<version>8.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbdev</artifactId>
+			<version>8.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbjdev</artifactId>
+			<version>8.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbjorb</artifactId>
+			<version>8.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbsec</artifactId>
+			<version>8.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.8.2</version>
+			<type>jar</type>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+</project>

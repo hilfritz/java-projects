@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="EVMS" id="20003" name="full graphics">
+	<size height="64" width="144" />
+	<textlines>
+	</textlines>
+	<pictures>
+		<picture id="1" editable="false">
+			<size height="64" width="144" />
+			<position x="0" y="0" />
+		</picture>
+	</pictures>
+</template>

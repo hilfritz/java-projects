@@ -1,0 +1,1119 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:A28EDC4AFFE833010000AB2AB601E801420A#1"  isLeaf="false"  isRoot="false"  creationDate="28 Nov 2011 08:17:47 GMT"  editable="true"  lastModificationDate="28 Nov 2011 08:17:47 GMT"  isAbstract="false"  name="glide"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:47 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:47 GMT"  isAbstract="true"  implicit="false"  isLeaf="false"  name="ActionGlide"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Action"  href="ilr:A08EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Properties xmi.id="a3"  xmi.uuid="ilr:6090DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a4"  xmi.uuid="ilr:A38EDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:47 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:47 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="CLLock"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a5"  xmi.uuid="ilr:6F90DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="CLLock"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a6"  xmi.uuid="ilr:CDACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a7"  xmi.uuid="ilr:7090DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="CLLock#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a8"  xmi.uuid="ilr:CEACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a9"  xmi.uuid="ilr:CFACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a10"  xmi.uuid="ilr:D0ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a11"  xmi.uuid="ilr:D1ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg4"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a12"  xmi.uuid="ilr:7190DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a13"  xmi.uuid="ilr:D2ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a14"  xmi.uuid="ilr:D3ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a15"  xmi.uuid="ilr:7290DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a16"  xmi.uuid="ilr:D4ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a17"  xmi.uuid="ilr:D5ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a18"  xmi.uuid="ilr:7390DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getClLength"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a19"  xmi.uuid="ilr:D6ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a20"  xmi.uuid="ilr:7490DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a21"  xmi.uuid="ilr:D7ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a22"  xmi.uuid="ilr:D8ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a23"  xmi.uuid="ilr:7590DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a24"  xmi.uuid="ilr:D9ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a25"  xmi.uuid="ilr:7690DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setClLength"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a26"  xmi.uuid="ilr:DAACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a27"  xmi.uuid="ilr:DBACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a28"  xmi.uuid="ilr:6E90DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="CLLock"  xmi.idref="a4"  xmi.uuid="ilr:A38EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a29"  xmi.uuid="ilr:C08EDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:47 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:47 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="LPLock"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a30"  xmi.uuid="ilr:9990DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="LPLock"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a31"  xmi.uuid="ilr:DCACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a32"  xmi.uuid="ilr:9A90DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="LPLock#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a33"  xmi.uuid="ilr:DDACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a34"  xmi.uuid="ilr:DEACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a35"  xmi.uuid="ilr:DFACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a36"  xmi.uuid="ilr:E0ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg4"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a37"  xmi.uuid="ilr:E1ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg5"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a38"  xmi.uuid="ilr:9B90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getOffset"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a39"  xmi.uuid="ilr:E2ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a40"  xmi.uuid="ilr:9C90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setOffset"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a41"  xmi.uuid="ilr:E3ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a42"  xmi.uuid="ilr:E4ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a43"  xmi.uuid="ilr:9D90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a44"  xmi.uuid="ilr:E5ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a45"  xmi.uuid="ilr:E6ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a46"  xmi.uuid="ilr:9E90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a47"  xmi.uuid="ilr:E7ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a48"  xmi.uuid="ilr:E8ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a49"  xmi.uuid="ilr:9F90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a50"  xmi.uuid="ilr:E9ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a51"  xmi.uuid="ilr:EAACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a52"  xmi.uuid="ilr:A090DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a53"  xmi.uuid="ilr:EBACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a54"  xmi.uuid="ilr:A190DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setLpNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a55"  xmi.uuid="ilr:ECACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a56"  xmi.uuid="ilr:EDACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a57"  xmi.uuid="ilr:A290DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getLpNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a58"  xmi.uuid="ilr:EEACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a59"  xmi.uuid="ilr:9890DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="LPLock"  xmi.idref="a29"  xmi.uuid="ilr:C08EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a60"  xmi.uuid="ilr:DB8EDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:47 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:47 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="SPLock"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a61"  xmi.uuid="ilr:AD90DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="SPLock"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a62"  xmi.uuid="ilr:EFACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a63"  xmi.uuid="ilr:AE90DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="SPLock#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a64"  xmi.uuid="ilr:F0ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a65"  xmi.uuid="ilr:F1ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a66"  xmi.uuid="ilr:F2ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a67"  xmi.uuid="ilr:F3ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg4"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a68"  xmi.uuid="ilr:AF90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a69"  xmi.uuid="ilr:F4ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a70"  xmi.uuid="ilr:F5ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a71"  xmi.uuid="ilr:B090DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a72"  xmi.uuid="ilr:F6ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a73"  xmi.uuid="ilr:F7ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a74"  xmi.uuid="ilr:B190DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getSpNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a75"  xmi.uuid="ilr:F8ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a76"  xmi.uuid="ilr:B290DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setSpNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a77"  xmi.uuid="ilr:F9ACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a78"  xmi.uuid="ilr:FAACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a79"  xmi.uuid="ilr:B390DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a80"  xmi.uuid="ilr:FBACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a81"  xmi.uuid="ilr:FCACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a82"  xmi.uuid="ilr:B490DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a83"  xmi.uuid="ilr:FDACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a84"  xmi.uuid="ilr:AC90DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="SPLock"  xmi.idref="a60"  xmi.uuid="ilr:DB8EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a85"  xmi.uuid="ilr:B08FDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:48 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:48 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="ActiveSPLock"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a86"  xmi.uuid="ilr:6290DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="ActiveSPLock"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a87"  xmi.uuid="ilr:FEACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a88"  xmi.uuid="ilr:6390DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="ActiveSPLock#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a89"  xmi.uuid="ilr:FFACDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a90"  xmi.uuid="ilr:00ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="char"  href="ilr:7684873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a91"  xmi.uuid="ilr:01ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a92"  xmi.uuid="ilr:02ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg4"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a93"  xmi.uuid="ilr:03ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg5"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a94"  xmi.uuid="ilr:04ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg6"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a95"  xmi.uuid="ilr:6490DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a96"  xmi.uuid="ilr:05ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a97"  xmi.uuid="ilr:06ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a98"  xmi.uuid="ilr:6590DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a99"  xmi.uuid="ilr:07ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a100"  xmi.uuid="ilr:08ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a101"  xmi.uuid="ilr:6690DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a102"  xmi.uuid="ilr:09ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a103"  xmi.uuid="ilr:0AADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a104"  xmi.uuid="ilr:6790DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a105"  xmi.uuid="ilr:0BADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a106"  xmi.uuid="ilr:6890DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setPhase"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a107"  xmi.uuid="ilr:0CADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a108"  xmi.uuid="ilr:0DADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="char"  href="ilr:7684873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a109"  xmi.uuid="ilr:6990DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setSplitChange"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a110"  xmi.uuid="ilr:0EADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a111"  xmi.uuid="ilr:0FADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a112"  xmi.uuid="ilr:6A90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setChangeType"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a113"  xmi.uuid="ilr:10ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a114"  xmi.uuid="ilr:11ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a115"  xmi.uuid="ilr:6B90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getPhase"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a116"  xmi.uuid="ilr:12ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="char"  href="ilr:7684873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a117"  xmi.uuid="ilr:6C90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getSplitChange"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a118"  xmi.uuid="ilr:13ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a119"  xmi.uuid="ilr:6D90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getChangeType"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a120"  xmi.uuid="ilr:14ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a121"  xmi.uuid="ilr:6190DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="ActiveSPLock"  xmi.idref="a85"  xmi.uuid="ilr:B08FDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a122"  xmi.uuid="ilr:B18FDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:48 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:48 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="GreenWindowRequest"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a123"  xmi.uuid="ilr:8E90DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="GreenWindowRequest"  visible="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a124"  xmi.uuid="ilr:8F90DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="GreenWindowRequest#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a125"  xmi.uuid="ilr:15ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String[&#93;"  href="ilr:1A9037EAA7D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a126"  xmi.uuid="ilr:16ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a127"  xmi.uuid="ilr:17ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a128"  xmi.uuid="ilr:18ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg4"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a129"  xmi.uuid="ilr:19ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg5"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a130"  xmi.uuid="ilr:9090DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getStartTime"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a131"  xmi.uuid="ilr:1AADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a132"  xmi.uuid="ilr:9190DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setStartTime"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a133"  xmi.uuid="ilr:1BADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a134"  xmi.uuid="ilr:1CADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a135"  xmi.uuid="ilr:9290DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a136"  xmi.uuid="ilr:1DADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a137"  xmi.uuid="ilr:1EADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a138"  xmi.uuid="ilr:9390DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a139"  xmi.uuid="ilr:1FADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a140"  xmi.uuid="ilr:20ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a141"  xmi.uuid="ilr:9490DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a142"  xmi.uuid="ilr:21ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a143"  xmi.uuid="ilr:22ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a144"  xmi.uuid="ilr:9590DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a145"  xmi.uuid="ilr:23ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a146"  xmi.uuid="ilr:9690DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setPhase"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a147"  xmi.uuid="ilr:24ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a148"  xmi.uuid="ilr:25ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a149"  xmi.uuid="ilr:9790DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getPhase"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a150"  xmi.uuid="ilr:26ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a151"  xmi.uuid="ilr:8D90DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="GreenWindowRequest"  xmi.idref="a122"  xmi.uuid="ilr:B18FDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a152"  xmi.uuid="ilr:B48FDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:48 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:48 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="GActionList"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a153"  xmi.uuid="ilr:8590DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="GActionList"  visible="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a154"  xmi.uuid="ilr:8690DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="GActionList#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a155"  xmi.uuid="ilr:27ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a156"  xmi.uuid="ilr:28ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a157"  xmi.uuid="ilr:29ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a158"  xmi.uuid="ilr:8790DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a159"  xmi.uuid="ilr:2AADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a160"  xmi.uuid="ilr:2BADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a161"  xmi.uuid="ilr:8890DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a162"  xmi.uuid="ilr:2CADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a163"  xmi.uuid="ilr:2DADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a164"  xmi.uuid="ilr:8990DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getRegionName"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a165"  xmi.uuid="ilr:2EADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a166"  xmi.uuid="ilr:8A90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setRegionName"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a167"  xmi.uuid="ilr:2FADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a168"  xmi.uuid="ilr:30ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a169"  xmi.uuid="ilr:8B90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setActionListNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a170"  xmi.uuid="ilr:31ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a171"  xmi.uuid="ilr:32ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a172"  xmi.uuid="ilr:8C90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getActionListNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a173"  xmi.uuid="ilr:33ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a174"  xmi.uuid="ilr:8490DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="GActionList"  xmi.idref="a152"  xmi.uuid="ilr:B48FDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a175"  xmi.uuid="ilr:B58FDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:48 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:48 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="OPLock"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a176"  xmi.uuid="ilr:A490DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="OPLock"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a177"  xmi.uuid="ilr:34ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a178"  xmi.uuid="ilr:A590DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="OPLock#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a179"  xmi.uuid="ilr:35ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a180"  xmi.uuid="ilr:36ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a181"  xmi.uuid="ilr:37ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a182"  xmi.uuid="ilr:38ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg4"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a183"  xmi.uuid="ilr:A690DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a184"  xmi.uuid="ilr:39ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a185"  xmi.uuid="ilr:3AADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a186"  xmi.uuid="ilr:A790DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a187"  xmi.uuid="ilr:3BADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a188"  xmi.uuid="ilr:3CADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a189"  xmi.uuid="ilr:A890DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a190"  xmi.uuid="ilr:3DADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a191"  xmi.uuid="ilr:3EADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a192"  xmi.uuid="ilr:A990DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a193"  xmi.uuid="ilr:3FADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a194"  xmi.uuid="ilr:AA90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setOpNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a195"  xmi.uuid="ilr:40ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a196"  xmi.uuid="ilr:41ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a197"  xmi.uuid="ilr:AB90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getOpNo"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a198"  xmi.uuid="ilr:42ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a199"  xmi.uuid="ilr:A390DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="OPLock"  xmi.idref="a175"  xmi.uuid="ilr:B58FDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a200"  xmi.uuid="ilr:B88FDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:48 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:48 GMT"  isAbstract="false"  implicit="false"  isLeaf="false"  name="DiversionPlan"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="ActionGlide"  xmi.idref="a2"  xmi.uuid="ilr:A18EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a201"  xmi.uuid="ilr:7890DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="DiversionPlan"  visible="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Constructor xmi.id="a202"  xmi.uuid="ilr:7990DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="DiversionPlan#2"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a203"  xmi.uuid="ilr:43ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg1"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a204"  xmi.uuid="ilr:44ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg2"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a205"  xmi.uuid="ilr:45ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg3"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a206"  xmi.uuid="ilr:46ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg4"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a207"  xmi.uuid="ilr:47ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg5"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a208"  xmi.uuid="ilr:7A90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandList"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a209"  xmi.uuid="ilr:48ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a210"  xmi.uuid="ilr:49ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a211"  xmi.uuid="ilr:7B90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setCommandListNoDelay"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a212"  xmi.uuid="ilr:4AADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a213"  xmi.uuid="ilr:4BADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a214"  xmi.uuid="ilr:7C90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getRouteID"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a215"  xmi.uuid="ilr:4CADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a216"  xmi.uuid="ilr:7D90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a217"  xmi.uuid="ilr:4DADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a218"  xmi.uuid="ilr:4EADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a219"  xmi.uuid="ilr:7E90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getDuration"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a220"  xmi.uuid="ilr:4FADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a221"  xmi.uuid="ilr:7F90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setRampID"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a222"  xmi.uuid="ilr:50ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a223"  xmi.uuid="ilr:51ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a224"  xmi.uuid="ilr:8090DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setRouteID"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a225"  xmi.uuid="ilr:52ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a226"  xmi.uuid="ilr:53ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a227"  xmi.uuid="ilr:8190DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="setVolPercentage"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a228"  xmi.uuid="ilr:54ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="void"  href="ilr:7384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+<DefaultBusinessModel.Parameter xmi.id="a229"  xmi.uuid="ilr:55ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="arg"  direction="in_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a230"  xmi.uuid="ilr:8290DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getRampID"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a231"  xmi.uuid="ilr:56ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.Class name="String"  href="ilr:C384873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a232"  xmi.uuid="ilr:8390DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getVolPercentage"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a233"  xmi.uuid="ilr:57ADDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a234"  xmi.uuid="ilr:7790DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="DiversionPlan"  xmi.idref="a200"  xmi.uuid="ilr:B88FDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

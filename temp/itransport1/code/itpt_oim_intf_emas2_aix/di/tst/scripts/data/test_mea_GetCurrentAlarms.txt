@@ -1,0 +1,4 @@
+# Test inputs for GetCurrentAlarms
+######################################################################
+6			# tester command (6: test GetCurrentAlarms)
+0			# tester command (0: Exit)

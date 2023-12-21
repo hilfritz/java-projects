@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui"
+          xmlns:ui="http://xmlns.oracle.com/uix/ui"
+          xmlns:data="http://xmlns.oracle.com/uix/ui"
+          xmlns:bibeans="http://xmlns.oracle.com/bibeans"
+          xmlns:html="http://www.w3.org/TR/REC-html40"
+          targetNamespace="http://xmlns.oracle.com/discoverer/templates"
+          localName="documentTemplate"
+          expressionLanguage="el">
+          
+  <type base="ui:document">
+    <attribute name="pageTitle" javaType="string" required="true" />
+    <attribute name="allowCaching" javaType="boolean" required="true" />
+  </type>
+  
+  <content>
+    <document>
+      <attributeMap><rootAttributeMap/></attributeMap>
+      <childMap><rootChildMap/></childMap>
+      
+      <metaContainer>
+        <head title="${uix.rootAttr.pageTitle}">
+          <contents>
+            <!-- Display favorites icon used in address bar and bookmarks -->
+            <rawText>
+              <contents>
+                <html:link rel="shortcut icon" href="/discoverer/images/favicon.ico" type="image/x-icon" />
+              </contents>
+            </rawText>
+            
+            <!-- Used to help make sure that the browser does not cache certain pages -->
+            <rawText rendered="${ui:cond(uix.rootAttr.allowCaching eq 'false', 'true', 'false')}" >
+              <contents>
+                <html:meta http-equiv="Surrogate-Control" content="no-store" />
+                <html:meta http-equiv="cache-request-directive" content="no-cache"/>
+                <html:meta http-equiv="cache-response-directive" content="must-revalidate"/>
+                <html:meta http-equiv="expires" content="0"/>
+                <html:meta http-equiv="cache-control" content="no-cache, must-revalidate"/>
+                <html:meta http-equiv="pragma" content="no-cache"/>
+              </contents>
+            </rawText>
+            
+          </contents>
+        </head>
+      </metaContainer>
+      
+      <contents>
+        <rootChild name="contents" />
+      </contents>
+      
+    </document>
+  </content>
+</templateDefinition>

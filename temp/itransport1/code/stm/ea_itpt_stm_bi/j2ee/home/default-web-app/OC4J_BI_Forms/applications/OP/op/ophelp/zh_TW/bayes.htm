@@ -1,0 +1,38 @@
+<HTML>
+<HEAD>
+<TITLE>說明：Transactional Naive Bayes 
+</TITLE>
+<meta http-equiv="Content-Type" content="text/html; charset=big5">
+</HEAD>
+<BODY BGColor=#ffffff Text=#000000 Link=#0000ff VLink=#8000ff ALink=#0000ff>
+
+<p align="right"><a href="toc.htm">內容</a>
+
+<a name="bayes01"></a>
+<H2>Transactional Naive Bayes
+</H2>
+
+<a name="bayes02"></a>
+Naive Bayes 是一種監控性的學習模組類型，它包含了模式嚐試學習的「輸入-目標」對應範例。這類模式檢查先前的資料來預測新資料。不同模式類型會使用不同的內部方法由先前資料中進行學習。Naive Bayes 演算法是使用 Bayes 定理來做預測。
+<p>
+<a name="bayes03"></a>
+Bayes 定理處理的是條件機率。內容為：特定條件下發生要預測事件的機率可由以下三個數字算出：在一般情況下，也就是不考慮該特定條件的情況下，所要預測事件的發生機率 (也稱為<I>先驗</I>機率)，乘以在發生要預測事件的情況下，發生特定條件的機率，然後除以所有可能發生事件 (包括目前的要預測事件) 個別乘以該特定條件機率 (亦即，在一般情況下發生某事件的機率，乘以發生該事件情況下，發生特定條件的機率) 的總數。
+<p>
+<a name="bayes04"></a>
+簡化的假設 (naive 的部份) 是：此預測事件下，所有結合條件的機率，只不過是在此預測事件下，個別條件發生機率的乘積。當每項條件均各自獨立，互不干擾時，此假設是正確的。否則，該假設僅是近似值。就實務而言，這種近似值通常並不會大幅降低模型的可預測準確性，而是作為可行的運算演算法與無多項式算法之的區別。
+<p>
+
+<a name="bayes05"></a>
+與其他監控式的學習模組比較起來，Naive Bayes 擁有快速及簡明的優點。同時，它還為未來預留了支援漸進學習及分散式學習時的擴充空間。
+<p>
+
+<a name="bayes06"></a>
+"Transactional Naive Bayes" 參照格式化輸入的方式；演算法是相同的。下列是傳統資料格式的範例：<font size=3><pre><a name="bayes07"></a> apples oranges pears bananas joe 0 0 0 1 jim 1 0 0 1 jeff 0 1 0 0 </pre></font><a name="bayes08"></a>傳統資料配置通常會產生稀疏矩陣；會需要更多的資料庫空間，因此計算時會花上更多時間。
+<p>
+
+<a name="bayes09"></a>
+交易式格式：<font size=3><a name="bayes10"></a><pre>joe bananas jim apples, bananas jeff oranges </pre></font><a name="bayes11"></a>交易格式看起來像個「購物籃」，而非一張檢查表，當顧客只購買產品中的某些東西時是比較好的做法。對於這類問題，交易格式因為與資料儲存在資料庫的格式相同，而具有優勢。
+
+
+</body>
+</html>

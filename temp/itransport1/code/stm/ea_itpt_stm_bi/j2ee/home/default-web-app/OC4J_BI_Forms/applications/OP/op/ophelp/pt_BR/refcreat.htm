@@ -1,0 +1,57 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+   <title>Ajuda: Criar Conjunto de Mecanismos de Recomendação
+</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Conteúdo</a></div>
+
+<h2> <a NAME="refcreat01"></a>Criar Conjunto de Mecanismos de Recomendação (Conjunto RE)</h2> <a NAME="refcreat02"></a>Utilize esta página para criar um novo conjunto de mecanismos de recomendação.
+<ul>
+<li> <a NAME="refcreat03"></a>Informe um nome (obrigatório) e a descrição (opcional) para o novo Conjunto RE.</li>
+
+<li> <a NAME="refcreat04"></a>O novo conjunto é criado quando você clica em <b>OK</b>.</li>
+
+<li> <a NAME="refcreat05"></a>Para adicionar um mecanismo de recomendação ao Conjunto RE, clique em <b>Adicionar Mecanismo de Recomendação</b> no canto superior direito, o que o levará à página <a href="readd.htm">Adicionar Mecanismo de Recomendação</a>.</li>
+
+<li> <a NAME="refcreat06"></a>Quando você tiver preenchido o diálogo <b>Adicionar Mecanismo de Recomendação</b>, clique em <b>OK</b> para voltar a esta página (o diálogo <b>Criar Conjunto RE</b>). As alterações em REs no novo conjunto não entram em vigor até você clicar em <b>OK</b>.</li>
+
+<li> Para editar ou exibir os detalhes de um RE listado, clique em seu ícone <a href="reedit.htm">Editar</a>.</li>
+
+<li> Para deletar um RE do Conjunto RE, selecione-o e clique em <b>Deletar</b>.</li>
+</ul> Esta página exibe informações sobre os mecanismos de recomendação deste conjunto:
+<ul>
+<li> <a NAME="refcreat10"></a>Nome do mecanismo de recomendação.</li>
+
+<li> <a NAME="refcreat11"></a>Nome do pacote disponibilizado atualmente para este mecanismo de recomendação.</li>
+
+<li> <a NAME="refcreat12"></a>A data em que o pacote foi disponibilizado.</li>
+
+<li> <a NAME="refcreat13"></a>Status deste RE. Um RE pode estar em qualquer um dos seguintes estados:</li>
+
+<ul>
+<li> <a NAME="refcreat14"></a>Descarregado: Um RE recém-criado que nunca teve um pacote disponibilizado para ele.</li>
+
+<li> <a NAME="refcreat15"></a>Carregado: Um RE que contém pelo menos um pacote disponibilizado para ele.</li>
+
+<li> <a NAME="refcreat16"></a>On-line: Um RE que contém um pacote disponibilizado que foi ativado.</li>
+
+<li> <a NAME="refcreat17"></a>Off-line: Um RE que pode ou não estar carregado; o estado off-line impede qualquer interação com o RE pela REAPI.</li>
+
+<li> <a NAME="refcreat18"></a>Atualizando: Um flag InProgress: Uma operação em andamento no RE; o RE está em andamento sempre que está ocorrendo a disponibilização.</li>
+
+<li> <a NAME="refcreat19"></a>Um flag InProgress: Quando um pacote é ativado, o RE é colocado off-line momentaneamente para ajustar os sinônimos do banco de dados para que apontem para as tabelas de regras do novo pacote.</li>
+</ul>
+
+<li> <a NAME="refcreat20"></a>O throughput é o número de recomendações por unidade de tempo. O número de recomendações é o número de vezes que uma chamada de recomendação da API do RE foi feita para um RE em uma aplicação web.</li>
+
+</ul> <a NAME="refcreat22"></a><b>Filtrar por:</b> A lista de mecanismos de recomendação pode ser filtrada por status. Clique em <b>Ir</b> para aplicar o filtro selecionado.
+<p> <a href="testconx.htm">Testar Conexões</a>: Clique neste botão para validar as conexões do esquema de banco de dados RE para todos os mecanismos de recomendação do Conjunto RE.
+<p> <a href="advfarm.htm">Definições Avançadas</a>: Clique neste botão para especificar intervalos para a ressincronização de dados para o MTR e para o timeout de sessão.
+<p> Clique em <b>OK</b> para submeter suas alterações ou em <b>Cancelar</b> para descartá-las.
+</body>
+</html>

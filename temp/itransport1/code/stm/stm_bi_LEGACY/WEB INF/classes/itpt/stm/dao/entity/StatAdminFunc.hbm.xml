@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC 
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+    
+<hibernate-mapping>
+<class 
+    name="itpt.stm.dao.entity.StatAdminFunc" 
+    table="STAT_ADMIN_FUNC" 
+    schema="DBO"
+    lazy="true">
+
+    <id name="funcId" 
+       type="long" 
+       column="FUNC_ID" 
+       length="5"
+    >
+        <generator class="sequence">
+             <param name="sequence">DBO.STATADMINFUNC_SEQ</param>
+        </generator>
+    </id>
+
+    <property 
+        name="funcName" 
+        type="string" 
+        column="FUNC_NAME" 
+        length="50"
+        not-null="true"
+    />
+    
+    <property 
+        name="funcDetail" 
+        type="string" 
+        column="FUNC_DETAIL" 
+        length="100"
+    />
+    
+    <property 
+        name="funcPath" 
+        type="string" 
+        column="FUNC_PATH" 
+        length="50"
+    />
+    
+    <!-- <property 
+        name="dbObject" 
+        type="string" 
+        column="DB_OBJECT" 
+        length="200"
+    />-->
+    
+    <property 
+        name="isMenuDisplayable" 
+        type="string" 
+        column="IS_MENU_DISPLAYABLE" 
+        length="1"
+    />
+</class>
+</hibernate-mapping>

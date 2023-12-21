@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+
+<WebWorksHelpTOC version="3.0">
+ <i l="intro-ean7.html#wp115542" t="About Using e.Analysis">
+  <i l="intro-ean7.html#wp131968" t="Online documentation">
+   <i l="intro-ean7.html#wp131975" t="Using online manuals" />
+   <i l="intro-ean7.html#wp131982" t="Using online help">
+    <i l="intro-ean7.html#wp131987" t="Using the Actuate online help system" />
+    <i l="intro-ean7.html#wp132075" t="Using report-specific online help" />
+   </i>
+  </i>
+  <i l="intro-ean7.html#wp132105" t="Typographical conventions" />
+  <i l="intro-ean7.html#wp132160" t="Syntax conventions" />
+  <i l="intro-ean7.html#wp130830" t="Understanding Actuate 7">
+   <i l="intro-ean7.html#wp130844" t="Addressing diverse customer profiles" />
+   <i l="intro-ean7.html#wp130850" t="Addressing customer requirements" />
+   <i l="intro-ean7.html#wp130856" t="Supporting international information delivery requirements" />
+   <i l="intro-ean7.html#wp130860" t="Providing a scalable, high performance server" />
+   <i l="intro-ean7.html#wp130864" t="Providing a complete information delivery solution" />
+  </i>
+  <i l="intro-ean7.html#wp130961" t="Introducing the Actuate 7 and ReportingEngines product suite" />
+  <i l="intro-ean7.html#wp131100" t="About Actuate iServer System product" />
+  <i l="intro-ean7.html#wp105439" t="About Using e.Analysis" />
+  <i l="intro-ean7.html#wp131450" t="Online documentation">
+   <i l="intro-ean7.html#wp131457" t="Using online manuals" />
+   <i l="intro-ean7.html#wp131464" t="Using online help">
+    <i l="intro-ean7.html#wp131469" t="Using the Actuate online help system" />
+    <i l="intro-ean7.html#wp131557" t="Using report-specific online help" />
+   </i>
+  </i>
+  <i l="intro-ean7.html#wp130266" t="Typographical conventions" />
+  <i l="intro-ean7.html#wp130321" t="Syntax conventions" />
+ </i>
+ <i l="start.html#wp74617" t="Starting e.Analysis">
+  <i l="start.html#wp324059" t="About Actuate e.Analysis" />
+  <i l="start.html#wp348153" t="Launching e.Analysis using an e.report">
+   <i l="start.html#wp324276" t="Searching for data in an e.report" />
+   <i l="start.html#wp324218" t="Launching e.Analysis" />
+  </i>
+  <i l="start.html#wp348214" t="Launching e.Analysis using a saved query" />
+ </i>
+ <i l="view.html#wp74617" t="Viewing data">
+  <i l="view.html#wp327192" t="About data analysis">
+   <i l="view.html#wp327203" t="About the data cube" />
+   <i l="view.html#wp327206" t="About categories" />
+  </i>
+  <i l="view.html#wp326590" t="About the e.Analysis view">
+   <i l="view.html#wp327648" t="Recognizing features in the e.Analysis view" />
+   <i l="view.html#wp327644" t="Using the e.Analysis toolbar" />
+  </i>
+  <i l="view.html#wp320822" t="Expanding and collapsing the data">
+   <i l="view.html#wp320854" t="Expanding the data" />
+   <i l="view.html#wp323199" t="Collapsing the data" />
+  </i>
+  <i l="view.html#wp411015" t="Displaying data in tables, charts, and graphs">
+   <i l="view.html#wp327908" t="Navigating through a table view" />
+   <i l="view.html#wp323724" t="Navigating through a vertical bar chart" />
+   <i l="view.html#wp321030" t="Navigating through a horizontal bar chart" />
+   <i l="view.html#wp321594" t="Navigating through a pie chart" />
+   <i l="view.html#wp321599" t="Navigating through a line graph" />
+  </i>
+  <i l="view.html#wp366987" t="Displaying balloon help" />
+  <i l="view.html#wp368344" t="Sorting the data">
+   <i l="view.html#wp323851" t="Sorting data by columns" />
+   <i l="view.html#wp323871" t="Sorting data by rows" />
+   <i l="view.html#wp387593" t="Canceling sorting on columns or rows" />
+   <i l="view.html#wp324081" t="Applying a filter to sort the highest or lowest values" />
+  </i>
+  <i l="view.html#wp323843" t="Using filters">
+   <i l="view.html#wp322034" t="Applying filters to columns or rows" />
+   <i l="view.html#wp386821" t="Writing filter expressions" />
+   <i l="view.html#wp322102" t="Clearing filters on columns or rows" />
+   <i l="view.html#wp324034" t="Applying filters in the category bar" />
+   <i l="view.html#wp391856" t="Applying filters on a category axis" />
+  </i>
+  <i l="view.html#wp391460" t="Searching for categories and subcategories" />
+  <i l="view.html#wp351155" t="Manipulating the data">
+   <i l="view.html#wp322126" t="Displaying categories on rows and columns" />
+   <i l="view.html#wp322151" t="Swapping rows and columns" />
+   <i l="view.html#wp322258" t="Selecting and deselecting subsets of data" />
+   <i l="view.html#wp322312" t="Hiding data" />
+   <i l="view.html#wp322367" t="Suppressing rows and columns with no data" />
+   <i l="view.html#wp322437" t="Suppressing rows and columns with zero values" />
+  </i>
+  <i l="view.html#wp388252" t="Restoring the initial view" />
+ </i>
+ <i l="custom.html#wp371007" t="Customizing data">
+  <i l="custom.html#wp342301" t="About customizing data" />
+  <i l="custom.html#wp321640" t="Presenting data">
+   <i l="custom.html#wp321186" t="Selecting a chart style" />
+   <i l="custom.html#wp362578" t="Setting preferences for a chart" />
+   <i l="custom.html#wp321744" t="Adjusting the fit to page options" />
+   <i l="custom.html#wp361830" t="Opening the cube in a new window" />
+   <i l="custom.html#wp361736" t="Displaying variables in the main title, subtitle, and footer" />
+   <i l="custom.html#wp329351" t="Selecting Preferences" />
+   <i l="custom.html#wp360686" t="Using Undo and Redo" />
+  </i>
+  <i l="custom.html#wp321262" t="Analyzing data" />
+ </i>
+ <i l="export.html#wp74617" t="Exporting data">
+  <i l="export.html#wp321425" t="About exporting data" />
+  <i l="export.html#wp324367" t="Exporting data to a spreadsheet" />
+  <i l="export.html#wp321219" t="Exporting data to a document" />
+  <i l="export.html#wp330811" t="Saving a cube locally for offline viewing" />
+ </i>
+ <i l="CustomizingEAN.html#wp336451" t="Customizing e.Analysis">
+  <i l="CustomizingEAN.html#wp334156" t="About customizing e.Analysis" />
+  <i l="CustomizingEAN.html#wp339837" t="Customizing the initial view" />
+  <i l="CustomizingEAN.html#wp336498" t="Customizing preferences">
+   <i l="CustomizingEAN.html#wp336502" t="Customizing the General dialog" />
+   <i l="CustomizingEAN.html#wp346072" t="Customizing the Rows dialog" />
+   <i l="CustomizingEAN.html#wp337756" t="Customizing the Columns dialog" />
+   <i l="CustomizingEAN.html#wp337764" t="Customizing the Bar Chart dialog" />
+   <i l="CustomizingEAN.html#wp337768" t="Customizing the Line Chart dialog" />
+   <i l="CustomizingEAN.html#wp341132" t="Customizing the Pie Chart dialog" />
+  </i>
+  <i l="CustomizingEAN.html#wp351696" t="Customizing performance index calculation" />
+  <i l="CustomizingEAN.html#wp324059" t="Customizing the browser window title bar" />
+  <i l="CustomizingEAN.html#wp351555" t="Customizing the About box" />
+  <i l="CustomizingEAN.html#wp342357" t="Localizing the user interface" />
+  <i l="CustomizingEAN.html#wp334023" t="Unsupported changes" />
+ </i>
+</WebWorksHelpTOC>

@@ -1,0 +1,19 @@
+Changes in EMAS_Fault_report_ACT - request by Joanne for compilation of faults to GDR.
+
+Changes done by Chuacg
+
+Change report size to A3
+1. Add a column "Manual Ack" Date/time
+Done
+2. Add a column "Manual Arrival" Date/time
+Done
+3. Add a Column "Manual Job Done" Date/time
+Done
+4. Add a Column "EOT" status found, Value =Status Change Date/Time in MAXIMO.WOSTATUS . If "EOT" status not found, value=""
+Done
+
+5. Update Duration (Status "Job Done" Date/time - "Manual Job Done" Date/time)
+Done
+
+6. Response Duration ("Manual Ack" Date/time - Notify Date\time) in Hrs
+Done

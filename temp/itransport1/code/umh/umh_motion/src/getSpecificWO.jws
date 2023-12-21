@@ -1,0 +1,43 @@
+import java.util.ArrayList;
+import java.lang.System;
+import umh.motion.dao.DaoFactory;
+
+/**
+ * @Author Suharman
+ *
+ */
+
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class getSpecificWO
+{
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *     <Parameter>
+     *     <Wonum>{wonum}</Wonum>
+     *     </Parameter>
+     *
+     *
+     * ::
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://umh.motion/">
+     *     <xm:use call="umh.motion.jws.motionFunctions.GetWorkOrder(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *
+     *
+     *
+     * ::
+     */
+    public ArrayList getSpecificWO(String wonum)
+    {
+        DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("getSpecificWO() wonum="+ wonum);
+        ArrayList list = dao.getWorkorderDao().getWorkorderId(wonum); 
+
+        return list;
+    }
+}

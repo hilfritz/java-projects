@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui"
+          xmlns:ui="http://xmlns.oracle.com/uix/ui"
+          xmlns:data="http://xmlns.oracle.com/uix/ui"
+          xmlns:struts="http://xmlns.oracle.com/uix/struts"
+          targetNamespace="http://xmlns.oracle.com/discoverer/templates"
+          localName="IQYExportUI"
+          expressionLanguage="el">
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <!-- IQY Export UI Start -->
+      <contents>
+        <stackLayout rendered="${uix.eventResult.renderWebQueryUI}">
+
+          <!-- ******* Strat Checkbox To Save The Worksheet Before Export******* -->
+          <contents>
+            <stackLayout>
+              <contents>
+                <rowLayout>
+                  <contents>
+                    <spacer width="1" height="15" />
+                  </contents>
+                </rowLayout>
+              </contents>
+            </stackLayout>
+            <stackLayout rendered="${uix.eventResult.isWorksheetDirty}">
+              <contents>
+                <checkBox name="${uix.data.constants.IQY_SAVE_BEFORE_EXPORT}" text="${uix.data.nls['export.webquery.saveWorkbookInstruction']}" checked="true" value="true" />
+              </contents>
+              <contents>
+                <tip>
+                  <contents>
+                    <text text="${uix.data.nls['export.webquery.saveWorkbookTip']}"/>
+                  </contents> 
+                </tip>
+              </contents>
+            </stackLayout>
+          </contents> 
+          <!-- ******* End- Checkbox To Save The Worksheet Before Export ******* -->
+
+          <!-- ******* Start- User Account Info Prompts *******  -->
+          <contents> 
+            <stackLayout rendered="${uix.eventResult.isNotPublicConnection}">
+              <contents>
+                <rowLayout>
+                  <contents>
+                    <spacer width="1" height="12" />
+                  </contents>
+                </rowLayout>                            
+                <styledText styleClass="OraInstructionText" text="${uix.data.nls['export.webquery.connectionOptionHeader']}" /> 
+                  <radioButton text="${uix.data.nls['export.webquery.connectionOptionRadioYes']}" name="${uix.data.constants.IQY_PROMPT_FOR_CONNECTION_INFO}" selected="true" value="true" /> 
+                  <radioButton text="${uix.data.nls['export.webquery.connectionOptionRadioNo']}" name="${uix.data.constants.IQY_PROMPT_FOR_CONNECTION_INFO}" selected="false" value="false" /> 
+             </contents>
+             <contents>  
+               <rowLayout>
+                 <contents>
+                   <spacer width="1" height="12" />
+                 </contents>
+               </rowLayout>                            
+             </contents>
+           </stackLayout>  
+         </contents>
+          <!-- ******* End- User Account Info Prompts *******  -->
+
+         <!-- *** Web Query Parameter & PageItem Prompts Start ***-->
+         <contents>
+           <header rendered="${uix.eventResult.hasWebQueryPrompts}" >
+             <boundAttribute name="text">
+               <concat>
+                 <dataObject default="${uix.data.nls['export.webquery.promptsHeader']}"/> 
+                 <dataObject default="${uix.eventResult.worksheetName}"/> 
+               </concat>
+             </boundAttribute>
+             <contents>
+               <switcher childName="${uix.eventResult.webQueryPrompts}">
+                 <case name="BOTH">
+                   <styledText styleClass="OraInstructionText" text="${uix.data.nls['export.webquery.promptsInstructionsBoth']}" /> 
+                 </case>
+                 <case name="ONLY_PARAMETERS">
+                   <styledText styleClass="OraInstructionText" text="${uix.data.nls['export.webquery.promptsInstructionsParameters']}" /> 
+                 </case>
+                 <case name="ONLY_PAGEITEMS">
+                   <styledText styleClass="OraInstructionText" text="${uix.data.nls['export.webquery.promptsInstructionsPageItems']}" />                                     
+                 </case>                                  
+               </switcher>  
+               <tip>
+                 <contents>
+                   <switcher childName="${uix.eventResult.webQueryPrompts}">
+                     <case name="BOTH">
+                       <text text="${uix.data.nls['export.webquery.promptsTipBoth']}"/>
+                     </case>
+                     <case name="ONLY_PARAMETERS">
+                       <text text="${uix.data.nls['export.webquery.promptsTipParameters']}"/>
+                     </case>
+                     <case name="ONLY_PAGEITEMS">
+                       <text text="${uix.data.nls['export.webquery.promptsTipPageItems']}"/>
+                     </case>                                  
+                   </switcher>  
+                 </contents> 
+               </tip>
+             </contents>
+             <contents>
+               <rowLayout rendered="${uix.eventResult.hasPageItems}">
+                 <contents>
+                   <spacer width="1" height="12" />
+                 </contents>
+               </rowLayout> 
+
+               <!-- ** Show Page Items Table ** -->                                  
+               <header rendered="${uix.eventResult.hasPageItems}" text="${uix.data.nls['export.webquery.pageItemsTableHeader']}">
+                 <contents>
+                   <rowLayout>
+                     <contents>
+                       <spacer width="1" height="12" />
+                     </contents>
+                   </rowLayout>                            
+                 </contents>
+                 <contents>
+                   <table summary="${uix.data.nls['export.webquery.selectPageItemTableSummary']}" name="${uix.data.constants.IQY_PAGE_ITEM_TABLE}" nameTransformed="false"  tableData="${uix.eventResult.pageItemList}" width="900">
+                     <tableSelection>
+                       <multipleSelection shortDesc="${uix.data.nls['export.webquery.selectPageItem']}">
+                         <contents>
+                         </contents>
+                       </multipleSelection>
+                     </tableSelection>
+                     <contents>
+                       <column>
+                         <columnHeader>
+                           <text text="${uix.data.nls['export.webquery.pageItemsTableColumnHeader1']}"/>
+                         </columnHeader>
+                         <contents>
+                           <text text="${uix.current.pageItemName}"/>
+                         </contents>
+                       </column>
+                       <column>
+                         <columnHeader>
+                           <text text="${uix.data.nls['export.webquery.pageItemsTableColumnHeader2']}"/>
+                         </columnHeader>
+                         <contents>
+                           <text text="${uix.current.pageItemDescription}"/>
+                         </contents>
+                       </column>
+                       <column>
+                         <columnHeader>
+                           <text text="${uix.data.nls['export.webquery.pageItemsTableColumnHeader3']}"/>
+                         </columnHeader>
+                         <contents>
+                           <text text="${uix.current.pageItemCurrentValue}"/>
+                         </contents>
+                       </column>
+                     </contents>
+                   </table>
+                 </contents>
+               </header>
+               <!-- ** Show Page Items Table End **-->                                  
+
+               <rowLayout rendered="${uix.eventResult.hasQueryParameters}">
+                 <contents>
+                   <spacer width="1" height="12" />
+                 </contents>
+               </rowLayout>
+
+               <!-- ** Show Parameter Table Start ** -->
+               <header rendered="${uix.eventResult.hasQueryParameters}" text="${uix.data.nls['export.webquery.parametersTableHeader']}">
+                 <contents>
+                   <rowLayout>
+                     <contents>
+                       <spacer width="1" height="12" />
+                     </contents>
+                   </rowLayout>                            
+                 </contents>
+                 <contents>
+                   <table summary="${uix.data.nls['export.webquery.selectQueryParameterTableSummary']}" name="${uix.data.constants.IQY_QUERY_PARAM_TABLE}" nameTransformed="false"   tableData="${uix.eventResult.paramList}" width="900">
+                     <tableSelection>
+                       <multipleSelection selected="${uix.current.selectedBinding}" shortDesc="${uix.data.nls['export.webquery.selectQueryParameter']}">
+                         <contents>
+                         </contents>
+                       </multipleSelection>
+                     </tableSelection>
+                     <contents>
+                       <column>
+                         <columnHeader>
+                           <text text="${uix.data.nls['export.webquery.parametersTableColumnHeader1']}"/>
+                         </columnHeader>
+                         <contents>
+                           <text text="${uix.current.paramName}"/>
+                         </contents>
+                       </column>
+                       <column>
+                         <columnHeader>
+                           <text text="${uix.data.nls['export.webquery.parametersTableColumnHeader2']}"/>
+                         </columnHeader>
+                         <contents>
+                           <text text="${uix.current.paramDescription}"/>
+                         </contents>
+                       </column>
+                       <column>
+                         <columnHeader>
+                           <text text="${uix.data.nls['workbookList.resultListTable.type']}"/>
+                         </columnHeader>
+                         <contents>
+                           <switcher childName="${uix.current.paramType}">
+                             <case name="index">
+			       <choice name="${uix.current.typeParamName}" selectedIndex="2" required="yes" >
+				 <contents>
+                                   <option text="${uix.data.nls['text.index']}"/>
+                                   <option text="${uix.data.nls['text.value']}"/>
+                                 </contents>
+                               </choice>
+			     </case>
+                             <default>
+                                 <text text="${uix.data.nls['text.value']}"/>
+			     </default>
+                           </switcher>
+                         </contents>
+                       </column>
+                       <column>
+                         <columnHeader>
+                           <text text="${uix.data.nls['export.webquery.parametersTableColumnHeader3']}"/>
+                         </columnHeader>
+                         <contents>
+                           <text text="${uix.current.paramCurrentValues}"/>
+                         </contents>
+                       </column>
+                     </contents>
+                   </table>
+                 </contents>
+               </header>
+               <!-- ** Show Parameter Table End ** -->
+
+             </contents>
+           </header>
+         </contents>
+         <!--** Show Page Items & Parameters Teable End **-->                                  
+
+       </stackLayout>
+     </contents>
+     <!-- IQY Export UI End -->
+     
+   </dataScope>
+ </content>
+</templateDefinition>

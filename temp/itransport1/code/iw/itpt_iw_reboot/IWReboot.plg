@@ -1,0 +1,40 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: IWReboot - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x409 /fo"Debug/IWReboot.res" /d "_DEBUG" /d "_AFXDLL" "C:\WorkSpace\itpt_iw_reboot\IWReboot.rc"" 
+Creating temporary file "C:\DOCUME~1\DA0EF0~1.WAN\LOCALS~1\Temp\RSP2B.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /Fp"Debug/IWReboot.pch" /Yu"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"C:\WorkSpace\itpt_iw_reboot\IWReboot.cpp"
+"C:\WorkSpace\itpt_iw_reboot\IWRebootDlg.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\DA0EF0~1.WAN\LOCALS~1\Temp\RSP2B.tmp" 
+Creating temporary file "C:\DOCUME~1\DA0EF0~1.WAN\LOCALS~1\Temp\RSP2C.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /Fp"Debug/IWReboot.pch" /Yc"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"C:\WorkSpace\itpt_iw_reboot\StdAfx.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\DA0EF0~1.WAN\LOCALS~1\Temp\RSP2C.tmp" 
+Creating command line "link.exe /nologo /subsystem:windows /incremental:yes /pdb:"Debug/IWReboot.pdb" /debug /machine:I386 /out:"Debug/IWReboot.exe" /pdbtype:sept  .\Debug\IWReboot.obj .\Debug\IWRebootDlg.obj .\Debug\StdAfx.obj .\Debug\IWReboot.res "
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+StdAfx.cpp
+Compiling...
+IWReboot.cpp
+IWRebootDlg.cpp
+Generating Code...
+Linking...
+
+
+
+<h3>Results</h3>
+IWReboot.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

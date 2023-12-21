@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="tip" id="605" name="TIP (2 pictos, 4 lines) - lane picto on the right">
+<size height="82" width="280" />
+<background id="0" />
+<textlines>
+<textline id="1" align="right">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="0" y="0" />
+<characters>18</characters>
+</textline>
+<textline id="2" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="0" y="22" />
+<characters>14</characters>
+</textline>
+<textline id="3" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="0" y="44" />
+<characters>14</characters>
+</textline>
+<textline id="4" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="0" y="66" />
+<characters>14</characters>
+</textline>
+</textlines>
+<pictures>
+<picture id="1">
+<size height="60" width="60" />
+<position x="194" y="18" />
+</picture>
+<picture id="2">
+<size height="82" width="20" />
+<position x="256" y="0" />
+</picture>
+</pictures>
+</template>

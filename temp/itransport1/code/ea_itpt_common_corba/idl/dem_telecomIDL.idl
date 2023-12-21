@@ -1,0 +1,21 @@
+#include "itransportIDL.idl"
+
+module itransport
+{
+module telco
+{
+module telcotrafinfo
+{
+interface TelcoServerTrafficInfoCons
+{
+void updateCurrentTrafficInfo (in itransport::IntList linked, in itransport::IntList speed, in itransport::IntList volume);
+
+void updateIncidentList (in itransport::IncidentList si, in itransport::StringList msg);
+
+void updateAlertList (in itransport::AlertList si, in itransport::StringList msg);
+
+void updateVmsMsg (in itransport::LongList time, in itransport::StringList vmsId, in itransport::StringList attr, in itransport::StringList msg);
+};
+};
+};
+};

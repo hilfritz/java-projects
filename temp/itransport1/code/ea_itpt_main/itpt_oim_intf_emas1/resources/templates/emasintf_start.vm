@@ -1,0 +1,26 @@
+#!/bin/ksh
+#stty istrip
+
+. ./setenv.sh
+
+CONFIGDIR=$IT_HOME/data
+
+if [ $# -gt 1 ]; then
+	if [ "$1" == "F2F" ]; then
+		CONFIGDIR=$IT_HOME/data/fallback
+	else 
+		if [ "$1" == "P2F" ]; then
+			CONFIGDIR=$IT_HOME/data/fallback
+		fi
+	fi
+fi 
+
+OPT=""
+if [ $# -gt 3 ]; then
+	OPT="-J-DNameServerAddress=$2 -J-DNameServerPort=$3"
+fi
+
+echo Config dir : $CONFIGDIR
+echo OPT : $OPT
+
+$VISI_PATH/bin/vbj $OPT -J-Dlog4j.configuration=file://$CONFIGDIR/emasintf.properties -VBJjavavm $JAVA_HOME/bin/java -J-server -J-Xms64M -J-Xmx129M -J-XX:+JavaMonitorsInStackTrace -VBJclasspath $calculatedClasspath itransport.oim.intf.emas.Emas1Interface $CONFIGDIR/emasintf.properties 

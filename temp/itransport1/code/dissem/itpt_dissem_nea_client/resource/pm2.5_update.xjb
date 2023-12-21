@@ -1,0 +1,21 @@
+<bindings xmlns="http://java.sun.com/xml/ns/jaxb"
+          xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance"
+          xmlns:xs="http://www.w3.org/2001/XMLSchema"
+          version="2.1">
+    <bindings schemaLocation="pm2.5_update.xsd" version="1.0">
+        <!-- Customise the package name -->
+        <schemaBindings>
+            <package name="itransport.tim.diss.neawebservice.entity.pm25_update"/>
+        </schemaBindings>
+
+        <!-- rename the value element (because 'value' cannot be used)-->
+        <bindings node="//xs:element[@name='channel']/xs:complexType/xs:sequence
+							/xs:element[@name='item']/xs:complexType/xs:sequence
+								/xs:element[@name='region']/xs:complexType/xs:sequence
+									/xs:element[@name='record']/xs:complexType/xs:sequence
+										/xs:element[@name='reading']/xs:complexType/xs:simpleContent/xs:extension
+											/xs:attribute[@name='value']">
+			<property name="ValueAttribute"/>
+        </bindings>
+    </bindings>
+</bindings>

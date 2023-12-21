@@ -1,0 +1,24 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+   <title>Resultados de Creación de Paquetes</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+<div align=right><a href="toc.htm">Contenido</a></div>
+<h2> Resultados de Creación de Paquetes
+</h2>
+Esta página muestra información sobre los resultados de la creación. Los resultados aparecen por separado para el modelo agregado y para el modelo de cross-sell. Se notifican los siguientes detalles:
+<ul><li><b>Fecha/Hora de Creación:</b> Fecha y hora en la que se creó el modelo.
+    <li><b>Reglas:</b> Número total de reglas del modelo.
+    <li><b>Tamaño Medio de Perfil:</b> Un perfil del usuario consta de varios elementos. El tamaño medio de perfil es el número medio de elementos del perfil de usuario utilizados para crear el modelo.
+    <li><b>Tiempo Medio de Ejecución:</b> Tiempo medio de ejecución estimado para una solicitud de recomendación.
+    <li><b>Precisión Media:</b> Media de precisión de recomendaciones esperada. La medida de precisión utilizada es la que se conoce como <i>recuperación</i>, medida que se suele utilizar en el campo de recuperación de la información.
+</ul> <b>Interpretación del Valor de Precisión:</b> Si el valor de precisión parece bajo, tenga en cuenta que la precisión medida utilizando una recuperación no se debe comparar con la precisión del modelo de clasificación, donde un 80-90% se considera aceptable. Los mejores resultados documentados en investigaciones para las recuperaciones es de un 10%. Para entender por qué un valor del 10% es aceptable, se proporciona el siguiente ejemplo: En el caso de un perfil de usuario de 100 artículos, en la etapa de evaluación de la creación del modelo, se utiliza el 80% del perfil para predecir el 20 restante y, a continuación, se determina si las predicciones coinciden con los elementos restantes del perfil. Si, por ejemplo, coinciden 2 artículos, la precisión (recuperación) sería 2/20 = 10%. Si el catálogo contiene 10.000 artículos y se realizan recomendaciones aleatorias, la posibilidad de obtener una correcta sería de 20/10000, es decir un 0,2%. La precisión (recuperación) de recomendaciones aleatorias de este ejemplo es el 0,2%. Por este motivo una recuperación del 10% es bastante aceptable.
+</ul> <b>Modelo Agregado:</b> Este tipo de modelo se utiliza para todas las API de recomendación excepto en las de cross-sell. También permite utilizar todos los tipos de origen de datos como entradas para predecir cualquiera de las dimensiones de interés.
+<p>
+<b>Modelo de Cross-Sell:</b> Este tipo de modelo sólo se utiliza para las operaciones de las API de cross-sell. Sólo permite utilizar como entrada datos de navegación o de compras y la dimensión de interés de salida debe ser la misma que el origen de los datos de entrada. Por ejemplo, si el tipo de origen de datos es COMPRAS, la dimensión de interés sólo puede ser COMPRAS.
+<p>
+</body>
+</html>

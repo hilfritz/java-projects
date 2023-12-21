@@ -1,0 +1,48 @@
+<!--
+    $Name: get_prodsearch_001.dtd $
+
+	Notes
+
+-->
+
+<!-- ==================================================== -->
+<!ENTITY % DOMAINS SYSTEM "oagis_domains.dtd">
+%DOMAINS;
+
+<!ENTITY % FIELDS SYSTEM "oagis_fields.dtd">
+%FIELDS;
+
+<!ENTITY % FIELDS2 SYSTEM "psdi_fields.dtd">
+%FIELDS2;
+
+<!ENTITY % SEGMENTS SYSTEM "oagis_segments.dtd">
+%SEGMENTS;
+
+<!-- ==================================================== -->
+
+<!ELEMENT GET_PRODSEARCH_001 (CNTROLAREA, DATAAREA+)>
+
+    <!ATTLIST VERB value CDATA #FIXED "GET">
+    <!ATTLIST NOUN value CDATA #FIXED "PRODSEARCH">
+    <!ATTLIST REVISION value CDATA #FIXED "001">
+
+    <!ELEMENT DATAAREA (GET_PRODSEARCH)>
+
+        <!ELEMENT GET_PRODSEARCH (PRODSEARCH)>
+
+            <!ELEMENT PRODSEARCH (PARTNER*, PSDI.NUM_SEARCH, PSDI.SEARCH_CRITERIA+, PSDI.RETURN_RECS, PSDI.LAST_REC_KEY?,
+	                          USERAREA?)>
+
+					<!ELEMENT PARTNER (NAME, ONETIME, PARTNRID, PARTNRTYPE,
+					  CURRENCY?, DESCRIPTN?, NAME*, PARTNRIDX?, TAXEXEMPT?,
+					  TAXID?, DUNSNUMBER?, USERAREA?, ADDRESS*, CONTACT*)>
+
+						<!ELEMENT ADDRESS (ADDRLINE*, ADDRTYPE?, CITY?,
+						  COUNTRY?, COUNTY?, DESCRIPTN?, FAX*, POSTALCODE?,
+						  REGION?, STATEPROVN?, TAXJRSDCTN?, TELEPHONE*,
+						  URL?, USERAREA?)>
+
+						<!ELEMENT CONTACT (NAME, DESCRIPTN?, EMAIL?, FAX*,
+						  NAME*, TELEPHONE*, USERAREA?)>
+			<!ATTLIST PSDI.SEARCH_CRITERIA index CDATA #REQUIRED>
+

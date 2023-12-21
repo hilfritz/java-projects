@@ -1,0 +1,2 @@
+CLASSPATH=$ORACLE_HOME/j2ee/home/default-web-app/WEB-INF/classes:$ORACLE_HOME/jdbc/lib/classes12.jar:$ORACLE_HOME/lib/servlet.jar:$ORACLE_HOME/j2ee/home/default-web-app/WEB-INF/lib/jxl.jar:$ORACLE_HOME/jdk/lib/tools.jar
+export CLASSPATH

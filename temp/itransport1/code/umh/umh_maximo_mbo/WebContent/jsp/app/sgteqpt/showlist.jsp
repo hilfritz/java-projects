@@ -1,0 +1,35 @@
+
+<!--   begin jsp\app\sgteqpt\showlist.jsp.  -->
+
+<%--  
+*********************************************************************************************************
+Name: showlist.jsp
+
+Correct comment needed here.
+
+author : adji
+*********************************************************************************************************
+ --%>
+<%@ include file="../../common/system/header.jsp" %>
+<form	 action="search.jsp?tabletab=results"	 method="post"	 name="mainForm" >
+   <psdi:grid 	 id="grid1"	 border="true"	 height="516"	 left="17"	 vspacing="-19" >
+      <psdi:grid 	 id="grid2"	 left="0"	 vspacing="-3" >
+         <psdi:table	 form="mainForm"	 id="showlist"	 mbosetid="set"	 rowsperpage="20"	 tabletype="results" >
+            <psdi:tablebody	 enablefilter="true"	 norowmsg="No equipment records found." >
+               <psdi:columndefinition 	 columntype="results"	 dataattribute="eqnum"	 description="Equipment ID"/>
+               <psdi:columndefinition 	 dataattribute="MT_CODE"	 description="MT Code"/>
+               <psdi:columndefinition 	 dataattribute="EQPT_TYP"	 description="Equipment Type"/>
+               <psdi:columndefinition 	 dataattribute="eqcode"	 description="Equipment Code"/>
+               <psdi:columndefinition 	 dataattribute="description"	 description="Description"/>
+               <psdi:columndefinition 	 dataattribute="location"	 description="Location"/>
+               <psdi:columndefinition 	 dataattribute="loc_desc"	 description="Details"/>
+               <psdi:columndefinition 	 dataattribute="phase"	 description="Phase"/>        
+               
+            </psdi:tablebody>
+         </psdi:table>
+      </psdi:grid>
+      <br>
+   </psdi:grid>
+</form>
+
+<!--   end jsp\app\sgteqpt\showlist.jsp.  -->

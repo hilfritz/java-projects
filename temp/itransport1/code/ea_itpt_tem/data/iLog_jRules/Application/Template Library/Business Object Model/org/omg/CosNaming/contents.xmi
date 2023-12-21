@@ -1,0 +1,39 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:12D6BC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:15 GMT"  isRoot="false"  isAbstract="false"  editable="true"  creationDate="14 Oct 2009 02:17:12 GMT"  isLeaf="false"  visible="false"  name="CosNaming" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:8DD0BC942F7E2A010000292554006708B40A#1"  visibility="public_vis"  isAbstract="true"  editable="true"  creationDate="14 Oct 2009 02:17:12 GMT"  isLeaf="false"  implicit="true"  bindingMode="single"  visible="false"  isRoot="false"  lastModificationDate="17 Aug 2010 06:12:33 GMT"  isSingleton="false"  name="NamingContextExt" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="NamingContextExtOperations"  xmi.idref="a3"  xmi.uuid="ilr:45D0BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Class name="NamingContext"  xmi.idref="a4"  xmi.uuid="ilr:43D2BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Class name="IDLEntity"  href="ilr:96D1BC942F7E2A010000292554006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a5"  xmi.uuid="ilr:D3D1BC942F7E2A010000292554006708B40A#1"  visibility="public_vis"  isAbstract="true"  editable="true"  creationDate="14 Oct 2009 02:17:12 GMT"  isLeaf="false"  implicit="true"  bindingMode="single"  visible="false"  isRoot="false"  lastModificationDate="17 Aug 2010 06:12:33 GMT"  isSingleton="false"  name="NamingContextOperations" >
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a4"  xmi.uuid="ilr:43D2BC942F7E2A010000292554006708B40A#1"  visibility="public_vis"  isAbstract="true"  editable="true"  creationDate="14 Oct 2009 02:17:12 GMT"  isLeaf="false"  implicit="true"  bindingMode="single"  visible="false"  isRoot="false"  lastModificationDate="17 Aug 2010 06:12:33 GMT"  isSingleton="false"  name="NamingContext" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="NamingContextOperations"  xmi.idref="a5"  xmi.uuid="ilr:D3D1BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Class name="Object"  href="ilr:68D0BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Class name="IDLEntity"  href="ilr:96D1BC942F7E2A010000292554006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a3"  xmi.uuid="ilr:45D0BC942F7E2A010000292554006708B40A#1"  visibility="public_vis"  isAbstract="true"  editable="true"  creationDate="14 Oct 2009 02:17:12 GMT"  isLeaf="false"  implicit="true"  bindingMode="single"  visible="false"  isRoot="false"  lastModificationDate="17 Aug 2010 06:12:33 GMT"  isSingleton="false"  name="NamingContextExtOperations" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="NamingContextOperations"  xmi.idref="a5"  xmi.uuid="ilr:D3D1BC942F7E2A010000292554006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

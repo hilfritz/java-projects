@@ -1,0 +1,52 @@
+//
+// User Messages
+//
+// Item messages
+invaliditem=Please specify a valid item number.
+invalidRotatingItem=Please specify a valid rotating item number.
+itemCannotRotateEq=Cannot make item non-rotating. Equipment records exist for the item.
+itemCannotRotateLotted=This is a lot tracking item. It cannot be made rotating.
+itemCannotRotateCurbal=This item has balance in the storeroom. It cannot be made rotating.
+noDeleteEq=This item is still associated with an equipment. It cannot be deleted.
+noDeleteMasterPM=This item is still associated with a master PM. It cannot be deleted.
+noDeleteSparePart=This item is still associated with a spare part. It cannot be deleted.
+noDeleteItemStruct=This item record is still associated with an item structure. It cannot be deleted.
+noDeletePOLine=This item record is still associated with a purchase order. It cannot be deleted.
+noDeletePRLine=This item record is still associated with purchase requisition. It cannot be deleted.
+//
+// ItemStruct -- Apply IAS messages
+itemnotfound=Item not found.
+//
+// Assett Catalog messages
+invalidclassstruct=The class structure information is not valid.
+invalidvendor=Please specify a valid company.
+duplicateitemvenmfrmod=This item/vendor/manufacturer/model combination already exists for this site.
+cantBeSameAsItem=An item cannot be its own altenate item.
+multipleDefaultVendors=There are multiple default vendors for this item.
+invalidConversion= Please specify a valid conversion value. 
+UserNotAuthorized=User is not authorized to requisition this item.
+//
+// IAS mesages
+childSameAsParent=A child item may not have the same item number as its parent.
+childSameAsAnyAncestor=A child may not have the same item number as any of its ancestors.
+rotaingChild=A non-rotating item may not have a rotating child item. 
+itemStructNoAdd=Item Assembly Structure cannot be added.
+invalidParent=A top-level item may not have different item number and item id.
+invalidItemStructNetwork=IAS cannot be networked. It may not have two parents.
+hierarchyExists=A hierarchy already exists.
+//
+// Development Messages
+//
+fromitemserviceonly=Method removeSpecialOrderItems can only be called from ItemService.
+addInvVendor=InvVendor records can only be added through Inventory.
+mboisnull=The owner mbo for Apply IAS cannot be null.
+classspecnotfound=Classspec record(s) were not found for classstructureid (0). Itemspec records must be based upon classspec.
+noDeleteItemSpec=Only classspec or item can delete an itemspec object.
+addAltItem=An AltItem object can be added only through an Item object.
+itemStructNoCopyIAS=The copy IAS process requires an owning Item or owning ItemStruct to copy the subassemblies.
+addInvVendor=Cannot add InvVendor. Owner has to be either Inventory or PO. 
+OwnerIsNull=Cannot add a new InvVendor. The owner is null.
+//
+//Apply IAS messages
+//
+eqnumUsed=Equipment number {0} is already used.

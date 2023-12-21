@@ -1,0 +1,1857 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+
+<WebWorksHelpIX version="3.0">
+ <i t="% Growth command">
+  <j l="custom.html#wp322144" />
+ </i>
+ <i t="About box, customizing">
+  <j l="CustomizingEAN.html#wp334550" />
+ </i>
+ <i t="AboutBox.properties">
+  <j l="CustomizingEAN.html#wp347764" />
+ </i>
+ <i t="accessing">
+  <i t="data">
+   <j l="intro-ean7.html#wp130914" />
+  </i>
+  <i t="Java objects">
+   <j l="intro-ean7.html#wp131088" />
+  </i>
+  <i t="online documentation">
+   <j l="intro-ean7.html#wp131970" />
+   <j l="intro-ean7.html#wp131453" />
+  </i>
+ </i>
+ <i t="accessing reports">
+  <j l="start.html#wp348153" />
+ </i>
+ <i t="acserverconfig.xml">
+  <j l="CustomizingEAN.html#wp336616" />
+ </i>
+ <i t="Active Portal">
+  <j l="intro-ean7.html#wp131019" />
+ </i>
+ <i t="ActiveX controls">
+  <j l="intro-ean7.html#wp130993" />
+ </i>
+ <i t="Actuate Basic">
+  <j l="intro-ean7.html#wp130986" />
+ </i>
+ <i t="Actuate Foundation Class Library">
+  <j l="intro-ean7.html#wp130986" />
+ </i>
+ <i t="Actuate home page">
+  <j l="intro-ean7.html#wp131106" />
+ </i>
+ <i t="Actuate product suite">
+  <j l="intro-ean7.html#wp130965" />
+ </i>
+ <i t="Actuate product updates">
+  <j l="intro-ean7.html#wp131106" />
+ </i>
+ <i t="Actuate technology">
+  <j l="intro-ean7.html#wp130839" />
+ </i>
+ <i t="ad hoc queries">
+  <j l="intro-ean7.html#wp131061" />
+ </i>
+ <i t="adjusting views">
+  <j l="custom.html#wp321745" />
+ </i>
+ <i t="analysis">
+  <j l="view.html#wp327560" />
+  <j l="custom.html#wp321262" />
+ </i>
+ <i t="analysis tools">
+  <j l="intro-ean7.html#wp130999" />
+ </i>
+ <i t="analyzing data">
+  <j l="intro-ean7.html#wp131045" />
+ </i>
+ <i t="applet variables, setting">
+  <j l="CustomizingEAN.html#wp350908" />
+ </i>
+ <i t="application programming interfaces (APIs)">
+  <i t="developing with">
+   <j l="intro-ean7.html#wp131027" />
+  </i>
+ </i>
+ <i t="application servers">
+  <j l="intro-ean7.html#wp130896" />
+ </i>
+ <i t="applications">
+  <i t="customizing">
+   <j l="intro-ean7.html#wp130993" />
+  </i>
+  <i t="e.reporting solutions for">
+   <j l="intro-ean7.html#wp130848" />
+   <j l="intro-ean7.html#wp130866" />
+  </i>
+ </i>
+ <i t="Apply Filter command">
+  <j l="view.html#wp322047" />
+ </i>
+ <i t="applying data filters">
+  <j l="view.html#wp324082" />
+  <j l="view.html#wp322038" />
+  <j l="view.html#wp324035" />
+  <j l="view.html#wp391858" />
+ </i>
+ <i t="archive driver">
+  <j l="intro-ean7.html#wp131038" />
+ </i>
+ <i t="archiving tools">
+  <j l="intro-ean7.html#wp131038" />
+ </i>
+ <i t="arithmetic mean">
+  <j l="custom.html#wp328679" />
+ </i>
+ <i t="Average command">
+  <j l="custom.html#wp321345" />
+ </i>
+ <i t="average function">
+  <j l="custom.html#wp321702" />
+  <j l="custom.html#wp321336" />
+ </i>
+ <i t="averages">
+  <j l="custom.html#wp321340" />
+ </i>
+ <i t="axes, swapping">
+  <j l="view.html#wp322156" />
+ </i>
+ <i t="axis colors, customizing">
+  <j l="CustomizingEAN.html#wp338075" />
+ </i>
+ <i t="balloon help">
+  <j l="view.html#wp366987" />
+ </i>
+ <i t="Bar Chart dialog">
+  <j l="CustomizingEAN.html#wp337760" />
+ </i>
+ <i t="bar charts">
+  <j l="view.html#wp329553" />
+  <j l="view.html#wp329569" />
+  <j l="custom.html#wp361268" />
+  <i t="setting numeric display">
+   <j l="custom.html#wp362666" />
+  </i>
+  <i t="setting percent display">
+   <j l="custom.html#wp362764" />
+  </i>
+ </i>
+ <i t="blank browser window">
+  <j l="start.html#wp341089" />
+ </i>
+ <i t="browser">
+  <i t="blank window">
+   <j l="export.html#wp325502" />
+  </i>
+  <i t="cache settings">
+   <j l="start.html#wp339167" />
+  </i>
+ </i>
+ <i t="browsers">
+  <i t="customizing title bar">
+   <j l="CustomizingEAN.html#wp335457" />
+  </i>
+  <i t="specifying title bar text">
+   <j l="CustomizingEAN.html#wp351532" />
+  </i>
+ </i>
+ <i t="buttons">
+  <j l="view.html#wp327644" />
+  <i t="hiding">
+   <j l="CustomizingEAN.html#wp338060" />
+  </i>
+  <i t="localizing">
+   <j l="CustomizingEAN.html#wp338060" />
+  </i>
+ </i>
+ <i t="Calculate menu">
+  <j l="custom.html#wp321478" />
+ </i>
+ <i t="Calculate option">
+  <j l="custom.html#wp321270" />
+ </i>
+ <i t="calculations">
+  <j l="custom.html#wp321297" />
+  <j l="custom.html#wp361225" />
+ </i>
+ <i t="Cancel filter command">
+  <j l="view.html#wp322115" />
+  <j l="view.html#wp322422" />
+ </i>
+ <i t="Cancel hiding command">
+  <j l="view.html#wp322366" />
+ </i>
+ <i t="Cancel sorting command">
+  <j l="view.html#wp387605" />
+ </i>
+ <i t="catalogs">
+  <j l="intro-ean7.html#wp130892" />
+ </i>
+ <i t="categories">
+  <j l="view.html#wp327208" />
+  <i t="applying filters to">
+   <j l="view.html#wp324034" />
+  </i>
+  <i t="displaying on specific rows/columns">
+   <j l="view.html#wp322130" />
+   <j l="view.html#wp385786" />
+  </i>
+  <i t="numeric">
+   <j l="view.html#wp327209" />
+  </i>
+  <i t="swapping">
+   <j l="view.html#wp322155" />
+  </i>
+ </i>
+ <i t="category axis, applying filters to">
+  <j l="view.html#wp391856" />
+ </i>
+ <i t="changing">
+  <i t="sorting order">
+   <j l="view.html#wp323866" />
+   <j l="view.html#wp323971" />
+  </i>
+ </i>
+ <i t="changing titles">
+  <j l="custom.html#wp361736" />
+ </i>
+ <i t="charts">
+  <j l="view.html#wp329553" />
+  <j l="view.html#wp329569" />
+  <i t="redoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+  <i t="selecting styles">
+   <j l="custom.html#wp321186" />
+  </i>
+  <i t="setting 3-dimensional visual effects">
+   <j l="custom.html#wp362764" />
+  </i>
+  <i t="setting preferences">
+   <j l="custom.html#wp362579" />
+  </i>
+  <i t="showing details">
+   <j l="view.html#wp366995" />
+  </i>
+  <i t="undoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+ </i>
+ <i t="choosing chart styles">
+  <j l="custom.html#wp321186" />
+ </i>
+ <i t="choosing subsets of data">
+  <j l="view.html#wp322258" />
+ </i>
+ <i t="clearing data filters">
+  <j l="view.html#wp322106" />
+ </i>
+ <i t="clearing sorting">
+  <j l="view.html#wp387595" />
+ </i>
+ <i t="Client Integration Technology">
+  <j l="intro-ean7.html#wp130991" />
+ </i>
+ <i t="clusters">
+  <j l="intro-ean7.html#wp131012" />
+ </i>
+ <i t="collapsing">
+  <j l="view.html#wp320930" />
+ </i>
+ <i t="collapsing subcategories">
+  <j l="view.html#wp320930" />
+ </i>
+ <i t="column-categories variable">
+  <j l="custom.html#wp361853" />
+ </i>
+ <i t="columns">
+  <i t="applying filters to">
+   <j l="view.html#wp322034" />
+   <j l="view.html#wp322102" />
+  </i>
+  <i t="canceling sorting on">
+   <j l="view.html#wp387593" />
+  </i>
+  <i t="data calculations in">
+   <j l="custom.html#wp321297" />
+   <j l="custom.html#wp361225" />
+  </i>
+  <i t="displaying categories on">
+   <j l="view.html#wp322130" />
+   <j l="view.html#wp385786" />
+  </i>
+  <i t="displaying totals">
+   <j l="custom.html#wp321895" />
+  </i>
+  <i t="pivoting">
+   <j l="view.html#wp322151" />
+  </i>
+  <i t="resizing">
+   <j l="view.html#wp326638" />
+  </i>
+  <i t="showing hierarchy">
+   <j l="custom.html#wp322051" />
+  </i>
+  <i t="sorting on">
+   <j l="view.html#wp323852" />
+  </i>
+  <i t="swapping">
+   <j l="view.html#wp322151" />
+  </i>
+  <i t="with no data">
+   <j l="view.html#wp325116" />
+   <j l="view.html#wp322371" />
+   <j l="view.html#wp388998" />
+  </i>
+  <i t="with zero values">
+   <j l="view.html#wp322441" />
+   <j l="view.html#wp322446" />
+   <j l="view.html#wp322476" />
+  </i>
+ </i>
+ <i t="Columns dialog">
+  <i t="setting defaults">
+   <j l="CustomizingEAN.html#wp336503" />
+  </i>
+ </i>
+ <i t="comma-separated text files">
+  <j l="export.html#wp321627" />
+ </i>
+ <i t="comments">
+  <j l="intro-ean7.html#wp132078" />
+  <j l="intro-ean7.html#wp131561" />
+ </i>
+ <i t="company-name variable">
+  <j l="custom.html#wp361857" />
+ </i>
+ <i t="comparisons">
+  <j l="view.html#wp329553" />
+  <j l="view.html#wp329569" />
+  <j l="custom.html#wp321270" />
+  <i t="searching and">
+   <j l="start.html#wp338673" />
+  </i>
+ </i>
+ <i t="content management systems">
+  <j l="intro-ean7.html#wp130886" />
+ </i>
+ <i t="context-sensitive help">
+  <j l="intro-ean7.html#wp131985" />
+  <j l="intro-ean7.html#wp131468" />
+ </i>
+ <i t="creating">
+  <i t="report-specific online help">
+   <j l="intro-ean7.html#wp132078" />
+   <j l="intro-ean7.html#wp131561" />
+  </i>
+ </i>
+ <i t="cross-platform reporting">
+  <j l="intro-ean7.html#wp130955" />
+ </i>
+ <i t="cube-name variable">
+  <j l="custom.html#wp361861" />
+ </i>
+ <i t="cubes. See data cubes">
+  <j l="Title.xml#wp75429" />
+ </i>
+ <i t="current release">
+  <j l="intro-ean7.html#wp130832" />
+ </i>
+ <i t="current-view variable">
+  <j l="custom.html#wp362054" />
+ </i>
+ <i t="Custom Sort dialog box">
+  <j l="view.html#wp324087" />
+ </i>
+ <i t="customer profiles">
+  <j l="intro-ean7.html#wp130846" />
+ </i>
+ <i t="Customer Support">
+  <j l="intro-ean7.html#wp131106" />
+ </i>
+ <i t="customizing">
+  <i t="applications">
+   <j l="intro-ean7.html#wp130993" />
+  </i>
+  <i t="reports">
+   <j l="intro-ean7.html#wp130986" />
+  </i>
+ </i>
+ <i t="customizing data">
+  <j l="custom.html#wp372292" />
+  <j l="CustomizingEAN.html#wp350914" />
+ </i>
+ <i t="data">
+  <j l="custom.html#wp356432" />
+  <i t="accessing">
+   <j l="intro-ean7.html#wp130914" />
+  </i>
+  <i t="analyzing">
+   <j l="intro-ean7.html#wp131045" />
+   <j l="view.html#wp327560" />
+   <j l="custom.html#wp321262" />
+  </i>
+  <i t="customizing">
+   <j l="custom.html#wp372292" />
+   <j l="CustomizingEAN.html#wp350914" />
+  </i>
+  <i t="displaying">
+   <j l="view.html#wp326171" />
+   <j l="view.html#wp326604" />
+   <j l="view.html#wp411018" />
+  </i>
+  <i t="empty fields">
+   <j l="custom.html#wp340544" />
+  </i>
+  <i t="expanding">
+   <j l="view.html#wp320822" />
+  </i>
+  <i t="exporting to documents">
+   <j l="export.html#wp321223" />
+   <j l="export.html#wp324119" />
+  </i>
+  <i t="exporting to spreadsheets">
+   <j l="export.html#wp324367" />
+  </i>
+  <i t="hiding">
+   <j l="view.html#wp322312" />
+  </i>
+  <i t="locating">
+   <j l="start.html#wp338673" />
+  </i>
+  <i t="manipulating">
+   <j l="view.html#wp322124" />
+   <j l="view.html#wp328532" />
+  </i>
+  <i t="selecting subsets of">
+   <j l="view.html#wp322258" />
+  </i>
+  <i t="sorting">
+   <j l="view.html#wp323850" />
+   <j l="view.html#wp379855" />
+  </i>
+ </i>
+ <i t="data cubes">
+  <j l="view.html#wp327205" />
+  <i t="collapsing subcategories in">
+   <j l="view.html#wp320930" />
+  </i>
+  <i t="displaying categories">
+   <j l="view.html#wp322130" />
+  </i>
+  <i t="displaying rows and columns with no data">
+   <j l="view.html#wp388996" />
+  </i>
+  <i t="displaying rows and columns with zero values">
+   <j l="view.html#wp322486" />
+  </i>
+  <i t="editing functions in">
+   <j l="custom.html#wp361221" />
+  </i>
+  <i t="expanding subcategories in">
+   <j l="view.html#wp320858" />
+  </i>
+  <i t="getting lowest/highest subcategories for">
+   <j l="view.html#wp324082" />
+  </i>
+  <i t="grouping subcategories in">
+   <j l="view.html#wp322265" />
+  </i>
+  <i t="hiding empty subcategories in">
+   <j l="view.html#wp322371" />
+   <j l="view.html#wp329814" />
+  </i>
+  <i t="hiding subcategories in">
+   <j l="view.html#wp322329" />
+  </i>
+  <i t="removing functions in">
+   <j l="custom.html#wp340623" />
+  </i>
+  <i t="resizing subcategories in">
+   <j l="custom.html#wp321759" />
+   <j l="custom.html#wp322008" />
+  </i>
+  <i t="returning to initial views">
+   <j l="view.html#wp401147" />
+  </i>
+  <i t="selecting range of subcategories in">
+   <j l="view.html#wp322283" />
+  </i>
+  <i t="specifying decimal places">
+   <j l="CustomizingEAN.html#wp340271" />
+  </i>
+  <i t="swapping categories in">
+   <j l="view.html#wp322155" />
+  </i>
+ </i>
+ <i t="data displays">
+  <j l="custom.html#wp321192" />
+ </i>
+ <i t="data filters">
+  <j l="view.html#wp327560" />
+  <j l="view.html#wp321995" />
+  <i t="applying">
+   <j l="view.html#wp324082" />
+   <j l="view.html#wp322038" />
+   <j l="view.html#wp324035" />
+   <j l="view.html#wp391858" />
+  </i>
+  <i t="clearing">
+   <j l="view.html#wp322106" />
+  </i>
+  <i t="entering expressions for">
+   <j l="view.html#wp386821" />
+  </i>
+ </i>
+ <i t="data integrity">
+  <j l="intro-ean7.html#wp130947" />
+ </i>
+ <i t="data sources">
+  <j l="view.html#wp327205" />
+ </i>
+ <i t="data variable">
+  <j l="custom.html#wp362050" />
+ </i>
+ <i t="databases">
+  <i t="e.reporting solutions for">
+   <j l="intro-ean7.html#wp130852" />
+   <j l="intro-ean7.html#wp130879" />
+  </i>
+ </i>
+ <i t="date-created variable">
+  <j l="custom.html#wp362046" />
+ </i>
+ <i t="deployment">
+  <j l="intro-ean7.html#wp130899" />
+  <j l="intro-ean7.html#wp131088" />
+ </i>
+ <i t="deselecting subset of data">
+  <j l="view.html#wp322292" />
+ </i>
+ <i t="design tools">
+  <j l="intro-ean7.html#wp130976" />
+ </i>
+ <i t="designing e.Spreadsheet reports">
+  <j l="intro-ean7.html#wp131006" />
+  <j l="intro-ean7.html#wp131098" />
+ </i>
+ <i t="designing reports">
+  <j l="intro-ean7.html#wp130976" />
+ </i>
+ <i t="detailed information">
+  <j l="view.html#wp323201" />
+ </i>
+ <i t="determining growth">
+  <j l="custom.html#wp321371" />
+ </i>
+ <i t="determining maximum">
+  <j l="custom.html#wp361109" />
+ </i>
+ <i t="determining minimum">
+  <j l="custom.html#wp361085" />
+ </i>
+ <i t="developing reports">
+  <j l="intro-ean7.html#wp132078" />
+  <j l="intro-ean7.html#wp130986" />
+  <j l="intro-ean7.html#wp131561" />
+ </i>
+ <i t="development languages">
+  <j l="intro-ean7.html#wp130996" />
+ </i>
+ <i t="development tools">
+  <j l="intro-ean7.html#wp130986" />
+  <j l="intro-ean7.html#wp131027" />
+ </i>
+ <i t="deviations">
+  <j l="view.html#wp323850" />
+ </i>
+ <i t="DHTML reports">
+  <i t="displaying">
+   <j l="intro-ean7.html#wp130921" />
+  </i>
+ </i>
+ <i t="Difference command">
+  <j l="custom.html#wp321357" />
+ </i>
+ <i t="difference function">
+  <j l="custom.html#wp321703" />
+  <j l="custom.html#wp321349" />
+ </i>
+ <i t="differences">
+  <j l="custom.html#wp321355" />
+ </i>
+ <i t="displaying">
+  <i t="categories">
+   <j l="view.html#wp322130" />
+  </i>
+  <i t="data">
+   <j l="view.html#wp326171" />
+   <j l="view.html#wp326604" />
+   <j l="view.html#wp411018" />
+  </i>
+  <i t="data cells">
+   <j l="custom.html#wp339424" />
+  </i>
+  <i t="detailed information">
+   <j l="view.html#wp323201" />
+  </i>
+  <i t="DHTML reports">
+   <j l="intro-ean7.html#wp130921" />
+  </i>
+  <i t="e.Analysis application">
+   <j l="view.html#wp326590" />
+  </i>
+  <i t="hidden subcategories">
+   <j l="view.html#wp322358" />
+  </i>
+  <i t="online documentation">
+   <j l="intro-ean7.html#wp131970" />
+   <j l="intro-ean7.html#wp131453" />
+  </i>
+  <i t="reports">
+   <j l="intro-ean7.html#wp131077" />
+  </i>
+  <i t="rows and columns with no data">
+   <j l="view.html#wp388996" />
+  </i>
+  <i t="rows and columns with zero values">
+   <j l="view.html#wp322486" />
+  </i>
+  <i t="subsets of data">
+   <j l="view.html#wp322265" />
+  </i>
+  <i t="summarized information">
+   <j l="view.html#wp323254" />
+  </i>
+  <i t="totals">
+   <j l="custom.html#wp321895" />
+   <j l="custom.html#wp321927" />
+  </i>
+ </i>
+ <i t="division by zero">
+  <j l="custom.html#wp340574" />
+ </i>
+ <i t="documentation">
+  <i t="accessing">
+   <j l="intro-ean7.html#wp131970" />
+   <j l="intro-ean7.html#wp131453" />
+  </i>
+  <i t="overview">
+   <j l="intro-ean7.html#wp131102" />
+  </i>
+  <i t="syntax conventions for">
+   <j l="intro-ean7.html#wp132225" />
+   <j l="intro-ean7.html#wp130387" />
+  </i>
+  <i t="typographical conventions for">
+   <j l="intro-ean7.html#wp132158" />
+   <j l="intro-ean7.html#wp130320" />
+  </i>
+ </i>
+ <i t="documents">
+  <j l="export.html#wp321223" />
+  <j l="export.html#wp324119" />
+ </i>
+ <i t="drill controls">
+  <j l="custom.html#wp321946" />
+ </i>
+ <i t="e.Analysis application">
+  <i t="adjusting views">
+   <j l="custom.html#wp321745" />
+  </i>
+  <i t="analyzing data">
+   <j l="view.html#wp327560" />
+   <j l="custom.html#wp321262" />
+  </i>
+  <i t="applying filters">
+   <j l="view.html#wp324082" />
+   <j l="view.html#wp322038" />
+   <j l="view.html#wp324035" />
+   <j l="view.html#wp391858" />
+  </i>
+  <i t="clearing filters">
+   <j l="view.html#wp322106" />
+  </i>
+  <i t="clearing sorting">
+   <j l="view.html#wp387595" />
+  </i>
+  <i t="customizing data">
+   <j l="custom.html#wp372292" />
+   <j l="CustomizingEAN.html#wp350914" />
+  </i>
+  <i t="displaying data in">
+   <j l="view.html#wp326171" />
+   <j l="view.html#wp326604" />
+   <j l="view.html#wp411018" />
+  </i>
+  <i t="expanding data in">
+   <j l="view.html#wp320822" />
+  </i>
+  <i t="exporting data">
+   <j l="export.html#wp330713" />
+  </i>
+  <i t="interface described">
+   <j l="view.html#wp327648" />
+  </i>
+  <i t="launching">
+   <j l="start.html#wp324218" />
+  </i>
+  <i t="manipulating data">
+   <j l="view.html#wp322124" />
+   <j l="view.html#wp328532" />
+  </i>
+  <i t="navigating through views">
+   <j l="view.html#wp329532" />
+   <j l="view.html#wp329569" />
+  </i>
+  <i t="overview">
+   <j l="intro-ean7.html#wp131919" />
+   <j l="intro-ean7.html#wp105439" />
+  </i>
+  <i t="redoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+  <i t="selecting subsets of data">
+   <j l="view.html#wp322258" />
+  </i>
+  <i t="setting preferences">
+   <j l="custom.html#wp321813" />
+   <j l="custom.html#wp360611" />
+  </i>
+  <i t="sorting data in">
+   <j l="view.html#wp323850" />
+   <j l="view.html#wp379855" />
+  </i>
+  <i t="undoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+  <i t="viewing">
+   <j l="view.html#wp326590" />
+  </i>
+ </i>
+ <i t="e.Analysis Option">
+  <j l="intro-ean7.html#wp131045" />
+ </i>
+ <i t="e.Business applications">
+  <j l="intro-ean7.html#wp130866" />
+ </i>
+ <i t="e.Report Designer">
+  <j l="intro-ean7.html#wp130971" />
+ </i>
+ <i t="e.Report Designer Professional">
+  <j l="intro-ean7.html#wp130983" />
+ </i>
+ <i t="e.Report Engine">
+  <j l="intro-ean7.html#wp131086" />
+ </i>
+ <i t="e.Report Option">
+  <j l="intro-ean7.html#wp131051" />
+ </i>
+ <i t="e.Reporting Server">
+  <i t="accessing reports">
+   <j l="start.html#wp341126" />
+  </i>
+ </i>
+ <i t="e.reporting solutions">
+  <j l="intro-ean7.html#wp130839" />
+  <j l="intro-ean7.html#wp130866" />
+ </i>
+ <i t="e.Spreadsheet Designer">
+  <j l="intro-ean7.html#wp131003" />
+  <j l="intro-ean7.html#wp131056" />
+ </i>
+ <i t="e.Spreadsheet Engine">
+  <j l="intro-ean7.html#wp131095" />
+ </i>
+ <i t="e.Spreadsheet Option">
+  <j l="intro-ean7.html#wp131056" />
+ </i>
+ <i t="e.Spreadsheet reports">
+  <i t="designing">
+   <j l="intro-ean7.html#wp131006" />
+   <j l="intro-ean7.html#wp131098" />
+  </i>
+  <i t="generating">
+   <j l="intro-ean7.html#wp131056" />
+  </i>
+ </i>
+ <i t="editing summary functions">
+  <j l="custom.html#wp361221" />
+ </i>
+ <i t="electronic catalogs">
+  <j l="intro-ean7.html#wp130892" />
+ </i>
+ <i t="empty subcategories">
+  <j l="view.html#wp322371" />
+  <j l="view.html#wp329814" />
+ </i>
+ <i t="Encyclopedia volumes">
+  <i t="generating documents for">
+   <j l="intro-ean7.html#wp131012" />
+  </i>
+ </i>
+ <i t="End User Desktop">
+  <j l="intro-ean7.html#wp130967" />
+ </i>
+ <i t="enterprise reporting">
+  <j l="intro-ean7.html#wp130862" />
+  <j l="intro-ean7.html#wp130904" />
+ </i>
+ <i t="Excel spreadsheets">
+  <i t="developing for">
+   <j l="intro-ean7.html#wp131006" />
+   <j l="intro-ean7.html#wp131098" />
+  </i>
+  <i t="generating">
+   <j l="intro-ean7.html#wp131056" />
+  </i>
+ </i>
+ <i t="expanding data">
+  <j l="view.html#wp320858" />
+ </i>
+ <i t="expanding subcategories">
+  <j l="view.html#wp320858" />
+ </i>
+ <i t="exporting">
+  <j l="view.html#wp326691" />
+  <j l="export.html#wp330713" />
+  <i t="limitations">
+   <j l="export.html#wp328543" />
+  </i>
+  <i t="to documents">
+   <j l="export.html#wp321223" />
+   <j l="export.html#wp324119" />
+  </i>
+  <i t="to spreadsheets">
+   <j l="export.html#wp324367" />
+  </i>
+ </i>
+ <i t="expressions">
+  <j l="view.html#wp386821" />
+ </i>
+ <i t="external applications">
+  <j l="intro-ean7.html#wp130942" />
+ </i>
+ <i t="fields. See columns">
+  <j l="Title.xml#wp75431" />
+ </i>
+ <i t="files">
+  <i t="exporting to">
+   <j l="export.html#wp322972" />
+   <j l="export.html#wp321562" />
+  </i>
+  <i t="exporting to PDF">
+   <j l="export.html#wp323130" />
+  </i>
+ </i>
+ <i t="filter icon">
+  <j l="view.html#wp407637" />
+ </i>
+ <i t="filters">
+  <j l="view.html#wp327560" />
+  <j l="view.html#wp321995" />
+  <i t="applying">
+   <j l="view.html#wp324082" />
+   <j l="view.html#wp322038" />
+   <j l="view.html#wp324035" />
+   <j l="view.html#wp391858" />
+  </i>
+  <i t="clearing">
+   <j l="view.html#wp322106" />
+  </i>
+  <i t="entering expressions for">
+   <j l="view.html#wp386821" />
+  </i>
+  <i t="redoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+  <i t="undoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+  <i t="viewing icon">
+   <j l="view.html#wp407637" />
+  </i>
+ </i>
+ <i t="filters variable">
+  <j l="custom.html#wp362038" />
+ </i>
+ <i t="finding data">
+  <j l="start.html#wp338673" />
+ </i>
+ <i t="fit to page options">
+  <j l="custom.html#wp321744" />
+  <j l="CustomizingEAN.html#wp337620" />
+ </i>
+ <i t="footer">
+  <j l="custom.html#wp361755" />
+  <j l="export.html#wp331223" />
+  <j l="export.html#wp327780" />
+ </i>
+ <i t="Formula One product suite">
+  <j l="intro-ean7.html#wp131086" />
+ </i>
+ <i t="functions">
+  <j l="custom.html#wp321270" />
+  <i t="calculating">
+   <j l="custom.html#wp341638" />
+  </i>
+  <i t="editing">
+   <j l="custom.html#wp361221" />
+  </i>
+  <i t="removing">
+   <j l="custom.html#wp340623" />
+  </i>
+ </i>
+ <i t="General dialog">
+  <j l="CustomizingEAN.html#wp340447" />
+ </i>
+ <i t="generating">
+  <i t="reports">
+   <j l="intro-ean7.html#wp131012" />
+  </i>
+ </i>
+ <i t="graphs. See charts">
+  <j l="Title.xml#wp75428" />
+ </i>
+ <i t="grid lines">
+  <j l="custom.html#wp321965" />
+ </i>
+ <i t="grouping subcategories">
+  <j l="view.html#wp322265" />
+ </i>
+ <i t="Growth command">
+  <j l="custom.html#wp321395" />
+ </i>
+ <i t="growth function">
+  <j l="custom.html#wp321705" />
+  <j l="custom.html#wp321371" />
+ </i>
+ <i t="help">
+  <j l="intro-ean7.html#wp131985" />
+  <j l="intro-ean7.html#wp132098" />
+  <j l="intro-ean7.html#wp131468" />
+  <j l="intro-ean7.html#wp128318" />
+  <i t="balloon">
+   <j l="view.html#wp366995" />
+  </i>
+ </i>
+ <i t="help topics">
+  <j l="intro-ean7.html#wp131988" />
+  <j l="intro-ean7.html#wp131471" />
+ </i>
+ <i t="Hide columns with no data command">
+  <j l="view.html#wp322393" />
+ </i>
+ <i t="Hide rows with no data command">
+  <j l="view.html#wp322383" />
+ </i>
+ <i t="Hide selected subcategories command">
+  <j l="view.html#wp322329" />
+  <j l="view.html#wp322346" />
+ </i>
+ <i t="Hide unselected subcategories command">
+  <j l="view.html#wp322329" />
+  <j l="view.html#wp322357" />
+ </i>
+ <i t="hiding data">
+  <j l="view.html#wp322312" />
+ </i>
+ <i t="hiding empty subcategories">
+  <j l="view.html#wp322371" />
+  <j l="view.html#wp329814" />
+ </i>
+ <i t="highest to lowest sort">
+  <j l="view.html#wp323947" />
+  <j l="view.html#wp386784" />
+ </i>
+ <i t="Home command">
+  <j l="view.html#wp387609" />
+  <j l="view.html#wp401147" />
+ </i>
+ <i t="home page (Actuate)">
+  <j l="intro-ean7.html#wp131106" />
+ </i>
+ <i t="horizontal bar charts">
+  <j l="view.html#wp329569" />
+ </i>
+ <i t="Horizontal fit to page option">
+  <j l="custom.html#wp321761" />
+ </i>
+ <i t="index (online documentation)">
+  <j l="intro-ean7.html#wp131978" />
+  <j l="intro-ean7.html#wp131461" />
+ </i>
+ <i t="Information Delivery API">
+  <j l="intro-ean7.html#wp131027" />
+ </i>
+ <i t="information delivery solutions">
+  <j l="intro-ean7.html#wp130832" />
+  <j l="intro-ean7.html#wp130866" />
+ </i>
+ <i t="information objects">
+  <j l="intro-ean7.html#wp131012" />
+ </i>
+ <i t="initial view, customizing">
+  <j l="CustomizingEAN.html#wp339838" />
+ </i>
+ <i t="installing online documentation">
+  <j l="intro-ean7.html#wp131978" />
+  <j l="intro-ean7.html#wp131461" />
+ </i>
+ <i t="integrated content">
+  <j l="intro-ean7.html#wp130940" />
+ </i>
+ <i t="iServer">
+  <i t="accessing reports">
+   <j l="start.html#wp348355" />
+  </i>
+  <i t="managing multiple">
+   <j l="intro-ean7.html#wp131023" />
+  </i>
+  <i t="overview">
+   <j l="intro-ean7.html#wp130862" />
+  </i>
+  <i t="running multiple">
+   <j l="intro-ean7.html#wp131012" />
+  </i>
+ </i>
+ <i t="iServer System">
+  <i t="overview">
+   <j l="intro-ean7.html#wp131009" />
+  </i>
+ </i>
+ <i t="Java objects">
+  <j l="intro-ean7.html#wp131088" />
+ </i>
+ <i t="Java programs">
+  <i t="developing for">
+   <j l="intro-ean7.html#wp131088" />
+  </i>
+ </i>
+ <i t="labels">
+  <j l="custom.html#wp322008" />
+ </i>
+ <i t="libraries">
+  <i t="designing with">
+   <j l="intro-ean7.html#wp130976" />
+  </i>
+ </i>
+ <i t="Line Chart dialog">
+  <j l="CustomizingEAN.html#wp337783" />
+ </i>
+ <i t="line charts">
+  <i t="displaying labels">
+   <j l="custom.html#wp363063" />
+  </i>
+  <i t="displaying numeric values">
+   <j l="custom.html#wp363069" />
+  </i>
+  <i t="displaying percent values">
+   <j l="custom.html#wp363077" />
+  </i>
+ </i>
+ <i t="line graphs">
+  <j l="view.html#wp329597" />
+  <j l="custom.html#wp361301" />
+ </i>
+ <i t="links (online documentation)">
+  <j l="intro-ean7.html#wp131978" />
+  <j l="intro-ean7.html#wp131461" />
+ </i>
+ <i t="Loading Software message">
+  <j l="start.html#wp343563" />
+ </i>
+ <i t="locales">
+  <i t="e.reporting solutions for multiple">
+   <j l="intro-ean7.html#wp130858" />
+  </i>
+ </i>
+ <i t="locating data">
+  <j l="start.html#wp338673" />
+ </i>
+ <i t="lowest to highest sort">
+  <j l="view.html#wp323947" />
+  <j l="view.html#wp386784" />
+ </i>
+ <i t="LRX (Live Report Extension)">
+  <j l="intro-ean7.html#wp131077" />
+ </i>
+ <i t="main title">
+  <j l="custom.html#wp361755" />
+  <i t="adding variables">
+   <j l="custom.html#wp361628" />
+  </i>
+  <i t="changing text">
+   <j l="custom.html#wp352149" />
+  </i>
+  <i t="specifying default text">
+   <j l="CustomizingEAN.html#wp338095" />
+  </i>
+ </i>
+ <i t="Management Console">
+  <j l="intro-ean7.html#wp131023" />
+ </i>
+ <i t="managing clusters">
+  <j l="intro-ean7.html#wp131012" />
+ </i>
+ <i t="Manuals directory">
+  <j l="intro-ean7.html#wp131978" />
+  <j l="intro-ean7.html#wp131461" />
+ </i>
+ <i t="Maximum Value command">
+  <j l="custom.html#wp361120" />
+ </i>
+ <i t="maximum value function">
+  <j l="custom.html#wp361151" />
+  <j l="custom.html#wp361109" />
+ </i>
+ <i t="measure variable">
+  <j l="custom.html#wp362034" />
+ </i>
+ <i t="measures">
+  <j l="view.html#wp327209" />
+ </i>
+ <i t="Minimum Value command">
+  <j l="custom.html#wp361096" />
+ </i>
+ <i t="minimum value function">
+  <j l="custom.html#wp361150" />
+  <j l="custom.html#wp361085" />
+ </i>
+ <i t="moving through views">
+  <j l="view.html#wp329532" />
+  <j l="view.html#wp329569" />
+ </i>
+ <i t="Multi-Application Option">
+  <j l="intro-ean7.html#wp131064" />
+ </i>
+ <i t="multilingual reporting">
+  <j l="intro-ean7.html#wp130858" />
+ </i>
+ <i t="My Views menu">
+  <j l="view.html#wp387609" />
+ </i>
+ <i t="navigating through views">
+  <j l="view.html#wp329532" />
+  <j l="view.html#wp329569" />
+ </i>
+ <i t="New window button">
+  <j l="custom.html#wp346986" />
+ </i>
+ <i t="NOT operator">
+  <j l="custom.html#wp321300" />
+ </i>
+ <i t="numeric data">
+  <j l="view.html#wp327209" />
+ </i>
+ <i t="online documentation">
+  <i t="accessing">
+   <j l="intro-ean7.html#wp131970" />
+   <j l="intro-ean7.html#wp131453" />
+  </i>
+  <i t="overview">
+   <j l="intro-ean7.html#wp131102" />
+  </i>
+  <i t="syntax conventions for">
+   <j l="intro-ean7.html#wp132225" />
+   <j l="intro-ean7.html#wp130387" />
+  </i>
+  <i t="typographical conventions for">
+   <j l="intro-ean7.html#wp132158" />
+   <j l="intro-ean7.html#wp130320" />
+  </i>
+ </i>
+ <i t="online help">
+  <j l="intro-ean7.html#wp131985" />
+  <j l="intro-ean7.html#wp132098" />
+  <j l="intro-ean7.html#wp131468" />
+  <j l="intro-ean7.html#wp128318" />
+ </i>
+ <i t="open server technology">
+  <j l="intro-ean7.html#wp130942" />
+ </i>
+ <i t="operators">
+  <j l="custom.html#wp321300" />
+ </i>
+ <i t="options">
+  <i t="iServer System">
+   <j l="intro-ean7.html#wp131042" />
+  </i>
+ </i>
+ <i t="Other segment in pie charts">
+  <j l="custom.html#wp363095" />
+ </i>
+ <i t="output">
+  <i t="e.reporting solutions for">
+   <j l="intro-ean7.html#wp130950" />
+  </i>
+ </i>
+ <i t="Page Level Security Option">
+  <j l="intro-ean7.html#wp131068" />
+ </i>
+ <i t="page-level security">
+  <j l="intro-ean7.html#wp131068" />
+ </i>
+ <i t="passwords">
+  <i t="obtaining customer">
+   <j l="intro-ean7.html#wp131106" />
+  </i>
+ </i>
+ <i t="PDF files" s="PDF files">
+  <j l="export.html#wp323130" />
+ </i>
+ <i t="percentage growth function">
+  <j l="custom.html#wp321712" />
+  <j l="custom.html#wp322140" />
+ </i>
+ <i t="percentages">
+  <j l="custom.html#wp322140" />
+ </i>
+ <i t="Pie Chart dialog">
+  <j l="CustomizingEAN.html#wp341182" />
+ </i>
+ <i t="pie charts">
+  <j l="view.html#wp329583" />
+  <i t="combining subcategories">
+   <j l="custom.html#wp363093" />
+  </i>
+  <i t="displaying labels">
+   <j l="custom.html#wp362780" />
+  </i>
+  <i t="displaying Other segment">
+   <j l="custom.html#wp363095" />
+  </i>
+  <i t="displaying segments">
+   <j l="custom.html#wp362708" />
+  </i>
+  <i t="limiting segment number">
+   <j l="custom.html#wp363085" />
+  </i>
+  <i t="setting 3D visual effects">
+   <j l="custom.html#wp362774" />
+  </i>
+  <i t="setting 3-dimensional visual effects">
+   <j l="custom.html#wp362672" />
+  </i>
+  <i t="setting numeric display">
+   <j l="custom.html#wp362696" />
+  </i>
+  <i t="setting percent display">
+   <j l="custom.html#wp362690" />
+  </i>
+  <i t="setting preferences">
+   <j l="custom.html#wp361287" />
+  </i>
+ </i>
+ <i t="pivoting rows and columns">
+  <j l="view.html#wp322151" />
+ </i>
+ <i t="preferences">
+  <j l="custom.html#wp321813" />
+  <j l="custom.html#wp360611" />
+  <i t="setting defaults">
+   <j l="CustomizingEAN.html#wp336499" />
+   <j l="CustomizingEAN.html#wp341182" />
+  </i>
+ </i>
+ <i t="Preferences dialog">
+  <j l="custom.html#wp362579" />
+ </i>
+ <i t="printing">
+  <j l="view.html#wp326691" />
+  <j l="export.html#wp324404" />
+ </i>
+ <i t="product suite">
+  <j l="intro-ean7.html#wp130965" />
+ </i>
+ <i t="product updates">
+  <j l="intro-ean7.html#wp131106" />
+ </i>
+ <i t="product-name variable">
+  <j l="custom.html#wp362171" />
+ </i>
+ <i t="programming languages">
+  <j l="intro-ean7.html#wp130996" />
+ </i>
+ <i t="programming tools">
+  <j l="intro-ean7.html#wp130986" />
+  <j l="intro-ean7.html#wp131027" />
+ </i>
+ <i t="Progress databases">
+  <j l="intro-ean7.html#wp131072" />
+ </i>
+ <i t="Progress Option">
+  <j l="intro-ean7.html#wp131072" />
+ </i>
+ <i t="queries">
+  <i t="running ad hoc">
+   <j l="intro-ean7.html#wp131061" />
+  </i>
+ </i>
+ <i t="Query Option">
+  <j l="intro-ean7.html#wp131061" />
+ </i>
+ <i t="range of subcategories">
+  <j l="view.html#wp322283" />
+ </i>
+ <i t="Ratio command">
+  <j l="custom.html#wp321375" />
+ </i>
+ <i t="ratio function">
+  <j l="custom.html#wp321704" />
+  <j l="custom.html#wp321353" />
+ </i>
+ <i t="ratios">
+  <j l="custom.html#wp321353" />
+ </i>
+ <i t="records. See rows">
+  <j l="Title.xml#wp75431" />
+ </i>
+ <i t="Redo button">
+  <j l="custom.html#wp360711" />
+ </i>
+ <i t="relationships">
+  <j l="intro-ean7.html#wp131045" />
+ </i>
+ <i t="release notes">
+  <j l="intro-ean7.html#wp131102" />
+ </i>
+ <i t="removing summary functions">
+  <j l="custom.html#wp340623" />
+ </i>
+ <i t="Report Server API">
+  <j l="intro-ean7.html#wp131040" />
+ </i>
+ <i t="Report Server Security Extension">
+  <j l="intro-ean7.html#wp131035" />
+ </i>
+ <i t="ReportCast">
+  <j l="intro-ean7.html#wp131019" />
+ </i>
+ <i t="Reporting Engines suite">
+  <j l="intro-ean7.html#wp130965" />
+ </i>
+ <i t="Reporting Server. See e.Reporting Server">
+  <j l="Title.xml#wp75427" />
+ </i>
+ <i t="reporting solutions">
+  <j l="intro-ean7.html#wp130839" />
+  <j l="intro-ean7.html#wp130866" />
+ </i>
+ <i t="ReportQuery technology">
+  <j l="intro-ean7.html#wp130968" />
+ </i>
+ <i t="reports">
+  <i t="accessing">
+   <j l="start.html#wp348153" />
+  </i>
+  <i t="customizing">
+   <j l="intro-ean7.html#wp130986" />
+  </i>
+  <i t="designing">
+   <j l="intro-ean7.html#wp130976" />
+  </i>
+  <i t="developing">
+   <j l="intro-ean7.html#wp132078" />
+   <j l="intro-ean7.html#wp130986" />
+   <j l="intro-ean7.html#wp131561" />
+  </i>
+  <i t="displaying">
+   <j l="intro-ean7.html#wp131077" />
+  </i>
+  <i t="generating">
+   <j l="intro-ean7.html#wp131012" />
+  </i>
+  <i t="providing online help for">
+   <j l="intro-ean7.html#wp132078" />
+   <j l="intro-ean7.html#wp131561" />
+  </i>
+  <i t="searching">
+   <j l="start.html#wp338673" />
+   <j l="start.html#wp343460" />
+  </i>
+ </i>
+ <i t="Requester API">
+  <j l="intro-ean7.html#wp130996" />
+ </i>
+ <i t="resizing columns and rows">
+  <j l="view.html#wp326638" />
+ </i>
+ <i t="resizing subcategories">
+  <j l="custom.html#wp321759" />
+  <j l="custom.html#wp322008" />
+ </i>
+ <i t="resource.cab file">
+  <j l="CustomizingEAN.html#wp343782" />
+ </i>
+ <i t="resource.jar file">
+  <j l="CustomizingEAN.html#wp343782" />
+ </i>
+ <i t="rich-text formats">
+  <j l="export.html#wp322972" />
+ </i>
+ <i t="row-categories variable">
+  <j l="custom.html#wp362167" />
+ </i>
+ <i t="rows">
+  <i t="applying filters to">
+   <j l="view.html#wp322034" />
+   <j l="view.html#wp322102" />
+  </i>
+  <i t="canceling sorting on">
+   <j l="view.html#wp387593" />
+  </i>
+  <i t="data calculations in">
+   <j l="custom.html#wp321297" />
+   <j l="custom.html#wp361225" />
+  </i>
+  <i t="displaying categories on">
+   <j l="view.html#wp322130" />
+   <j l="view.html#wp385786" />
+  </i>
+  <i t="displaying totals">
+   <j l="custom.html#wp321927" />
+  </i>
+  <i t="pivoting">
+   <j l="view.html#wp322151" />
+  </i>
+  <i t="resizing">
+   <j l="view.html#wp326638" />
+  </i>
+  <i t="showing hierarchy">
+   <j l="custom.html#wp322088" />
+  </i>
+  <i t="sorting on">
+   <j l="view.html#wp323872" />
+  </i>
+  <i t="swapping">
+   <j l="view.html#wp322151" />
+  </i>
+  <i t="with no data">
+   <j l="view.html#wp325116" />
+   <j l="view.html#wp322371" />
+   <j l="view.html#wp388998" />
+  </i>
+  <i t="with zero values">
+   <j l="view.html#wp322441" />
+   <j l="view.html#wp322446" />
+   <j l="view.html#wp322466" />
+  </i>
+ </i>
+ <i t="Rows dialog">
+  <j l="CustomizingEAN.html#wp346074" />
+ </i>
+ <i t="RTF files" s="RTF files">
+  <j l="export.html#wp322972" />
+ </i>
+ <i t="running e.Analysis">
+  <j l="start.html#wp324218" />
+ </i>
+ <i t="Save As Adobe PDF (.pdf) command">
+  <j l="export.html#wp323130" />
+ </i>
+ <i t="Save As command">
+  <j l="export.html#wp321562" />
+ </i>
+ <i t="Save as Microsoft Excel command">
+  <j l="export.html#wp321482" />
+ </i>
+ <i t="Save As Text (.txt, comma-separated) command">
+  <j l="export.html#wp321627" />
+ </i>
+ <i t="Save As Text (.txt, tab-separated) command">
+  <j l="export.html#wp321562" />
+ </i>
+ <i t="Save menu">
+  <j l="export.html#wp321482" />
+ </i>
+ <i t="Search command">
+  <j l="start.html#wp324382" />
+ </i>
+ <i t="Search Extension API">
+  <j l="intro-ean7.html#wp130999" />
+ </i>
+ <i t="searching reports">
+  <j l="start.html#wp338673" />
+  <j l="start.html#wp343460" />
+ </i>
+ <i t="security">
+  <i t="e.reporting solutions for">
+   <j l="intro-ean7.html#wp130935" />
+  </i>
+  <i t="enabling page-level">
+   <j l="intro-ean7.html#wp131068" />
+  </i>
+ </i>
+ <i t="security tools">
+  <j l="intro-ean7.html#wp131035" />
+ </i>
+ <i t="selecting chart styles">
+  <j l="custom.html#wp321186" />
+ </i>
+ <i t="selecting subsets of data">
+  <j l="view.html#wp322258" />
+ </i>
+ <i t="Server Integration Technology">
+  <j l="intro-ean7.html#wp131025" />
+ </i>
+ <i t="server-based reporting">
+  <j l="intro-ean7.html#wp130957" />
+ </i>
+ <i t="servers">
+  <i t="e.reporting solutions for">
+   <j l="intro-ean7.html#wp130896" />
+  </i>
+  <i t="managing clusters for">
+   <j l="intro-ean7.html#wp131012" />
+  </i>
+ </i>
+ <i t="setting preferences">
+  <j l="custom.html#wp321813" />
+  <j l="custom.html#wp360611" />
+ </i>
+ <i t="Show columns with no data option">
+  <j l="view.html#wp329703" />
+ </i>
+ <i t="Show drill controls option">
+  <j l="custom.html#wp321948" />
+ </i>
+ <i t="Show grid lines option">
+  <j l="custom.html#wp321967" />
+ </i>
+ <i t="Show hierarchy of subcategories option">
+  <j l="custom.html#wp322053" />
+ </i>
+ <i t="Show leading totals option">
+  <j l="custom.html#wp321897" />
+  <j l="custom.html#wp321929" />
+ </i>
+ <i t="Show rows with no data option">
+  <j l="view.html#wp329681" />
+ </i>
+ <i t="Show trailing totals option">
+  <j l="custom.html#wp321906" />
+  <j l="custom.html#wp321930" />
+ </i>
+ <i t="single base subcategories">
+  <j l="view.html#wp329583" />
+ </i>
+ <i t="SOAP messaging protocol">
+  <j l="intro-ean7.html#wp131027" />
+ </i>
+ <i t="Sort options">
+  <j l="view.html#wp323858" />
+  <j l="view.html#wp386903" />
+ </i>
+ <i t="sort order">
+  <i t="changing">
+   <j l="view.html#wp323866" />
+   <j l="view.html#wp323971" />
+  </i>
+ </i>
+ <i t="sorting">
+  <i t="clearing">
+   <j l="view.html#wp387595" />
+  </i>
+ </i>
+ <i t="sorting data">
+  <j l="view.html#wp323850" />
+  <j l="view.html#wp379855" />
+ </i>
+ <i t="spreadsheets">
+  <j l="export.html#wp324367" />
+  <i t="designing">
+   <j l="intro-ean7.html#wp131006" />
+   <j l="intro-ean7.html#wp131098" />
+  </i>
+  <i t="generating">
+   <j l="intro-ean7.html#wp131056" />
+  </i>
+ </i>
+ <i t="stacked bar charts">
+  <j l="custom.html#wp362672" />
+ </i>
+ <i t="starting e.Analysis">
+  <j l="start.html#wp324218" />
+ </i>
+ <i t="structured content technology">
+  <j l="intro-ean7.html#wp130848" />
+ </i>
+ <i t="subcategories">
+  <j l="view.html#wp327212" />
+  <i t="applying filters to">
+   <j l="view.html#wp322039" />
+   <j l="view.html#wp324036" />
+   <j l="view.html#wp391861" />
+  </i>
+  <i t="cancelling sorting">
+   <j l="view.html#wp387602" />
+  </i>
+  <i t="clearing filters">
+   <j l="view.html#wp322107" />
+  </i>
+  <i t="comparing">
+   <j l="view.html#wp329553" />
+   <j l="view.html#wp329569" />
+  </i>
+  <i t="data calculations in">
+   <j l="custom.html#wp321297" />
+   <j l="custom.html#wp361225" />
+  </i>
+  <i t="displaying hidden">
+   <j l="view.html#wp322358" />
+  </i>
+  <i t="empty">
+   <j l="view.html#wp322371" />
+   <j l="view.html#wp329814" />
+  </i>
+  <i t="expanding/collapsing">
+   <j l="view.html#wp320858" />
+  </i>
+  <i t="getting lowest/highest">
+   <j l="view.html#wp324082" />
+  </i>
+  <i t="grouping">
+   <j l="view.html#wp322265" />
+  </i>
+  <i t="hiding">
+   <j l="view.html#wp322329" />
+  </i>
+  <i t="resizing">
+   <j l="custom.html#wp321759" />
+   <j l="custom.html#wp322008" />
+  </i>
+  <i t="selecting range of">
+   <j l="view.html#wp322283" />
+  </i>
+  <i t="suppressing zero values in">
+   <j l="view.html#wp322441" />
+  </i>
+ </i>
+ <i t="Subcategory Filter dialog">
+  <j l="view.html#wp325064" />
+ </i>
+ <i t="subsets of data">
+  <j l="view.html#wp322258" />
+ </i>
+ <i t="subtitle">
+  <j l="custom.html#wp361755" />
+  <j l="export.html#wp331223" />
+  <j l="export.html#wp327780" />
+ </i>
+ <i t="subtraction">
+  <j l="custom.html#wp321355" />
+ </i>
+ <i t="Sum command">
+  <j l="custom.html#wp321332" />
+ </i>
+ <i t="sum function">
+  <j l="custom.html#wp321701" />
+  <j l="custom.html#wp352893" />
+ </i>
+ <i t="summarized information">
+  <j l="view.html#wp323254" />
+ </i>
+ <i t="summary functions">
+  <j l="custom.html#wp321270" />
+  <i t="editing">
+   <j l="custom.html#wp361221" />
+  </i>
+  <i t="removing">
+   <j l="custom.html#wp340623" />
+  </i>
+ </i>
+ <i t="sums">
+  <j l="custom.html#wp321327" />
+ </i>
+ <i t="suppressing columns and rows">
+  <j l="view.html#wp322371" />
+  <j l="view.html#wp388998" />
+ </i>
+ <i t="swapping rows and columns">
+  <j l="view.html#wp322151" />
+ </i>
+ <i t="syntax conventions (documentation)">
+  <j l="intro-ean7.html#wp132225" />
+  <j l="intro-ean7.html#wp130387" />
+ </i>
+ <i t="table views">
+  <j l="view.html#wp329532" />
+ </i>
+ <i t="tab-separated text files">
+  <j l="export.html#wp321562" />
+ </i>
+ <i t="technical assistance">
+  <j l="intro-ean7.html#wp131106" />
+ </i>
+ <i t="text files">
+  <j l="export.html#wp322972" />
+  <j l="export.html#wp321562" />
+ </i>
+ <i t="third-party productivity tools">
+  <j l="intro-ean7.html#wp130999" />
+ </i>
+ <i t="third-party security tools">
+  <j l="intro-ean7.html#wp131035" />
+ </i>
+ <i t="titles">
+  <j l="custom.html#wp361736" />
+ </i>
+ <i t="toolbar">
+  <j l="view.html#wp327644" />
+ </i>
+ <i t="totals">
+  <j l="custom.html#wp321895" />
+  <j l="custom.html#wp321927" />
+ </i>
+ <i t="transactions">
+  <j l="intro-ean7.html#wp130901" />
+ </i>
+ <i t="trends">
+  <j l="intro-ean7.html#wp131045" />
+  <j l="view.html#wp329597" />
+  <j l="view.html#wp323850" />
+ </i>
+ <i t="typographic conventions (documentation)">
+  <j l="intro-ean7.html#wp132158" />
+  <j l="intro-ean7.html#wp130320" />
+ </i>
+ <i t="Undo button">
+  <j l="custom.html#wp360711" />
+ </i>
+ <i t="unstructured content">
+  <j l="intro-ean7.html#wp130892" />
+ </i>
+ <i t="updates">
+  <j l="intro-ean7.html#wp131106" />
+ </i>
+ <i t="values">
+  <j l="custom.html#wp361085" />
+ </i>
+ <i t="variables">
+  <j l="custom.html#wp361755" />
+  <j l="export.html#wp331223" />
+  <j l="export.html#wp327780" />
+ </i>
+ <i t="version variable">
+  <j l="custom.html#wp362163" />
+ </i>
+ <i t="vertical bar charts">
+  <j l="view.html#wp329553" />
+ </i>
+ <i t="Vertical fit to page option">
+  <j l="custom.html#wp321750" />
+ </i>
+ <i t="Viewer">
+  <j l="intro-ean7.html#wp131083" />
+ </i>
+ <i t="viewing">
+  <i t="categories">
+   <j l="view.html#wp322130" />
+  </i>
+  <i t="data">
+   <j l="view.html#wp326171" />
+   <j l="view.html#wp326604" />
+   <j l="view.html#wp411018" />
+  </i>
+  <i t="detailed information">
+   <j l="view.html#wp323201" />
+  </i>
+  <i t="DHTML reports">
+   <j l="intro-ean7.html#wp130921" />
+  </i>
+  <i t="e.Analysis application">
+   <j l="view.html#wp326590" />
+  </i>
+  <i t="hidden subcategories">
+   <j l="view.html#wp322358" />
+  </i>
+  <i t="online documentation">
+   <j l="intro-ean7.html#wp131970" />
+   <j l="intro-ean7.html#wp131453" />
+  </i>
+  <i t="reports">
+   <j l="intro-ean7.html#wp131077" />
+  </i>
+  <i t="rows and columns with no data">
+   <j l="view.html#wp388996" />
+  </i>
+  <i t="rows and columns with zero values">
+   <j l="view.html#wp322486" />
+  </i>
+  <i t="subsets of data">
+   <j l="view.html#wp322265" />
+  </i>
+  <i t="summarized information">
+   <j l="view.html#wp323254" />
+  </i>
+  <i t="totals">
+   <j l="custom.html#wp321895" />
+   <j l="custom.html#wp321927" />
+  </i>
+ </i>
+ <i t="views">
+  <j l="view.html#wp326590" />
+  <i t="adjusting">
+   <j l="custom.html#wp321745" />
+  </i>
+  <i t="changing">
+   <j l="view.html#wp326604" />
+  </i>
+  <i t="changing main title of">
+   <j l="custom.html#wp361736" />
+  </i>
+  <i t="customizing initial">
+   <j l="CustomizingEAN.html#wp336616" />
+  </i>
+  <i t="navigating through">
+   <j l="view.html#wp329532" />
+   <j l="view.html#wp329569" />
+  </i>
+  <i t="redoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+  <i t="returning to initial">
+   <j l="view.html#wp401147" />
+  </i>
+  <i t="undoing actions">
+   <j l="custom.html#wp360711" />
+  </i>
+ </i>
+ <i t="warning message">
+  <j l="start.html#wp339116" />
+ </i>
+ <i t="web browsers">
+  <i t="displaying online documentation in">
+   <j l="intro-ean7.html#wp131970" />
+   <j l="intro-ean7.html#wp131453" />
+  </i>
+  <i t="displaying reports in">
+   <j l="intro-ean7.html#wp131077" />
+  </i>
+ </i>
+ <i t="web sites">
+  <i t="e.reporting solutions for">
+   <j l="intro-ean7.html#wp130852" />
+   <j l="intro-ean7.html#wp130921" />
+  </i>
+  <i t="obtaining Actuate product updates">
+   <j l="intro-ean7.html#wp131106" />
+  </i>
+  <i t="securing">
+   <j l="intro-ean7.html#wp131019" />
+  </i>
+ </i>
+ <i t="XML data sources">
+  <j l="intro-ean7.html#wp131088" />
+ </i>
+ <i t="XML development tool">
+  <j l="intro-ean7.html#wp131027" />
+ </i>
+ <i t="zero value suppression">
+  <j l="view.html#wp322441" />
+ </i>
+</WebWorksHelpIX>

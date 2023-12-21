@@ -1,0 +1,41 @@
+import java.util.ArrayList;
+import java.lang.System;
+import umh.motion.dao.DaoFactory;
+
+/**
+ * @Author Suharman
+ *
+ */
+
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class getPriority
+{
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *     <Parameter>
+     *     <Group>{siteid}</Group>
+     *     </Parameter>
+     * ::
+     * @jws:return-xml xml-map::
+     *     <getPriorityResponse xmlns="http://umh.motion/">
+     *     <xm:use call="umh.motion.jws.motionFunctions.GetPriority(java.util.ArrayList return)"/>
+     *     </getPriorityResponse>
+     *
+     *
+     *
+     * ::
+     */
+    public ArrayList getPriority(String siteid)
+    {
+        DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("getPriority() siteid="+ siteid);
+        ArrayList list = dao.getWOPriorityDao().getWOPriority(siteid); 
+
+        return list;
+    }
+}

@@ -1,0 +1,21 @@
+QUERYALL=All Material Requisitions
+QUERYFIND=Find Material Requisition
+
+MRLINEADDED={0} has been added to your requisition.
+MRLINECOUNTADDED={0} items have been added to your requisition.
+FAVORITEADDED={0} has been added to your favorite items.
+NEWRECURRINGREQCREATED=A template was created. Its number is {0}.
+notatemplate=Requisition is not a valid template requisition.
+newmrcreated=Requisition {0} has been created from template requisition {1}.
+tempsaveconf=Template {0} has been saved.
+tempnewconf=Template {0} has been created from requisition {1}.
+reqdraftconf=Requisition {0} has been saved as a draft.
+reqsaveconf=Requisition {0} has been submitted.
+cancelleddraft=Draft Requisition {0} has been cancelled.
+deletedtemp=Template Requisition {0} has been deleted.
+changestatus=Requisition {0} status has been changed to {1}.
+cantaddtofav=Cannot add item to favorite items.
+unsavedmrexists=Only one requisition can be open at a time.  You have a requisition open.  Either save or cancel this existing requisition, before editing another separate requisition.
+HASUNSAVEDMR=You are currently in the process of editing requisition {0}.  Clicking OK will discard requisition {0} and display the details of requisition {1}.
+mrnoteditable=This requisition cannot be modified.
+qtynullformaterialline=A quantity must be entered before adding an Item to your Requisition.

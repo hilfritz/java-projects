@@ -1,0 +1,6 @@
+# Test inputs for GetScenario 
+######################################################################
+4			# tester command (4: test GetScenario)
+1			# Fire [int]
+0			# Inhibition [int]
+0			# tester command (0: Exit)

@@ -1,0 +1,5 @@
+# Test inputs for DeleteVMSCategory 
+######################################################################
+5			# tester command (1: test DeleteVMSCategory)
+1			# Category [int]
+0			# tester command (0: Exit)

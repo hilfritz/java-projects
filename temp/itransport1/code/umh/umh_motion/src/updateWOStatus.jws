@@ -1,0 +1,52 @@
+import java.util.ArrayList;
+import java.lang.System;
+import umh.motion.dao.DaoFactory;
+
+/**
+ * @Author Suharman
+ *
+ */
+
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class updateWOStatus
+{
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *   <WOSet>     
+     *     <WorkOrder xm:multiple="String wonum in wonumArr, String wostatus in woStatusArr, String statusdatetime in statusDateTimeArr, String worktype in workTypeArr">
+     *       <WONo>{wonum}</WONo>
+     *       <WOStatus>{wostatus}</WOStatus>
+     *       <StatusDateTime>{statusdatetime}</StatusDateTime>
+     *       <WorkType>{worktype}</WorkType>
+     *     </WorkOrder>
+     *     <User>
+     *        <UserName>{username}</UserName>
+     *        <Password>{password}</Password>
+     *     </User>
+     *   </WOSet>
+     *
+     *
+     * ::
+     * @jws:return-xml xml-map::
+     *     <updateWOStatusResponse xmlns="http://umh.motion/">
+     *     <xm:use call="umh.motion.jws.motionFunctions.UpdateWOStatus(java.util.ArrayList return)"/>
+     *     </updateWOStatusResponse>
+     *
+     *
+     *
+     * ::
+     */
+    public ArrayList updateWOStatus(String[] wonumArr, String[] woStatusArr, String[] statusDateTimeArr, String[] workTypeArr, String username, String password)
+    {
+        DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("updateWOStatus() username="+ username + ", password="+ password);
+        ArrayList list = dao.getWorkorderDao().updateWOStatus(wonumArr, woStatusArr, statusDateTimeArr, workTypeArr, username, password); 
+
+        return list;
+    }
+}

@@ -1,0 +1,3 @@
+QUERYALL=All Fields
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search

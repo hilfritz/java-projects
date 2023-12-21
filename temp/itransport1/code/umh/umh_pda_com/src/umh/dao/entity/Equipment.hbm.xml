@@ -1,0 +1,280 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 29, 2010 4:27:20 PM by Hibernate Tools 3.1.0.beta4 -->
+<hibernate-mapping>
+    <class name="umh.dao.entity.Equipment" table="EQUIPMENT" schema="MAXIMO">
+        <id name="eqnum" type="string" column="EQNUM" length="30">
+          <generator class="assigned" />
+       </id>
+
+       <property name="rowstamp" type="string" column="ROWSTAMP" length="40" />
+       
+       <property name="parent" type="string" column="PARENT" length="30" />
+
+       <property name="serialnum" type="string" column="SERIALNUM" length="24" />
+
+       <property name="assetnum" type="string" column="ASSETNUM" length="24" />
+
+       <property name="location" type="string" column="LOCATION" length="20" />
+
+       <property name="description" type="string" column="DESCRIPTION" length="254" />
+
+       <property name="vendor" type="string" column="VENDOR" length="20" />
+
+       <property name="failurecode" type="string" column="FAILURECODE" length="20" />
+
+       <property name="manufacturer" type="string" column="MANUFACTURER" length="20" />
+
+       <property name="purchaseprice" type="double" column="PURCHASEPRICE" precision="10" />
+
+       <property name="replacecost" type="double" column="REPLACECOST" precision="10" />
+
+       <property name="installdate" type="timestamp" column="INSTALLDATE" length="7" />
+
+       <property name="warrantyexpdate" type="timestamp" column="WARRANTYEXPDATE" length="7" />
+
+       <property name="meterreading" type="double" column="METERREADING" precision="15" />
+
+       <property name="avgmeterunit" type="double" column="AVGMETERUNIT" precision="15" />
+
+       <property name="totalcost" type="double" column="TOTALCOST" precision="10" />
+
+       <property name="ytdcost" type="double" column="YTDCOST" precision="10" />
+
+       <property name="budgetcost" type="double" column="BUDGETCOST" precision="10" />
+
+       <property name="classification" type="string" column="CLASSIFICATION" length="10" />
+
+       <property name="calnum" type="string" column="CALNUM" length="8" />
+
+       <property name="isrunning" type="string" column="ISRUNNING" length="1" />
+
+       <property name="itemnum" type="string" column="ITEMNUM" length="30" />
+
+       <property name="readingdate" type="timestamp" column="READINGDATE" length="7" />
+
+       <property name="unchargedcost" type="double" column="UNCHARGEDCOST" precision="10" />
+
+       <property name="totunchargedcost" type="double" column="TOTUNCHARGEDCOST" precision="10" />
+
+       <property name="totdowntime" type="double" column="TOTDOWNTIME" precision="126" scale="0" />
+
+       <property name="statusdate" type="timestamp" column="STATUSDATE" length="7" />
+
+       <property name="changedate" type="timestamp" column="CHANGEDATE" length="7" />
+
+       <property name="changeby" type="string" column="CHANGEBY" length="18" />
+
+       <property name="eq1" type="string" column="EQ1" length="10" />
+
+       <property name="eq2" type="string" column="EQ2" length="10" />
+
+       <property name="eq3" type="string" column="EQ3" length="10" />
+
+       <property name="eq4" type="string" column="EQ4" length="10" />
+
+       <property name="eq5" type="double" column="EQ5" precision="10" />
+
+       <property name="eq6" type="timestamp" column="EQ6" length="7" />
+
+       <property name="eq7" type="double" column="EQ7" precision="15" />
+
+       <property name="eq8" type="string" column="EQ8" length="10" />
+
+       <property name="eq9" type="string" column="EQ9" length="10" />
+
+       <property name="eq10" type="string" column="EQ10" length="10" />
+
+       <property name="eq11" type="string" column="EQ11" length="10" />
+
+       <property name="eq12" type="double" column="EQ12" precision="10" />
+
+       <property name="eq13" type="string" column="EQ13" length="10" />
+
+       <property name="eq14" type="string" column="EQ14" length="10" />
+
+       <property name="eq15" type="string" column="EQ15" length="10" />
+
+       <property name="eq16" type="string" column="EQ16" length="10" />
+
+       <property name="eq17" type="string" column="EQ17" length="10" />
+
+       <property name="eq18" type="double" column="EQ18" precision="10" />
+
+       <property name="eq19" type="timestamp" column="EQ19" length="7" />
+
+       <property name="eq20" type="double" column="EQ20" precision="15" />
+
+       <property name="eq21" type="string" column="EQ21" length="10" />
+
+       <property name="eq22" type="string" column="EQ22" length="1" />
+
+       <property name="ldkey" type="double" column="LDKEY" precision="22" scale="0" />
+
+       <property name="meterreading2" type="double" column="METERREADING2" precision="15" />
+
+       <property name="avgmeterunit2" type="double" column="AVGMETERUNIT2" precision="15" />
+
+       <property name="meterlabel1" type="string" column="METERLABEL1" length="10" />
+
+       <property name="meterlabel2" type="string" column="METERLABEL2" length="10" />
+
+       <property name="meterunit1" type="string" column="METERUNIT1" length="10" />
+
+       <property name="meterunit2" type="string" column="METERUNIT2" length="10" />
+
+       <property name="readingdate2" type="timestamp" column="READINGDATE2" length="7" />
+
+       <property name="eq23" type="timestamp" column="EQ23" length="7" />
+
+       <property name="eq24" type="double" column="EQ24" precision="15" />
+
+       <property name="priority" type="double" column="PRIORITY" precision="22" scale="0" />
+
+       <property name="invcost" type="double" column="INVCOST" precision="10" />
+
+       <property name="glaccount" type="string" column="GLACCOUNT" length="20" />
+
+       <property name="rotsuspacct" type="string" column="ROTSUSPACCT" length="20" />
+
+       <property name="children" type="string" column="CHILDREN" length="1" />
+
+       <property name="binnum" type="string" column="BINNUM" length="8" />
+
+       <property name="disabled" type="string" column="DISABLED" length="1" />
+
+       <property name="classstructureid" type="string" column="CLASSSTRUCTUREID" length="20" />
+
+       <property name="inheritmeter1chang" type="string" column="INHERITMETER1CHANG" length="1" />
+
+       <property name="inheritmeter2chang" type="string" column="INHERITMETER2CHANG" length="1" />
+
+       <property name="meter1weightprcnt" type="double" column="METER1WEIGHTPRCNT" precision="5" />
+
+       <property name="meter2weightprcnt" type="double" column="METER2WEIGHTPRCNT" precision="5" />
+
+       <property name="importdeltameter1" type="string" column="IMPORTDELTAMETER1" length="1" />
+
+       <property name="importdeltameter2" type="string" column="IMPORTDELTAMETER2" length="1" />
+
+       <property name="sourcesysid" type="string" column="SOURCESYSID" length="10" />
+
+       <property name="ownersysid" type="string" column="OWNERSYSID" length="10" />
+
+       <property name="externalrefid" type="string" column="EXTERNALREFID" length="10" />
+
+       <property name="siteid" type="string" column="SITEID" length="8" />
+
+       <property name="orgid" type="string" column="ORGID" length="8" />
+
+       <property name="rollover1" type="double" column="ROLLOVER1" precision="15" />
+
+       <property name="rollover2" type="double" column="ROLLOVER2" precision="15" />
+
+       <property name="regInd" type="string" column="REG_IND" length="3" />
+
+       <property name="label" type="double" column="LABEL" precision="22" scale="0" />
+
+       <property name="eqptTyp" type="string" column="EQPT_TYP" length="30" />
+
+       <property name="monLvl" type="string" column="MON_LVL" length="1" />
+
+       <property name="func" type="string" column="FUNC" length="2" />
+
+       <property name="commDt" type="timestamp" column="COMM_DT" length="7" />
+
+       <property name="assetattribute" type="string" column="ASSETATTRIBUTE" length="10" />
+
+       <property name="assetCost" type="double" column="ASSET_COST" precision="10" />
+
+       <property name="eqQty" type="double" column="EQ_QTY" precision="22" scale="0" />
+
+       <property name="decommDt" type="timestamp" column="DECOMM_DT" length="7" />
+
+       <property name="replaceDt" type="timestamp" column="REPLACE_DT" length="7" />
+
+       <property name="replaceType" type="string" column="REPLACE_TYPE" length="20" />
+
+       <property name="agency" type="string" column="AGENCY" length="20" />
+
+       <property name="kmMarking" type="double" column="KM_MARKING" precision="4" />
+
+       <property name="lampPostNum" type="string" column="LAMP_POST_NUM" length="50" />
+
+       <property name="leasedLineNum" type="string" column="LEASED_LINE_NUM" length="15" />
+
+       <property name="direction" type="string" column="DIRECTION" length="2" />
+
+       <property name="dlpEndDt" type="timestamp" column="DLP_END_DT" length="7" />
+
+       <property name="warrStartDt" type="timestamp" column="WARR_START_DT" length="7" />
+
+       <property name="warrEndDt" type="timestamp" column="WARR_END_DT" length="7" />
+
+       <property name="cntrtRouteFlg" type="string" column="CNTRT_ROUTE_FLG" length="3" />
+
+       <property name="instlCtrt" type="string" column="INSTL_CTRT" length="15" />
+
+       <property name="maintCtrt" type="string" column="MAINT_CTRT" length="15" />
+
+       <property name="expresswaycode" type="string" column="EXPRESSWAYCODE" length="2" />
+
+       <property name="rmk" type="string" column="RMK" length="100" />
+
+       <property name="pubAccNum" type="string" column="PUB_ACC_NUM" length="15" />
+
+       <property name="loopTyp" type="string" column="LOOP_TYP" length="2" />
+
+       <property name="locDesc" type="string" column="LOC_DESC" length="120" />
+
+       <property name="emlNtfySysadm" type="string" column="EML_NTFY_SYSADM" length="1" />
+
+       <property name="emlNtfyUser" type="string" column="EML_NTFY_USER" length="1" />
+
+       <property name="felcode" type="string" column="FELCODE" length="20" />
+
+       <property name="eqcode" type="string" column="EQCODE" length="30" />
+
+       <property name="phase" type="string" column="PHASE" length="5" />
+
+       <property name="reptRequired" type="string" column="REPT_REQUIRED" length="1" />
+
+       <property name="weightage" type="double" column="WEIGHTAGE" precision="15" />
+
+       <property name="modelnum" type="string" column="MODELNUM" length="50" />
+
+       <property name="brndNam" type="string" column="BRND_NAM" length="30" />
+
+       <property name="structDesign" type="string" column="STRUCT_DESIGN" length="15" />
+
+       <property name="mtCode" type="string" column="MT_CODE" length="1" />
+
+       <property name="system" type="string" column="SYSTEM" length="1" />
+
+       <property name="poleTyp" type="string" column="POLE_TYP" length="10" />
+
+       <property name="department" type="string" column="DEPARTMENT" length="20" />
+
+       <property name="inPmSched" type="string" column="IN_PM_SCHED" length="1" />
+
+       <property name="orrirr" type="string" column="ORRIRR" length="20" />
+
+       <property name="grc" type="string" column="GRC" length="20" />
+
+       <property name="cdc" type="string" column="CDC" length="20" />
+
+       <property name="constituency" type="string" column="CONSTITUENCY" length="20" />
+
+       <property name="eqptrfid" type="string" column="EQPTRFID" length="30" />
+
+       <!-- one-to-one association to Workorder - eqnum -->
+       <!-- <one-to-one name="workorder" 
+            class="umh.dao.entity.Workorder"
+            lazy="false"
+            property-ref="equipment"
+            cascade="none"
+            fetch="join"/>-->
+
+    </class>
+</hibernate-mapping>

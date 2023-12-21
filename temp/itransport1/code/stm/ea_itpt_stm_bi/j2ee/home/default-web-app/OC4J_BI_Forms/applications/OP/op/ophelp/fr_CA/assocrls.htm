@@ -1,0 +1,30 @@
+<HTML>
+<HEAD>
+<TITLE>Aide : règles d'association prédictives
+</TITLE>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+<BODY BGColor=#ffffff Text=#000000 Link=#0000ff VLink=#8000ff ALink=#0000ff>
+
+<p align="right"><a href="toc.htm">Sommaire</a>
+
+<a name="prdass01"></a>
+<H2>Règles d'association prédictives</H2>
+
+<a name="prdass02"></a> L'utilisation la plus connue des règles d'association correspond à ce que nous appelons " l'analyse du panier ", c'est-à-dire les règles concernant ce qui est à associer dans un chariot. Par exemple, " quatre-vingt pour cent des personnes achetant de la bière achètent également des chips ".
+<p> <a name="prdass03"></a> L'algorithme des règles d'association détermine des combinaisons d'articles apparaissant fréquemment lors des transactions et les décrit sous la forme des règles de type " si-alors " suivante : <br>
+
+<a name="prdass04"></a>     " Si A, alors B ". <br> où A est la condition et B la conséquence. <a name="prdass05"></a> (Notez que les deux parties de la proposition peuvent comporter plusieurs éléments ; par exemple, " Si A, B et C, alors D et E ". Pour les règles d'association prédictives, la conséquence ne contient qu'un seul élément).
+<p> <a name="prdass06"></a> Les règles de cette nature peuvent être nombreuses. Le plus difficile consiste à déterminer celles qui sont pertinentes ou intéressantes et qui permettent également de prendre des décisions commerciales concrètes. Par exemple, " quatre-vingt pour cent des personnes achetant de la bière et des bretzels achètent aussi du chocolat ". Cette combinaison n'est pas évidente et peut conduire à modifier la disposition des étalages : par exemple, le rayon du chocolat peut être rapproché de celui de la bière.
+<p> <a name="prdass07"></a> En revanche, une règle comme " quatre-vingt pour cent des personnes achetant de la peinture achètent également des pinceaux " n'est pas très utile, dans la mesure où elle est évidente et n'entraîne pas de modification de l'emplacement de ces articles dans le magasin (ils sont probablement déjà situés les uns à côté des autres).
+<p> <a name="prdass08"></a> De même, la règle " quatre-vingt pour cent des personnes achetant du dentifrice et des mouchoirs achètent également des tomates " n'est pas évidente et probablement pas utile car aucune décision commerciale concrète ne peut en découler.
+<p> <a name="prdass09"></a> Pour identifier les règles utiles ou intéressantes, trois mesures sont introduites : support, confiance et comparaison des chances.
+<p> <a name="prdass10"></a> Support : tout d'abord, déterminez les règles tangibles, c'est-à-dire soutenues par plusieurs exemples dans la base de données. Le support est le pourcentage des enregistrements obéissant à la règle, c'est-à-dire les paniers contenant à la fois A et B.
+<p> <a name="prdass11"></a> Confiance : déterminez ensuite les règles présentant le plus de confiance, c'est-à-dire le pourcentage de toutes les instances de A obéissant à la règle (contenant à la fois A et B). Par exemple, sur 10 instances de A, 8 panniers contiennent également B. La confiance est de 8 sur 10, soit 80 pour cent.
+<p> <a name="prdass12"></a> Comparaison des chances : compare les chances d'obtenir B en fonction de A avec celles d'avoir B dans n'importe quel panier. Parmi les trois mesures, cette dernière est la plus utile car elle optimise la prévision.
+<p>
+
+
+
+</body>
+</html>

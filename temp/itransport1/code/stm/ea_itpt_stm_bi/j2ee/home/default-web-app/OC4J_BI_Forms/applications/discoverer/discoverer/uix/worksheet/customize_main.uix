@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui"
+      xmlns:data="http://xmlns.oracle.com/uix/ui"
+      xmlns:bibeans="http://xmlns.oracle.com/bibeans"
+      xmlns:templates="http://www.oracle.com/discoverer/portletprovider">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="display_customize_connections_template.uit"/>
+    <templateImport source="display_customize_parameters_template.uit"/>
+    <templateImport source="display_customize_portlet_options_template.uit"/>
+    <templateImport source="../common/message_box_template.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>        
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+        <data name="stateData">
+          <method class="oracle.discoverer.applications.portletprovider.view.StateData"
+                  method="getStateData"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="${uix.data.nls.ws_customize_main_title}"/>
+          </metaContainer>
+          <contents>
+            <body>
+              <contents>
+                <form name="pageForm"
+                      destination="${uix.data.contextData.portalBaseURL}"
+                      method="POST">
+                  <contents>                    
+                    <formValue name="stateString"
+                               value="${uix.data.stateData.stateString}"/>
+                    <tableLayout width="90%" summary="">
+                      <contents>
+                        <rowLayout>
+                          <contents>
+                            <templates:message_box_template/>
+                          </contents>
+                        </rowLayout>
+                        <rowLayout>
+                          <contents>
+                  			    <pageLayout title="${uix.data.contextData.portletId == '1' ? uix.data.nls.ws_customize_main_title : uix.data.nls.gauges_customize_main_title}">
+                              <pageButtons>
+                                <pageButtonBar>
+                                  <contents>
+                                    <submitButton textAndAccessKey="${uix.data.nls.restore_default_custom_button_prompt}"
+                                                  event="RestoreDefaultCustom"/>
+                                    <button textAndAccessKey="${uix.data.nls.help_button_prompt}"
+                                            destination="${uix.data.contextData.portletId == '1' ? uix.helpTopic.c_ws1 : uix.helpTopic.dppg_11}"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.cancel_button_prompt}"
+                                                  event="Cancel"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.apply_button_prompt}"
+                                                  event="SaveCustomizations"/>
+                                  </contents>
+                                </pageButtonBar>
+                              </pageButtons>
+                              <contents>
+                                <hideShowHeader
+                                                text="${uix.data.nls.ws_customize_conn_header}"
+                                                id="connectionsHideShow"
+                                                disclosed="${'hide'!=uix.eventResult.connectionsHideShow}"
+                                                formSubmitted="true">
+                                  <contents>
+                                    <templates:display_customize_connections_template showButtons="${uix.eventResult.allowUserCustConn}"/>
+                                    <hideShowHeader
+                                                    text="${uix.data.nls.ws_parameters_header}"
+                                                    id="parameters"
+                                                    disclosed="${'hide'!=uix.eventResult.parameters}"
+                                                    rendered="${uix.eventResult.hasParams}"
+                                                    formSubmitted="true">
+                                      <contents>
+                                        <templates:display_customize_parameters_template showButtons="${uix.eventResult.allowParameterCust}"/>
+                                      </contents>
+                                    </hideShowHeader>
+                                 		<switcher childName="${uix.data.contextData.portletId}">
+                                      <case name="2">
+                                        <hideShowHeader text="${uix.data.nls.gauges_gauge_header}" id="gaugesHideShow" disclosed="${'hide'!=uix.eventResult.gaugesHideShow}" formSubmitted="true" rendered="${uix.data.portletData.gaugesCustomizeCustomize}">
+                                          <contents>
+                                            <switcher childName="${uix.eventResult.gaugesAllowCustomizeData == 'on' || uix.eventResult.gaugesAllowCustomizeDisplay == 'on'}">
+                                              <case name="true">
+                                                <include node="${ctrl:parsePage(uix,'../gauges/display_defaults_gauges_template')}"/>
+                                              </case>
+                                              <case name="false">
+                                                <include node="${ctrl:parsePage(uix,'../gauges/display_review_gauges_template')}"/>
+                                              </case>
+                                            </switcher>
+                                          </contents>
+                                        </hideShowHeader>
+                                      </case>
+                                    </switcher>
+                                  </contents>
+                                </hideShowHeader>                                
+                         		<switcher childName="${uix.data.contextData.portletId}">
+                              <case name="1">
+                                <flowLayout>
+                                <contents>
+                                <hideShowHeader
+                                                text="${uix.data.nls.ws_custom_grid_view_prompt}"
+                                                id="formatHideShow"
+                                                disclosed="${'hide'!=uix.eventResult.formatHideShow}"
+                                                rendered="${'WSViewNotAvailable'!=uix.eventResult.wsGridStateValue}"
+                                                formSubmitted="true">
+                                  <contents>
+                                    <rowLayout width="100%">
+                                      <contents>
+                                        <cellFormat hAlign="left">
+                                          <contents>
+                                            <styledText styleClass="OraInstructionText"
+                                                        text="${uix.data.nls.ws_cust_grid_view_properties}"/>
+                                          </contents>
+                                        </cellFormat>
+                                        <cellFormat hAlign="right">
+                                          <contents>
+                                            <submitButton textAndAccessKey="${uix.data.nls.update_button_prompt}"
+                                                          rendered="${'WSViewAvailable'==uix.eventResult.wsGridStateValue}"
+                                                          event="UpdateGridViewProperties"/>
+                                          </contents>
+                                        </cellFormat>
+                                      </contents>
+                                    </rowLayout>
+                                    <rowLayout>
+                                      <contents>
+                                        <spacer height="8"/>
+                                      </contents>
+                                    </rowLayout>
+                                    <rowLayout>
+                                      <contents>
+                                        <switcher childName="${uix.eventResult.wsGridStateValue}" default="WSViewAvailable">
+                                          <case name="WSViewAvailable">
+                                            <!-- Show the grid view. Need check if a form is required -->
+                                            <bibeans:presentation id="cachedWorksheet"
+                                              biPresentation="${uix.eventResult.cachedWorksheetBIBean}"/>
+                                          </case>
+                                            <case name="WSViewNeedsConn">
+                                              <styledText styleClass="OraDataText"
+                                                text="${uix.data.nls.ws_needs_connection_message}"/>
+                                            </case>
+                                          </switcher>
+                                      </contents>
+                                    </rowLayout>
+                                  </contents>
+                                </hideShowHeader>
+                                <hideShowHeader
+                                                text="${uix.data.nls.ws_custom_graph_view_prompt}"
+                                                id="graphHideShow"
+                                                disclosed="${'hide'!=uix.eventResult.graphHideShow}"
+                                                rendered="${'WSViewNotAvailable'!=uix.eventResult.wsGraphStateValue}"
+                                                formSubmitted="true">
+                                  <contents>
+                                    <rowLayout width="100%">
+                                      <contents>
+                                        <cellFormat hAlign="left">
+                                          <contents>
+                                            <styledText styleClass="OraInstructionText"
+                                                        text="${uix.data.nls.ws_cust_graph_view_properties}"/>
+                                          </contents>
+                                        </cellFormat>
+                                        <cellFormat hAlign="right">
+                                          <contents>
+                                            <submitButton textAndAccessKey="${uix.data.nls.update_button_prompt}"
+                                                          rendered="${'WSViewAvailable'==uix.eventResult.wsGraphStateValue}"
+                                                          event="UpdateGraphViewProperties"/>
+                                          </contents>
+                                        </cellFormat>
+                                      </contents>
+                                    </rowLayout>
+                                    <rowLayout>
+                                      <contents>
+                                        <spacer height="8"/>
+                                      </contents>
+                                    </rowLayout>
+                                    <rowLayout>
+                                      <contents>
+                                        <switcher childName="${uix.eventResult.wsGraphStateValue}" default="WSViewAvailable">
+                                          <case name="WSViewAvailable">
+                                              <bibeans:presentation source="${uix.data.contextData.portalShowGraphURL}"
+                                                biPresentation="${uix.eventResult.cachedWorksheetGraphBIBean}"
+                                                shortDesc="${uix.data.nls.ws_graph_image_text}"/>
+                                          </case>
+                                          <case name="WSViewNeedsConn">
+                                            <styledText styleClass="OraDataText"
+                                              text="${uix.data.nls.ws_needs_connection_message}"/>
+                                          </case>
+                                        </switcher>
+                                      </contents>
+                                    </rowLayout>
+                                </contents>
+                                </hideShowHeader>
+                                </contents>
+                                </flowLayout>
+                              </case>
+                            </switcher>
+                                <hideShowHeader
+                                                text="${uix.data.nls.portlet_options_prompt}"
+                                                id="portletOptionsHideShow"
+                                                disclosed="${'hide'!=uix.eventResult.portletOptionsHideShow}"
+                                                formSubmitted="true">
+                                  <contents>
+                                    <templates:display_customize_portlet_options_template showButtons="true"/>
+                                  </contents>
+                                </hideShowHeader>
+                              </contents>
+                            </pageLayout>
+                          </contents>
+                        </rowLayout>
+                      </contents>
+                    </tableLayout>
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers xmlns="http://xmlns.oracle.com/uix/controller">    
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.WorksheetReviewData"
+              method="loadReviewCustomizePage"/>
+    </event>
+  </handlers>
+</page>

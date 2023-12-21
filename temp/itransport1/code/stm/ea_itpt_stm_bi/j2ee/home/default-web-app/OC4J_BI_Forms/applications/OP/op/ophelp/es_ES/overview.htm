@@ -1,0 +1,41 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+
+<title>Visión General de OracleAS Personalization
+</title>
+</head>
+
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Contenido</a></div>
+
+<h2><a NAME="over01"></a>Visión General de OracleAS Personalization
+</h2>
+
+<a NAME="over03"></a>
+Oracle Application Server Personalization (OracleAS Personalization, OP) utiliza datos de las bases de datos Oracle para crear recomendaciones para aplicaciones Web.
+<p>
+
+OP se basa en la tecnología y creación de modelos de extracción de detalles de datos. Crea un modelo predictivo de preferencias del cliente utilizando datos de comportamiento basados en Web recopilados por una dirección Web, así como datos demográficos. 
+<p>
+
+<a NAME="over04"></a>
+Los datos de comportamiento que recopila pueden incluir preferencias y valores de navegación actuales e históricos del cliente, tanto de estado como de forma implícita. OP crea un modelo a partir de los datos recopilados (y almacenados en las tablas de bases de datos Oracle) y realiza recomendaciones personalizadas en tiempo real según el modelo. 
+<p>
+
+OracleAS Personalization <!-- uses the information in Oracle database tables to create 
+recommendations for web applications. It --> consta de los siguientes elementos:
+<ul><li><b>Grupo de Motor de Recomendaciones</b>: Recopilación de motores de recomendaciones relacionados. Los motores de recomendaciones de un grupo realizan recomendaciones basadas en el paquete desarrollado actualmente.
+    <li><b>Motor de Recomendaciones</b>: Recopila y procesa datos de la llamada en las aplicaciones Web y le devuelve recomendaciones personalizadas.
+    <li><b>Paquete</b>: Objeto creado utilizando la interfaz de usuario administrativa para planificar las creaciones de modelos. Los paquetes definen los valores de creación y otros atributos necesarios para los modelos de extracción de detalles de datos de creación.
+    <li><b>Repositorio de Objetos de Extracción de Detalles (MOR)</b>: Mantiene los resultados de metadatos de extracción de detalles y modelos de extracción de detalles según están definidos por el esquema de extracción de detalles de datos de OP; proporciona algoritmos de extracción de detalles básicos y funciones administrativas para usuarios de OP.
+    <li><b>Repositorio de Tablas de Extracción de Detalles (MTR)</b>: Contiene el esquema y datos fijos utilizados para crear paquetes.
+    <li><b>REAPI</b>: Recopilación de clases que permite a una aplicación Web escrita en Java recopilar y procesar de forma previa datos utilizados para crear modelos OP y obtener recomendaciones de OP (es decir, obtener productos de clientes concretos).
+</ul>
+Utilice la interfaz de usuario administrativa para gestionar las funciones de OracleAS Personalization: Crear y gestionar motores y grupos de recomendaciones, crear y gestionar paquetes, planificar creaciones y desarrollos de paquetes y planificar informes. Utilice el REAPI para recopilar datos de clientes basados en Web y obtener recomendaciones.
+<p>
+</body>
+</html>

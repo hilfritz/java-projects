@@ -1,0 +1,175 @@
+##################################################
+##         SHORT TUNNEL INTERFACE CONF          ##
+##################################################
+
+#itransport mode
+running_mode=$running_mode
+
+#interval to retry connection to OIEngine : seconds
+OIERetryInterval = 15
+#interval to retry connection to ST Engine : seconds
+STRetryInterval = 15
+#interval to retry to build ITPT Interface servant : seconds
+ITRetryInterval = 15
+#login interval : seconds
+LoginInterval = 10
+#ORB Timeout : seconds
+RequestTimeOut= 60
+#initial delay time : seconds
+InitialDelayTime = 10
+
+# internal (oi) naming server parameters
+OIENameServerHost=$oim_nameserver_ip
+OIENameServerPort=$oim_nameserver_port
+
+# external (ST) naming server parameters
+STNameServerHost=$st_nameserver_ip
+STNameServerPort=$st_nameserver_port
+
+#Corba Context Name
+OINamingContext=ITRANSPORT/ST/oi_st
+ITNamingContext=ITRANSPORT/OI/st_oi
+
+STNamingContext=ITransportITPMSAdapter
+ITPTNamingContext=ITPT2ITPMS
+
+#ST interface validation parameters to log into Tyco, assigned by Tyco
+STIntfUserName=itransport
+STIntfPassword=e3I1w8cYMiVhJOdfDc1prUJ4fNM=
+#ST itpms validation parameters to log into i-transport,assigned by itransport
+STITPTUserName=fct
+STITPTPassword=fct
+
+#ping timeout in minutes
+STPingTimeout= 5
+
+#Mapping table checking time: hours
+MappingTableCheckStartTimeHours =17
+#Mapping table checking time: minutes
+MappingTableCheckStartTimeMinutes =15
+
+
+# Operation DB parameters
+OPEDBURL=$db_ope_url
+OPEDBUserName=$db_st_ope_login_unencrypted
+OPEDBPassword=$db_st_ope_pwd_unencrypted
+
+# History DB Parameters
+HISTDBURL=$db_hist_url
+HISTDBUserName=$db_st_hist_login_unencrypted
+HISTDBPassword=$db_st_hist_pwd_unencrypted
+
+# GIS DB Parameters
+GISDBURL=$db_gis_url
+GISDBUserName=$db_st_gis_login_unencrypted
+GISDBPassword=$db_st_gis_pwd_unencrypted
+
+# main thread sleep time, after every sleep time it will check if any of the application
+# is down, and reinitialise if needed : Seconds
+MainThreadSleepTime=10
+
+#Plant reading Threshold
+# threshold interval (in Minutes)
+ThresholdInterval = 15 
+
+#min readings 
+MinReading.AMS.VEL-READING = -20.0
+MinReading.TLSW.LIGHT-LVL-RD = 1528
+
+#max readings 
+MaxReading.AMS.CO-READING = 150.0
+MaxReading.AMS.TEMP-READING = 100.0
+MaxReading.AMS.VEL-READING = 20.0
+MaxReading.AMS.VIS-READING = 15.0
+MaxReading.DIPR.CURR-READ = 1000.0
+MaxReading.DIPR.VOLT-READ = 425.0
+MaxReading.DIPR.WATT-READ = 400000.0
+MaxReading.DIPRW.CURR-READ-BLACK = 2500.0
+MaxReading.DIPRW.CURR-READ-BROWN = 2500.0
+MaxReading.DIPRW.CURR-READ-GREY = 2500.0
+MaxReading.DIPRW.VOLT-READ-BLACK = 500.0
+MaxReading.DIPRW.VOLT-READ-BROWN = 500.0
+MaxReading.DIPRW.VOLT-READ-GREY = 500.0
+MaxReading.DIPRW.WATT-READ = 32000
+MaxReading.TLS.LIGHT-LVL-RD = 6500
+MaxReading.TLSW.LIGHT-LVL-RD = 4500
+
+#value threshold (%)
+Threshold.AMS.CO-READING = 30
+Threshold.AMS.TEMP-READING = 30
+Threshold.AMS.VEL-READING = 30
+Threshold.AMS.VIS-READING = 30
+Threshold.DIPR.CURR-READ = 30
+Threshold.DIPR.VOLT-READ = 30
+Threshold.DIPR.WATT-READ = 30
+Threshold.DIPRW.CURR-READ-BLACK = 30
+Threshold.DIPRW.CURR-READ-BROWN = 30
+Threshold.DIPRW.CURR-READ-GREY = 30
+Threshold.DIPRW.VOLT-READ-BLACK = 30
+Threshold.DIPRW.VOLT-READ-BROWN = 30
+Threshold.DIPRW.VOLT-READ-GREY = 30
+Threshold.DIPRW.WATT-READ = 30
+Threshold.TLS.LIGHT-LVL-RD = 30
+Threshold.TLSW.LIGHT-LVL-RD = 30
+
+#PLC Equipment control - Set the type of value to send.
+# If not specified default value is 8 bits for FCT and 1 bit for WVT.
+PLCControlValueFormat.FCT.default=BIT8
+PLCControlValueFormat.WVT.default=BIT1
+
+PLCControlValueFormat.WVT.JFN.CMD-STATE=BIT2
+PLCControlValueFormat.WVT.JFNG.DIRECTION=BIT2
+PLCControlValueFormat.WVT.JFNG.MAINT-MODE=BIT2
+PLCControlValueFormat.WVT.JFNG.VENTILATION-MODE=FLOAT
+PLCControlValueFormat.WVT.JFNG.SUGGESTED-MODE=FLOAT
+PLCControlValueFormat.WVT.LSC.CURRENT-ITPMS-MODE-STATUS=FLOAT
+PLCControlValueFormat.WVT.LSC.ITPMS-MODE-SELECT=FLOAT
+PLCControlValueFormat.WVT.LSC.EMER-MODE-SELECT=FLOAT
+PLCControlValueFormat.WVT.TLC.STATE-CTRL=BIT2
+PLCControlValueFormat.WVT.BEA.STATE-CTRL=BIT2
+PLCControlValueFormat.WVT.DSV.STATE-CTRL=BIT2
+PLCControlValueFormat.WVT.IASC.DISABLE-INTRUSION-ALARM=BIT2
+PLCControlValueFormat.WVT.ITDR.DISABLE-DOOR-ALARM=BIT2
+PLCControlValueFormat.WVT.ELDR.DISABLE-DOOR-ALARM=BIT2
+PLCControlValueFormat.WVT.FEDR.DISABLE-DOOR-ALARM=BIT2
+PLCControlValueFormat.WVT.DOR.DISABLE-DOOR-ALARM=BIT2
+PLCControlValueFormat.WVT.ERBG.BARRIER-CONTROL=BIT2
+PLCControlValueFormat.WVT.TS.STATE-CTRL=BIT6
+
+#VMS Duration
+duration = 3
+
+#Buffer Threshold before sending the equipment status to OIE, miliseconds
+EquipStatusTask.Buffer.Threshold=10000
+
+# SCHEDULED JOBS
+#schedule.itransport.oim.intf.st.schedule.Equip_Status_Poll_PeriodTask=60 000|3 600 000
+schedule.itransport.oim.intf.st.schedule.Mapping_Table_PeriodTask=60 000|86 400 000
+schedule.itransport.oim.intf.st.schedule.NameServer_WatchDog=60 000|60 000
+schedule.itransport.oim.intf.st.schedule.OIPingPeriodTask=20 000|30 000
+schedule.itransport.oim.intf.st.schedule.RBBI_MSG_PeriodTask=60 000|604 800 000
+schedule.itransport.oim.intf.st.schedule.STPingPeriodTask=60 000|60 000
+
+schedule.itransport.utils.run.Runn$Job=60 000|60 000
+schedule.itransport.utils.DB_Connection$Job=60 000|60 000
+schedule.itransport.utils.PropertiesUtil$Job=60 000|5 000
+
+
+# LOGS
+log4j.rootLogger=$oim_log_level, stdout, interface
+
+# console appender
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.Target=System.out
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.Threshold=WARN
+
+### intf file appender
+log4j.appender.interface = org.apache.log4j.DailyRollingFileAppender
+log4j.appender.interface.File = $oim_log_dir/stintf.log
+log4j.appender.interface.Append = true
+log4j.appender.interface.DatePattern = '.'yyy-MM-dd'.txt'
+log4j.appender.interface.layout = org.apache.log4j.PatternLayout
+log4j.appender.interface.layout.ConversionPattern =%d %5p [%c:%L] - %m%n

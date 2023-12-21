@@ -1,0 +1,34 @@
+# Test inputs for UpdateScenario 
+######################################################################
+2			# tester command (2: test UpdateScenario)
+99990			# ScenarioID
+1			# Fire [int]
+1			# Activation [int]
+0			# Inhibition [int]
+TEST 1 UPDATE			# Description [str64]
+y			# Add another command(Y/N)?
+allus_t934		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue934		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+y			# Add another command(Y/N)?
+allus_t935		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue935		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+y			# Add another command(Y/N)?
+allus_t936		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue936		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+y			# Add another command(Y/N)?
+allus_t937		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue937		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+n			# Add another command(Y/N)?
+0			# tester command (0: Exit)

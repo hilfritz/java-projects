@@ -1,0 +1,136 @@
+<?xml version="1.0" standalone="no"?>
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!DOCTYPE SHOW_SHIPMENT_003 SYSTEM "161_show_shipment_003.dtd">
+<SHOW_SHIPMENT_003>
+	<CNTROLAREA>
+		<BSR>
+			<VERB>SHOW</VERB>
+			<NOUN>SHIPMENT</NOUN>
+			<REVISION>003</REVISION>
+		</BSR>
+		<SENDER>
+			<LOGICALID>XX141HG09</LOGICALID>
+			<COMPONENT>UOMGROUP</COMPONENT>
+			<TASK>SHOW</TASK>
+			<REFERENCEID>112233</REFERENCEID>
+			<CONFIRMATION>1</CONFIRMATION>
+			<LANGUAGE>ENG</LANGUAGE>
+			<CODEPAGE>test</CODEPAGE>
+			<AUTHID>MROWELL</AUTHID>
+		</SENDER>
+		<DATETIME qualifier="CREATION">
+			<YEAR>2000</YEAR>
+			<MONTH>10</MONTH>
+			<DAY>15</DAY>
+			<HOUR>22</HOUR>
+			<MINUTE>11</MINUTE>
+			<SECOND>23</SECOND>
+			<SUBSECOND>0000</SUBSECOND>
+			<TIMEZONE>-0600</TIMEZONE>
+		</DATETIME>
+	</CNTROLAREA>
+	<DATAAREA>
+		<SHOW_SHIPMENT>
+			<SHIPMENT>
+				<!--Datetime SHIPMENT document was updated/created-->
+				<DATETIME qualifier="DOCUMENT">
+					<YEAR>2000</YEAR>
+					<MONTH>10</MONTH>
+					<DAY>15</DAY>
+					<HOUR>22</HOUR>
+					<MINUTE>11</MINUTE>
+					<SECOND>23</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>-0600</TIMEZONE>
+				</DATETIME>
+				<!--Scheduled Delivery Datetime segment-->
+				<DATETIME qualifier="DELIVSCHED">
+					<YEAR>2000</YEAR>
+					<MONTH>10</MONTH>
+					<DAY>18</DAY>
+					<HOUR>22</HOUR>
+					<MINUTE>11</MINUTE>
+					<SECOND>23</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>-0600</TIMEZONE>
+				</DATETIME>
+				<!--Scheduled Shippment Datetime segment-->
+				<DATETIME qualifier="SHIPSCHED">
+					<YEAR>2000</YEAR>
+					<MONTH>10</MONTH>
+					<DAY>15</DAY>
+					<HOUR>22</HOUR>
+					<MINUTE>11</MINUTE>
+					<SECOND>23</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>-0600</TIMEZONE>
+				</DATETIME>
+				<!--Shipment Identification Number-->
+				<DOCUMENTID>A1234</DOCUMENTID>
+				<!--Sender/Vendor Identification Number-->
+				<SHIPPERID>A4567</SHIPPERID>
+				<!--Carrier Identifier-->
+				<CARRIER>UPS</CARRIER>
+				<!--Carrier Service Identifier-->
+				<CARRSRVLVL>2nd. Day Air</CARRSRVLVL>
+				<!--Customer/Recipient Data-->
+				<PARTNER>
+					<NAME index="1">Some Customer Inc.,</NAME>
+					<PARTNRID>80980</PARTNRID>
+					<PARTNRTYPE>ShipTo</PARTNRTYPE>
+					<!-- location address -->
+					<ADDRESS>
+						<!--Ship to Street1 = ADDRLINE1-->
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<!--Ship to Street2 = ADDRLINE2-->
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<!--Ship to City = CITY-->
+						<CITY>PITTSBURGH</CITY>
+						<!--Ship to Country = COUNTRY-->
+						<COUNTRY>USA</COUNTRY>
+						<!--Ship to Postal Code = POSTALCODE-->
+						<POSTALCODE>16456</POSTALCODE>
+						<!--Ship to State/Province = STATEPROVN-->
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<!--Ship to Attention = NAME1-->
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+				<SHIPITEM>
+					<QUANTITY qualifier="ITEM">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>0</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<UOM>EA</UOM>
+					</QUANTITY>
+					<QUANTITY qualifier="SHIPPED">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>0</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<UOM>EA</UOM>
+					</QUANTITY>
+					<ITEM>Z123456</ITEM>
+					<ITEMDESC>This is an Item Description Field</ITEMDESC>
+					<PACKING>Z123456</PACKING>
+					<USERAREA>
+						<PSDI.SHOW_SHIPMENT_003.SHIPITEM.USERAREA>
+							<PSDI.PCKSLIPNUM index="1">3883-2A</PSDI.PCKSLIPNUM>
+						</PSDI.SHOW_SHIPMENT_003.SHIPITEM.USERAREA>
+					</USERAREA>
+					<DOCUMNTREF>
+						<!--Customer PO Number Reference-->
+						<DOCTYPE>POID</DOCTYPE>
+						<DOCUMENTID>A1234</DOCUMENTID>
+						<PARTNRID>123</PARTNRID>
+						<PARTNRTYPE>CUSTOMER</PARTNRTYPE>
+						<!--Line Number Reference-->
+						<LINENUM>001</LINENUM>
+					</DOCUMNTREF>
+				</SHIPITEM>
+			</SHIPMENT>
+		</SHOW_SHIPMENT>
+	</DATAAREA>
+</SHOW_SHIPMENT_003>

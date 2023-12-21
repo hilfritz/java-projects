@@ -1,0 +1,148 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+#include <sqlca.h>
+#include <sqlda.h>
+#include <sqlcpr.h>
+
+#include "cgdata.h"
+//if header file includes any EXEC clause, use next
+//EXEC SQL INCLUDE data.h;
+/***************************************************************
+***************************************************************/
+int sql_error(char *msg)
+{ 
+int errCode;
+
+    unsigned char err_msg[512];
+    size_t buf_len, msg_len;
+
+    EXEC SQL WHENEVER SQLERROR CONTINUE;
+
+	/* Call sqlglm() to get the complete text of the error message. */
+    buf_len = sizeof (err_msg);
+    sqlglm(err_msg, &buf_len, &msg_len);
+    printf("%.*s\n", msg_len, err_msg);
+    errCode=sqlca.sqlcode;
+    EXEC SQL ROLLBACK RELEASE;
+    return errCode;
+} 
+/***************************************************************
+***************************************************************/
+int readData_internal(sql_context& ctx,emp_info** data,int begin_sal)
+{
+emp_info* header=NULL;
+int count=0;
+EXEC SQL BEGIN DECLARE SECTION;
+	int sal;
+	char emp_name[UNAME_LEN]; 
+    float salary; 
+	short emp_name_ind;
+    short salary_ind;	
+EXEC SQL END DECLARE SECTION;
+
+sal=begin_sal;
+
+EXEC SQL CONTEXT USE :ctx;/*a must for multi-thread*/
+EXEC SQL WHENEVER SQLERROR DO return (sql_error("ORACLE error--"));
+   EXEC SQL DECLARE curCG CURSOR FOR 
+        SELECT NAME, SALARY 
+		FROM CG.TESTPROC 
+        WHERE SALARY<:sal; 
+
+    EXEC SQL OPEN curCG; 
+ 
+    printf("Name   Salary   \n"); 
+    printf("-----------   ------  \n"); 
+ 
+	/* break the loop when no more data can be retrieved on the cursor.*/
+    EXEC SQL WHENEVER NOT FOUND DO break;
+    for (;;) 
+    { 
+		EXEC SQL FETCH curCG INTO :emp_name:emp_name_ind, :salary:salary_ind;
+		emp_info* temp=new emp_info();
+		if(emp_name_ind<0)
+			strcpy(temp->emp_name,"NULL Name");
+		else
+			strcpy(temp->emp_name,emp_name);
+		temp->salary=salary;
+		temp->next=header;
+		header=temp;
+		count++;
+    } 
+    EXEC SQL CLOSE curCG;
+	//data=&header;//dosen't work
+	*data=header;//ok
+	return count;
+}
+/***************************************************************
+***************************************************************/
+void printData(emp_info* data)
+{
+	while(data)
+	{
+		emp_info* temp=data;
+		data=data->next;
+		printf("Name=%4s,Salary=%8.2f\n",temp->emp_name,temp->salary);
+	}
+}
+/***************************************************************
+***************************************************************/
+void freeData(emp_info* data)
+{
+	while(data)
+	{
+		emp_info* temp=data;
+		data=data->next;
+		delete temp;
+	}
+}
+/***************************************************************
+***************************************************************/
+int connectToDB(sql_context& ctx,char* username,char* password, char* datasid)
+{
+EXEC SQL BEGIN DECLARE SECTION;
+	char u[UNAME_LEN]; 
+	char p[PWD_LEN];
+	char sid[PWD_LEN];
+EXEC SQL END DECLARE SECTION;
+
+	strcpy(u,username);
+	strcpy(p,password);
+	strcpy(sid,datasid);
+	
+	EXEC SQL CONTEXT USE :ctx;/*a must for multi-thread*/
+    EXEC SQL WHENEVER SQLERROR DO return (sql_error("ORACLE error--"));
+    EXEC SQL CONNECT :u IDENTIFIED BY :p USING :sid;
+	return 0;
+}
+/***************************************************************
+***************************************************************/
+int disconnectDB(sql_context& ctx)
+{
+EXEC SQL CONTEXT USE :ctx;
+EXEC SQL WHENEVER SQLERROR DO return (sql_error("ORACLE error--"));
+EXEC SQL COMMIT WORK RELEASE;
+return 0;
+}
+/***************************************************************
+***************************************************************/
+int readData(emp_info** data)
+{
+emp_info* out=NULL;
+int ret;
+EXEC SQL BEGIN DECLARE SECTION;
+sql_context ctx;
+EXEC SQL END DECLARE SECTION;
+
+	EXEC SQL ENABLE THREADS;
+	EXEC SQL CONTEXT ALLOCATE :ctx;
+
+	connectToDB(ctx,"dbo","dbo","tt0103");
+	ret=readData_internal(ctx,&out,5000);
+	disconnectDB(ctx);	
+	EXEC SQL CONTEXT FREE :ctx;
+	*data=out;
+	return ret;
+}

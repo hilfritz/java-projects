@@ -1,0 +1,7 @@
+#!/bin/ksh
+
+ps -ef | grep ERPInterface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/erppid
+
+kill -9 `cat /usr/local/itransport/shutdown/erppid`
+
+rm -f erppid

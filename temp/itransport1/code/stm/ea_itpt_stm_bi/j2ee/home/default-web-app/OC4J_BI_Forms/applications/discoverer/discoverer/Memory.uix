@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:bibeans="http://xmlns.oracle.com/bibeans"
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="Memory Information" allowCaching="true">
+          <contents>
+            <body>
+              <contents>
+                <template:commonPageLayout helpRendered="false" preferencesRendered="false">
+                  <contents>
+                    <html:noscript>
+                      <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.noscript']}" />
+                    </html:noscript>
+                    <messageComponentLayout width="600">
+                    <contents>
+                      <messageStyledText styleClass="OraInstructionText" prompt="Open sessions" tip="Number of open sessions in the current vm" text="${uix.eventResult.sessionCount}" />
+                      <messageStyledText styleClass="OraInstructionText" prompt="Memory per session" tip="WARNING! Includes memory not used by this product. The calculation is heap in use size divided by the number of open sessions" text="${uix.eventResult.memoryPerSessionKB}" />
+                      <messageStyledText styleClass="OraInstructionText" prompt="Heap in use" tip="Total memory in use" text="${uix.eventResult.heapInUseKB}" />
+                      <messageStyledText styleClass="OraInstructionText" prompt="Heap size" tip="Current heap size" text="${uix.eventResult.heapSizeKB}" />
+                      <messageStyledText styleClass="OraInstructionText" prompt="Heap free size" tip="The amount of free memory in the currently allocated heap size" text="${uix.eventResult.heapFreeKB}" />
+                      <messageStyledText styleClass="OraInstructionText" prompt="Heap max size" tip="The largest size the heap can reach" text="${uix.eventResult.heapMaxSizeKB}" />
+                    </contents>
+                    </messageComponentLayout>
+                    <rowLayout>
+                    <contents>
+                    <spacer width="1" height="12" />
+                    </contents>
+                    </rowLayout>
+                    <tip><contents><styledText styleClass="OraInstructionText" text="WARNING! All memory statistics on this page include memory used by other applications.  This should only be used for reference and does not indicate memory used only by OracleBI Discoverer" /></contents></tip>
+                  </contents>
+                </template:commonPageLayout>
+              </contents>
+            </body>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.viewer.view.dataprovider.MemoryUsageProxy" method="retrieveMemoryData" />
+    </event>
+  </handlers>
+</page>

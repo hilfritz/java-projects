@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="${uix.eventResult.about}" allowCaching="true">
+          <contents>
+            <body>
+            <contents>
+            <template:commonPageLayout helpID="disco_vw_about" title="${uix.eventResult.about}">
+              <pageStatus>
+                <flowLayout>
+                  <contents>
+                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.aboutPageProductDescriptionText']}" />
+                  </contents>
+                </flowLayout>
+              </pageStatus>
+              <contents>
+                <html:noscript>
+                  <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.noscript']}" />
+                </html:noscript>
+                 <stackLayout>
+                   <contents>
+                      <spacer width="1" height="12" />
+                   </contents>
+                 </stackLayout>                            
+                 <header  text="${uix.data.nls['text.componentVersions']}">
+ 		   <contents>
+ 		     <tableLayout summary="">
+ 		     <contents>
+                     <rowLayout rendered="${uix.eventResult.isViewer}">
+                       <contents>
+                         <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                           <contents>
+                             <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.viewer']}" />
+                           </contents>
+                         </cellFormat>
+                         <cellFormat>
+                           <contents>
+                             <spacer width="10" height="1" />
+                           </contents>
+                          </cellFormat>
+                          <cellFormat vAlign="top" hAlign="left">
+                            <contents>
+                              <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.viewerVersion}" />
+                            </contents>
+                          </cellFormat>
+                        </contents>
+                     </rowLayout>
+                     <rowLayout rendered="${!uix.eventResult.isViewer}">
+                       <contents>
+                         <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                           <contents>
+                             <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.plus']}" />
+                           </contents>
+                         </cellFormat>
+                         <cellFormat>
+                           <contents>
+                             <spacer width="10" height="1" />
+                           </contents>
+                          </cellFormat>
+                          <cellFormat vAlign="top" hAlign="left">
+                            <contents>
+                              <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.viewerVersion}" />
+                            </contents>
+                          </cellFormat>
+                        </contents>
+                     </rowLayout>
+                     <rowLayout>
+                       <contents>
+                         <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                           <contents>
+                             <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.pdf']}" />
+                           </contents>
+                         </cellFormat>
+                         <cellFormat>
+                           <contents>
+                             <spacer width="10" height="1" />
+                           </contents>
+                          </cellFormat>
+                          <cellFormat vAlign="top" hAlign="left"> 
+                            <contents>
+                              <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.pdfVersion}" />
+                            </contents>
+                          </cellFormat>
+                        </contents>
+                     </rowLayout>
+                     <rowLayout rendered="${uix.eventResult.isNotOLAPConnection}">
+                       <contents>
+                         <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                           <contents>
+                             <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.server']}" />
+                           </contents>
+                         </cellFormat>
+                         <cellFormat>
+                           <contents>
+                             <spacer width="10" height="1" />
+                           </contents>
+                          </cellFormat>
+                          <cellFormat vAlign="top" hAlign="left">
+                            <contents>
+                              <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.serverVersion}" />
+                            </contents>
+                          </cellFormat>
+                        </contents>
+                     </rowLayout>
+                  </contents>
+                </tableLayout>
+                </contents>
+                </header>
+                <stackLayout>    
+                  <contents>
+                    <spacer width="2" height="30" />
+                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.copyright']}" />
+                    <spacer width="2" height="12" />
+                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.legalWarning']}" />
+                  </contents>
+                </stackLayout>
+		    <form id="aForm" name="aForm" method="POST">
+		      <contents>
+			<rawText   text="${uix.eventResult.concatScript}">
+			</rawText>
+		      </contents>
+		    </form>
+              </contents>
+            </template:commonPageLayout>
+	    </contents>            
+            </body>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+	      <method class="oracle.discoverer.applications.viewer.view.dataprovider.AboutPageProxy" method="retrieveAboutPageData" />
+    </event>
+  </handlers>
+</page>

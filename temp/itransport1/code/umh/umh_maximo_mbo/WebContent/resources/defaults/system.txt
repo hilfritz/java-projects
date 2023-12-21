@@ -1,0 +1,143 @@
+// Common System messages
+
+///////////////////////////////////////////////////// User Messages
+
+// The default MAJOR Exception
+major= A major exception has occurred.
+
+
+// Field messages
+//
+maxlength=The value specified {0} exceeds the maximum field length for the {1} attribute in the {2} object.
+invaliddate=The date format is not valid.
+invalidtime=The time format is not valid.
+invaliddatetime=The date/time format is not valid.
+invalidnumber=Not a valid number.
+invalidduration={0} is not a valid duration.
+invalidyorn=Not a valid boolean value.
+invalidamount={0} is not a number.
+invalidtype=Not a valid data type.
+noattribute=Attribute {0} does not exist.
+null=Required field {0} is blank.
+booleannull=Boolean field is blank and requires a value.
+nocurrentmbo=There is no current record in the set.
+noquery=Cannot query on field {0}.
+segmentreqd=The {0} segment must be entered.
+invalidgl=Invalid GL account. Either the required components are not filled or the component''s values are not valid.
+gldisabled=GL account is disabled.
+FieldCriteriaNotFound=Criteria {0} not found.  Field class construction is incomplete.
+//   {0} = column title, {1} = entered value, e.g. "Document qqqqqq is not valid."
+notvalid={0} {1} is not valid.
+notinvaluelist={0} {1} is not in the value list.
+//
+norelationship=A relationship called {0} does not exist for the {1} business object.
+duplicatekey={0} {1} already exists.
+fieldvalidationerror={0} did not validate. 
+fieldnotregistered=Field {0} is not registered.
+
+// Serious system problems !
+//
+sql=Database error number {0} has occurred.\nPlease contact your system administrator for assistance.
+noclass=Class not found.
+execute=Class instanciation error.
+nomethod=Constructor not found.
+access=Illegal access error.
+datadictionary=Data dictionary error.               
+noupdate=Unable to set the value of the attribute.
+keyformat=The type of the value passed to the findKey method is not valid.
+invalidCountConst=Call to MboSet.count method with unrecognized constant {0}.
+invalidsaveparms=One or more parameters in MXTransactionImpl.setIndexOf are not valid.
+invalidAppName=The application name {0} is not valid.
+unknownerror=An unknown error has occurred.\nPlease contact your system administrator for assistance.
+cannotchangeorg=The organization identifier cannot be changed.
+cannotchangesite=The site identifier cannot be changed.
+invalidsite={0} is not a valid site.
+invalidorg={0} is not a valid organization.
+invalidorgandsite=Site {0} does not belong to organization {1}.
+
+// Remote Exceptions
+//
+notconnected=Not currently connected to a server.
+remoteexception=A network error has occurred.\nPlease contact your system administrator for assistance.
+unknownhostexception=The specified host cannot be found.\nPlease contact your system administrator for assistance.
+connectexception=The system was unable to connect to an application server on the specified host.\nPlease ensure that the application server is running.
+objectnotfound=Specified object not found.
+unknownobject=Unknown Object
+notboundexception=The system was unable to connect to an application server on the specified host.\nPlease ensure that the application server is running.
+malformedurlexception=The system was unable to connect to an application server on the specified host.\nPlease ensure that the application server is running.//
+unmarshalexception=Connection to the server has been reset.\nPress refresh in your browser to restore connection.
+marshalexception=Connection to the server has been reset.\nPress refresh in your browser to restore connection.
+
+// Optimistic locking exception
+//
+//rowupdateexception=Record has been updated by another user. Refetch and try again.
+rowupdateexception=Record has been updated.
+
+// General Messages
+//
+connecting=Connecting to application server at {0}.
+initialized=Browser initialized.
+savechanges=Changes have been made.  Select OK to save changes or Cancel to cancel changes before exiting.
+firstrecord=At first record.
+lastrecord=At last record.
+norecord=No records found that match the specified query.
+menu=Unable to load the specified menu resource.
+saverecord=Record has been saved.
+deleterecord=Record has been deleted.
+duprecord=Record has been duplicated.
+savebookmark=Record has been bookmarked.
+savequery=Query has been saved.
+nomarketplace=The capability to search the IPC is not installed and can not be accessed.
+
+// Database sequence messages
+seqnotexist=Neither {0} sequence nor {1} sequence exist. 
+
+// Maintenance of Mbos in the system package
+domainExists=A domain exists for this value list.
+syscolRefExists=A system column reference exists for this value list.
+maxvarKeySystem=Organization and Site must both be blank.
+maxvarKeyOrg=Site must be blank.
+maxvarKeySite=Organization must be blank.
+invalidtbname=Table name is not valid.
+
+//StatefulMbo message
+historyrecord=Status cannot be changed on history record(s).
+maxlenreached=Autokey value exceeds the length of {0}.  Contact your systems administrator. 
+
+//report related error messages
+ACWebServerNull=Actuate Web Server property is not set in the MXServer property file.
+ACRptServerNull=Actuate Report Server is not set in the MXServer property file.
+ACAdminPassNull=Actuate Report Server Administrator password is not set in the MXServer property file.
+ACHostNull=SMTP Host is not set in the MXServer property file.
+ACDocumentRootNull=acDocumentRoot property is not in the MXServer property file.
+ACDbConnectStringNull=Actuate database connection string is not set in the MXServer property file.
+
+
+///////////////////////////////////////////////////// Development Messages
+
+noduplicate=Duplicate method does not exist for the mbo.
+badVarType=MaxVarType is not valid.
+notvalidmaxvarvalue=The MaxVarValue is not valid.
+maxvarnotfound=No record found in maxvars table for maxvar {0}.
+
+//Multi-site setup for maxvars
+VarInputOwner=The owner of the non-persistent Mbo for MaxVarInput has to be an organization.
+
+// Multi-Language related messages - functionality not yet available
+LangNoLoad=No languages loaded.
+baduserlang=User''s locale has an unrecognized language code.
+LangInvalidYORN=''{0}'' does not corrospond to a yes/no character value for language code {1}.
+LangDefineTwice=Attempted to define language code {0} twice.
+BaseLang=Unable to define base language code.
+LangNotFound=No loaded language information matches code {0}.
+LangDisabled=Language code {0} is not enabled for use.
+NoBaseLang=No base language was defined.
+scriptfilenotfound=Script class or text file for {0} does not exist.Please contact system administrator.
+scriptrunerror=Error running automatic database update. Please check the log file.
+meascriptrunerror=Error running MEA automatic database update scripts. Please check the MEA log file.
+meaupgnotfound=MEA Database version is not found (MEAUPG).  Please contact your system administrator.
+autodberror=Instlled database is newer than last release database. Please contact system administrator.
+versionmismatch=DB version(MAXUPG) is not same as either last release version or current release version.
+meaversionmismatch=MEA DB version(MEAUPG) is not same as either last release version or current release version.
+meaautodberror=Instlled MEA database is newer than last release database. Please contact system administrator.
+FauxNotImp=FauxMboSet method {0} not implemented.

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.entity.SiteUser" table="SITEUSER" schema="MAXIMO">
+       <id name="rowstamp" 
+           type="string" 
+           column="ROWSTAMP" 
+           length="40">
+          <generator class="assigned" />
+       </id>
+
+       <property name="username" type="string" column="USERNAME" length="18" />
+       <property name="orgid" type="string" column="ORGID" length="8" />
+       <property name="laborcode" type="string" column="LABORCODE" length="20" />
+
+       <!--  associations to Site -->
+       <many-to-one
+        name="site"
+        class="umh.dao.entity.Site"
+        column="SITEID"
+        insert="false"
+        update="false"
+        outer-join="true"
+        not-found="ignore"
+       />
+
+    </class>
+</hibernate-mapping>

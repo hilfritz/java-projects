@@ -1,0 +1,73 @@
+// All messages for Location
+// User Messages
+invalidstore=Location is not a valid store room.
+invaliduserstore={0} is not allowed to use storeroom {1}.
+addlocations=Entry is not valid.
+invaliditem=Item number is not valid.
+invalidlocation=Location is not valid.
+invalidfailurecode=Failurecode is not valid.
+invalidstatus=Status is not valid.
+companiesadded=Company records have been created.
+companieadded=A company record has been created.
+invalidusersite={0} does not have access to site {1}.
+invalidlocationsite=Location {0} does not exist in site {1}.
+cannotassociatesystem=Only operating locations may be associated with systems.
+
+//"location cannot be deleted"-type messages
+noDelMultiSys=Locations belonging to more than one system cannot be deleted.
+openwoforloc=Operating locations associated with an active work order cannot be deleted.
+openpoforloc=Operating locations associated with an active purchase order cannot be deleted.
+openprforloc=Operating locations associated with an active purchase requisition cannot be deleted.
+openmrforloc=Operating locations associated with an active requisition cannot be deleted.
+pmexist=PM record(s) exist for {0}.
+locexistintables=Cannot delete location {0} because it is referenced in the application(s) {1}.
+cannotChangeDefault=To make {0} a default storeroom will result in updating current default storeroom {1} to non-default storeroom. But user {2} is not authorized to use storeroom {3}. 
+loconroute=Cannot delete a location that is on a route {0}.
+
+// All the messages that are for the Locsystem components.
+addlocsystem=Entry is not valid.
+deletelocsystem= Cannot delete this system, since it is referenced by locations.
+deleteLocation=Location has children in a hierarchical system and may not be deleted.
+hierarchyExists=System {0} is a hierarchical system and it already has a top level location. Please specify the parent in the Belongs To field.
+hierarchyHasNotExisted=There has not been a hierarchy in system {0} yet. This location cannot belong to any other location.
+locationIsNotInSystem=Location {0} is not in system {1}. 
+//For Lochierarchy object
+invalidlocsystem=System is not valid.
+invalidprocess=The primary system must be hierarchical.
+selfChildSameValue=A location cannot be its own descendant.
+selfParentSameValue=A location cannot be its own parent.
+newParentSameValue=The new parent entered is the same as the current parent. Please enter a different value.
+relationExists=This relation already exists.
+noSystemDefined=You must specify a system to define a relation between locations.
+mayMakeNetwork={0} will make the {1} system a network system. Please use Manage Systems to make the system networked before performing this action.
+mayMakeNetworkDelete=Deleting this connection will make the {0} system a network system. Please use Manage Systems to make the system networked before performing this action.
+mayMakeNetworkMultiParents=This location already has a parent. Adding one here will make the {0} system a network system. Please use Manage Systems to make the system networked before performing this action.
+parentNotInAnySystem=Location {0} is not a member of any system. It cannot be a parent.
+duplicateSystem=This location has been associated to system {0}.
+// common validation messages
+NotValidLoc={0} {1} is not a valid location.
+NotValidAllLoc={0} {1} is not a valid location.
+NotValidStoreLoc={0} {1} is not a valid storeroom location.
+NotValidInventoryLoc={0} {1} is not a valid inventory location.
+NotValidNonInventoryLoc={0} {1} is not a valid location. Only Operating, Repair, Salvage and Vendor Locations are valid. Storeroom, Courier and Labor Locations are not valid.
+NotValidOperatingLoc={0} {1} is not a valid operating location.
+noDefaultStoreroom=No default storeroom was found.
+nonStoreroomDefaultError=Only storeroom locations can be marked as default.
+NotValidNonStoreType=Please enter a non-storeroom type.
+StatusNull=Please specifiy a valid status.
+SameStatus=The status entered is the same as the location''s current status. Please enter a different status.
+inventoryNotCreated=Items {0} currently exist in storeroom {1}. Inventory records were not created.
+parentExists=Location {0} is already a parent of {1} in system {2}. Cannot be entered as a child here.
+childExists=Location {0} is already a child of {1} in system {2}. Cannot be entered as a parent here.
+
+// Development Messages
+canNotCallDelete=The delete(long) method of LocHierarchy should not be called directly. Please call one of the three remote methods provided in LocHierarchyRemote.
+noDeleteLocSpec=Only the Location or the ClassSpec object can delete this LocationSpec.
+locstatusNoDelete=A LocStatus record can only be deleted through an owning Location object.
+locstatusNoAdd=A LocStatus record can only be added through an owning Location or LocSystem object.
+LocHierarchyNoAdd=A LocHierarchy object can only be added through an owning Location object.
+noAddItemsToStore=Storeroom locations not available. Please use Storeroom Management to set up storerooms before using this action.
+InvalidLocationType=Status can be changed only for an operating location.
+//drilldown
+noEq=No equipment found at this location.
+multiTop=Multiple top-level equipment at this location.

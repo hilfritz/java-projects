@@ -1,0 +1,1102 @@
+package itransport.oim.intf.umh;
+
+/**
+ * <p>Title: UMH Interface - UConsts</p>
+ * <p>Description: Constants for UMHInterface package</p>
+ * <p>Copyright: Copyright (c) 2004</p>
+ * <p>Company: CET Technologies Pte Ltd</p>
+ * @author Tok Meng Yong
+ * @version 6.1.1
+ *
+ * Version    Date      Author    Remarks
+ * --------------------------------------
+ * 1.1        20050301  TMY       Added error codes for DatabaseMapper (map GLIDE technical alarm task)
+ * 3.0        20050324  TMY       Added error codes for decryption of database access credentials
+ * 3.3        20050411  TMY       Added error code for periodic method IU_SMS invocation when OIE is not connected
+ * 5.2        20050421  TMY       Added error code for log file rollover & failure to get print stream for logging exception stack trace
+ * 5.4        20050505  TMY       Added property keys (PROPKEY_DB_FBURL, PROPKEY_DB_FBUSER, PROPKEY_DB_FBPWD) for fallback database url, username & password respectively
+ * 5.4        20050505  TMY       Added error codes for SecurityManager for decrypting fallback database user ID & password
+ * 5.4        20050506  TMY       Added error codes for UStaticDataManager & UDBMapper for mapping UMH static data from staging server to itpt fallback database
+ * 5.5        20050511  TMY       Added error codes for startup & shutdown of buffer manager, event manager, security manager, & socket manager
+ * 5.5        20050516  TMY       Added error codes for resolving/binding name context & performing database connector operations
+ * 5.5        20050516  TMY       Added configuration setting for enabling/disabling screen output of tracing messages
+ * 6.1.1      20051125  TMY       Added names for connection pools (ope, fallback & staging server)
+ * 6.1.1      20051125  TMY       Added properties keys (PROPKEY_DB_OPMAXCONN, PROPKEY_DB_STGMAXCONN, PROPKEY_DB_FBMAXCONN) for max connection of each connection pool
+ */
+
+public class UConsts {
+    // Message/Error code base reference
+    public static final int ERRCODE_BASE_UMHINTFMAIN      =  1000;  // when error is detected within UMHInterfaceMain
+    public static final int ERRCODE_BASE_CONFIGS          =  2000;  // when error is detected within UConfigs
+    public static final int ERRCODE_BASE_LOGGER           =  3000;  // when error is detected within ULogger
+    public static final int ERRCODE_BASE_LOGBUFFER        =  4000;  // when error is detected within ULogBuffer
+    public static final int ERRCODE_BASE_CODEMAPPER       =  5000;  // when error is detected within UCodeMapper
+    public static final int ERRCODE_BASE_LOCATOR          =  6000;  // when error is detected within ULocator
+    public static final int ERRCODE_BASE_BUFFERMGR        =  7000;  // when error is detected within UBufferManager
+    public static final int ERRCODE_BASE_CORBAMGR         =  8000;  // when error is detected within UCorbaManager
+    public static final int ERRCODE_BASE_EVENTTASKMGR     =  9000;  // when error is detected within UEventDrivenTaskManager
+    public static final int ERRCODE_BASE_EVENTMGR         = 10000;  // when error is detected within UEventManager
+    public static final int ERRCODE_BASE_PERIODICTASKMGR  = 11000;  // when error is detected within UPeriodicTaskManager
+    public static final int ERRCODE_BASE_SECURITYMGR      = 12000;  // when error is detected within USecurityManager
+    public static final int ERRCODE_BASE_SOCKETMGR        = 13000;  // when error is detected within USocketManager
+    public static final int ERRCODE_BASE_DBCONNECTOR      = 14000;  // when error is detected within UDBConnector
+    //....
+    public static final int ERRCODE_BASE_ETHD_UIDUPALARMLIST = 19000;  // when error is detected within UEventThread_UIDupAlarmList
+    public static final int ERRCODE_BASE_ETHD_UIFTPRETRY     = 20000;  // when error is detected within UEventThread_UIFTPRetry
+    public static final int ERRCODE_BASE_ETHD_UISMS          = 21000;  // when error is detected within UEventThread_UISMS
+    public static final int ERRCODE_BASE_ETHD_UIWO           = 22000;  // when error is detected within UEventThread_UIWO
+    public static final int ERRCODE_BASE_PTHD_IUEQPSTATUS    = 23000;  // when error is detected within UPeriodicThread_IUEqpStatus
+    public static final int ERRCODE_BASE_PTHD_IUFTPDONE      = 24000;  // when error is detected within UPeriodicThread_IUFTPDone
+    public static final int ERRCODE_BASE_PTHD_IUPING         = 25000;  // when error is detected within UPeriodicThread_IUPing
+    public static final int ERRCODE_BASE_PTHD_IUSMS          = 26000;  // when error is detected within UPeriodicThread_IUSMS
+    public static final int ERRCODE_BASE_PTHD_SELFPING       = 27000;  // when error is detected within UPeriodicThread_SelfPing
+    public static final int ERRCODE_BASE_PTHD_SMSSVC         = 28000;  // when error is detected within UPeriodicThread_SMSService
+    public static final int ERRCODE_BASE_PTHD_UOEMALARMOPEN  = 29000;  // when error is detected within UPeriodicThread_UOEMAlarmOpen
+    public static final int ERRCODE_BASE_PTHD_UOGLALARMCLOSE = 30000;  // when error is detected within UPeriodicThread_UOGLAlarmClose
+    public static final int ERRCODE_BASE_PTHD_UOGLALARMOPEN  = 31000;  // when error is detected within UPeriodicThread_UOGLAlarmOpen
+    public static final int ERRCODE_BASE_PTHD_UOPING         = 32000;  // when error is detected within UPeriodicThread_UOPing
+
+    public static final int ERRCODE_BASE_CORBACLNTOIE     = 33000;  // when error is detected within UCorbaClientOIE
+    public static final int ERRCODE_BASE_CORBACLNTUMH     = 34000;  // when error is detected within UCorbaClientUMH
+    public static final int ERRCODE_BASE_CORBACLNTUMHINTF = 35000;  // when error is detected within UCorbaClientUMHIntf
+    public static final int ERRCODE_BASE_CORBASVROIE      = 36000;  // when error is detected within UCorbaServerOIE
+    public static final int ERRCODE_BASE_CORBASVRUMH      = 37000;  // when error is detected within UCorbaServerUMH
+
+    public static final int ERRCODE_BASE_CLNTSCKT_WRAPPER    = 38000;  // when error is detected within UClientSocketWrapper
+    public static final int ERRCODE_BASE_CLNTSCKT_ONESHOTTHD = 39000;  // when error is detected within UClientSocketOneShotThread
+    public static final int ERRCODE_BASE_SVRSCKT_WRAPPER     = 40000;  // when error is detected within UServerSocketWrapper
+    public static final int ERRCODE_BASE_SVRSCKT_THD         = 41000;  // when error is detected within UServerSocketThread
+    public static final int ERRCODE_BASE_SVRSCKT_LISTTHD     = 42000;  // when error is detected within UServerSocketListenerThread
+    public static final int ERRCODE_BASE_SVRSCKT_CLNTCONNTHD = 43000;  // when error is detected within UServerSocketClientConnectionThread
+
+    public static final int ERRCODE_BASE_STATICDATAMGR           = 44000;
+    public static final int ERRCODE_BASE_STATICDATAMGR_TIMER     = 45000;
+    public static final int ERRCODE_BASE_STATICDATAMGR_TIMERTASK = 46000;
+    public static final int ERRCODE_BASE_DBMAPPER                = 47000;
+
+    public static final int ERRCODE_BASE_PTHD_SMSDISPATCHER = 48000;
+    public static final int ERRCODE_BASE_FTPFILEMGR         = 49000;
+    public static final int ERRCODE_BASE_FTPREQLISTENER     = 50000;
+    public static final int ERRCODE_BASE_CMDEXEC            = 51000;
+    public static final int ERRCODE_BASE_STREAMPIPER        = 52000;
+
+    // Message/Error codes
+    public static final int ERRCODE_UMHINTFMAIN_INIT_START    = ERRCODE_BASE_UMHINTFMAIN + 1;
+    public static final int ERRCODE_UMHINTFMAIN_INIT_DONE     = ERRCODE_BASE_UMHINTFMAIN + 2;
+    public static final int ERRCODE_UMHINTFMAIN_INIT_FAIL     = ERRCODE_BASE_UMHINTFMAIN + 3;
+    public static final int ERRCODE_UMHINTFMAIN_RUN_START     = ERRCODE_BASE_UMHINTFMAIN + 4;
+    public static final int ERRCODE_UMHINTFMAIN_RUN_DONE      = ERRCODE_BASE_UMHINTFMAIN + 5;
+    public static final int ERRCODE_UMHINTFMAIN_RUN_FAIL      = ERRCODE_BASE_UMHINTFMAIN + 6;
+    public static final int ERRCODE_UMHINTFMAIN_INVALID_ARGS  = ERRCODE_BASE_UMHINTFMAIN + 7;
+
+    public static final int ERRCODE_CONFIGS_INIT_START         = ERRCODE_BASE_CONFIGS + 1;
+    public static final int ERRCODE_CONFIGS_INIT_DONE          = ERRCODE_BASE_CONFIGS + 2;
+    public static final int ERRCODE_CONFIGS_INIT_FAIL          = ERRCODE_BASE_CONFIGS + 3;
+    public static final int ERRCODE_CONFIGS_RELOAD_PROPS_START = ERRCODE_BASE_CONFIGS + 4;
+    public static final int ERRCODE_CONFIGS_RELOAD_PROPS_DONE  = ERRCODE_BASE_CONFIGS + 5;
+    public static final int ERRCODE_CONFIGS_RELOAD_PROPS_FAIL  = ERRCODE_BASE_CONFIGS + 6;
+
+    public static final int ERRCODE_LOGGER_INIT_START = ERRCODE_BASE_LOGGER + 1;
+    public static final int ERRCODE_LOGGER_INIT_DONE  = ERRCODE_BASE_LOGGER + 2;
+    public static final int ERRCODE_LOGGER_INIT_FAIL  = ERRCODE_BASE_LOGGER + 3;
+    public static final int ERRCODE_LOGGER_FILE_ROLLOVER  = ERRCODE_BASE_LOGGER + 4; //[20050421] TMY: error code for log file rollover at 12mn
+    public static final int ERRCODE_LOGGER_PRINTSTREAM_FAIL  = ERRCODE_BASE_LOGGER + 5; //[20050421] TMY: error code for failure to get print stream
+
+    public static final int ERRCODE_CODEMAPPER_INIT_START = ERRCODE_BASE_CODEMAPPER + 1;
+    public static final int ERRCODE_CODEMAPPER_INIT_DONE  = ERRCODE_BASE_CODEMAPPER + 2;
+    public static final int ERRCODE_CODEMAPPER_INIT_FAIL  = ERRCODE_BASE_CODEMAPPER + 3;
+
+    public static final int ERRCODE_BUFFERMGR_DBBUFCREATE_OUTEQPSTATUS = ERRCODE_BASE_BUFFERMGR + 1;
+    public static final int ERRCODE_BUFFERMGR_DBBUFCREATE_OUTFTPDONE   = ERRCODE_BASE_BUFFERMGR + 2;
+    public static final int ERRCODE_BUFFERMGR_DBBUFCREATE_OUTSMS       = ERRCODE_BASE_BUFFERMGR + 3;
+    public static final int ERRCODE_BUFFERMGR_DBBUFCREATE_INSMS        = ERRCODE_BASE_BUFFERMGR + 4;
+    public static final int ERRCODE_BUFFERMGR_DBBUFRELOAD_INSMS_START  = ERRCODE_BASE_BUFFERMGR + 5;
+    public static final int ERRCODE_BUFFERMGR_DBBUFRELOAD_INSMS_DONE   = ERRCODE_BASE_BUFFERMGR + 6;
+    public static final int ERRCODE_BUFFERMGR_DBBUFRELOAD_INSMS_FAIL   = ERRCODE_BASE_BUFFERMGR + 7;
+    public static final int ERRCODE_BUFFERMGR_START_START   = ERRCODE_BASE_BUFFERMGR + 8;
+    public static final int ERRCODE_BUFFERMGR_START_DONE    = ERRCODE_BASE_BUFFERMGR + 9;
+    public static final int ERRCODE_BUFFERMGR_START_FAIL    = ERRCODE_BASE_BUFFERMGR + 10;
+    public static final int ERRCODE_BUFFERMGR_STOP_START   = ERRCODE_BASE_BUFFERMGR + 11;
+    public static final int ERRCODE_BUFFERMGR_STOP_DONE    = ERRCODE_BASE_BUFFERMGR + 12;
+    public static final int ERRCODE_BUFFERMGR_STOP_FAIL    = ERRCODE_BASE_BUFFERMGR + 13;
+
+    public static final int ERRCODE_CORBAMGR_START_START        = ERRCODE_BASE_CORBAMGR + 1;
+    public static final int ERRCODE_CORBAMGR_START_DONE         = ERRCODE_BASE_CORBAMGR + 2;
+    public static final int ERRCODE_CORBAMGR_START_FAIL         = ERRCODE_BASE_CORBAMGR + 3;
+    public static final int ERRCODE_CORBAMGR_STOP_START         = ERRCODE_BASE_CORBAMGR + 4;
+    public static final int ERRCODE_CORBAMGR_STOP_DONE          = ERRCODE_BASE_CORBAMGR + 5;
+    public static final int ERRCODE_CORBAMGR_STOP_FAIL          = ERRCODE_BASE_CORBAMGR + 6;
+    public static final int ERRCODE_CORBAMGR_SVROIE_START_START = ERRCODE_BASE_CORBAMGR + 7;
+    public static final int ERRCODE_CORBAMGR_SVROIE_START_DONE  = ERRCODE_BASE_CORBAMGR + 8;
+    public static final int ERRCODE_CORBAMGR_SVROIE_START_FAIL  = ERRCODE_BASE_CORBAMGR + 9;
+    public static final int ERRCODE_CORBAMGR_SVROIE_STOP_START  = ERRCODE_BASE_CORBAMGR + 10;
+    public static final int ERRCODE_CORBAMGR_SVROIE_STOP_DONE   = ERRCODE_BASE_CORBAMGR + 11;
+    public static final int ERRCODE_CORBAMGR_SVROIE_STOP_FAIL   = ERRCODE_BASE_CORBAMGR + 12;
+    public static final int ERRCODE_CORBAMGR_SVRUMH_START_START = ERRCODE_BASE_CORBAMGR + 13;
+    public static final int ERRCODE_CORBAMGR_SVRUMH_START_DONE  = ERRCODE_BASE_CORBAMGR + 14;
+    public static final int ERRCODE_CORBAMGR_SVRUMH_START_FAIL  = ERRCODE_BASE_CORBAMGR + 15;
+    public static final int ERRCODE_CORBAMGR_SVRUMH_STOP_START  = ERRCODE_BASE_CORBAMGR + 16;
+    public static final int ERRCODE_CORBAMGR_SVRUMH_STOP_DONE   = ERRCODE_BASE_CORBAMGR + 17;
+    public static final int ERRCODE_CORBAMGR_SVRUMH_STOP_FAIL   = ERRCODE_BASE_CORBAMGR + 18;
+    public static final int ERRCODE_CORBAMGR_CLNTOIE_START_START = ERRCODE_BASE_CORBAMGR + 19;
+    public static final int ERRCODE_CORBAMGR_CLNTOIE_START_DONE  = ERRCODE_BASE_CORBAMGR + 20;
+    public static final int ERRCODE_CORBAMGR_CLNTOIE_START_FAIL  = ERRCODE_BASE_CORBAMGR + 21;
+    public static final int ERRCODE_CORBAMGR_CLNTOIE_STOP_START  = ERRCODE_BASE_CORBAMGR + 22;
+    public static final int ERRCODE_CORBAMGR_CLNTOIE_STOP_DONE   = ERRCODE_BASE_CORBAMGR + 23;
+    public static final int ERRCODE_CORBAMGR_CLNTOIE_STOP_FAIL   = ERRCODE_BASE_CORBAMGR + 24;
+    public static final int ERRCODE_CORBAMGR_CLNTUMH_START_START = ERRCODE_BASE_CORBAMGR + 25;
+    public static final int ERRCODE_CORBAMGR_CLNTUMH_START_DONE  = ERRCODE_BASE_CORBAMGR + 26;
+    public static final int ERRCODE_CORBAMGR_CLNTUMH_START_FAIL  = ERRCODE_BASE_CORBAMGR + 27;
+    public static final int ERRCODE_CORBAMGR_CLNTUMH_STOP_START  = ERRCODE_BASE_CORBAMGR + 28;
+    public static final int ERRCODE_CORBAMGR_CLNTUMH_STOP_DONE   = ERRCODE_BASE_CORBAMGR + 29;
+    public static final int ERRCODE_CORBAMGR_CLNTUMH_STOP_FAIL   = ERRCODE_BASE_CORBAMGR + 30;
+    public static final int ERRCODE_CORBAMGR_CLNTUMHINTF_START_START = ERRCODE_BASE_CORBAMGR + 31;
+    public static final int ERRCODE_CORBAMGR_CLNTUMHINTF_START_DONE  = ERRCODE_BASE_CORBAMGR + 32;
+    public static final int ERRCODE_CORBAMGR_CLNTUMHINTF_START_FAIL  = ERRCODE_BASE_CORBAMGR + 33;
+    public static final int ERRCODE_CORBAMGR_CLNTUMHINTF_STOP_START  = ERRCODE_BASE_CORBAMGR + 34;
+    public static final int ERRCODE_CORBAMGR_CLNTUMHINTF_STOP_DONE   = ERRCODE_BASE_CORBAMGR + 35;
+    public static final int ERRCODE_CORBAMGR_CLNTUMHINTF_STOP_FAIL   = ERRCODE_BASE_CORBAMGR + 36;
+
+    public static final int ERRCODE_CORBAMGR_UO_UMHLINKSTATUS_START = ERRCODE_BASE_CORBAMGR + 37;
+    public static final int ERRCODE_CORBAMGR_UO_UMHLINKSTATUS_DONE  = ERRCODE_BASE_CORBAMGR + 38;
+    public static final int ERRCODE_CORBAMGR_UO_UMHLINKSTATUS_FAIL  = ERRCODE_BASE_CORBAMGR + 39;
+    public static final int ERRCODE_CORBAMGR_UO_SMSSVRSTATUS_START = ERRCODE_BASE_CORBAMGR + 40;
+    public static final int ERRCODE_CORBAMGR_UO_SMSSVRSTATUS_DONE  = ERRCODE_BASE_CORBAMGR + 41;
+    public static final int ERRCODE_CORBAMGR_UO_SMSSVRSTATUS_FAIL  = ERRCODE_BASE_CORBAMGR + 42;
+    public static final int ERRCODE_CORBAMGR_UO_STGSVRSTATUS_START = ERRCODE_BASE_CORBAMGR + 43;
+    public static final int ERRCODE_CORBAMGR_UO_STGSVRSTATUS_DONE  = ERRCODE_BASE_CORBAMGR + 44;
+    public static final int ERRCODE_CORBAMGR_UO_STGSVRSTATUS_FAIL  = ERRCODE_BASE_CORBAMGR + 45;
+    public static final int ERRCODE_CORBAMGR_UO_PWRSTATUS_START = ERRCODE_BASE_CORBAMGR + 46;
+    public static final int ERRCODE_CORBAMGR_UO_PWRSTATUS_DONE  = ERRCODE_BASE_CORBAMGR + 47;
+    public static final int ERRCODE_CORBAMGR_UO_PWRSTATUS_FAIL  = ERRCODE_BASE_CORBAMGR + 48;
+    public static final int ERRCODE_CORBAMGR_IU_FTPDONE_START = ERRCODE_BASE_CORBAMGR + 49;
+    public static final int ERRCODE_CORBAMGR_IU_FTPDONE_DONE  = ERRCODE_BASE_CORBAMGR + 50;
+    public static final int ERRCODE_CORBAMGR_IU_FTPDONE_FAIL  = ERRCODE_BASE_CORBAMGR + 51;
+    public static final int ERRCODE_CORBAMGR_IU_EQPSTATUS_START = ERRCODE_BASE_CORBAMGR + 52;
+    public static final int ERRCODE_CORBAMGR_IU_EQPSTATUS_DONE  = ERRCODE_BASE_CORBAMGR + 53;
+    public static final int ERRCODE_CORBAMGR_IU_EQPSTATUS_FAIL  = ERRCODE_BASE_CORBAMGR + 54;
+    public static final int ERRCODE_CORBAMGR_BIND_EXISTCONTXT_START = ERRCODE_BASE_CORBAMGR + 55;  // [20050516] TMY: added error code for resolving/binding context
+    public static final int ERRCODE_CORBAMGR_BIND_EXISTCONTXT_DONE  = ERRCODE_BASE_CORBAMGR + 56;
+    public static final int ERRCODE_CORBAMGR_BIND_EXISTCONTXT_FAIL  = ERRCODE_BASE_CORBAMGR + 57;
+    public static final int ERRCODE_CORBAMGR_BIND_NEWCONTXT_START   = ERRCODE_BASE_CORBAMGR + 58;
+    public static final int ERRCODE_CORBAMGR_BIND_NEWCONTXT_DONE    = ERRCODE_BASE_CORBAMGR + 59;
+    public static final int ERRCODE_CORBAMGR_BIND_NEWCONTXT_FAIL    = ERRCODE_BASE_CORBAMGR + 60;
+
+    public static final int ERRCODE_EVENTTASKMGR_START_START = ERRCODE_BASE_EVENTTASKMGR + 1;
+    public static final int ERRCODE_EVENTTASKMGR_START_DONE  = ERRCODE_BASE_EVENTTASKMGR + 2;
+    public static final int ERRCODE_EVENTTASKMGR_START_FAIL  = ERRCODE_BASE_EVENTTASKMGR + 3;
+    public static final int ERRCODE_EVENTTASKMGR_STOP_START  = ERRCODE_BASE_EVENTTASKMGR + 4;
+    public static final int ERRCODE_EVENTTASKMGR_STOP_DONE   = ERRCODE_BASE_EVENTTASKMGR + 5;
+    public static final int ERRCODE_EVENTTASKMGR_STOP_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 6;
+    public static final int ERRCODE_EVENTTASKMGR_DUPALARM_START_START = ERRCODE_BASE_EVENTTASKMGR + 7;
+    public static final int ERRCODE_EVENTTASKMGR_DUPALARM_START_DONE  = ERRCODE_BASE_EVENTTASKMGR + 8;
+    public static final int ERRCODE_EVENTTASKMGR_DUPALARM_START_FAIL  = ERRCODE_BASE_EVENTTASKMGR + 9;
+    public static final int ERRCODE_EVENTTASKMGR_DUPALARM_STOP_START  = ERRCODE_BASE_EVENTTASKMGR + 10;
+    public static final int ERRCODE_EVENTTASKMGR_DUPALARM_STOP_DONE   = ERRCODE_BASE_EVENTTASKMGR + 11;
+    public static final int ERRCODE_EVENTTASKMGR_DUPALARM_STOP_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 12;
+    public static final int ERRCODE_EVENTTASKMGR_FTPRETRY_START_START = ERRCODE_BASE_EVENTTASKMGR + 13;
+    public static final int ERRCODE_EVENTTASKMGR_FTPRETRY_START_DONE  = ERRCODE_BASE_EVENTTASKMGR + 14;
+    public static final int ERRCODE_EVENTTASKMGR_FTPRETRY_START_FAIL  = ERRCODE_BASE_EVENTTASKMGR + 15;
+    public static final int ERRCODE_EVENTTASKMGR_FTPRETRY_STOP_START  = ERRCODE_BASE_EVENTTASKMGR + 16;
+    public static final int ERRCODE_EVENTTASKMGR_FTPRETRY_STOP_DONE   = ERRCODE_BASE_EVENTTASKMGR + 17;
+    public static final int ERRCODE_EVENTTASKMGR_FTPRETRY_STOP_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 18;
+    public static final int ERRCODE_EVENTTASKMGR_SMS_START_START = ERRCODE_BASE_EVENTTASKMGR + 19;
+    public static final int ERRCODE_EVENTTASKMGR_SMS_START_DONE  = ERRCODE_BASE_EVENTTASKMGR + 20;
+    public static final int ERRCODE_EVENTTASKMGR_SMS_START_FAIL  = ERRCODE_BASE_EVENTTASKMGR + 21;
+    public static final int ERRCODE_EVENTTASKMGR_SMS_STOP_START  = ERRCODE_BASE_EVENTTASKMGR + 22;
+    public static final int ERRCODE_EVENTTASKMGR_SMS_STOP_DONE   = ERRCODE_BASE_EVENTTASKMGR + 23;
+    public static final int ERRCODE_EVENTTASKMGR_SMS_STOP_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 24;
+    public static final int ERRCODE_EVENTTASKMGR_WO_START_START = ERRCODE_BASE_EVENTTASKMGR + 25;
+    public static final int ERRCODE_EVENTTASKMGR_WO_START_DONE  = ERRCODE_BASE_EVENTTASKMGR + 26;
+    public static final int ERRCODE_EVENTTASKMGR_WO_START_FAIL  = ERRCODE_BASE_EVENTTASKMGR + 27;
+    public static final int ERRCODE_EVENTTASKMGR_WO_STOP_START  = ERRCODE_BASE_EVENTTASKMGR + 28;
+    public static final int ERRCODE_EVENTTASKMGR_WO_STOP_DONE   = ERRCODE_BASE_EVENTTASKMGR + 29;
+    public static final int ERRCODE_EVENTTASKMGR_WO_STOP_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 30;
+    public static final int ERRCODE_EVENTTASKMGR_PWRMODE_START  = ERRCODE_BASE_EVENTTASKMGR + 31;
+    public static final int ERRCODE_EVENTTASKMGR_PWRMODE_DONE   = ERRCODE_BASE_EVENTTASKMGR + 32;
+    public static final int ERRCODE_EVENTTASKMGR_PWRMODE_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 33;
+    public static final int ERRCODE_EVENTTASKMGR_SMSREPLY_START = ERRCODE_BASE_EVENTTASKMGR + 34;
+    public static final int ERRCODE_EVENTTASKMGR_SMSREPLY_DONE  = ERRCODE_BASE_EVENTTASKMGR + 35;
+    public static final int ERRCODE_EVENTTASKMGR_SMSREPLY_FAIL  = ERRCODE_BASE_EVENTTASKMGR + 36;
+    public static final int ERRCODE_EVENTTASKMGR_FTPDONE_START  = ERRCODE_BASE_EVENTTASKMGR + 37;
+    public static final int ERRCODE_EVENTTASKMGR_FTPDONE_DONE   = ERRCODE_BASE_EVENTTASKMGR + 38;
+    public static final int ERRCODE_EVENTTASKMGR_FTPDONE_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 39;
+    public static final int ERRCODE_EVENTTASKMGR_STGSVRSTATUS_START  = ERRCODE_BASE_EVENTTASKMGR + 40;
+    public static final int ERRCODE_EVENTTASKMGR_STGSVRSTATUS_DONE   = ERRCODE_BASE_EVENTTASKMGR + 41;
+    public static final int ERRCODE_EVENTTASKMGR_STGSVRSTATUS_FAIL   = ERRCODE_BASE_EVENTTASKMGR + 42;
+
+
+    public static final int ERRCODE_EVENTMGR_UMHINTF_STARTUP_START = ERRCODE_BASE_EVENTMGR + 1;
+    public static final int ERRCODE_EVENTMGR_UMHINTF_STARTUP_DONE  = ERRCODE_BASE_EVENTMGR + 2;
+    public static final int ERRCODE_EVENTMGR_UMHINTF_STARTUP_FAIL  = ERRCODE_BASE_EVENTMGR + 3;
+    public static final int ERRCODE_EVENTMGR_CONNOIE_START         = ERRCODE_BASE_EVENTMGR + 4;
+    public static final int ERRCODE_EVENTMGR_CONNOIE_DONE          = ERRCODE_BASE_EVENTMGR + 5;
+    public static final int ERRCODE_EVENTMGR_CONNOIE_FAIL          = ERRCODE_BASE_EVENTMGR + 6;
+    public static final int ERRCODE_EVENTMGR_CONNOIE_ALREADY_CONN  = ERRCODE_BASE_EVENTMGR + 7;
+    public static final int ERRCODE_EVENTMGR_CONNOIE_CLOSE_CONN    = ERRCODE_BASE_EVENTMGR + 8;
+    public static final int ERRCODE_EVENTMGR_CONNOIE_RESTART_CONN  = ERRCODE_BASE_EVENTMGR + 9;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_START         = ERRCODE_BASE_EVENTMGR + 10;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_DONE          = ERRCODE_BASE_EVENTMGR + 11;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_FAIL          = ERRCODE_BASE_EVENTMGR + 12;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_OIE_NOTCONN   = ERRCODE_BASE_EVENTMGR + 13;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_CLOSE_CONN    = ERRCODE_BASE_EVENTMGR + 14;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_RESTART_CONN  = ERRCODE_BASE_EVENTMGR + 15;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_IULOGIN_START = ERRCODE_BASE_EVENTMGR + 16;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_IULOGIN_DONE  = ERRCODE_BASE_EVENTMGR + 17;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_IULOGIN_FAIL  = ERRCODE_BASE_EVENTMGR + 18;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_SENDEQPSTATUS_START = ERRCODE_BASE_EVENTMGR + 19;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_SENDEQPSTATUS_DONE  = ERRCODE_BASE_EVENTMGR + 20;
+    public static final int ERRCODE_EVENTMGR_CONNUMH_SENDEQPSTATUS_FAIL  = ERRCODE_BASE_EVENTMGR + 21;
+    public static final int ERRCODE_EVENTMGR_START_START = ERRCODE_BASE_EVENTMGR + 22;
+    public static final int ERRCODE_EVENTMGR_START_DONE  = ERRCODE_BASE_EVENTMGR + 23;
+    public static final int ERRCODE_EVENTMGR_START_FAIL  = ERRCODE_BASE_EVENTMGR + 24;
+    public static final int ERRCODE_EVENTMGR_STOP_START = ERRCODE_BASE_EVENTMGR + 25;
+    public static final int ERRCODE_EVENTMGR_STOP_DONE  = ERRCODE_BASE_EVENTMGR + 26;
+    public static final int ERRCODE_EVENTMGR_STOP_FAIL  = ERRCODE_BASE_EVENTMGR + 27;
+
+    public static final int ERRCODE_PERIODICTASKMGR_START_START = ERRCODE_BASE_PERIODICTASKMGR + 1;
+    public static final int ERRCODE_PERIODICTASKMGR_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 2;
+    public static final int ERRCODE_PERIODICTASKMGR_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 3;
+    public static final int ERRCODE_PERIODICTASKMGR_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 4;
+    public static final int ERRCODE_PERIODICTASKMGR_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 5;
+    public static final int ERRCODE_PERIODICTASKMGR_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 6;
+    public static final int ERRCODE_PERIODICTASKMGR_IUEQPSTATUS_START_START = ERRCODE_BASE_PERIODICTASKMGR + 7;
+    public static final int ERRCODE_PERIODICTASKMGR_IUEQPSTATUS_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 8;
+    public static final int ERRCODE_PERIODICTASKMGR_IUEQPSTATUS_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 9;
+    public static final int ERRCODE_PERIODICTASKMGR_IUEQPSTATUS_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 10;
+    public static final int ERRCODE_PERIODICTASKMGR_IUEQPSTATUS_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 11;
+    public static final int ERRCODE_PERIODICTASKMGR_IUEQPSTATUS_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 12;
+    public static final int ERRCODE_PERIODICTASKMGR_IUFTPDONE_START_START = ERRCODE_BASE_PERIODICTASKMGR + 13;
+    public static final int ERRCODE_PERIODICTASKMGR_IUFTPDONE_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 14;
+    public static final int ERRCODE_PERIODICTASKMGR_IUFTPDONE_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 15;
+    public static final int ERRCODE_PERIODICTASKMGR_IUFTPDONE_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 16;
+    public static final int ERRCODE_PERIODICTASKMGR_IUFTPDONE_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 17;
+    public static final int ERRCODE_PERIODICTASKMGR_IUFTPDONE_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 18;
+    public static final int ERRCODE_PERIODICTASKMGR_IUPING_START_START = ERRCODE_BASE_PERIODICTASKMGR + 19;
+    public static final int ERRCODE_PERIODICTASKMGR_IUPING_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 20;
+    public static final int ERRCODE_PERIODICTASKMGR_IUPING_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 21;
+    public static final int ERRCODE_PERIODICTASKMGR_IUPING_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 22;
+    public static final int ERRCODE_PERIODICTASKMGR_IUPING_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 23;
+    public static final int ERRCODE_PERIODICTASKMGR_IUPING_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 24;
+    public static final int ERRCODE_PERIODICTASKMGR_IUSMS_START_START = ERRCODE_BASE_PERIODICTASKMGR + 25;
+    public static final int ERRCODE_PERIODICTASKMGR_IUSMS_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 26;
+    public static final int ERRCODE_PERIODICTASKMGR_IUSMS_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 27;
+    public static final int ERRCODE_PERIODICTASKMGR_IUSMS_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 28;
+    public static final int ERRCODE_PERIODICTASKMGR_IUSMS_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 29;
+    public static final int ERRCODE_PERIODICTASKMGR_IUSMS_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 30;
+    public static final int ERRCODE_PERIODICTASKMGR_SELFPING_START_START = ERRCODE_BASE_PERIODICTASKMGR + 31;
+    public static final int ERRCODE_PERIODICTASKMGR_SELFPING_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 32;
+    public static final int ERRCODE_PERIODICTASKMGR_SELFPING_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 33;
+    public static final int ERRCODE_PERIODICTASKMGR_SELFPING_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 34;
+    public static final int ERRCODE_PERIODICTASKMGR_SELFPING_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 35;
+    public static final int ERRCODE_PERIODICTASKMGR_SELFPING_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 36;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSSVC_START_START = ERRCODE_BASE_PERIODICTASKMGR + 37;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSSVC_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 38;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSSVC_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 39;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSSVC_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 40;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSSVC_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 41;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSSVC_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 42;
+    public static final int ERRCODE_PERIODICTASKMGR_UOEMALARMOPEN_START_START = ERRCODE_BASE_PERIODICTASKMGR + 43;
+    public static final int ERRCODE_PERIODICTASKMGR_UOEMALARMOPEN_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 44;
+    public static final int ERRCODE_PERIODICTASKMGR_UOEMALARMOPEN_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 45;
+    public static final int ERRCODE_PERIODICTASKMGR_UOEMALARMOPEN_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 46;
+    public static final int ERRCODE_PERIODICTASKMGR_UOEMALARMOPEN_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 47;
+    public static final int ERRCODE_PERIODICTASKMGR_UOEMALARMOPEN_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 48;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMOPEN_START_START = ERRCODE_BASE_PERIODICTASKMGR + 49;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMOPEN_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 50;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMOPEN_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 51;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMOPEN_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 52;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMOPEN_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 53;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMOPEN_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 54;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMCLOSE_START_START = ERRCODE_BASE_PERIODICTASKMGR + 55;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMCLOSE_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 56;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMCLOSE_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 57;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMCLOSE_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 58;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMCLOSE_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 59;
+    public static final int ERRCODE_PERIODICTASKMGR_UOGLALARMCLOSE_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 60;
+    public static final int ERRCODE_PERIODICTASKMGR_UOPING_START_START = ERRCODE_BASE_PERIODICTASKMGR + 61;
+    public static final int ERRCODE_PERIODICTASKMGR_UOPING_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 62;
+    public static final int ERRCODE_PERIODICTASKMGR_UOPING_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 63;
+    public static final int ERRCODE_PERIODICTASKMGR_UOPING_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 64;
+    public static final int ERRCODE_PERIODICTASKMGR_UOPING_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 65;
+    public static final int ERRCODE_PERIODICTASKMGR_UOPING_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 66;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSDISPATCHER_START_START = ERRCODE_BASE_PERIODICTASKMGR + 67;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSDISPATCHER_START_DONE  = ERRCODE_BASE_PERIODICTASKMGR + 68;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSDISPATCHER_START_FAIL  = ERRCODE_BASE_PERIODICTASKMGR + 69;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSDISPATCHER_STOP_START  = ERRCODE_BASE_PERIODICTASKMGR + 70;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSDISPATCHER_STOP_DONE   = ERRCODE_BASE_PERIODICTASKMGR + 71;
+    public static final int ERRCODE_PERIODICTASKMGR_SMSDISPATCHER_STOP_FAIL   = ERRCODE_BASE_PERIODICTASKMGR + 72;
+
+    public static final int ERRCODE_SECURITYMGR_ENCRYPT_START = ERRCODE_BASE_SECURITYMGR + 1;
+    public static final int ERRCODE_SECURITYMGR_ENCRYPT_DONE  = ERRCODE_BASE_SECURITYMGR + 2;
+    public static final int ERRCODE_SECURITYMGR_ENCRYPT_FAIL  = ERRCODE_BASE_SECURITYMGR + 3;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_START = ERRCODE_BASE_SECURITYMGR + 4;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_DONE  = ERRCODE_BASE_SECURITYMGR + 5;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_FAIL  = ERRCODE_BASE_SECURITYMGR + 6;
+    public static final int ERRCODE_SECURITYMGR_UI_VALIDATELOGIN_START = ERRCODE_BASE_SECURITYMGR + 7;
+    public static final int ERRCODE_SECURITYMGR_UI_VALIDATELOGIN_DONE  = ERRCODE_BASE_SECURITYMGR + 8;
+    public static final int ERRCODE_SECURITYMGR_UI_VALIDATELOGIN_FAIL  = ERRCODE_BASE_SECURITYMGR + 9;
+    public static final int ERRCODE_SECURITYMGR_UI_VALIDATELOGIN_INVALID_USERID = ERRCODE_BASE_SECURITYMGR + 10;
+    public static final int ERRCODE_SECURITYMGR_UI_VALIDATELOGIN_INVALID_PWD    = ERRCODE_BASE_SECURITYMGR + 11;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_OPDB_USERID_START = ERRCODE_BASE_SECURITYMGR + 12;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_OPDB_USERID_DONE  = ERRCODE_BASE_SECURITYMGR + 13;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_OPDB_USERID_FAIL  = ERRCODE_BASE_SECURITYMGR + 14;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_OPDB_PWD_START = ERRCODE_BASE_SECURITYMGR + 15;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_OPDB_PWD_DONE  = ERRCODE_BASE_SECURITYMGR + 16;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_OPDB_PWD_FAIL  = ERRCODE_BASE_SECURITYMGR + 17;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_STGDB_USERID_START = ERRCODE_BASE_SECURITYMGR + 18;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_STGDB_USERID_DONE  = ERRCODE_BASE_SECURITYMGR + 19;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_STGDB_USERID_FAIL  = ERRCODE_BASE_SECURITYMGR + 20;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_STGDB_PWD_START = ERRCODE_BASE_SECURITYMGR + 21;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_STGDB_PWD_DONE  = ERRCODE_BASE_SECURITYMGR + 22;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_STGDB_PWD_FAIL  = ERRCODE_BASE_SECURITYMGR + 23;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_FBDB_USERID_START = ERRCODE_BASE_SECURITYMGR + 24;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_FBDB_USERID_DONE  = ERRCODE_BASE_SECURITYMGR + 25;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_FBDB_USERID_FAIL  = ERRCODE_BASE_SECURITYMGR + 26;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_FBDB_PWD_START = ERRCODE_BASE_SECURITYMGR + 27;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_FBDB_PWD_DONE  = ERRCODE_BASE_SECURITYMGR + 28;
+    public static final int ERRCODE_SECURITYMGR_DECRYPT_FBDB_PWD_FAIL  = ERRCODE_BASE_SECURITYMGR + 29;
+    public static final int ERRCODE_SECURITYMGR_START_START  = ERRCODE_BASE_SECURITYMGR + 30;
+    public static final int ERRCODE_SECURITYMGR_START_DONE   = ERRCODE_BASE_SECURITYMGR + 31;
+    public static final int ERRCODE_SECURITYMGR_START_FAIL   = ERRCODE_BASE_SECURITYMGR + 32;
+    public static final int ERRCODE_SECURITYMGR_STOP_START  = ERRCODE_BASE_SECURITYMGR + 33;
+    public static final int ERRCODE_SECURITYMGR_STOP_DONE   = ERRCODE_BASE_SECURITYMGR + 34;
+    public static final int ERRCODE_SECURITYMGR_STOP_FAIL   = ERRCODE_BASE_SECURITYMGR + 35;
+
+    public static final int ERRCODE_SOCKETMGR_SVRSCKTOPEN_START  = ERRCODE_BASE_SOCKETMGR + 1;
+    public static final int ERRCODE_SOCKETMGR_SVRSCKTOPEN_DONE   = ERRCODE_BASE_SOCKETMGR + 2;
+    public static final int ERRCODE_SOCKETMGR_SVRSCKTOPEN_FAIL   = ERRCODE_BASE_SOCKETMGR + 3;
+    public static final int ERRCODE_SOCKETMGR_SVRSCKTCLOSE_START = ERRCODE_BASE_SOCKETMGR + 4;
+    public static final int ERRCODE_SOCKETMGR_SVRSCKTCLOSE_DONE  = ERRCODE_BASE_SOCKETMGR + 5;
+    public static final int ERRCODE_SOCKETMGR_SVRSCKTCLOSE_FAIL  = ERRCODE_BASE_SOCKETMGR + 6;
+    public static final int ERRCODE_SOCKETMGR_SVRSCKT_ALREADY_CLOSE = ERRCODE_BASE_SOCKETMGR + 7;
+    public static final int ERRCODE_SOCKETMGR_CLNTSCKTSEND_START = ERRCODE_BASE_SOCKETMGR + 8;
+    public static final int ERRCODE_SOCKETMGR_CLNTSCKTSEND_DONE  = ERRCODE_BASE_SOCKETMGR + 9;
+    public static final int ERRCODE_SOCKETMGR_CLNTSCKTSEND_FAIL  = ERRCODE_BASE_SOCKETMGR + 10;
+    public static final int ERRCODE_SOCKETMGR_HANDLERECVMSG_START = ERRCODE_BASE_SOCKETMGR + 11;
+    public static final int ERRCODE_SOCKETMGR_HANDLERECVMSG_DONE  = ERRCODE_BASE_SOCKETMGR + 12;
+    public static final int ERRCODE_SOCKETMGR_HANDLERECVMSG_FAIL  = ERRCODE_BASE_SOCKETMGR + 13;
+    public static final int ERRCODE_SOCKETMGR_HANDLERECVMSG_IGNORE = ERRCODE_BASE_SOCKETMGR + 14;
+    public static final int ERRCODE_SOCKETMGR_START_START = ERRCODE_BASE_SOCKETMGR + 15;
+    public static final int ERRCODE_SOCKETMGR_START_DONE  = ERRCODE_BASE_SOCKETMGR + 16;
+    public static final int ERRCODE_SOCKETMGR_START_FAIL  = ERRCODE_BASE_SOCKETMGR + 17;
+    public static final int ERRCODE_SOCKETMGR_STOP_START = ERRCODE_BASE_SOCKETMGR + 18;
+    public static final int ERRCODE_SOCKETMGR_STOP_DONE  = ERRCODE_BASE_SOCKETMGR + 19;
+    public static final int ERRCODE_SOCKETMGR_STOP_FAIL  = ERRCODE_BASE_SOCKETMGR + 20;
+
+    public static final int ERRCODE_DBCONN_GETCONN_START = ERRCODE_BASE_DBCONNECTOR + 1;  // [20050516] TMY: added error codes for db connector operations
+    public static final int ERRCODE_DBCONN_GETCONN_DONE  = ERRCODE_BASE_DBCONNECTOR + 2;
+    public static final int ERRCODE_DBCONN_GETCONN_FAIL  = ERRCODE_BASE_DBCONNECTOR + 3;
+    public static final int ERRCODE_DBCONN_REGDVR_DONE   = ERRCODE_BASE_DBCONNECTOR + 4;
+    public static final int ERRCODE_DBCONN_REGDVR_FAIL   = ERRCODE_BASE_DBCONNECTOR + 5;
+    public static final int ERRCODE_DBCONN_CLOSECONN_START = ERRCODE_BASE_DBCONNECTOR + 6;
+    public static final int ERRCODE_DBCONN_CLOSECONN_DONE  = ERRCODE_BASE_DBCONNECTOR + 7;
+    public static final int ERRCODE_DBCONN_CLOSECONN_FAIL  = ERRCODE_BASE_DBCONNECTOR + 8;
+
+//
+    public static final int ERRCODE_ETHD_UIDUPALARMLIST_START = ERRCODE_BASE_ETHD_UIDUPALARMLIST + 1;
+    public static final int ERRCODE_ETHD_UIDUPALARMLIST_DONE  = ERRCODE_BASE_ETHD_UIDUPALARMLIST + 2;
+    public static final int ERRCODE_ETHD_UIDUPALARMLIST_FAIL  = ERRCODE_BASE_ETHD_UIDUPALARMLIST + 3;
+    public static final int ERRCODE_ETHD_UIDUPALARMLIST_UOSEND_START = ERRCODE_BASE_ETHD_UIDUPALARMLIST + 4;
+    public static final int ERRCODE_ETHD_UIDUPALARMLIST_UOSEND_DONE  = ERRCODE_BASE_ETHD_UIDUPALARMLIST + 5;
+    public static final int ERRCODE_ETHD_UIDUPALARMLIST_UOSEND_FAIL  = ERRCODE_BASE_ETHD_UIDUPALARMLIST + 6;
+
+    public static final int ERRCODE_ETHD_UIFTPRETRY_START = ERRCODE_BASE_ETHD_UIFTPRETRY + 1;
+    public static final int ERRCODE_ETHD_UIFTPRETRY_DONE  = ERRCODE_BASE_ETHD_UIFTPRETRY + 2;
+    public static final int ERRCODE_ETHD_UIFTPRETRY_FAIL  = ERRCODE_BASE_ETHD_UIFTPRETRY + 3;
+    public static final int ERRCODE_ETHD_UIFTPRETRY_FTP_START = ERRCODE_BASE_ETHD_UIFTPRETRY + 4;
+    public static final int ERRCODE_ETHD_UIFTPRETRY_FTP_DONE  = ERRCODE_BASE_ETHD_UIFTPRETRY + 5;
+    public static final int ERRCODE_ETHD_UIFTPRETRY_FTP_FAIL  = ERRCODE_BASE_ETHD_UIFTPRETRY + 6;
+
+    public static final int ERRCODE_ETHD_UISMS_START = ERRCODE_BASE_ETHD_UISMS + 1;
+    public static final int ERRCODE_ETHD_UISMS_DONE  = ERRCODE_BASE_ETHD_UISMS + 2;
+    public static final int ERRCODE_ETHD_UISMS_FAIL  = ERRCODE_BASE_ETHD_UISMS + 3;
+
+    public static final int ERRCODE_ETHD_UIWO_START = ERRCODE_BASE_ETHD_UIWO + 1;
+    public static final int ERRCODE_ETHD_UIWO_DONE  = ERRCODE_BASE_ETHD_UIWO + 2;
+    public static final int ERRCODE_ETHD_UIWO_FAIL  = ERRCODE_BASE_ETHD_UIWO + 3;
+
+    public static final int ERRCODE_PTHD_IUEQPSTATUS_START   = ERRCODE_BASE_PTHD_IUEQPSTATUS + 1;
+    public static final int ERRCODE_PTHD_IUEQPSTATUS_DONE    = ERRCODE_BASE_PTHD_IUEQPSTATUS + 2;
+    public static final int ERRCODE_PTHD_IUEQPSTATUS_FAIL    = ERRCODE_BASE_PTHD_IUEQPSTATUS + 3;
+    public static final int ERRCODE_PTHD_IUEQPSTATUS_GETDATA = ERRCODE_BASE_PTHD_IUEQPSTATUS + 4;
+    public static final int ERRCODE_PTHD_IUEQPSTATUS_NODATA  = ERRCODE_BASE_PTHD_IUEQPSTATUS + 5;
+
+    public static final int ERRCODE_PTHD_IUFTPDONE_START   = ERRCODE_BASE_PTHD_IUFTPDONE + 1;
+    public static final int ERRCODE_PTHD_IUFTPDONE_DONE    = ERRCODE_BASE_PTHD_IUFTPDONE + 2;
+    public static final int ERRCODE_PTHD_IUFTPDONE_FAIL    = ERRCODE_BASE_PTHD_IUFTPDONE + 3;
+    public static final int ERRCODE_PTHD_IUFTPDONE_GETDATA = ERRCODE_BASE_PTHD_IUFTPDONE + 4;
+    public static final int ERRCODE_PTHD_IUFTPDONE_NODATA  = ERRCODE_BASE_PTHD_IUFTPDONE + 5;
+
+    public static final int ERRCODE_PTHD_IUPING_START   = ERRCODE_BASE_PTHD_IUPING + 1;
+    public static final int ERRCODE_PTHD_IUPING_DONE    = ERRCODE_BASE_PTHD_IUPING + 2;
+    public static final int ERRCODE_PTHD_IUPING_FAIL    = ERRCODE_BASE_PTHD_IUPING + 3;
+
+    public static final int ERRCODE_PTHD_IUSMS_START      = ERRCODE_BASE_PTHD_IUSMS + 1;
+    public static final int ERRCODE_PTHD_IUSMS_DONE       = ERRCODE_BASE_PTHD_IUSMS + 2;
+    public static final int ERRCODE_PTHD_IUSMS_FAIL       = ERRCODE_BASE_PTHD_IUSMS + 3;
+    public static final int ERRCODE_PTHD_IUSMS_GETDATA    = ERRCODE_BASE_PTHD_IUSMS + 4;
+    public static final int ERRCODE_PTHD_IUSMS_NODATA     = ERRCODE_BASE_PTHD_IUSMS + 5;
+    public static final int ERRCODE_PTHD_IUSMS_OIENOTCONN = ERRCODE_BASE_PTHD_IUSMS + 6; // [20050411] TMY: error code for periodic method invocation when OIE is not connected
+
+    public static final int ERRCODE_PTHD_SELFPING_START = ERRCODE_BASE_PTHD_SELFPING + 1;
+    public static final int ERRCODE_PTHD_SELFPING_DONE  = ERRCODE_BASE_PTHD_SELFPING + 2;
+    public static final int ERRCODE_PTHD_SELFPING_FAIL  = ERRCODE_BASE_PTHD_SELFPING + 3;
+
+    public static final int ERRCODE_PTHD_SMSSVC_START = ERRCODE_BASE_PTHD_SMSSVC + 1;
+    public static final int ERRCODE_PTHD_SMSSVC_DONE  = ERRCODE_BASE_PTHD_SMSSVC + 2;
+    public static final int ERRCODE_PTHD_SMSSVC_FAIL  = ERRCODE_BASE_PTHD_SMSSVC + 3;
+
+    public static final int ERRCODE_PTHD_UOEMALARMOPEN_START   = ERRCODE_BASE_PTHD_UOEMALARMOPEN + 1;
+    public static final int ERRCODE_PTHD_UOEMALARMOPEN_DONE    = ERRCODE_BASE_PTHD_UOEMALARMOPEN + 2;
+    public static final int ERRCODE_PTHD_UOEMALARMOPEN_FAIL    = ERRCODE_BASE_PTHD_UOEMALARMOPEN + 3;
+    public static final int ERRCODE_PTHD_UOEMALARMOPEN_GETDATA = ERRCODE_BASE_PTHD_UOEMALARMOPEN + 4;
+    public static final int ERRCODE_PTHD_UOEMALARMOPEN_NODATA  = ERRCODE_BASE_PTHD_UOEMALARMOPEN + 5;
+
+    public static final int ERRCODE_PTHD_UOGLALARMCLOSE_START   = ERRCODE_BASE_PTHD_UOGLALARMCLOSE + 1;
+    public static final int ERRCODE_PTHD_UOGLALARMCLOSE_DONE    = ERRCODE_BASE_PTHD_UOGLALARMCLOSE + 2;
+    public static final int ERRCODE_PTHD_UOGLALARMCLOSE_FAIL    = ERRCODE_BASE_PTHD_UOGLALARMCLOSE + 3;
+    public static final int ERRCODE_PTHD_UOGLALARMCLOSE_GETDATA = ERRCODE_BASE_PTHD_UOGLALARMCLOSE + 4;
+    public static final int ERRCODE_PTHD_UOGLALARMCLOSE_NODATA  = ERRCODE_BASE_PTHD_UOGLALARMCLOSE + 5;
+
+    public static final int ERRCODE_PTHD_UOGLALARMOPEN_START   = ERRCODE_BASE_PTHD_UOGLALARMOPEN + 1;
+    public static final int ERRCODE_PTHD_UOGLALARMOPEN_DONE    = ERRCODE_BASE_PTHD_UOGLALARMOPEN + 2;
+    public static final int ERRCODE_PTHD_UOGLALARMOPEN_FAIL    = ERRCODE_BASE_PTHD_UOGLALARMOPEN + 3;
+    public static final int ERRCODE_PTHD_UOGLALARMOPEN_GETDATA = ERRCODE_BASE_PTHD_UOGLALARMOPEN + 4;
+    public static final int ERRCODE_PTHD_UOGLALARMOPEN_NODATA  = ERRCODE_BASE_PTHD_UOGLALARMOPEN + 5;
+
+    public static final int ERRCODE_PTHD_UOPING_START = ERRCODE_BASE_PTHD_UOPING + 1;
+    public static final int ERRCODE_PTHD_UOPING_DONE  = ERRCODE_BASE_PTHD_UOPING + 2;
+    public static final int ERRCODE_PTHD_UOPING_FAIL  = ERRCODE_BASE_PTHD_UOPING + 3;
+
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_START        = ERRCODE_BASE_PTHD_SMSDISPATCHER + 1;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_DONE         = ERRCODE_BASE_PTHD_SMSDISPATCHER + 2;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_FAIL         = ERRCODE_BASE_PTHD_SMSDISPATCHER + 3;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_GETDATA      = ERRCODE_BASE_PTHD_SMSDISPATCHER + 4;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_NODATA       = ERRCODE_BASE_PTHD_SMSDISPATCHER + 5;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_DELDATA_DONE = ERRCODE_BASE_PTHD_SMSDISPATCHER + 6;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_DELDATA_FAIL = ERRCODE_BASE_PTHD_SMSDISPATCHER + 7;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_SEND_DONE    = ERRCODE_BASE_PTHD_SMSDISPATCHER + 8;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_SEND_FAIL    = ERRCODE_BASE_PTHD_SMSDISPATCHER + 9;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_SEND_EXEC_START = ERRCODE_BASE_PTHD_SMSDISPATCHER + 10;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_SEND_EXEC_DONE  = ERRCODE_BASE_PTHD_SMSDISPATCHER + 11;
+    public static final int ERRCODE_PTHD_SMSDISPATCHER_SEND_EXEC_FAIL  = ERRCODE_BASE_PTHD_SMSDISPATCHER + 12;
+
+
+    public static final int ERRCODE_CORBACLNTOIE_START_START = ERRCODE_BASE_CORBACLNTOIE + 1;
+    public static final int ERRCODE_CORBACLNTOIE_START_DONE  = ERRCODE_BASE_CORBACLNTOIE + 2;
+    public static final int ERRCODE_CORBACLNTOIE_START_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 3;
+    public static final int ERRCODE_CORBACLNTOIE_STOP_START  = ERRCODE_BASE_CORBACLNTOIE + 4;
+    public static final int ERRCODE_CORBACLNTOIE_STOP_DONE   = ERRCODE_BASE_CORBACLNTOIE + 5;
+    public static final int ERRCODE_CORBACLNTOIE_STOP_FAIL   = ERRCODE_BASE_CORBACLNTOIE + 6;
+    public static final int ERRCODE_CORBACLNTOIE_DUPALARM_START = ERRCODE_BASE_CORBACLNTOIE + 7;
+    public static final int ERRCODE_CORBACLNTOIE_DUPALARM_DONE  = ERRCODE_BASE_CORBACLNTOIE + 8;
+    public static final int ERRCODE_CORBACLNTOIE_DUPALARM_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 9;
+    public static final int ERRCODE_CORBACLNTOIE_MSGSENT_START = ERRCODE_BASE_CORBACLNTOIE + 10;
+    public static final int ERRCODE_CORBACLNTOIE_MSGSENT_DONE  = ERRCODE_BASE_CORBACLNTOIE + 11;
+    public static final int ERRCODE_CORBACLNTOIE_MSGSENT_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 12;
+    public static final int ERRCODE_CORBACLNTOIE_PING_START = ERRCODE_BASE_CORBACLNTOIE + 13;
+    public static final int ERRCODE_CORBACLNTOIE_PING_DONE  = ERRCODE_BASE_CORBACLNTOIE + 14;
+    public static final int ERRCODE_CORBACLNTOIE_PING_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 15;
+    public static final int ERRCODE_CORBACLNTOIE_PWRSTATUS_START = ERRCODE_BASE_CORBACLNTOIE + 16;
+    public static final int ERRCODE_CORBACLNTOIE_PWRSTATUS_DONE  = ERRCODE_BASE_CORBACLNTOIE + 17;
+    public static final int ERRCODE_CORBACLNTOIE_PWRSTATUS_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 18;
+    public static final int ERRCODE_CORBACLNTOIE_REQMSGALARMOPEN_START = ERRCODE_BASE_CORBACLNTOIE + 19;
+    public static final int ERRCODE_CORBACLNTOIE_REQMSGALARMOPEN_DONE  = ERRCODE_BASE_CORBACLNTOIE + 20;
+    public static final int ERRCODE_CORBACLNTOIE_REQMSGALARMOPEN_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 21;
+    public static final int ERRCODE_CORBACLNTOIE_REQMSGALARMCLOSE_START = ERRCODE_BASE_CORBACLNTOIE + 22;
+    public static final int ERRCODE_CORBACLNTOIE_REQMSGALARMCLOSE_DONE  = ERRCODE_BASE_CORBACLNTOIE + 23;
+    public static final int ERRCODE_CORBACLNTOIE_REQMSGALARMCLOSE_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 24;
+    public static final int ERRCODE_CORBACLNTOIE_SMSSVRSTATUS_START = ERRCODE_BASE_CORBACLNTOIE + 25;
+    public static final int ERRCODE_CORBACLNTOIE_SMSSVRSTATUS_DONE  = ERRCODE_BASE_CORBACLNTOIE + 26;
+    public static final int ERRCODE_CORBACLNTOIE_SMSSVRSTATUS_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 27;
+    public static final int ERRCODE_CORBACLNTOIE_STGSVRSTATUS_START = ERRCODE_BASE_CORBACLNTOIE + 28;
+    public static final int ERRCODE_CORBACLNTOIE_STGSVRSTATUS_DONE  = ERRCODE_BASE_CORBACLNTOIE + 29;
+    public static final int ERRCODE_CORBACLNTOIE_STGSVRSTATUS_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 30;
+    public static final int ERRCODE_CORBACLNTOIE_UMHLINKSTATUS_START = ERRCODE_BASE_CORBACLNTOIE + 31;
+    public static final int ERRCODE_CORBACLNTOIE_UMHLINKSTATUS_DONE  = ERRCODE_BASE_CORBACLNTOIE + 32;
+    public static final int ERRCODE_CORBACLNTOIE_UMHLINKSTATUS_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 33;
+    public static final int ERRCODE_CORBACLNTOIE_WO_START = ERRCODE_BASE_CORBACLNTOIE + 34;
+    public static final int ERRCODE_CORBACLNTOIE_WO_DONE  = ERRCODE_BASE_CORBACLNTOIE + 35;
+    public static final int ERRCODE_CORBACLNTOIE_WO_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 36;
+    public static final int ERRCODE_CORBACLNTOIE_STATICDATA_CHANGED_START = ERRCODE_BASE_CORBACLNTOIE + 37;
+    public static final int ERRCODE_CORBACLNTOIE_STATICDATA_CHANGED_DONE  = ERRCODE_BASE_CORBACLNTOIE + 38;
+    public static final int ERRCODE_CORBACLNTOIE_STATICDATA_CHANGED_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 39;
+    public static final int ERRCODE_CORBACLNTOIE_INIT_START = ERRCODE_BASE_CORBACLNTOIE + 40;
+    public static final int ERRCODE_CORBACLNTOIE_INIT_DONE  = ERRCODE_BASE_CORBACLNTOIE + 41;
+    public static final int ERRCODE_CORBACLNTOIE_INIT_FAIL  = ERRCODE_BASE_CORBACLNTOIE + 42;
+    public static final int ERRCODE_CORBACLNTOIE_INIT_INITORB      = ERRCODE_BASE_CORBACLNTOIE + 43;
+    public static final int ERRCODE_CORBACLNTOIE_INIT_ROOTNAMECXT  = ERRCODE_BASE_CORBACLNTOIE + 44;
+    public static final int ERRCODE_CORBACLNTOIE_INIT_RESOLVENAME  = ERRCODE_BASE_CORBACLNTOIE + 45;
+    public static final int ERRCODE_CORBACLNTOIE_INIT_CLNTINTFREF  = ERRCODE_BASE_CORBACLNTOIE + 46;
+
+    public static final int ERRCODE_CORBACLNTUMH_START_START = ERRCODE_BASE_CORBACLNTUMH + 1;
+    public static final int ERRCODE_CORBACLNTUMH_START_DONE  = ERRCODE_BASE_CORBACLNTUMH + 2;
+    public static final int ERRCODE_CORBACLNTUMH_START_FAIL  = ERRCODE_BASE_CORBACLNTUMH + 3;
+    public static final int ERRCODE_CORBACLNTUMH_STOP_START  = ERRCODE_BASE_CORBACLNTUMH + 4;
+    public static final int ERRCODE_CORBACLNTUMH_STOP_DONE   = ERRCODE_BASE_CORBACLNTUMH + 5;
+    public static final int ERRCODE_CORBACLNTUMH_STOP_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 6;
+
+    public static final int ERRCODE_CORBACLNTUMH_EMALARMOPEN_START  = ERRCODE_BASE_CORBACLNTUMH + 7;
+    public static final int ERRCODE_CORBACLNTUMH_EMALARMOPEN_DONE   = ERRCODE_BASE_CORBACLNTUMH + 8;
+    public static final int ERRCODE_CORBACLNTUMH_EMALARMOPEN_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 9;
+    public static final int ERRCODE_CORBACLNTUMH_GLALARMOPEN_START  = ERRCODE_BASE_CORBACLNTUMH + 10;
+    public static final int ERRCODE_CORBACLNTUMH_GLALARMOPEN_DONE   = ERRCODE_BASE_CORBACLNTUMH + 11;
+    public static final int ERRCODE_CORBACLNTUMH_GLALARMOPEN_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 12;
+    public static final int ERRCODE_CORBACLNTUMH_GLALARMCLOSE_START  = ERRCODE_BASE_CORBACLNTUMH + 13;
+    public static final int ERRCODE_CORBACLNTUMH_GLALARMCLOSE_DONE   = ERRCODE_BASE_CORBACLNTUMH + 14;
+    public static final int ERRCODE_CORBACLNTUMH_GLALARMCLOSE_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 15;
+    public static final int ERRCODE_CORBACLNTUMH_EQPSTATUS_START  = ERRCODE_BASE_CORBACLNTUMH + 16;
+    public static final int ERRCODE_CORBACLNTUMH_EQPSTATUS_DONE   = ERRCODE_BASE_CORBACLNTUMH + 17;
+    public static final int ERRCODE_CORBACLNTUMH_EQPSTATUS_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 18;
+    public static final int ERRCODE_CORBACLNTUMH_FTPDONE_START  = ERRCODE_BASE_CORBACLNTUMH + 19;
+    public static final int ERRCODE_CORBACLNTUMH_FTPDONE_DONE   = ERRCODE_BASE_CORBACLNTUMH + 20;
+    public static final int ERRCODE_CORBACLNTUMH_FTPDONE_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 21;
+    public static final int ERRCODE_CORBACLNTUMH_LOGIN_START  = ERRCODE_BASE_CORBACLNTUMH + 22;
+    public static final int ERRCODE_CORBACLNTUMH_LOGIN_DONE   = ERRCODE_BASE_CORBACLNTUMH + 23;
+    public static final int ERRCODE_CORBACLNTUMH_LOGIN_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 24;
+    public static final int ERRCODE_CORBACLNTUMH_PING_START  = ERRCODE_BASE_CORBACLNTUMH + 25;
+    public static final int ERRCODE_CORBACLNTUMH_PING_DONE   = ERRCODE_BASE_CORBACLNTUMH + 26;
+    public static final int ERRCODE_CORBACLNTUMH_PING_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 27;
+    public static final int ERRCODE_CORBACLNTUMH_SHUTDOWN_START  = ERRCODE_BASE_CORBACLNTUMH + 28;
+    public static final int ERRCODE_CORBACLNTUMH_SHUTDOWN_DONE   = ERRCODE_BASE_CORBACLNTUMH + 29;
+    public static final int ERRCODE_CORBACLNTUMH_SHUTDOWN_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 30;
+    public static final int ERRCODE_CORBACLNTUMH_SMS_START  = ERRCODE_BASE_CORBACLNTUMH + 31;
+    public static final int ERRCODE_CORBACLNTUMH_SMS_DONE   = ERRCODE_BASE_CORBACLNTUMH + 32;
+    public static final int ERRCODE_CORBACLNTUMH_SMS_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 33;
+    public static final int ERRCODE_CORBACLNTUMH_INIT_START  = ERRCODE_BASE_CORBACLNTUMH + 34;
+    public static final int ERRCODE_CORBACLNTUMH_INIT_DONE   = ERRCODE_BASE_CORBACLNTUMH + 35;
+    public static final int ERRCODE_CORBACLNTUMH_INIT_FAIL   = ERRCODE_BASE_CORBACLNTUMH + 36;
+    public static final int ERRCODE_CORBACLNTUMH_INIT_INITORB      = ERRCODE_BASE_CORBACLNTUMH + 37;
+    public static final int ERRCODE_CORBACLNTUMH_INIT_ROOTNAMECXT  = ERRCODE_BASE_CORBACLNTUMH + 38;
+    public static final int ERRCODE_CORBACLNTUMH_INIT_RESOLVENAME  = ERRCODE_BASE_CORBACLNTUMH + 39;
+    public static final int ERRCODE_CORBACLNTUMH_INIT_CLNTINTFREF  = ERRCODE_BASE_CORBACLNTUMH + 40;
+
+    public static final int ERRCODE_CORBACLNTUMHINTF_START_START = ERRCODE_BASE_CORBACLNTUMHINTF + 1;
+    public static final int ERRCODE_CORBACLNTUMHINTF_START_DONE  = ERRCODE_BASE_CORBACLNTUMHINTF + 2;
+    public static final int ERRCODE_CORBACLNTUMHINTF_START_FAIL  = ERRCODE_BASE_CORBACLNTUMHINTF + 3;
+    public static final int ERRCODE_CORBACLNTUMHINTF_STOP_START  = ERRCODE_BASE_CORBACLNTUMHINTF + 4;
+    public static final int ERRCODE_CORBACLNTUMHINTF_STOP_DONE   = ERRCODE_BASE_CORBACLNTUMHINTF + 5;
+    public static final int ERRCODE_CORBACLNTUMHINTF_STOP_FAIL   = ERRCODE_BASE_CORBACLNTUMHINTF + 6;
+    public static final int ERRCODE_CORBACLNTUMHINTF_PING_START  = ERRCODE_BASE_CORBACLNTUMHINTF + 7;
+    public static final int ERRCODE_CORBACLNTUMHINTF_PING_DONE   = ERRCODE_BASE_CORBACLNTUMHINTF + 8;
+    public static final int ERRCODE_CORBACLNTUMHINTF_PING_FAIL   = ERRCODE_BASE_CORBACLNTUMHINTF + 9;
+    public static final int ERRCODE_CORBACLNTUMHINTF_INIT_START  = ERRCODE_BASE_CORBACLNTUMHINTF + 10;
+    public static final int ERRCODE_CORBACLNTUMHINTF_INIT_DONE   = ERRCODE_BASE_CORBACLNTUMHINTF + 11;
+    public static final int ERRCODE_CORBACLNTUMHINTF_INIT_FAIL   = ERRCODE_BASE_CORBACLNTUMHINTF + 12;
+    public static final int ERRCODE_CORBACLNTUMHINTF_INIT_INITORB      = ERRCODE_BASE_CORBACLNTUMHINTF + 13;
+    public static final int ERRCODE_CORBACLNTUMHINTF_INIT_ROOTNAMECXT  = ERRCODE_BASE_CORBACLNTUMHINTF + 14;
+    public static final int ERRCODE_CORBACLNTUMHINTF_INIT_RESOLVENAME  = ERRCODE_BASE_CORBACLNTUMHINTF + 15;
+    public static final int ERRCODE_CORBACLNTUMHINTF_INIT_CLNTINTFREF  = ERRCODE_BASE_CORBACLNTUMHINTF + 16;
+
+    public static final int ERRCODE_CORBASVROIE_START_START = ERRCODE_BASE_CORBASVROIE + 1;
+    public static final int ERRCODE_CORBASVROIE_START_DONE  = ERRCODE_BASE_CORBASVROIE + 2;
+    public static final int ERRCODE_CORBASVROIE_START_FAIL  = ERRCODE_BASE_CORBASVROIE + 3;
+    public static final int ERRCODE_CORBASVROIE_STOP_START  = ERRCODE_BASE_CORBASVROIE + 4;
+    public static final int ERRCODE_CORBASVROIE_STOP_DONE   = ERRCODE_BASE_CORBASVROIE + 5;
+    public static final int ERRCODE_CORBASVROIE_STOP_FAIL   = ERRCODE_BASE_CORBASVROIE + 6;
+    public static final int ERRCODE_CORBASVROIE_PING_START = ERRCODE_BASE_CORBASVROIE + 7;
+    public static final int ERRCODE_CORBASVROIE_PING_DONE  = ERRCODE_BASE_CORBASVROIE + 8;
+    public static final int ERRCODE_CORBASVROIE_PING_FAIL  = ERRCODE_BASE_CORBASVROIE + 9;
+    public static final int ERRCODE_CORBASVROIE_SHUTDOWN_START = ERRCODE_BASE_CORBASVROIE + 10;
+    public static final int ERRCODE_CORBASVROIE_SHUTDOWN_DONE  = ERRCODE_BASE_CORBASVROIE + 11;
+    public static final int ERRCODE_CORBASVROIE_SHUTDOWN_FAIL  = ERRCODE_BASE_CORBASVROIE + 12;
+    public static final int ERRCODE_CORBASVROIE_SYSSTATUS_START = ERRCODE_BASE_CORBASVROIE + 13;
+    public static final int ERRCODE_CORBASVROIE_SYSSTATUS_DONE  = ERRCODE_BASE_CORBASVROIE + 14;
+    public static final int ERRCODE_CORBASVROIE_SYSSTATUS_FAIL  = ERRCODE_BASE_CORBASVROIE + 15;
+    public static final int ERRCODE_CORBASVROIE_INIT_START = ERRCODE_BASE_CORBASVROIE + 16;
+    public static final int ERRCODE_CORBASVROIE_INIT_DONE  = ERRCODE_BASE_CORBASVROIE + 17;
+    public static final int ERRCODE_CORBASVROIE_INIT_FAIL  = ERRCODE_BASE_CORBASVROIE + 18;
+    public static final int ERRCODE_CORBASVROIE_INIT_INITORB  = ERRCODE_BASE_CORBASVROIE + 19;
+    public static final int ERRCODE_CORBASVROIE_INIT_ROOTPOA  = ERRCODE_BASE_CORBASVROIE + 20;
+    public static final int ERRCODE_CORBASVROIE_INIT_POAPOLICY= ERRCODE_BASE_CORBASVROIE + 21;
+    public static final int ERRCODE_CORBASVROIE_INIT_SVRPOA   = ERRCODE_BASE_CORBASVROIE + 22;
+    public static final int ERRCODE_CORBASVROIE_INIT_SERVANT  = ERRCODE_BASE_CORBASVROIE + 23;
+    public static final int ERRCODE_CORBASVROIE_INIT_NAMECXT  = ERRCODE_BASE_CORBASVROIE + 24;
+    public static final int ERRCODE_CORBASVROIE_INIT_BINDSVNT = ERRCODE_BASE_CORBASVROIE + 25;
+    public static final int ERRCODE_CORBASVROIE_INIT_ACTSVRPOA= ERRCODE_BASE_CORBASVROIE + 26;
+    public static final int ERRCODE_CORBASVROIE_INIT_RUNORB   = ERRCODE_BASE_CORBASVROIE + 27;
+    public static final int ERRCODE_CORBASVROIE_SHUTDOWN_UMH_START = ERRCODE_BASE_CORBASVROIE + 28;
+    public static final int ERRCODE_CORBASVROIE_SHUTDOWN_UMH_DONE  = ERRCODE_BASE_CORBASVROIE + 29;
+    public static final int ERRCODE_CORBASVROIE_SHUTDOWN_UMH_FAIL  = ERRCODE_BASE_CORBASVROIE + 30;
+
+    public static final int ERRCODE_CORBASVRUMH_START_START = ERRCODE_BASE_CORBASVRUMH + 1;
+    public static final int ERRCODE_CORBASVRUMH_START_DONE  = ERRCODE_BASE_CORBASVRUMH + 2;
+    public static final int ERRCODE_CORBASVRUMH_START_FAIL  = ERRCODE_BASE_CORBASVRUMH + 3;
+    public static final int ERRCODE_CORBASVRUMH_STOP_START  = ERRCODE_BASE_CORBASVRUMH + 4;
+    public static final int ERRCODE_CORBASVRUMH_STOP_DONE   = ERRCODE_BASE_CORBASVRUMH + 5;
+    public static final int ERRCODE_CORBASVRUMH_STOP_FAIL   = ERRCODE_BASE_CORBASVRUMH + 6;
+    public static final int ERRCODE_CORBASVRUMH_DUPALARM_START  = ERRCODE_BASE_CORBASVRUMH + 7;
+    public static final int ERRCODE_CORBASVRUMH_DUPALARM_DONE   = ERRCODE_BASE_CORBASVRUMH + 8;
+    public static final int ERRCODE_CORBASVRUMH_DUPALARM_FAIL   = ERRCODE_BASE_CORBASVRUMH + 9;
+    public static final int ERRCODE_CORBASVRUMH_FTPRETRY_START  = ERRCODE_BASE_CORBASVRUMH + 10;
+    public static final int ERRCODE_CORBASVRUMH_FTPRETRY_DONE   = ERRCODE_BASE_CORBASVRUMH + 11;
+    public static final int ERRCODE_CORBASVRUMH_FTPRETRY_FAIL   = ERRCODE_BASE_CORBASVRUMH + 12;
+    public static final int ERRCODE_CORBASVRUMH_LOGIN_START  = ERRCODE_BASE_CORBASVRUMH + 13;
+    public static final int ERRCODE_CORBASVRUMH_LOGIN_DONE   = ERRCODE_BASE_CORBASVRUMH + 14;
+    public static final int ERRCODE_CORBASVRUMH_LOGIN_FAIL   = ERRCODE_BASE_CORBASVRUMH + 15;
+    public static final int ERRCODE_CORBASVRUMH_PING_START  = ERRCODE_BASE_CORBASVRUMH + 16;
+    public static final int ERRCODE_CORBASVRUMH_PING_DONE   = ERRCODE_BASE_CORBASVRUMH + 17;
+    public static final int ERRCODE_CORBASVRUMH_PING_FAIL   = ERRCODE_BASE_CORBASVRUMH + 18;
+    public static final int ERRCODE_CORBASVRUMH_SMS_START  = ERRCODE_BASE_CORBASVRUMH + 19;
+    public static final int ERRCODE_CORBASVRUMH_SMS_DONE   = ERRCODE_BASE_CORBASVRUMH + 20;
+    public static final int ERRCODE_CORBASVRUMH_SMS_FAIL   = ERRCODE_BASE_CORBASVRUMH + 21;
+    public static final int ERRCODE_CORBASVRUMH_WO_START  = ERRCODE_BASE_CORBASVRUMH + 22;
+    public static final int ERRCODE_CORBASVRUMH_WO_DONE   = ERRCODE_BASE_CORBASVRUMH + 23;
+    public static final int ERRCODE_CORBASVRUMH_WO_FAIL   = ERRCODE_BASE_CORBASVRUMH + 24;
+    public static final int ERRCODE_CORBASVRUMH_INIT_START  = ERRCODE_BASE_CORBASVRUMH + 25;
+    public static final int ERRCODE_CORBASVRUMH_INIT_DONE   = ERRCODE_BASE_CORBASVRUMH + 26;
+    public static final int ERRCODE_CORBASVRUMH_INIT_FAIL   = ERRCODE_BASE_CORBASVRUMH + 27;
+    public static final int ERRCODE_CORBASVRUMH_INIT_INITORB  = ERRCODE_BASE_CORBASVRUMH + 28;
+    public static final int ERRCODE_CORBASVRUMH_INIT_ROOTPOA  = ERRCODE_BASE_CORBASVRUMH + 29;
+    public static final int ERRCODE_CORBASVRUMH_INIT_POAPOLICY= ERRCODE_BASE_CORBASVRUMH + 30;
+    public static final int ERRCODE_CORBASVRUMH_INIT_SVRPOA   = ERRCODE_BASE_CORBASVRUMH + 31;
+    public static final int ERRCODE_CORBASVRUMH_INIT_SERVANT  = ERRCODE_BASE_CORBASVRUMH + 32;
+    public static final int ERRCODE_CORBASVRUMH_INIT_NAMECXT  = ERRCODE_BASE_CORBASVRUMH + 33;
+    public static final int ERRCODE_CORBASVRUMH_INIT_BINDSVNT = ERRCODE_BASE_CORBASVRUMH + 34;
+    public static final int ERRCODE_CORBASVRUMH_INIT_ACTSVRPOA= ERRCODE_BASE_CORBASVRUMH + 35;
+    public static final int ERRCODE_CORBASVRUMH_INIT_RUNORB   = ERRCODE_BASE_CORBASVRUMH + 36;
+
+
+    public static final int ERRCODE_CLNTSCKT_WRAPPER_READ_START   = ERRCODE_BASE_CLNTSCKT_WRAPPER + 1;
+    public static final int ERRCODE_CLNTSCKT_WRAPPER_READ_DONE    = ERRCODE_BASE_CLNTSCKT_WRAPPER + 2;
+    public static final int ERRCODE_CLNTSCKT_WRAPPER_READ_FAIL    = ERRCODE_BASE_CLNTSCKT_WRAPPER + 3;
+    public static final int ERRCODE_CLNTSCKT_WRAPPER_WRITE_START  = ERRCODE_BASE_CLNTSCKT_WRAPPER + 4;
+    public static final int ERRCODE_CLNTSCKT_WRAPPER_WRITE_DONE   = ERRCODE_BASE_CLNTSCKT_WRAPPER + 5;
+    public static final int ERRCODE_CLNTSCKT_WRAPPER_WRITE_FAIL   = ERRCODE_BASE_CLNTSCKT_WRAPPER + 6;
+
+    public static final int ERRCODE_CLNTSCKT_ONESHOTTHD_READ_START = ERRCODE_BASE_CLNTSCKT_ONESHOTTHD + 1;
+    public static final int ERRCODE_CLNTSCKT_ONESHOTTHD_READ_DONE  = ERRCODE_BASE_CLNTSCKT_ONESHOTTHD + 2;
+    public static final int ERRCODE_CLNTSCKT_ONESHOTTHD_READ_FAIL  = ERRCODE_BASE_CLNTSCKT_ONESHOTTHD + 3;
+    public static final int ERRCODE_CLNTSCKT_ONESHOTTHD_WRITE_START= ERRCODE_BASE_CLNTSCKT_ONESHOTTHD + 4;
+    public static final int ERRCODE_CLNTSCKT_ONESHOTTHD_WRITE_DONE = ERRCODE_BASE_CLNTSCKT_ONESHOTTHD + 5;
+    public static final int ERRCODE_CLNTSCKT_ONESHOTTHD_WRITE_FAIL = ERRCODE_BASE_CLNTSCKT_ONESHOTTHD + 6;
+
+    public static final int ERRCODE_SVRSCKT_WRAPPER_OPEN_START    = ERRCODE_BASE_SVRSCKT_WRAPPER + 1;
+    public static final int ERRCODE_SVRSCKT_WRAPPER_OPEN_DONE     = ERRCODE_BASE_SVRSCKT_WRAPPER + 2;
+    public static final int ERRCODE_SVRSCKT_WRAPPER_OPEN_FAIL     = ERRCODE_BASE_SVRSCKT_WRAPPER + 3;
+    public static final int ERRCODE_SVRSCKT_WRAPPER_CLOSE_START   = ERRCODE_BASE_SVRSCKT_WRAPPER + 4;
+    public static final int ERRCODE_SVRSCKT_WRAPPER_CLOSE_DONE    = ERRCODE_BASE_SVRSCKT_WRAPPER + 5;
+    public static final int ERRCODE_SVRSCKT_WRAPPER_CLOSE_FAIL    = ERRCODE_BASE_SVRSCKT_WRAPPER + 6;
+    public static final int ERRCODE_SVRSCKT_WRAPPER_ALREADY_CLOSE = ERRCODE_BASE_SVRSCKT_WRAPPER + 7;
+
+    public static final int ERRCODE_SVRSCKT_THD_RUN_START        = ERRCODE_BASE_SVRSCKT_THD + 1;
+    public static final int ERRCODE_SVRSCKT_THD_RUN_DONE         = ERRCODE_BASE_SVRSCKT_THD + 2;
+    public static final int ERRCODE_SVRSCKT_THD_RUN_FAIL         = ERRCODE_BASE_SVRSCKT_THD + 3;
+
+    public static final int ERRCODE_SVRSCKT_LISTTHD_RUN_START    = ERRCODE_BASE_SVRSCKT_LISTTHD + 1;
+    public static final int ERRCODE_SVRSCKT_LISTTHD_RUN_DONE     = ERRCODE_BASE_SVRSCKT_LISTTHD + 2;
+    public static final int ERRCODE_SVRSCKT_LISTTHD_RUN_FAIL     = ERRCODE_BASE_SVRSCKT_LISTTHD + 3;
+
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_RUN_START  = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 1;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_RUN_DONE   = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 2;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_RUN_FAIL   = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 3;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_READ_START = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 4;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_READ_DONE  = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 5;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_READ_FAIL  = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 6;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_WRITE_START= ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 7;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_WRITE_DONE = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 8;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_WRITE_FAIL = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 9;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_CLOSECONN_START= ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 10;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_CLOSECONN_DONE = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 11;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_CLOSECONN_FAIL = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 12;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_IO_SETUPFAIL   = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 13;
+    public static final int ERRCODE_SVRSCKT_CLNTCONNTHD_THD_INTERRUPT  = ERRCODE_BASE_SVRSCKT_CLNTCONNTHD + 14;
+
+    public static final int ERRCODE_STATICDATAMGR_START_START    = ERRCODE_BASE_STATICDATAMGR + 1;
+    public static final int ERRCODE_STATICDATAMGR_START_DONE     = ERRCODE_BASE_STATICDATAMGR + 2;
+    public static final int ERRCODE_STATICDATAMGR_START_FAIL     = ERRCODE_BASE_STATICDATAMGR + 3;
+    public static final int ERRCODE_STATICDATAMGR_STOP_START     = ERRCODE_BASE_STATICDATAMGR + 4;
+    public static final int ERRCODE_STATICDATAMGR_STOP_DONE      = ERRCODE_BASE_STATICDATAMGR + 5;
+    public static final int ERRCODE_STATICDATAMGR_STOP_FAIL      = ERRCODE_BASE_STATICDATAMGR + 6;
+    public static final int ERRCODE_STATICDATAMGR_MAPUI_START    = ERRCODE_BASE_STATICDATAMGR + 7;
+    public static final int ERRCODE_STATICDATAMGR_MAPUI_DONE     = ERRCODE_BASE_STATICDATAMGR + 8;
+    public static final int ERRCODE_STATICDATAMGR_MAPUI_FAIL     = ERRCODE_BASE_STATICDATAMGR + 9;
+    public static final int ERRCODE_STATICDATAMGR_MAPIU_START    = ERRCODE_BASE_STATICDATAMGR + 10;
+    public static final int ERRCODE_STATICDATAMGR_MAPIU_DONE     = ERRCODE_BASE_STATICDATAMGR + 11;
+    public static final int ERRCODE_STATICDATAMGR_MAPIU_FAIL     = ERRCODE_BASE_STATICDATAMGR + 12;
+    public static final int ERRCODE_STATICDATAMGR_MAPGLALARMDESC_START = ERRCODE_BASE_STATICDATAMGR + 13;
+    public static final int ERRCODE_STATICDATAMGR_MAPGLALARMDESC_DONE  = ERRCODE_BASE_STATICDATAMGR + 14;
+    public static final int ERRCODE_STATICDATAMGR_MAPGLALARMDESC_FAIL  = ERRCODE_BASE_STATICDATAMGR + 15;
+    public static final int ERRCODE_STATICDATAMGR_MAPOPEFB_START  = ERRCODE_BASE_STATICDATAMGR + 16;
+    public static final int ERRCODE_STATICDATAMGR_MAPOPEFB_DONE   = ERRCODE_BASE_STATICDATAMGR + 17;
+    public static final int ERRCODE_STATICDATAMGR_MAPOPEFB_FAIL   = ERRCODE_BASE_STATICDATAMGR + 18;
+    public static final int ERRCODE_STATICDATAMGR_MAPUIFB_GLALARM_START = ERRCODE_BASE_STATICDATAMGR + 19;
+    public static final int ERRCODE_STATICDATAMGR_MAPUIFB_GLALARM_DONE  = ERRCODE_BASE_STATICDATAMGR + 20;
+    public static final int ERRCODE_STATICDATAMGR_MAPUIFB_GLALARM_FAIL  = ERRCODE_BASE_STATICDATAMGR + 21;
+
+    public static final int ERRCODE_STATICDATAMGR_TIMER_START_START    = ERRCODE_BASE_STATICDATAMGR_TIMER + 1;
+    public static final int ERRCODE_STATICDATAMGR_TIMER_START_DONE     = ERRCODE_BASE_STATICDATAMGR_TIMER + 2;
+    public static final int ERRCODE_STATICDATAMGR_TIMER_START_FAIL     = ERRCODE_BASE_STATICDATAMGR_TIMER + 3;
+    public static final int ERRCODE_STATICDATAMGR_TIMER_STOP_START    = ERRCODE_BASE_STATICDATAMGR_TIMER + 4;
+    public static final int ERRCODE_STATICDATAMGR_TIMER_STOP_DONE     = ERRCODE_BASE_STATICDATAMGR_TIMER + 5;
+    public static final int ERRCODE_STATICDATAMGR_TIMER_STOP_FAIL     = ERRCODE_BASE_STATICDATAMGR_TIMER + 6;
+
+    public static final int ERRCODE_STATICDATAMGR_TIMERTASK_START    = ERRCODE_BASE_STATICDATAMGR_TIMERTASK + 1;
+    public static final int ERRCODE_STATICDATAMGR_TIMERTASK_DONE     = ERRCODE_BASE_STATICDATAMGR_TIMERTASK + 2;
+    public static final int ERRCODE_STATICDATAMGR_TIMERTASK_FAIL     = ERRCODE_BASE_STATICDATAMGR_TIMERTASK + 3;
+
+    public static final int ERRCODE_DBMAPPER_UI_START    = ERRCODE_BASE_DBMAPPER + 1;
+    public static final int ERRCODE_DBMAPPER_UI_DONE     = ERRCODE_BASE_DBMAPPER + 2;
+    public static final int ERRCODE_DBMAPPER_UI_FAIL     = ERRCODE_BASE_DBMAPPER + 3;
+    public static final int ERRCODE_DBMAPPER_IU_START    = ERRCODE_BASE_DBMAPPER + 4;
+    public static final int ERRCODE_DBMAPPER_IU_DONE     = ERRCODE_BASE_DBMAPPER + 5;
+    public static final int ERRCODE_DBMAPPER_IU_FAIL     = ERRCODE_BASE_DBMAPPER + 6;
+    public static final int ERRCODE_DBMAPPER_GLALARMDESC_START = ERRCODE_BASE_DBMAPPER + 7;
+    public static final int ERRCODE_DBMAPPER_GLALARMDESC_DONE  = ERRCODE_BASE_DBMAPPER + 8;
+    public static final int ERRCODE_DBMAPPER_GLALARMDESC_FAIL  = ERRCODE_BASE_DBMAPPER + 9;
+    public static final int ERRCODE_DBMAPPER_OPEFB_START  = ERRCODE_BASE_DBMAPPER + 10;
+    public static final int ERRCODE_DBMAPPER_OPEFB_DONE   = ERRCODE_BASE_DBMAPPER + 11;
+    public static final int ERRCODE_DBMAPPER_OPEFB_FAIL   = ERRCODE_BASE_DBMAPPER + 12;
+    public static final int ERRCODE_DBMAPPER_UIFB_GLALARM_START = ERRCODE_BASE_DBMAPPER + 13;
+    public static final int ERRCODE_DBMAPPER_UIFB_GLALARM_DONE  = ERRCODE_BASE_DBMAPPER + 14;
+    public static final int ERRCODE_DBMAPPER_UIFB_GLALARM_FAIL  = ERRCODE_BASE_DBMAPPER + 15;
+    public static final int ERRCODE_DBMAPPER_UI_SKIP   = ERRCODE_BASE_DBMAPPER + 16; // when pre-requisite condition for mapping to operational db is not met, e.g. db connection not obtainable
+    public static final int ERRCODE_DBMAPPER_UIFB_SKIP   = ERRCODE_BASE_DBMAPPER + 17; // when pre-requisite condition for mapping to fallback db is not met, e.g. db connection not obtainable
+    public static final int ERRCODE_DBMAPPER_IU_SKIP   = ERRCODE_BASE_DBMAPPER + 18; // when pre-requisite condition for mapping to staging server db is not met, e.g. db connection not obtainable
+    public static final int ERRCODE_DBMAPPER_UI_GLALARM_SKIP   = ERRCODE_BASE_DBMAPPER + 19; // when pre-requisite condition for mapping to operational db is not met, e.g. db connection not obtainable
+    public static final int ERRCODE_DBMAPPER_UIFB_GLALARM_SKIP = ERRCODE_BASE_DBMAPPER + 20; // when pre-requisite condition for mapping to fallback db is not met, e.g. db connection not obtainable
+    public static final int ERRCODE_DBMAPPER_OPCONN_FAIL = ERRCODE_BASE_DBMAPPER + 21; // when operational database connection cannot be obtained
+    public static final int ERRCODE_DBMAPPER_STGCONN_FAIL = ERRCODE_BASE_DBMAPPER + 22; // when staging server database connection cannot be obtained
+    public static final int ERRCODE_DBMAPPER_FBCONN_FAIL = ERRCODE_BASE_DBMAPPER + 23; // when fallback database connection cannot be obtained
+    public static final int ERRCODE_DBMAPPER_OPROLLBACK_FAIL = ERRCODE_BASE_DBMAPPER + 24; // when attempt to rollback transaction in operational db fail
+    public static final int ERRCODE_DBMAPPER_STGROLLBACK_FAIL = ERRCODE_BASE_DBMAPPER + 25; // when attempt to rollback transaction in staging server db fail
+    public static final int ERRCODE_DBMAPPER_FBROLLBACK_FAIL = ERRCODE_BASE_DBMAPPER + 26; // when attempt to rollback transaction in fallback db fail
+    public static final int ERRCODE_DBMAPPER_GETRSVALUE_FAIL = ERRCODE_BASE_DBMAPPER + 27; // when attempt to get record value from resultset fail
+
+    public static final int ERRCODE_FTPFILEMGR_START_START = ERRCODE_BASE_FTPFILEMGR + 1; // start manager
+    public static final int ERRCODE_FTPFILEMGR_START_DONE  = ERRCODE_BASE_FTPFILEMGR + 2;
+    public static final int ERRCODE_FTPFILEMGR_START_FAIL  = ERRCODE_BASE_FTPFILEMGR + 3;
+    public static final int ERRCODE_FTPFILEMGR_STOP_START  = ERRCODE_BASE_FTPFILEMGR + 4;
+    public static final int ERRCODE_FTPFILEMGR_STOP_DONE   = ERRCODE_BASE_FTPFILEMGR + 5; // stop manager
+    public static final int ERRCODE_FTPFILEMGR_STOP_FAIL   = ERRCODE_BASE_FTPFILEMGR + 6;
+    public static final int ERRCODE_FTPFILEMGR_FTPFILETASK_START = ERRCODE_BASE_FTPFILEMGR + 7; // start FTPFile task (clear tracker, add to tracker, schedule FTPDone task, send FTPFile msg)
+    public static final int ERRCODE_FTPFILEMGR_FTPFILETASK_DONE  = ERRCODE_BASE_FTPFILEMGR + 8;
+    public static final int ERRCODE_FTPFILEMGR_FTPFILETASK_FAIL  = ERRCODE_BASE_FTPFILEMGR + 9;
+    public static final int ERRCODE_FTPFILEMGR_BUFFER_FTPDONE_START = ERRCODE_BASE_FTPFILEMGR + 10; // add FTPDone to the send buffer
+    public static final int ERRCODE_FTPFILEMGR_BUFFER_FTPDONE_DONE  = ERRCODE_BASE_FTPFILEMGR + 11;
+    public static final int ERRCODE_FTPFILEMGR_BUFFER_FTPDONE_FAIL  = ERRCODE_BASE_FTPFILEMGR + 12;
+    public static final int ERRCODE_FTPFILEMGR_ADDTOTRACKER_START = ERRCODE_BASE_FTPFILEMGR + 13; // add tracking record to tracker
+    public static final int ERRCODE_FTPFILEMGR_ADDTOTRACKER_DONE  = ERRCODE_BASE_FTPFILEMGR + 14;
+    public static final int ERRCODE_FTPFILEMGR_ADDTOTRACKER_FAIL  = ERRCODE_BASE_FTPFILEMGR + 15;
+    public static final int ERRCODE_FTPFILEMGR_CLEAR_EXPREC_START = ERRCODE_BASE_FTPFILEMGR + 16; // remove all expired tracking record
+    public static final int ERRCODE_FTPFILEMGR_CLEAR_EXPREC_DONE  = ERRCODE_BASE_FTPFILEMGR + 17;
+    public static final int ERRCODE_FTPFILEMGR_CLEAR_EXPREC_FAIL  = ERRCODE_BASE_FTPFILEMGR + 18;
+    public static final int ERRCODE_FTPFILEMGR_REMOVEREC_BYID_START = ERRCODE_BASE_FTPFILEMGR + 19; // remove individual tracking record by record ID
+    public static final int ERRCODE_FTPFILEMGR_REMOVEREC_BYID_DONE  = ERRCODE_BASE_FTPFILEMGR + 20;
+    public static final int ERRCODE_FTPFILEMGR_REMOVEREC_BYID_FAIL  = ERRCODE_BASE_FTPFILEMGR + 21;
+    public static final int ERRCODE_FTPFILEMGR_SCH_FTPDONETASK_START = ERRCODE_BASE_FTPFILEMGR + 22; // schedule send FTPDone one-time timer task
+    public static final int ERRCODE_FTPFILEMGR_SCH_FTPDONETASK_DONE  = ERRCODE_BASE_FTPFILEMGR + 23;
+    public static final int ERRCODE_FTPFILEMGR_SCH_FTPDONETASK_FAIL  = ERRCODE_BASE_FTPFILEMGR + 24;
+    public static final int ERRCODE_FTPFILEMGR_SCH_FTPFILETASK_START = ERRCODE_BASE_FTPFILEMGR + 25; // schedule send FTPFile periodic timer task
+    public static final int ERRCODE_FTPFILEMGR_SCH_FTPFILETASK_DONE  = ERRCODE_BASE_FTPFILEMGR + 26;
+    public static final int ERRCODE_FTPFILEMGR_SCH_FTPFILETASK_FAIL  = ERRCODE_BASE_FTPFILEMGR + 27;
+    public static final int ERRCODE_FTPFILEMGR_SEND_FTPFILE_START = ERRCODE_BASE_FTPFILEMGR + 28; // send FTPFile via socket
+    public static final int ERRCODE_FTPFILEMGR_SEND_FTPFILE_DONE  = ERRCODE_BASE_FTPFILEMGR + 29;
+    public static final int ERRCODE_FTPFILEMGR_SEND_FTPFILE_FAIL  = ERRCODE_BASE_FTPFILEMGR + 30;
+    public static final int ERRCODE_FTPFILEMGR_HANDLEFTPDONE_START = ERRCODE_BASE_FTPFILEMGR + 31;
+    public static final int ERRCODE_FTPFILEMGR_HANDLEFTPDONE_DONE  = ERRCODE_BASE_FTPFILEMGR + 32;
+    public static final int ERRCODE_FTPFILEMGR_HANDLEFTPDONE_FAIL  = ERRCODE_BASE_FTPFILEMGR + 33;
+    public static final int ERRCODE_FTPFILEMGR_FTPDONE_MONITOR_START = ERRCODE_BASE_FTPFILEMGR + 34;
+    public static final int ERRCODE_FTPFILEMGR_FTPDONE_MONITOR_DONE  = ERRCODE_BASE_FTPFILEMGR + 35;
+    public static final int ERRCODE_FTPFILEMGR_FTPDONE_MONITOR_FAIL  = ERRCODE_BASE_FTPFILEMGR + 36;
+
+    public static final int ERRCODE_FTPREQLISTENER_INIT_START = ERRCODE_BASE_FTPREQLISTENER + 1; // initialisation of FTPRequestListener
+    public static final int ERRCODE_FTPREQLISTENER_INIT_DONE  = ERRCODE_BASE_FTPREQLISTENER + 2;
+    public static final int ERRCODE_FTPREQLISTENER_INIT_FAIL  = ERRCODE_BASE_FTPREQLISTENER + 3;
+    public static final int ERRCODE_FTPREQLISTENER_ADDTOTRACKER_START = ERRCODE_BASE_FTPREQLISTENER + 4; // add tracking record to tracker
+    public static final int ERRCODE_FTPREQLISTENER_ADDTOTRACKER_DONE  = ERRCODE_BASE_FTPREQLISTENER + 5;
+    public static final int ERRCODE_FTPREQLISTENER_ADDTOTRACKER_FAIL  = ERRCODE_BASE_FTPREQLISTENER + 6;
+    public static final int ERRCODE_FTPREQLISTENER_FTP_START = ERRCODE_BASE_FTPREQLISTENER + 7; // execute script to invoke secure FTP
+    public static final int ERRCODE_FTPREQLISTENER_FTP_DONE  = ERRCODE_BASE_FTPREQLISTENER + 8;
+    public static final int ERRCODE_FTPREQLISTENER_FTP_FAIL  = ERRCODE_BASE_FTPREQLISTENER + 9;
+    public static final int ERRCODE_FTPREQLISTENER_REMOVEREC_BYID_START = ERRCODE_BASE_FTPREQLISTENER + 10; // remove tracking record by record ID
+    public static final int ERRCODE_FTPREQLISTENER_REMOVEREC_BYID_DONE  = ERRCODE_BASE_FTPREQLISTENER + 11;
+    public static final int ERRCODE_FTPREQLISTENER_REMOVEREC_BYID_FAIL  = ERRCODE_BASE_FTPREQLISTENER + 12;
+    public static final int ERRCODE_FTPREQLISTENER_SCH_FTPDONETASK_START = ERRCODE_BASE_FTPREQLISTENER + 13; // schedule send FTPDone one-time timer task
+    public static final int ERRCODE_FTPREQLISTENER_SCH_FTPDONETASK_DONE  = ERRCODE_BASE_FTPREQLISTENER + 14;
+    public static final int ERRCODE_FTPREQLISTENER_SCH_FTPDONETASK_FAIL  = ERRCODE_BASE_FTPREQLISTENER + 15;
+    public static final int ERRCODE_FTPREQLISTENER_SEND_FTPDONE_START = ERRCODE_BASE_FTPREQLISTENER + 16; // send FTPDone socket message
+    public static final int ERRCODE_FTPREQLISTENER_SEND_FTPDONE_DONE  = ERRCODE_BASE_FTPREQLISTENER + 17;
+    public static final int ERRCODE_FTPREQLISTENER_SEND_FTPDONE_FAIL  = ERRCODE_BASE_FTPREQLISTENER + 18;
+    public static final int ERRCODE_FTPREQLISTENER_INIT_INVALIDARGS = ERRCODE_BASE_FTPREQLISTENER + 19;
+    public static final int ERRCODE_FTPREQLISTENER_HANDLE_FTPDONE_START = ERRCODE_BASE_FTPREQLISTENER + 20;
+    public static final int ERRCODE_FTPREQLISTENER_HANDLE_FTPDONE_DONE  = ERRCODE_BASE_FTPREQLISTENER + 21;
+    public static final int ERRCODE_FTPREQLISTENER_HANDLE_FTPDONE_FAIL  = ERRCODE_BASE_FTPREQLISTENER + 22;
+
+    public static final int ERRCODE_CMDEXEC_START = ERRCODE_BASE_CMDEXEC + 1;
+    public static final int ERRCODE_CMDEXEC_DONE  = ERRCODE_BASE_CMDEXEC + 2;
+    public static final int ERRCODE_CMDEXEC_FAIL  = ERRCODE_BASE_CMDEXEC + 3;
+
+    public static final int ERRCODE_STREAMPIPER_START = ERRCODE_BASE_STREAMPIPER + 1;
+    public static final int ERRCODE_STREAMPIPER_DONE  = ERRCODE_BASE_STREAMPIPER + 2;
+    public static final int ERRCODE_STREAMPIPER_FAIL  = ERRCODE_BASE_STREAMPIPER + 3;
+
+    // Pre-initialisation error descriptions
+
+
+    // Return values of function calls (for indicating call success/failure)
+    public static final int RES_SUCCESS = 0;
+    public static final int RES_FAILURE = -1;
+
+    // Buffer types for UMHIntf-OIE communication
+    public static final int BUFTYPE_REQOPEN_EMAS  = 0;
+    public static final int BUFTYPE_REQOPEN_GLIDE = 1;
+    public static final int BUFTYPE_REQOPEN_OTHERS = 2;
+
+    public static final int BUFTYPE_REQCLOSE_GLIDE = 1;
+    public static final int BUFTYPE_REQCLOSE_OTHERS = 2;
+
+    public static final int BUFTYPE_MSGSENT_EMAS = 0;
+    public static final int BUFTYPE_MSGSENT_GLIDE = 1;
+    public static final int BUFTYPE_MSGSENT_GLIDE_CLOSE = 2;
+    public static final int BUFTYPE_MSGSENT_OTHERS = 3;
+    public static final int BUFTYPE_MSGSENT_OTHERS_CLOSE = 4;
+
+    // Equipment Status definitions
+    public static final boolean STATUS_UP   = true;
+    public static final boolean STATUS_DOWN = false;
+
+    // Power modes definitions
+    public static final int POWERMODE_AC       = 1;
+    public static final int POWERMODE_UPS      = 2;
+    public static final int POWERMODE_SHUTDOWN = 3;
+
+    public static final short POWERSIG_SHUTDOWN  = 1;  // signal sent to UMH to indicate shutdown power mode
+
+    // Port range
+    public static final int PORT_MIN = 1;
+    public static final int PORT_MAX = 65535;
+
+    // Logging datestamp/timestamp formats
+    public static final String LOG_DATETIME_FMT_TIMESTAMP  = "dd/MM/yyyy, HH:mm:ss";  // Date/time format for timestamp
+    public static final String LOG_DATETIME_FMT_DATE       = "yyyyMMdd";  // Date/time format for date
+    public static final String LOG_DATETIME_FMT_INCIDENTID = "yyMMddHHmmss_"; // Date/time format for constructing the prefix of unique incident IDs
+
+    // Log file default settings
+    public static final String LOG_DEF_FILEPREFIX = "UMHIntf_";
+    public static final String LOG_DEF_FILEEXT = ".txt";
+
+    // Logging severity levels
+    public static final int LOG_SEVLVL_TEST  = 1;  // During testing
+    public static final int LOG_SEVLVL_DEBUG = 2;  // For tracing of errors
+    public static final int LOG_SEVLVL_INFO  = 3;  // Normal event notification
+    public static final int LOG_SEVLVL_WARN  = 4;  // Non-critical errors/warnings
+    public static final int LOG_SEVLVL_ERROR = 5;  // Critical errors
+
+    // Logging severity level description
+    public static final String LOG_SEVLVL_DESC_UNKNOWN = "UNKNOWN";
+    public static final String LOG_SEVLVL_DESC_TEST    = "TEST ";
+    public static final String LOG_SEVLVL_DESC_INFO    = "INFO ";
+    public static final String LOG_SEVLVL_DESC_DEBUG   = "DEBUG";
+    public static final String LOG_SEVLVL_DESC_WARN    = "WARN ";
+    public static final String LOG_SEVLVL_DESC_ERROR   = "ERROR";
+
+    // Logging output destinations
+    public static final int LOG_OUTPUTDEST_CONSOLE = 1;
+    public static final int LOG_OUTPUTDEST_FILE    = 2;
+
+    // Exception messages
+    public static final String EX_MSG_OIE_NOT_CONNECTED = "Not connected to OIE";
+    public static final String EX_MSG_UMH_NOT_CONNECTED = "Not connected to UMH";
+
+    // Names of connection pools
+    public static final String DB_CONNPOOLNAME_OPE = "OPE_CONN_POOL";
+    public static final String DB_CONNPOOLNAME_STG = "STG_CONN_POOL";
+//    public static final String DB_CONNPOOLNAME_FB  = "FB_CONN_POOL";
+
+    // Property file keys
+    // FTPRequestListener
+    public static final String PROPKEY_FTPREQLISTENER_CMD_SHELL = "FTPReqListener_Cmd_Shell";
+    public static final String PROPKEY_FTPREQLISTENER_SCRIPT_FTP = "FTPReqListener_ScriptName_FTP";
+
+    // FTP settings
+    public static final String PROPKEY_FTPDONE_THSS_TIMEOUT = "FTPDone_THSS_Timeout";  // max amt of time to wait for a FTPDone msg from GISAdmin before sending one to UMH
+    public static final String PROPKEY_FTPDONE_GISADMIN_TIMEOUT = "FTPDone_GISAdmin_Timeout"; // max amt of time to wait before sending FTPDone to UMHIntf
+    public static final String PROPKEY_FTP_SRC_FULLFOLDERPATHNAME = "FTP_SrcFullFolderPathName";
+    public static final String PROPKEY_FTP_DEST_FULLFOLDERPATHNAME = "FTP_DestFullFolderPathName";
+
+    // Static data read/write settings
+    public static final String PROPKEY_STATICDATA_READ_SCH_DAYOFWK = "StaticData_Read_Scheduled_DayOfWk";
+    public static final String PROPKEY_STATICDATA_READ_SCH_HROFDAY = "StaticData_Read_Scheduled_HrOfDay";
+    public static final String PROPKEY_STATICDATA_READ_SCH_MIN     = "StaticData_Read_Scheduled_Min";
+    public static final String PROPKEY_STATICDATA_READ_SCH_SEC     = "StaticData_Read_Scheduled_Sec";
+    public static final String PROPKEY_STATICDATA_READ_SCH_PERIOD  = "StaticData_Read_Scheduled_Period";
+    public static final String PROPKEY_STATICDATA_READ_SCH_DELAY   = "StaticData_Read_Scheduled_Delay";
+
+    public static final String PROPKEY_STATICDATA_WRITE_SCH_DAYOFWK = "StaticData_Write_Scheduled_DayOfWk";
+    public static final String PROPKEY_STATICDATA_WRITE_SCH_HROFDAY = "StaticData_Write_Scheduled_HrOfDay";
+    public static final String PROPKEY_STATICDATA_WRITE_SCH_MIN     = "StaticData_Write_Scheduled_Min";
+    public static final String PROPKEY_STATICDATA_WRITE_SCH_SEC     = "StaticData_Write_Scheduled_Sec";
+    public static final String PROPKEY_STATICDATA_WRITE_SCH_PERIOD  = "StaticData_Write_Scheduled_Period";
+
+    public static final String PROPKEY_FTPFILE_GLIDE_SCMS_SCH_DAYOFWK = "FTPFile_GLIDE_SCMS_Scheduled_DayOfWk";
+    public static final String PROPKEY_FTPFILE_GLIDE_SCMS_SCH_HROFDAY = "FTPFile_GLIDE_SCMS_Scheduled_HrOfDay";
+    public static final String PROPKEY_FTPFILE_GLIDE_SCMS_SCH_MIN     = "FTPFile_GLIDE_SCMS_Scheduled_Min";
+    public static final String PROPKEY_FTPFILE_GLIDE_SCMS_SCH_SEC     = "FTPFile_GLIDE_SCMS_Scheduled_Sec";
+    public static final String PROPKEY_FTPFILE_GLIDE_SCMS_SCH_PERIOD  = "FTPFile_GLIDE_SCMS_Scheduled_Period";
+
+    public static final String PROPKEY_FTPFILE_GLIDE_DAPB_SCH_DAYOFWK = "FTPFile_GLIDE_DAPB_Scheduled_DayOfWk";
+    public static final String PROPKEY_FTPFILE_GLIDE_DAPB_SCH_HROFDAY = "FTPFile_GLIDE_DAPB_Scheduled_HrOfDay";
+    public static final String PROPKEY_FTPFILE_GLIDE_DAPB_SCH_MIN     = "FTPFile_GLIDE_DAPB_Scheduled_Min";
+    public static final String PROPKEY_FTPFILE_GLIDE_DAPB_SCH_SEC     = "FTPFile_GLIDE_DAPB_Scheduled_Sec";
+    public static final String PROPKEY_FTPFILE_GLIDE_DAPB_SCH_PERIOD  = "FTPFile_GLIDE_DAPB_Scheduled_Period";
+
+    // Sub-system host/port settings
+    public static final String PROPKEY_ITPT_HOST_GISADMIN = "ITPT_Host_GISAdmin";
+    public static final String PROPKEY_ITPT_PORT_GISADMIN = "ITPT_Port_GISAdmin";
+    public static final String PROPKEY_ITPT_HOST_THSS     = "ITPT_Host_THSS";  // location of UMHInterface
+    public static final String PROPKEY_ITPT_PORT_THSS     = "ITPT_Port_THSS";
+
+    // Log file settings
+    public static final String PROPKEY_LOG_DATETIME_FMT_INCIDENTID = "Log_DateTime_Fmt_IncidentID";
+
+    // Locale settings
+    public static final String PROPKEY_LOCALE_COUNTRY  = "Locale_Country";
+    public static final String PROPKEY_LOCALE_LANGUAGE = "Locale_Language";
+
+    // Message/Error descriptions file settings
+    public static final String PROPKEY_MSGDESC_FILEPATH    = "MsgDesc_FilePath";
+    public static final String PROPKEY_MSGDESC_FILEPREFIX  = "MsgDesc_FilePrefix";
+    public static final String PROPKEY_MGSDESC_FILEEXT     = "MsgDesc_FileExt";
+
+    // Event manager period settings
+    public static final String PROPKEY_EVENTMGR_PERIOD_CONN_UMH = "EventMgr_Period_ConnectToUMH"; // interval between retries to connect to UMH
+    public static final String PROPKEY_EVENTMGR_PERIOD_CONN_OIE = "EventMgr_Period_ConnectToOIE"; // interval between retries to connect to OIE
+
+    // Equipment status settings
+    public static final String PROPKEY_EQPSTATUS_CODE_SMSSERVICE   = "EqpStatus_Code_SMSService";
+    public static final String PROPKEY_EQPSTATUS_CODE_STAGING      = "EqpStatus_Code_Staging";
+    public static final String PROPKEY_EQPSTATUS_CODE_EMASLINK     = "EqpStatus_Code_EMASLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_GLIDELINK    = "EqpStatus_Code_GLIDELink";
+    public static final String PROPKEY_EQPSTATUS_CODE_EMASINTLINK  = "EqpStatus_Code_EMASIntLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_EMASEXTLINK  = "EqpStatus_Code_EMASExtLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_GLIDEINTLINK = "EqpStatus_Code_GLIDEIntLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_GLIDEEXTLINK = "EqpStatus_Code_GLIDEExtLink";
+    public static final String PROPKEY_EQPSTATUS_DOWN              = "EqpStatus_Down";
+    public static final String PROPKEY_EQPSTATUS_UP                = "EqpStatus_Up";
+    public static final String PROPKEY_EQPSTATUS_CODE_EALINK     = "EqpStatus_Code_EALink";
+    public static final String PROPKEY_EQPSTATUS_CODE_EAINTLINK     = "EqpStatus_Code_EAInkLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_EAEXTLINK     = "EqpStatus_Code_EAExtLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_PGSLINK    = "EqpStatus_Code_PGSLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_PGSEXTLINK    = "EqpStatus_Code_PGSExtLink";
+    public static final String PROPKEY_EQPSTATUS_CODE_TCSLINK    = "EqpStatus_Code_TCSLink";
+
+    // Equipment status socket message body settings
+    public static final String PROPKEY_EQPSTATUS_SCKTMSG_KEY_STAGING = "EqpStatus_SocketMsg_Key_Staging";
+    public static final String PROPKEY_EQPSTATUS_SCKTMSG_VALUE_UP = "EqpStatus_SocketMsg_Value_Up";
+    public static final String PROPKEY_EQPSTATUS_SCKTMSG_VALUE_DOWN = "EqpStatus_SocketMsg_Value_Down";
+
+    // Socket settings
+    public static final String PROPKEY_SOCKET_PORT_SERVER    = "Socket_Port_Server";
+    public static final String PROPKEY_SOCKET_ADDR_GISADMIN  = "Socket_Address_GISAdmin";
+
+    // UMH authentication settings
+    public static final String PROPKEY_AUTH_UI_ITERATION_CNT = "Auth_UI_Iteration_Count";
+    public static final String PROPKEY_AUTH_UI_ENC_SALT      = "Auth_UI_Salt"; // Base-64 encoded
+    public static final String PROPKEY_AUTH_UI_INIT_STR      = "Auth_UI_Init_String";
+    public static final String PROPKEY_AUTH_UI_USERID        = "Auth_UI_UserID";
+    public static final String PROPKEY_AUTH_UI_ENCPWD        = "Auth_UI_EncPwd"; // Base-64 encoded
+
+    public static final String PROPKEY_AUTH_IU_ITERATION_CNT = "Auth_IU_Iteration_Count";
+    public static final String PROPKEY_AUTH_IU_ENC_SALT      = "Auth_IU_Salt"; // Base-64 encoded
+    public static final String PROPKEY_AUTH_IU_INIT_STR      = "Auth_IU_Init_String";
+    public static final String PROPKEY_AUTH_IU_USERID        = "Auth_IU_UserID";
+    public static final String PROPKEY_AUTH_IU_ENCPWD        = "Auth_IU_EncPwd"; // Base-64 encoded
+
+    public static final String PROPKEY_AUTH_IU_MAXCONATT     = "Auth_IU_MaxConsecutiveAttempts";  // Max. no. of IU_Login failures before restarting CorbaServerUMH
+
+    // Ping settings
+    public static final String PROPKEY_PING_UO_INTERVAL       = "Ping_UO_Interval";
+    public static final String PROPKEY_PING_IU_INTERVAL       = "Ping_IU_Interval";
+    public static final String PROPKEY_PING_SELF_INTERVAL     = "Ping_Self_Interval";
+    public static final String PROPKEY_PING_UO_FAIL_ATTEMPT   = "Ping_UO_Fail_Attempt"; // number of consecutive ping failure before declaring link down
+    public static final String PROPKEY_PING_IU_FAIL_ATTEMPT   = "Ping_IU_Fail_Attempt";
+    public static final String PROPKEY_PING_SELF_FAIL_ATTEMPT = "Ping_Self_Fail_Attempt";
+
+    // SMS settings
+    public static final String PROPKEY_SMS_CHK_STATUS_INTERVAL = "SMS_Check_Interval"; // interval for checking SMS service status
+    public static final String PROPKEY_SMS_DISPATCH_INTERVAL   = "SMS_Dispatch_Interval"; // interval between sending SMS in recieve buffer to QuickSend
+
+    // Fault reporting server settings
+    public static final String PROPKEY_STGSVR_CHK_STATUS_INTERVAL = "StagingServer_Check_Interval"; // interval for checking staging server status
+
+    // Buffer operation settings
+    public static final String PROPKEY_BUF_MAX_BATCH_SIZE = "BufferMaxBatchSize";
+    public static final String PROPKEY_BUF_MIN_CHECK_INT  = "BufferMinCheckInterval"; // interval(msec) between successive buffer check
+
+    // Buffer names
+    public static final String PROPKEY_BUFNAME_SEND_GLALARM_OPEN  = "BufName_Send_GLAlarm_Open"; // DB table
+    public static final String PROPKEY_BUFNAME_SEND_GLALARM_CLOSE = "BufName_Send_GLAlarm_Close"; // DB table
+    public static final String PROPKEY_BUFNAME_SEND_EMALARM_OPEN  = "BufName_Send_EMAlarm_Open"; // DB table
+    public static final String PROPKEY_BUFNAME_SEND_FTPDONE       = "BufName_Send_FTPDone"; // DB table
+    public static final String PROPKEY_BUFNAME_SEND_SMS           = "BufName_Send_SMS"; // DB table
+    public static final String PROPKEY_BUFNAME_SEND_EQPSTATUS     = "BufName_Send_EqpStatus"; // DB table
+
+    public static final String PROPKEY_BUFNAME_RECV_DUPALARM      = "BufName_Recv_DupAlarm"; // DB table
+    public static final String PROPKEY_BUFNAME_RECV_DUPALARM_WO   = "BufName_Recv_DupAlarmWO"; // DB table
+    public static final String PROPKEY_BUFNAME_RECV_WO            = "BufName_Recv_WO"; // DB table
+    public static final String PROPKEY_BUFNAME_RECV_SMS           = "BufName_Recv_SMS"; // DB table (NEW!!!)
+
+    // Oracle access settings
+    public static final String PROPKEY_DB_OPURL         = "DB_OpURL";
+    public static final String PROPKEY_DB_OPUSER        = "DB_OpUserName";
+    public static final String PROPKEY_DB_OPPWD         = "DB_OpPwd";
+    public static final String PROPKEY_DB_STGURL        = "DB_StgURL";
+    public static final String PROPKEY_DB_STGUSER       = "DB_StgUserName";
+    public static final String PROPKEY_DB_STGPWD        = "DB_StgPwd";
+//     public static final String PROPKEY_DB_FBURL         = "DB_FbURL";
+//     public static final String PROPKEY_DB_FBUSER        = "DB_FbUserName";
+//     public static final String PROPKEY_DB_FBPWD         = "DB_FbPwd";
+    // [20051125] TMY: additional keys for database connection pooling
+    public static final String PROPKEY_DB_OPMAXCONN    = "DB_OpMaxConn";
+    public static final String PROPKEY_DB_STGMAXCONN   = "DB_StgMaxConn";
+//     public static final String PROPKEY_DB_FBMAXCONN    = "DB_FbMaxConn";
+
+    // Oracle sequence generator settings
+    public static final String PROPKEY_ORACLE_SEQ_NEXTVAL = "Oracle_Seq_NextVal";
+    public static final String PROPKEY_ORACLE_SEQ_TBLNAME = "Oracle_Seq_TableName";
+
+    // CORBA settings
+    public static final String PROPKEY_CORBA_ITPT_AGENT_ENABLE_LOCATOR = "CORBA_ITPT_AgentEnableLocator"; // allow/disallow the use of smart agent
+    public static final String PROPKEY_CORBA_ITPT_NAME_SERVER_ADDRESS  = "CORBA_ITPT_NameServerAddress"; // address of name server
+    public static final String PROPKEY_CORBA_ITPT_NAME_SERVER_PORT     = "CORBA_ITPT_NameServerPort"; // name server port
+    public static final String PROPKEY_CORBA_ITPT_ENABLE_BIDIR         = "CORBA_ITPT_EnableBiDir";
+    public static final String PROPKEY_CORBA_ITPT_NAMESERVICE          = "CORBA_ITPT_NameService"; // Name service
+    public static final String PROPKEY_CORBA_ITPT_LICENSEDIR           = "CORBA_ITPT_LicenseDir";
+    public static final String PROPKEY_CORBA_ITPT_IIOPTPHOST           = "CORBA_ITPT_IIOPTPHost";
+
+    public static final String PROPKEY_CORBA_UMH_AGENT_ENABLE_LOCATOR = "CORBA_UMH_AgentEnableLocator"; // allow/disallow the use of smart agent
+    public static final String PROPKEY_CORBA_UMH_NAME_SERVER_ADDRESS  = "CORBA_UMH_NameServerAddress"; // address of name server
+    public static final String PROPKEY_CORBA_UMH_NAME_SERVER_PORT     = "CORBA_UMH_NameServerPort"; // name server port
+    public static final String PROPKEY_CORBA_UMH_ENABLE_BIDIR         = "CORBA_UMH_EnableBiDir";
+    public static final String PROPKEY_CORBA_UMH_NAMESERVICE          = "CORBA_UMH_NameService"; // Name service
+    public static final String PROPKEY_CORBA_UMH_LICENSEDIR           = "CORBA_UMH_LicenseDir";
+    public static final String PROPKEY_CORBA_UMH_IIOPTPHOST           = "CORBA_UMH_IIOPTPHost";
+
+    // Naming service context name
+    public static final String PROPKEY_CONTEXTNAME_PROJECT          = "ContextName_Project"; // project context name
+    public static final String PROPKEY_CONTEXTNAME_CONTEXT_UMHINTF  = "ContextName_Context_UMHIntf"; // context name for OIE-UMHIntf calls
+    public static final String PROPKEY_CONTEXTNAME_CONTEXT_OIE      = "ContextName_Context_OIE"; // context name for UMHIntf-OIE calls
+    public static final String PROPKEY_CONTEXTNAME_CONTEXT_ITPT     = "ContextName_Context_ITPT"; // context name for UMH-UMHIntf calls
+    public static final String PROPKEY_CONTEXTNAME_CONTEXT_UMH      = "ContextName_Context_UMH"; // context name for UMHIntf-UMH calls
+    public static final String PROPKEY_CONTEXTNAME_INTF_OIE_UMHINTF = "ContextName_Interface_OIE_UMHIntf"; // interface name for OIE-UMHIntf calls
+    public static final String PROPKEY_CONTEXTNAME_INTF_UMHINTF_OIE = "ContextName_Interface_UMHIntf_OIE"; // interface name for UMHIntf-OIE calls
+    public static final String PROPKEY_CONTEXTNAME_INTF_UMH_UMHINTF = "ContextName_Interface_UMH_UMHIntf"; // interface name for UMH-UMHIntf calls
+    public static final String PROPKEY_CONTEXTNAME_INTF_UMHINTF_UMH = "ContextName_Interface_UMHIntf_UMH"; // interface name for UMHIntf-UMH calls
+
+    // SMS
+    public static final String PROPKEY_SENDQUICK_SEND_SMS_URL         = "SendQuick_SendSmsURL"; 
+    public static final String PROPKEY_SENDQUICK_TEST_CONNECTION_URL  = "SendQuick_TestConnectionURL"; 
+    public static final String PROPKEY_WINSTONE_HTTP_LISTENING_PORT   = "Winstone_HttpListeningPort";
+    public static final String PROPKEY_WINSTONE_WEBROOT				  = "Winstone_Webroot";
+    
+    //SMS MoobiCast
+    public static final String PROPKEY_SENDQUICK_SEND_SMS_DISABLE			= "SendQuick_Disable";
+    public static final String PROPKEY_MOOBICAST_SEND_SMS_ITPT_NUMBER		= "MoobiCast_ITPT_Number";
+    public static final String PROKEY_MOOBICAST_SMS_PREFIX					= "MoobiCast_SMS_Prefix";
+    
+    public static final String BLOCK_PATH_PASSWD							= "passwd";
+    public static final String BLOCK_PATH_ETC								= "etc";
+    public static final String BLOCK_PATH_DOT_DOT							= "..";
+}

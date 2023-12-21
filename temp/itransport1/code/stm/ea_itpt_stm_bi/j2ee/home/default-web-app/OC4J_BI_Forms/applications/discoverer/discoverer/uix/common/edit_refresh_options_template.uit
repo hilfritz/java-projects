@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui" bindingLanguage="el"
+                    expressionLanguage="el"
+                    xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+                    xmlns:html="http://www.w3.org/TR/REC-html40"
+                    xmlns:ui="http://xmlns.oracle.com/uix/ui"
+                    targetNamespace="http://www.oracle.com/discoverer/portletprovider"
+                    localName="edit_refresh_options_template">
+  <content>
+    <dataScope>
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+      </provider>
+      <contents>        
+        <spacer height="4"/>
+        <messageComponentLayout columns="1" promptWidth="20%">
+          <contents>            
+            <messageChoice prompt="${uix.data.nls.first_refresh_time}"
+                           id="firstRefreshHour" name="firstRefreshHour"
+                           selectedValue="${uix.eventResult.firstRefreshHour}">
+              <contents>
+                <option value="0" text="00"/>
+                <option value="1" text="01"/>
+                <option value="2" text="02"/>
+                <option value="3" text="03"/>
+                <option value="4" text="04"/>
+                <option value="5" text="05"/>
+                <option value="6" text="06"/>
+                <option value="7" text="07"/>
+                <option value="8" text="08"/>
+                <option value="9" text="09"/>
+                <option value="10" text="10"/>
+                <option value="11" text="11"/>
+                <option value="12" text="12"/>
+                <option value="13" text="13"/>
+                <option value="14" text="14"/>
+                <option value="15" text="15"/>
+                <option value="16" text="16"/>
+                <option value="17" text="17"/>
+                <option value="18" text="18"/>
+                <option value="19" text="19"/>
+                <option value="20" text="20"/>
+                <option value="21" text="21"/>
+                <option value="22" text="22"/>
+                <option value="23" text="23"/>
+              </contents>
+              <end>
+                <flowLayout>
+                  <contents>                    
+                    <styledText text=":" labeledNodeId="firstRefreshMinute"/>                    
+                    <choice id="firstRefreshMinute" name="firstRefreshMinute"
+                            selectedValue="${uix.eventResult.firstRefreshMinute}">
+                      <contents>
+                        <option value="00" text="00"/>
+                        <option value="01" text="01"/>
+                        <option value="02" text="02"/>
+                        <option value="03" text="03"/>
+                        <option value="04" text="04"/>
+                        <option value="05" text="05"/>
+                        <option value="06" text="06"/>
+                        <option value="07" text="07"/>
+                        <option value="08" text="08"/>
+                        <option value="09" text="09"/>
+                        <option value="10" text="10"/>
+                        <option value="11" text="11"/>
+                        <option value="12" text="12"/>
+                        <option value="13" text="13"/>
+                        <option value="14" text="14"/>
+                        <option value="15" text="15"/>
+                        <option value="16" text="16"/>
+                        <option value="17" text="17"/>
+                        <option value="18" text="18"/>
+                        <option value="19" text="19"/>
+                        <option value="20" text="20"/>
+                        <option value="21" text="21"/>
+                        <option value="22" text="22"/>
+                        <option value="23" text="23"/>
+                        <option value="24" text="24"/>
+                        <option value="25" text="25"/>
+                        <option value="26" text="26"/>
+                        <option value="27" text="27"/>
+                        <option value="28" text="28"/>
+                        <option value="29" text="29"/>
+                        <option value="30" text="30"/>
+                        <option value="31" text="31"/>
+                        <option value="32" text="32"/>
+                        <option value="33" text="33"/>
+                        <option value="34" text="34"/>
+                        <option value="35" text="35"/>
+                        <option value="36" text="36"/>
+                        <option value="37" text="37"/>
+                        <option value="38" text="38"/>
+                        <option value="39" text="39"/>
+                        <option value="40" text="40"/>
+                        <option value="41" text="41"/>
+                        <option value="42" text="42"/>
+                        <option value="43" text="43"/>
+                        <option value="44" text="44"/>
+                        <option value="45" text="45"/>
+                        <option value="46" text="46"/>
+                        <option value="47" text="47"/>
+                        <option value="48" text="48"/>
+                        <option value="49" text="49"/>
+                        <option value="50" text="50"/>
+                        <option value="51" text="51"/>
+                        <option value="52" text="52"/>
+                        <option value="53" text="53"/>
+                        <option value="54" text="54"/>
+                        <option value="55" text="55"/>
+                        <option value="56" text="56"/>
+                        <option value="57" text="57"/>
+                        <option value="58" text="58"/>
+                        <option value="59" text="59"/>
+                      </contents>
+                    </choice>
+                  </contents>
+                </flowLayout>
+              </end>
+            </messageChoice>            
+            <inlineMessage>
+              <contents>
+                <spacer height="4"/>
+              </contents>
+            </inlineMessage>
+            <messageDateField name="firstRefreshDate"
+                              id="firstRefreshDate"
+                              value="${uix.eventResult.firstRefreshDate}"
+                              prompt="${uix.data.nls.first_refresh_date}"
+                              tip="${uix.eventResult.firstRefreshDate}"
+                              minValue="${uix.eventResult.minFirstRefreshDate}"
+                              labeledNodeId="firstRefreshDate"
+                              rendered="${uix.data.contextData.enablePickers}">
+              <onSubmitValidater>
+                <date dateStyle="short" minValue="${uix.eventResult.minFirstRefreshDate}"/>
+              </onSubmitValidater>
+            </messageDateField>
+            <messageTextInput name="firstRefreshDate"
+                              id="firstRefreshDate"
+                              text="${uix.eventResult.firstRefreshDate}"
+                              prompt="${uix.data.nls.first_refresh_date}"
+                              tip="${uix.eventResult.firstRefreshDate}"
+                              labeledNodeId="firstRefreshDate"
+                              rendered="${!uix.data.contextData.enablePickers}">
+              <onSubmitValidater>
+                <date dateStyle="short" minValue="${uix.eventResult.minFirstRefreshDate}"/>
+              </onSubmitValidater>
+            </messageTextInput>                            
+            <messageLayout prompt="${uix.data.nls.refresh_frequency}">
+              <contents>
+                <radioButton name="refreshOption"
+                             text="${uix.data.nls.never_repeat_refresh}"
+                             selected="${'NEVER' == uix.eventResult.refreshOption}"
+                             value="NEVER"/>
+              </contents>
+            </messageLayout>
+            <messageLayout>
+              <contents>
+                <rowLayout>
+                  <contents>
+                    <radioButton name="refreshOption"
+                                 text="${uix.data.nls.refresh_data_every}"
+                                 selected="${'REFRESH' == uix.eventResult.refreshOption}"
+                                 value="REFRESH"/>                                  
+                    <spacer width="8"/>
+                    <textInput id="refreshFrequencyIncrementNumber"
+                               name="refreshFrequencyIncrementNumber"
+                               text="${uix.eventResult.refreshFrequencyIncrementNumber}"
+                               columns="2"
+                               shortDesc="${uix.data.nls.refresh_frequency}">
+                      <onSubmitValidater>
+                        <decimal maxScale="0" minValue="1.0" maxValue="99"/>
+                      </onSubmitValidater>
+                    </textInput>       
+                    <spacer width="8"/>
+                    <choice id="refreshFrequencyIncrementUnit"
+                            name="refreshFrequencyIncrementUnit"
+                            selectedValue="${uix.eventResult.refreshFrequencyIncrementUnit}"
+                            shortDesc="${uix.data.nls.refresh_unit}">
+                      <contents>
+                        <option text="${uix.data.nls.refresh_unit_hour_prompt}"
+                                value="HOURS"/>
+                        <option text="${uix.data.nls.refresh_unit_day_prompt}"
+                                value="DAYS"/>
+                        <option text="${uix.data.nls.refresh_unit_week_prompt}"
+                                value="WEEKS"/>
+                        <option text="${uix.data.nls.refresh_unit_month_prompt}"
+                                value="MONTHS"/>
+                        <option text="${uix.data.nls.refresh_unit_year_prompt}"
+                                value="YEARS"/>
+                      </contents>
+                    </choice>
+                  </contents>
+                </rowLayout>              
+              </contents>
+            </messageLayout>
+          </contents>
+        </messageComponentLayout>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

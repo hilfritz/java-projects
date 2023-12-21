@@ -1,0 +1,5 @@
+# Test inputs for ReadLabels 
+######################################################################
+4			# tester command (4: test ReadLabels)
+14			# LabelTypeCode [int]
+0			# tester command (0: Exit)

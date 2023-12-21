@@ -1,0 +1,41 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=big5">
+<meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+
+<title>說明：OracleAS Personalization 簡介
+</title>
+</head>
+
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">內容</a></div>
+
+<h2><a NAME="over01"></a>OracleAS Personalization 簡介
+</h2>
+
+<a NAME="over03"></a>
+Oracle Application Server Personalization (OracleAS Personalization, OP) 會使用 Oracle 資料庫的資料來建立 Web 應用程式的建議。
+<p>
+
+OP 是以資料探勘技術及模型為基礎。它會使用從網站收集而得的行為資料以及人口統計資料來建立預測性的客戶偏好模型。
+<p>
+
+<a NAME="over04"></a>
+OP 所收集的行為資料可以包括客戶過去及現在、呈現及隱藏的導覽及偏好。它就是使用這些收集到的資料 (儲存在 Oracle 資料庫表格中) 來建立模型，並且根據此模型即時提供個人化的建議。
+<p>
+
+OracleAS Personalization<!-- uses the information in Oracle database tables to create 
+recommendations for web applications. It --> 由下列元件組成：
+<ul><li><b>建議引擎執行處理區</b>：相關建議引擎的集合。這個執行處理區內的建議引擎根據目前建置的套裝程式提出建議。
+    <li><b>建議引擎</b>：從呼叫的 Web 應用程式收集並處理資料，並傳回個人化的建議。
+    <li><b>套裝程式</b>：使用管理 UI 排定模型組建所建立的物件。套裝程式定義了組建的設定值及組建資料探勘模型所需的其他屬性。
+    <li><b>探勘物件儲存區域 (MOR)</b>：維護由 OP 資料探勘綱要定義的探勘描述資料及探勘模型結果；並提供核心探勘演算法及管理功能給 OP 使用者。
+    <li><b>探勘表格儲存區域 (MTR)</b>：包含固定的綱要及組建套裝程式所使用的資料。
+    <li><b>REAPI</b>：類別的集合，讓寫在 Java 中的 Web 應用程式收集並處理資料，這些資料用來組建 OP 模型，並從 OP 取得建議 (也就是為特定客戶評價產品)。
+</ul>
+您可以使用「管理 UI」來管理 OracleAS Personalization 功能，包括：建立及管理建議引擎和執行處理區、建立及管理套裝程式、排定套裝程式組建和建置，以及排定報表。您也可以使用 REAPI 來收集應用 Web 的客戶資料及取得建議。
+<p>
+</body>
+</html>

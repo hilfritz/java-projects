@@ -1,0 +1,27 @@
+#include "itransportIDL.idl"
+
+module itransport
+{
+module tim
+{
+module dem
+{
+module corba
+{
+interface TEM_DEM
+{
+boolean ID_IP (in long ir_id, in long ip_id, in long long gen_date, in itransport::IPCmdList cmd_list, in long glideRelatedIPFlag);
+
+boolean ID_Ping();
+
+};
+};
+};
+};
+};
+
+
+
+
+
+

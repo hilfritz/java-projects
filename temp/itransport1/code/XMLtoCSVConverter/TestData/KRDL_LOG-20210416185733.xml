@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<krdlLogList>
+    <KRDLLogModel>
+        <LAST_TRN_DATE>20210416</LAST_TRN_DATE>
+        <METHOD>AUTOMATED</METHOD>
+        <NUM_REC>1</NUM_REC>
+        <SNO>1</SNO>
+    </KRDLLogModel>
+    <KRDLLogModel>
+        <LAST_TRN_DATE>20210417</LAST_TRN_DATE>
+        <METHOD>TIANHE, is, "HANDSOME"</METHOD>
+        <NUM_REC>2</NUM_REC>
+        <SNO>2</SNO>
+    </KRDLLogModel>
+</krdlLogList>

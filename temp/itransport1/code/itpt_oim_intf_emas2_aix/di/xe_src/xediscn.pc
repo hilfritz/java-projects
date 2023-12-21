@@ -1,0 +1,1755 @@
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * MODULE  : XEDI
+
+ * FICHIER : XEDISCN.PC
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * This file implements some of the DI interfaces.
+
+ *
+
+ * DI interfaces implemented here are:
+
+ *	- XEDI41_InsertScenario
+
+ *	- XEDI42_UpdateScenario
+
+ *	- XEDI43_DeleteScenario
+
+ *	- XEDI44_GetScenario
+
+ *	- XEDI45_SetScheduledScn
+
+ *	- XEDI46_GetScheduledScn
+
+ *	- XEDI47_DeleteScheduledScn
+
+ *
+
+ **********************************************************************
+
+ * HISTORIQUE
+
+ * VERSION DATE     AUTEUR MODIF   DESCRIPTION
+
+ * 1.0     09-01-03 TOH            Creation
+
+ * 2.0     21-01-04 TOH		  Fixed truncated eqid.
+
+ * 2.1     13-02-04 TOH            Removed "_" from empty Instance
+
+ *                                  for GetScenario.
+
+ * 2.2     15/03/04 GLB            Add oracle context
+
+ *********************************************************************/
+
+
+
+/* LOCAL HEADERS ****************************************************/
+
+#include "xdcdi.h"
+
+#include "xedi_ax.h"
+
+#include "xediora.h"
+
+#include "xeditra.h"
+
+#include "xediscn.h"
+
+
+
+/* SYSTEM HEADERS ***************************************************/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+EXEC SQL INCLUDE sqlca;
+
+EXEC SQL INCLUDE sqlda;
+
+
+
+/* FUNCTIONS: EXTERNAL **********************************************/
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : XEDI41_InsertScenario
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Create a new scenario in the database.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_scntype	- Fire or normal scenario.
+
+ * 	va_scnact	- Activation or deactivation scenario.
+
+ * 	va_scnstate	- Enabled or disabled.
+
+ * 	va_scndesc	- Scenario description.
+
+ * 	pa_cmd		- list of commands in the scenario.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success:	SCN_NUM.
+
+ * 	failure:	0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+EXPORT int XEDI41_InsertScenario(
+
+        int va_scntype, int va_scnact, int va_scnstate,
+
+        char * va_scndesc, XEDIT_CMD * pa_cmd) {
+
+    int vl_ret = (OK);
+
+    int vl_scnid;
+
+    int vl_dbid;
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI41_InsertScenario: start of function");
+
+    TRACEINPUT(XEDI41_InsertScenario, va_scntype, d);
+
+    TRACEINPUT(XEDI41_InsertScenario, va_scnact, d);
+
+    TRACEINPUT(XEDI41_InsertScenario, va_scnstate, d);
+
+    TRACEINPUT(XEDI41_InsertScenario, va_scndesc, s);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO XEDI41_OnError;
+
+
+
+    if ((vl_ret = OraConnect(&vl_dbid,
+
+            XEDIL_ORA_USER, XEDIL_ORA_PASS, XEDIL_ORA_HOST)) == OK) {
+
+        EXEC SQL CONTEXT USE :vg_ora_conns[vl_dbid].ctx;
+
+
+
+        EXEC SQL SELECT SCN_NUM_SEQ.NEXTVAL into :vl_scnid FROM DUAL;
+
+
+
+        EXEC SQL INSERT INTO SCENARIO
+
+    		(
+
+		SCN_NUM,
+
+		SCN_LAB,
+
+		SCN_IST,
+
+		SCN_FIRE,
+
+		SCN_DESACTIVATION
+
+		)
+
+	VALUES	(
+
+		:vl_scnid,
+
+	 	:va_scndesc,
+
+		:va_scnstate,
+
+		:va_scntype,
+
+		:va_scnstate
+
+		);
+
+
+
+        /* Insert the commands associated with the scenario */
+
+        if ((vl_ret = InsertCmds(vl_dbid, vl_scnid, pa_cmd)) != OK)
+
+            goto XEDI41_OnError;
+
+
+
+        vl_ret = OraDisconnect(vl_dbid);
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI41_InsertScenario: end of function");
+
+
+
+    return (vl_ret == OK ? vl_scnid : vl_ret);
+
+
+
+XEDI41_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+    OraRollback(vl_dbid);
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI41_InsertScenario: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : XEDI42_UpdateScenario
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Modify the content of a scenario in the database.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_scnid	- Scenario identifier.
+
+ * 	va_scntype	- Fire or normal scenario.
+
+ * 	va_scnact	- Activation or deactivation scenario.
+
+ * 	va_scnstate	- Enabled or disabled.
+
+ * 	va_scndesc	- Scenario description.
+
+ * 	pa_cmd		- list of commands in the scenario.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success:	1.
+
+ * 	failure:	0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+EXPORT int XEDI42_UpdateScenario(
+
+        int va_scnid, int va_scntype, int va_scnact,
+
+        int va_scnstate, char * va_scndesc, XEDIT_CMD * pa_cmd) {
+
+    int vl_ret = (OK);
+
+    int vl_dbid;
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI42_UpdateScenario: start of function");
+
+    TRACEINPUT(XEDI42_UpdateScenario, va_scnid, d);
+
+    TRACEINPUT(XEDI42_UpdateScenario, va_scntype, d);
+
+    TRACEINPUT(XEDI42_UpdateScenario, va_scnact, d);
+
+    TRACEINPUT(XEDI42_UpdateScenario, va_scnstate, d);
+
+    TRACEINPUT(XEDI42_UpdateScenario, va_scndesc, s);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO XEDI42_OnError;
+
+
+
+    if ((vl_ret = OraConnect(&vl_dbid,
+
+            XEDIL_ORA_USER, XEDIL_ORA_PASS, XEDIL_ORA_HOST)) == OK) {
+
+        EXEC SQL CONTEXT USE :vg_ora_conns[vl_dbid].ctx;
+
+
+
+        EXEC SQL UPDATE SCENARIO SET
+
+    		SCN_LAB = :va_scndesc,
+
+		SCN_IST = :va_scnstate,
+
+		SCN_FIRE = :va_scntype,
+
+		SCN_DESACTIVATION = :va_scnact
+
+	    WHERE SCN_NUM = :va_scnid;
+
+
+
+        /* Update the commands associated with the scenario */
+
+        if ((vl_ret = DeleteCmds(vl_dbid, va_scnid)) != OK)
+
+            goto XEDI42_OnError;
+
+
+
+        if ((vl_ret = InsertCmds(vl_dbid, va_scnid, pa_cmd)) != OK)
+
+            goto XEDI42_OnError;
+
+
+
+        vl_ret = OraDisconnect(vl_dbid);
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI42_UpdateScenario: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+XEDI42_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+    OraRollback(vl_dbid);
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI42_UpdateScenario: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : XEDI43_DeleteScenario
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Delete a scenario from the database.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_scnid	- Scenario identifier.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success:	1.
+
+ * 	failure:	0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+EXPORT int XEDI43_DeleteScenario(int va_scnid) {
+
+    int vl_ret = (OK);
+
+    int vl_dbid;
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI43_DeleteScenario: start of function");
+
+    TRACEINPUT(XEDI43_DeleteScenario, va_scnid, d);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO XEDI43_OnError;
+
+
+
+    if ((vl_ret = OraConnect(&vl_dbid,
+
+            XEDIL_ORA_USER, XEDIL_ORA_PASS, XEDIL_ORA_HOST)) == OK) {
+
+        EXEC SQL CONTEXT USE :vg_ora_conns[vl_dbid].ctx;
+
+
+
+        EXEC SQL DELETE FROM SCENARIO
+
+	    WHERE SCN_NUM = :va_scnid;
+
+
+
+        /* Delete commands associated with this scenario */
+
+        if ((vl_ret = DeleteCmds(vl_dbid, va_scnid)) != OK)
+
+            goto XEDI43_OnError;
+
+
+
+        vl_ret = OraDisconnect(vl_dbid);
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI43_DeleteScenario: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+XEDI43_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+    OraRollback(vl_dbid);
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI43_DeleteScenario: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : XEDI44_GetScenario
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Retrieve a list of scenarios from the database with the particular
+
+ * type (fire or normal) and mode (activation or deactivation).
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_scntype	- scenario type (fire or normal).
+
+ * 	va_scnact	- scenario mode (activation or deactivation).
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ * 	pa_scn		- list of selected scenarios.
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success:	1.
+
+ * 	failure:	0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+EXPORT int XEDI44_GetScenario(
+
+        int va_scntype, int va_scnact,
+
+        XEDIT_SCN ** pa_scn) {
+
+    struct t_scn {
+        int SCNID;
+
+        VARCHAR Description[64];
+
+        int Inhibition;
+
+        int Fire;
+
+        int Deactivation;
+
+    } vl_scn[XEDIL_FETCH_SIZE];
+
+
+
+    int vl_tot = 0, vl_n = 0, vl_ret = OK;
+
+    XEDIT_SCN *pl_p = NULL;
+
+    int vl_dbid;
+
+    struct sqlca sqlca;
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI44_GetScenario: start of function");
+
+    TRACEINPUT(XEDI44_GetScenario, va_scntype, d);
+
+    TRACEINPUT(XEDI44_GetScenario, va_scnact, d);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO XEDI44_OnError;
+
+
+
+    if ((vl_ret = OraConnect(&vl_dbid,
+
+            XEDIL_ORA_USER, XEDIL_ORA_PASS, XEDIL_ORA_HOST)) == OK) {
+
+        EXEC SQL CONTEXT USE :vg_ora_conns[vl_dbid].ctx;
+
+
+
+        EXEC SQL DECLARE scn_cursor CURSOR FOR
+
+	    	SELECT	SCN_NUM,
+
+			NVL(SCN_LAB,CHR(0)),
+
+			NVL(SCN_IST,-1),
+
+			NVL(SCN_FIRE,-1),
+
+			NVL(SCN_DESACTIVATION,-1)
+
+		FROM SCENARIO
+
+		WHERE SCN_FIRE = :va_scntype AND
+
+			SCN_DESACTIVATION = :va_scnact;
+
+
+
+        EXEC SQL OPEN scn_cursor;
+
+
+
+        while ((sqlca.sqlcode == 0) && (vl_ret == OK)) {
+
+            EXEC SQL FETCH scn_cursor INTO :vl_scn;
+
+
+
+            /* Append result into a linked list */
+
+            for (vl_n = 0; (vl_n < sqlca.sqlerrd[2] - vl_tot)
+
+                    && (vl_n < XEDIL_FETCH_SIZE)
+
+                    && (vl_ret == OK); vl_n++) {
+
+                pl_p = (XEDIT_SCN*) malloc(sizeof (XEDIT_SCN));
+
+
+
+                if (pl_p == NULL) {
+
+                    TRACE(TRA_WARNING,
+
+                            "XEDI44_GetScenario: cannot allocate memory");
+
+                    vl_ret = NOK;
+
+                } else {
+
+                    pl_p->SCNID = vl_scn[vl_n].SCNID;
+
+                    BUILDSTR(&vl_scn[vl_n].Description, pl_p->Description);
+
+                    pl_p->Inhibition = vl_scn[vl_n].Inhibition;
+
+                    pl_p->Fire = vl_scn[vl_n].Fire;
+
+                    pl_p->Deactivation = vl_scn[vl_n].Deactivation;
+
+                    pl_p->Cmds = NULL;
+
+
+
+                    pl_p->Next = *pa_scn;
+
+                    *pa_scn = pl_p;
+
+                }
+
+            }
+
+            vl_tot = sqlca.sqlerrd[2];
+
+        }
+
+
+
+        EXEC SQL CLOSE scn_cursor;
+
+
+
+        /* Retrieve the commands for each scenario */
+
+        pl_p = *pa_scn;
+
+        while (pl_p) {
+
+            /* Retrieve list of commands for the scenario */
+
+            vl_ret = GetCmds(vl_dbid, pl_p->SCNID, &(pl_p->Cmds));
+
+            if (vl_ret != OK) goto XEDI44_OnError;
+
+
+
+            pl_p = pl_p->Next;
+
+        }
+
+
+
+        vl_ret = OraDisconnect(vl_dbid);
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI44_GetScenario: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+XEDI44_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+    OraRollback(vl_dbid);
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI44_GetScenario: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : XEDI45_SetScheduledScn
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Schedule a particular scenario.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	pa_scnprog	- pointer to a scheduling data.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success:	1.
+
+ * 	failure:	0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+EXPORT int XEDI45_SetScheduledScn(XEDIT_SCN_PROG * pa_scnprog) {
+
+    int vl_ret = (OK);
+
+    int vl_dbid;
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI45_SetScheduledScn: start of function");
+
+    TRACEINPUT(XEDI45_SetScheduledScn, pa_scnprog->PROGID, d);
+
+    TRACEINPUT(XEDI45_SetScheduledScn, pa_scnprog->SCNID, d);
+
+    TRACEINPUT(XEDI45_SetScheduledScn, pa_scnprog->ScheduledDT, s);
+
+    TRACEINPUT(XEDI45_SetScheduledScn, pa_scnprog->FreqType, d);
+
+    TRACEINPUT(XEDI45_SetScheduledScn, pa_scnprog->Freq, d);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO XEDI45_OnError;
+
+
+
+    if ((vl_ret = OraConnect(&vl_dbid,
+
+            XEDIL_ORA_USER, XEDIL_ORA_PASS, XEDIL_ORA_HOST)) == OK) {
+
+        EXEC SQL CONTEXT USE :vg_ora_conns[vl_dbid].ctx;
+
+
+
+        while (pa_scnprog) {
+
+            /* DELETE schedule from the database first */
+
+            EXEC SQL DELETE SCN_PROG
+
+			WHERE SCN_PROG_NUM = :pa_scnprog->PROGID;
+
+
+
+            /* INSERT new or updated schedule into the database */
+
+            EXEC SQL INSERT INTO SCN_PROG
+
+			(
+
+			SCN_PROG_NUM,
+
+			SCN_NUM,
+
+			SCN_DATE,
+
+			SCN_TYPE_FREQ,
+
+			SCN_FREQ
+
+			)
+
+	    VALUES	(
+
+			:pa_scnprog->PROGID,
+
+			:pa_scnprog->SCNID,
+
+			TO_DATE(:pa_scnprog->ScheduledDT, :vg_ora_datefmt),
+
+			:pa_scnprog->FreqType,
+
+			:pa_scnprog->Freq
+
+			);
+
+            pa_scnprog = pa_scnprog->Next;
+
+        }
+
+
+
+        vl_ret = OraDisconnect(vl_dbid);
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI45_SetScheduledScn: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+XEDI45_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+    OraRollback(vl_dbid);
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI45_SetScheduledScn: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : XEDI46_GetScheduledScn
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Retrieve a list of all existing scenario schedules.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ * 	pa_scnprog	- list of scheduling data.
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success:	1.
+
+ * 	failure:	0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+EXPORT int XEDI46_GetScheduledScn(XEDIT_SCN_PROG ** pa_scnprog) {
+
+    struct t_prog {
+        int PROGID;
+
+        int SCNID;
+
+        VARCHAR ScheduledDT[XEDIL_DATE_LEN];
+
+        int FreqType;
+
+        int Freq;
+
+    } vl_prog[XEDIL_FETCH_SIZE];
+
+
+
+    int vl_tot = 0, vl_n = 0, vl_ret = OK;
+
+    XEDIT_SCN_PROG *pl_p = NULL;
+
+    int vl_dbid;
+
+    struct sqlca sqlca;
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI46_GetScheduledScn: start of function");
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO XEDI46_OnError;
+
+
+
+    if ((vl_ret = OraConnect(&vl_dbid,
+
+            XEDIL_ORA_USER, XEDIL_ORA_PASS, XEDIL_ORA_HOST)) == OK) {
+
+        EXEC SQL CONTEXT USE :vg_ora_conns[vl_dbid].ctx;
+
+
+
+        EXEC SQL DECLARE prog_cursor CURSOR FOR
+
+		SELECT  SCN_PROG_NUM,
+
+			SCN_NUM,
+
+			NVL(TO_CHAR(SCN_DATE, :vg_ora_datefmt), CHR(0)),
+
+			NVL(SCN_TYPE_FREQ,-1),
+
+			NVL(SCN_FREQ,-1)
+
+		FROM SCN_PROG;
+
+
+
+        EXEC SQL OPEN prog_cursor;
+
+
+
+        while ((sqlca.sqlcode == 0) && (vl_ret == OK)) {
+
+            EXEC SQL FETCH prog_cursor INTO :vl_prog;
+
+
+
+            /* Append result into a linked list */
+
+            for (vl_n = 0; (vl_n < sqlca.sqlerrd[2] - vl_tot)
+
+                    && (vl_n < XEDIL_FETCH_SIZE)
+
+                    && (vl_ret == OK); vl_n++) {
+
+                pl_p = (XEDIT_SCN_PROG*) malloc(sizeof (XEDIT_SCN_PROG));
+
+
+
+                if (pl_p == NULL) {
+
+                    TRACE(TRA_WARNING,
+
+                            "XEDI46_GetScheduledScn: cannot allocate memory");
+
+                    vl_ret = NOK;
+
+                } else {
+
+                    pl_p->PROGID = vl_prog[vl_n].PROGID;
+
+                    pl_p->SCNID = vl_prog[vl_n].SCNID;
+
+                    BUILDSTR(&vl_prog[vl_n].ScheduledDT, pl_p->ScheduledDT);
+
+                    pl_p->FreqType = vl_prog[vl_n].FreqType;
+
+                    pl_p->Freq = vl_prog[vl_n].Freq;
+
+
+
+                    pl_p->Next = *pa_scnprog;
+
+                    *pa_scnprog = pl_p;
+
+                }
+
+            }
+
+            vl_tot = sqlca.sqlerrd[2];
+
+        }
+
+
+
+        EXEC SQL CLOSE prog_cursor;
+
+
+
+        vl_ret = OraDisconnect(vl_dbid);
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI46_GetScheduledScn: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+XEDI46_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+    OraRollback(vl_dbid);
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI01_TrafficMeasures : end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : XEDI47_DeleteScheduledScn
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Remove a particular schedule from the database.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_prog		- schedule number.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success:	1.
+
+ * 	failure:	0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+EXPORT int XEDI47_DeleteScheduledScn(int va_prog) {
+
+    int vl_ret = (OK);
+
+    int vl_dbid;
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI47_DeleteScheduledScn: start of function");
+
+    TRACEINPUT(XEDI47_DeleteScheduledScn, va_prog, d);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO XEDI47_OnError;
+
+
+
+    if ((vl_ret = OraConnect(&vl_dbid,
+
+            XEDIL_ORA_USER, XEDIL_ORA_PASS, XEDIL_ORA_HOST)) == OK) {
+
+        EXEC SQL CONTEXT USE :vg_ora_conns[vl_dbid].ctx;
+
+
+
+        EXEC SQL DELETE FROM SCN_PROG
+
+		WHERE SCN_PROG_NUM = :va_prog;
+
+
+
+        vl_ret = OraDisconnect(vl_dbid);
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI47_DeleteScheduledScn: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+XEDI47_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+    OraRollback(vl_dbid);
+
+
+
+    TRACE(TRA_INTERFACE, "XEDI47_DeleteScheduledScn: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+
+
+/* FUNCTIONS: INTERNAL **********************************************/
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : InsertCmds
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Insert the list of commands into the CMD table.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_scnid	- Scenario identifier.
+
+ * 	pa_cmd		- List of commands.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ * VALEUR DE RETOUR :
+
+ * 	success - 1.
+
+ * 	failure - 0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+int InsertCmds(int va_dbid, int va_scnid, XEDIT_CMD * pa_cmd) {
+
+    int vl_ret = (OK);
+
+
+
+    TRACE(TRA_INTERFACE, "InsertCmds: start of function");
+
+    TRACEINPUT(InsertCmds, va_scnid, d);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO InsertCmds_OnError;
+
+    EXEC SQL CONTEXT USE :vg_ora_conns[va_dbid].ctx;
+
+
+
+    while (pa_cmd) {
+
+        TRACEINPUT(InsertCmds, pa_cmd->Instance, s);
+
+
+
+        /* Create the ORACLE statement */
+
+        EXEC SQL INSERT INTO CMD
+
+    		(
+
+		CMD_NUM,
+
+		SCN_NUM,
+
+		FELS_CODE, EQT_CODE, EQI_CODE,
+
+		AT_CODE,
+
+		CMD_VAL,
+
+		CMD_DELAY,
+
+		CONFIRM
+
+		)
+
+	VALUES	(
+
+		CMD_NUM_SEQ.NEXTVAL,
+
+		:va_scnid,
+
+		SUBSTR(:pa_cmd->Instance,0,2),
+
+		SUBSTR(:pa_cmd->Instance,3,3),
+
+		SUBSTR(:pa_cmd->Instance,7),
+
+		:pa_cmd->AttrCode,
+
+		:pa_cmd->AttrValue,
+
+		:pa_cmd->Delay,
+
+		:pa_cmd->Confirm
+
+		);
+
+        pa_cmd = pa_cmd->Next;
+
+    }
+
+
+
+    TRACE(TRA_INTERFACE, "InsertCmds: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+InsertCmds_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+
+
+    TRACE(TRA_INTERFACE, "InsertCmds: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : DeleteCmds
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Remove all commands in CMD table with <va_scnid>.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_scnid	- Scenario identifier.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ * VALEUR DE RETOUR :
+
+ * 	success - 1.
+
+ * 	failure - 0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+int DeleteCmds(int va_dbid, int va_scnid) {
+
+    int vl_ret = (OK);
+
+
+
+    TRACE(TRA_INTERFACE, "DeleteCmds: start of function");
+
+    TRACEINPUT(DeleteCmds, va_scnid, d);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO DeleteCmds_OnError;
+
+    EXEC SQL CONTEXT USE :vg_ora_conns[va_dbid].ctx;
+
+
+
+    /* Create the ORACLE statement */
+
+    EXEC SQL DELETE FROM CMD
+
+	WHERE SCN_NUM = :va_scnid;
+
+
+
+    TRACE(TRA_INTERFACE, "DeleteCmds: end of function");
+
+
+
+
+
+    return (vl_ret);
+
+
+
+DeleteCmds_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+
+
+    TRACE(TRA_INTERFACE, "DeleteCmds: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/*********************************************************************
+
+ * STERIA * Project TRAFFIC EXPERT
+
+ **********************************************************************
+
+ * SERVICE  : GetCmds
+
+ **********************************************************************
+
+ * DESCRIPTION :
+
+ *
+
+ * Retrieve the list of commands from CMD table with <va_scnid>.
+
+ *
+
+ **********************************************************************
+
+ * PARAMETRE EN ENTREE :
+
+ * 	va_scnid	- scenario identifier.
+
+ *
+
+ * PARAMETRE EN SORTIE :
+
+ * 	pa_cmd		- list of commands.
+
+ *
+
+ * VALEUR DE RETOUR :
+
+ * 	success - 1.
+
+ * 	failure - 0 or ORACLE error code.
+
+ *
+
+ * CONDITION D'ERREUR :
+
+ * CONDITION LIMITES :
+
+ *********************************************************************/
+
+int GetCmds(int va_dbid, int va_scnid, XEDIT_CMD ** pa_cmd) {
+
+    struct t_cmd {
+        int SCNID;
+
+        VARCHAR Instance[XEDIL_DATE_LEN];
+
+        VARCHAR AttrCode[3];
+
+        VARCHAR AttrValue[100];
+
+        int Delay;
+
+        int Confirm;
+
+    } vl_cmd[XEDIL_FETCH_SIZE];
+
+
+
+    int vl_tot = 0, vl_n = 0, vl_ret = OK;
+
+    XEDIT_CMD *pl_p = NULL;
+
+    struct sqlca sqlca;
+
+
+
+    TRACE(TRA_INTERFACE, "GetCmds: start of function");
+
+    TRACEINPUT(GetCmds, va_scnid, d);
+
+
+
+    EXEC SQL WHENEVER SQLERROR GOTO GetCmds_OnError;
+
+    EXEC SQL CONTEXT USE :vg_ora_conns[va_dbid].ctx;
+
+
+
+    /* Create the ORACLE statement */
+
+    EXEC SQL DECLARE cmd_cursor CURSOR FOR
+
+	SELECT  SCN_NUM,
+
+		TRIM(FELS_CODE) || TRIM(EQT_CODE) || '_' || TRIM(EQI_CODE),
+
+		NVL(AT_CODE, CHR(0)),
+
+    		NVL(CMD_VAL, CHR(0)),
+
+    		NVL(CMD_DELAY,-1),
+
+		NVL(CONFIRM,-1)
+
+	FROM CMD
+
+	WHERE SCN_NUM = :va_scnid AND ROWNUM < 100
+
+	ORDER by CMD_NUM DESC;
+
+
+
+    /* Execute the ORACLE statement */
+
+    EXEC SQL OPEN cmd_cursor;
+
+
+
+    while ((sqlca.sqlcode == 0) && (vl_ret == OK)) {
+
+        EXEC SQL FETCH cmd_cursor INTO :vl_cmd;
+
+
+
+        /* Append result into a linked list */
+
+        for (vl_n = 0; (vl_n < sqlca.sqlerrd[2] - vl_tot)
+
+                && (vl_n < XEDIL_FETCH_SIZE)
+
+                && (vl_ret == OK); vl_n++) {
+
+            pl_p = (XEDIT_CMD*) malloc(sizeof (XEDIT_CMD));
+
+
+
+            if (pl_p == NULL) {
+
+                TRACE(TRA_WARNING,
+
+                        "GetCmds: cannot allocate memory");
+
+                vl_ret = NOK;
+
+            } else {
+
+                pl_p->SCNID = va_scnid;
+
+
+
+                BUILDSTR(&vl_cmd[vl_n].Instance, pl_p->Instance);
+
+                BUILDSTR(&vl_cmd[vl_n].AttrCode, pl_p->AttrCode);
+
+                BUILDSTR(&vl_cmd[vl_n].AttrValue, pl_p->AttrValue);
+
+
+
+                pl_p->Delay = vl_cmd[vl_n].Delay;
+
+                pl_p->Confirm = vl_cmd[vl_n].Confirm;
+
+
+
+                if (pl_p->Instance[0] == '_')
+
+                    pl_p->Instance[0] = '\0';
+
+
+
+                pl_p->Next = *pa_cmd;
+
+                *pa_cmd = pl_p;
+
+            }
+
+        }
+
+        vl_tot = sqlca.sqlerrd[2];
+
+    }
+
+
+
+    EXEC SQL CLOSE cmd_cursor;
+
+
+
+    TRACE(TRA_INTERFACE, "GetCmds: end of function");
+
+
+
+    return (vl_ret);
+
+
+
+GetCmds_OnError:
+
+    vl_ret = sqlca.sqlcode;
+
+
+
+    OraPrintError();
+
+
+
+    TRACE(TRA_INTERFACE, "GetCmds: end of function");
+
+
+
+    return (vl_ret);
+
+}
+
+/* MEMORY RELEASE FUNCTIONS *****************************************/
+
+
+
+EXPORT void FreeScenario(XEDIT_SCN * pa_scn) {
+
+    XEDIT_SCN * pl_p;
+
+
+
+    while (pa_scn) {
+
+        pl_p = pa_scn;
+
+
+
+        FreeCmds(pl_p->Cmds);
+
+        pl_p->Cmds = NULL;
+
+
+
+        pa_scn = pa_scn->Next;
+
+        free(pl_p);
+
+    }
+
+}
+
+EXPORT void FreeCmds(XEDIT_CMD * pa_cmd) {
+
+    XEDIT_CMD * pl_p;
+
+
+
+    while (pa_cmd) {
+
+        pl_p = pa_cmd;
+
+        pa_cmd = pa_cmd->Next;
+
+        free(pl_p);
+
+    }
+
+}
+
+EXPORT void FreeSchedule(XEDIT_SCN_PROG * pa_prog) {
+
+    XEDIT_SCN_PROG * pl_p;
+
+
+
+    while (pa_prog) {
+
+        pl_p = pa_prog;
+
+        pa_prog = pa_prog->Next;
+
+        free(pl_p);
+
+    }
+
+}
+

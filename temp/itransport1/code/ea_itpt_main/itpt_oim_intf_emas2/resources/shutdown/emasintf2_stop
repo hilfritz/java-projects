@@ -1,0 +1,5 @@
+#!/bin/ksh
+
+ps -ef | grep Emas2Interface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/emaspid
+
+kill -9 `cat /usr/local/itransport/shutdown/emaspid`

@@ -1,0 +1,68 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:16CBCA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Basics.Project xmi.id="a1"  xmi.uuid="ilr:17CBCA9CFCA4400100002CDA9E019908B40A#1"  creationDate="22 Aug 2013 07:52:54 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:52 GMT"  name="itpt_tem_rules"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Rule.RuleDeployer xmi.id="a2"  xmi.uuid="ilr:1FCBCA9CFCA4400100002CDA9E019908B40A#1"  editable="true"  importList="auto"  name="Deployer" >
+<Basics.Deployer.projects>
+<Basics.Project name="itpt_tem_rules"  href="ilr:17CBCA9CFCA4400100002CDA9E019908B40A#1" />
+</Basics.Deployer.projects>
+<Model.Namespace.contents>
+<Rule.XOM xmi.id="a3"  xmi.uuid="ilr:20CBCA9CFCA4400100002CDA9E019908B40A#1"  editable="true"  name="XOM"  explicitXOMUsed="true" >
+<Rule.XOM.dynamicPath>
+<XMI.reference xmi.id="ilog.rules.repository.brm.IlrXOM$DynamicPath@50890a" >
+<ilr-xml-handler class="ilog.rules.repository.brm.IlrXOMPathXmlHandler"  version="1" >
+<Path Type="DynamicPath" >
+</Path>
+</ilr-xml-handler>
+
+</XMI.reference>
+</Rule.XOM.dynamicPath>
+<Rule.XOM.javaPath>
+<XMI.reference xmi.id="ilog.rules.repository.brm.IlrXOM$Path@154fbfe" >
+<ilr-xml-handler class="ilog.rules.repository.brm.IlrXOMPathXmlHandler"  version="1" >
+<Path Type="Path" >
+ <File>[repository.repDir&#93;:..\lib\classes12.jar</File>
+ <File>[repository.repDir&#93;:..\lib\itpt_common.jar</File>
+ <File>[repository.repDir&#93;:..\lib\itpt_tem.jar</File>
+ <File>[repository.repDir&#93;:..\lib\jaxp-api.jar</File>
+ <File>[repository.repDir&#93;:..\lib\jrules-dbtool.jar</File>
+ <File>[repository.repDir&#93;:..\lib\jrulesall.jar</File>
+ <File>[repository.repDir&#93;:..\lib\log4j-1.2.15.jar</File>
+ <File>[repository.repDir&#93;:..\lib\commons-lang-2.4.jar</File>
+ <File>[repository.repDir&#93;:..\lib\commons-logging-1.1.1.jar</File>
+</Path>
+</ilr-xml-handler>
+
+</XMI.reference>
+</Rule.XOM.javaPath>
+</Rule.XOM>
+<Model.Tag xmi.id="a4"  xmi.uuid="ilr:21CBCA9CFCA4400100002CDA9E019908B40A#1"  tagId="ilog.mof.cookieNames"  editable="true"  values="ilog.rules.repository.brm.IlrDefaultIRLExtractor"  name="Tag" >
+<Model.Tag.elements>
+<Rule.RuleDeployer name="Deployer"  xmi.idref="a2"  xmi.uuid="ilr:1FCBCA9CFCA4400100002CDA9E019908B40A#1" />
+</Model.Tag.elements>
+</Model.Tag>
+</Model.Namespace.contents>
+</Rule.RuleDeployer>
+</Model.Namespace.contents>
+<Model.RepositoryView.explicitMembers>
+<Rule.RuleDeployer name="Deployer"  xmi.idref="a2"  xmi.uuid="ilr:1FCBCA9CFCA4400100002CDA9E019908B40A#1" />
+<Rule.TemplateLibrary name="Template Library"  href="ilr:1ECBCA9CFCA4400100002CDA9E019908B40A#1" />
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+<Rule.RulePackage name="TEMRules"  href="ilr:FCCB22AE09C4400100002C1BE5005608B40A#1" />
+</Model.RepositoryView.explicitMembers>
+ deployer="a2" <Basics.Project.deployer>
+<Rule.RuleDeployer name="Deployer"  xmi.idref="a2"  xmi.uuid="ilr:1FCBCA9CFCA4400100002CDA9E019908B40A#1" />
+</Basics.Project.deployer>
+</Basics.Project>
+</XMI.content>
+</XMI>

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<maintainRoadRestrictionList>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BEDOK PLACE</RD_NAM>
+        <RSTRICT_FR_DT>20200918000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20210917000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BEDOK RIA CRESCENT</RD_NAM>
+        <RSTRICT_FR_DT>20201020000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20211019000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THOUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BEDOK RIA PLACE</RD_NAM>
+        <RSTRICT_FR_DT>20201026000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20211025000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BEDOK RIA TERRACE</RD_NAM>
+        <RSTRICT_FR_DT>20201007000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20211006000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BEDOK RIA WALK</RD_NAM>
+        <RSTRICT_FR_DT>20201008000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20211007000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>FROM JUNCTION OF HOUGANG AVE 10 TO JUNCTION OF UPPER SERANGOON ROAD</RD_LOC_TXT>
+        <RD_NAM>BUANGKOK DRIVE</RD_NAM>
+        <RSTRICT_FR_DT>20180427000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20381231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>BETWEEN AYER RAJAH EXPRESSWAY TILL BOON LAY WAY</RD_LOC_TXT>
+        <RD_NAM>CORPORATION ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20210501000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20210531000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>LP9 TO LP26</RD_LOC_TXT>
+        <RD_NAM>GUILLEMARD ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20200925000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20210924000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>LP 1  LP41</RD_LOC_TXT>
+        <RD_NAM>HAIG ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20210511000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20220510000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>BETWEEN CORPORATION ROAD TILL CHIA PING ROAD</RD_LOC_TXT>
+        <RD_NAM>INTERNATIONAL ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20210501000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20210531000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>WOODLANDS AVENUE 5 JUNCTION SLOW LANE AND SLIP ROAD FROM WOODLANDS AVE 5</RD_LOC_TXT>
+        <RD_NAM>RIVERSIDE ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20210302000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20230302000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA BOULEVARD</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA GROVE</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA MALL</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA PLACE</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA STATION ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA STREET</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA WAY</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>LP376 TO LP312S1</RD_LOC_TXT>
+        <RD_NAM>PASIR RIS COAST INDUSTRIAL PARK 1</RD_NAM>
+        <RSTRICT_FR_DT>20200804000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20401231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>LP39 TO LP33</RD_LOC_TXT>
+        <RD_NAM>LORONG HALUS</RD_NAM>
+        <RSTRICT_FR_DT>20200804000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20401231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>NICOLL DRIVE</RD_NAM>
+        <RSTRICT_FR_DT>20151202000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20250101000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>PESARI WALK</RD_NAM>
+        <RSTRICT_FR_DT>20201002000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20211001000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>TELOK PAKU ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20151202000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20250101000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>FROM JUNCTION OF BUANGKOK DRIVE TO JUNCTION OF SENGKANG EAST AVE</RD_LOC_TXT>
+        <RD_NAM>SENGKANG EAST DRIVE</RD_NAM>
+        <RSTRICT_FR_DT>20180427000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20381231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>BETWEEN JUNCTION OF TPE TO JUNCTION OF TAMPINES STREET 34 AND 45</RD_LOC_TXT>
+        <RD_NAM>TAMPINES AVENUE 7</RD_NAM>
+        <RSTRICT_FR_DT>20200929000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20210828000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>TPE LP403 TO LP389S25 (TOWARDS HALUS LINK) </RD_LOC_TXT>
+        <RD_NAM>TAMPINES EXPRESSWAY</RD_NAM>
+        <RSTRICT_FR_DT>20200804000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20401231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>TPE SLIP ROAD LP271F TO LP261 (TWD KPE-PAYA LEBAR)</RD_LOC_TXT>
+        <RD_NAM>TAMPINES EXPRESSWAY</RD_NAM>
+        <RSTRICT_FR_DT>20200804000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20401231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>LP 1 TO LP 2 OUTSIDE HOUSE 129</RD_LOC_TXT>
+        <RD_NAM>SIGLAP ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20210428000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20220827000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>SHEARES AVENUE</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>COMMERCE STREET</RD_NAM>
+        <RSTRICT_FR_DT>20170725000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>PARK STREET</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>LP1 TO LP9</RD_LOC_TXT>
+        <RD_NAM>SERAYA ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20201231000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20211230000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>BETWEEN CORPORATION RD TILL CORPORATION DRIVE</RD_LOC_TXT>
+        <RD_NAM>YUNG KUANG ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20210501000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20210531000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>FROM JUNCTION OF HOUGANG AVE 8 TO JUNCITON OF BUANGKOK DRIVE</RD_LOC_TXT>
+        <RD_NAM>UPPER SERANGOON ROAD</RD_NAM>
+        <RSTRICT_FR_DT>20180427000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20381231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA VIEW</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA VIEW LINK</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>KPE LP97 TO LP109S66F (TOWARDS HALUS LINK) </RD_LOC_TXT>
+        <RD_NAM>KALLANG PAYA LEBAR EXPRESSWAY</RD_NAM>
+        <RSTRICT_FR_DT>20200804000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20401231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>KPE LP250F TO LP282F (TWD CHANGI)</RD_LOC_TXT>
+        <RD_NAM>KALLANG PAYA LEBAR EXPRESSWAY</RD_NAM>
+        <RSTRICT_FR_DT>20200804000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20401231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BAYFRONT AVENUE</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>SHEARES LINK</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BAYFRONT LINK</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA COASTAL DRIVE</RD_NAM>
+        <RSTRICT_FR_DT>20080801000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>MARINA GARDENS DRIVE</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BAYFRONT LANE 1</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BAYFRONT LANE 2</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>BAYFRONT LANE 3</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>CENTRAL LANE 1</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>CENTRAL LANE 2</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>CENTRAL LANE 3</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>UNION LANE</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>STRAITS VIEW</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>UNION STREET</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>CENTRAL BOULEVARD</RD_NAM>
+        <RSTRICT_FR_DT>20080819000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>FROM JUNCTION OF BUANGKOK DRIVE TO KPE</RD_LOC_TXT>
+        <RD_NAM>BUANGKOK EAST DRIVE</RD_NAM>
+        <RSTRICT_FR_DT>20180427000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20381231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>SHENTON LANE</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>WOODLANDS AVE 5 / RIVERSIDE RD / WOODLANDS AVE 9 JUNCTION SLOW LANE  .</RD_LOC_TXT>
+        <RD_NAM>WOODLANDS AVENUE 2</RD_NAM>
+        <RSTRICT_FR_DT>20210302000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20230302000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>FROM RIVERSIDE RD TO LP 1) LANE 4 INCLUDING SLIP ROAD TO RIVERSIDE ROAD</RD_LOC_TXT>
+        <RD_NAM>WOODLANDS AVENUE 5</RD_NAM>
+        <RSTRICT_FR_DT>20210302000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20230302000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>FROM RIVERSIDE ROAD TO LP 2-2A) LANE 3</RD_LOC_TXT>
+        <RD_NAM>WOODLANDS AVENUE 9</RD_NAM>
+        <RSTRICT_FR_DT>20210302000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20230302000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>NEO TIEW HARVEST LANE</RD_NAM>
+        <RSTRICT_FR_DT>20200612000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20220611000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>STRAITS BOULEVARD</RD_NAM>
+        <RSTRICT_FR_DT>20170728000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT></RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>NEO TIEW HARVEST LINK</RD_NAM>
+        <RSTRICT_FR_DT>20200612000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20220611000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT>THROUGHOUT</RD_LOC_TXT>
+        <RD_NAM>NEO TIEW HARVEST PLACE</RD_NAM>
+        <RSTRICT_FR_DT>20200612000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20220611000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+    <maintainRoadRestrictionModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <RD_LOC_TXT> THROUGHOUT (BOTH BOUNDS)</RD_LOC_TXT>
+        <RD_NAM>HALUS LINK</RD_NAM>
+        <RSTRICT_FR_DT>20200804000000</RSTRICT_FR_DT>
+        <RSTRICT_TO_DT>20401231000000</RSTRICT_TO_DT>
+    </maintainRoadRestrictionModel>
+</maintainRoadRestrictionList>

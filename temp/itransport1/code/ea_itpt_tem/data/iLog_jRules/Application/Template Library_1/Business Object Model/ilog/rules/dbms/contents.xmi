@@ -1,0 +1,38 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:B38737EAA7D52A010000EB54AB006708B40A#1"  creationDate="3 Sep 2010 03:35:57 GMT"  editable="true"  visible="false"  isRoot="false"  isAbstract="false"  name="dbms"  lastModificationDate="3 Sep 2010 03:35:57 GMT"  isLeaf="false" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:B28737EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="false"  name="IlrDbReference"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:35:57 GMT"  implicit="true"  creationDate="3 Sep 2010 03:35:57 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Object"  href="ilr:8C84873B19D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a3"  xmi.uuid="ilr:B88737EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="false"  name="IlrDbDataSource"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:35:57 GMT"  implicit="true"  creationDate="3 Sep 2010 03:35:57 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Object"  href="ilr:8C84873B19D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a4"  xmi.uuid="ilr:B98737EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="true"  name="IlrDbObject"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:35:57 GMT"  implicit="true"  creationDate="3 Sep 2010 03:35:57 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Object"  href="ilr:8C84873B19D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+<DefaultBusinessModel.Class xmi.id="a5"  xmi.uuid="ilr:BA8737EAA7D52A010000EB54AB006708B40A#1"  visibility="public_vis"  editable="true"  visible="false"  isAbstract="false"  name="IlrDbSelection"  bindingMode="single"  lastModificationDate="3 Sep 2010 03:35:57 GMT"  implicit="true"  creationDate="3 Sep 2010 03:35:57 GMT"  isRoot="false"  isSingleton="false"  isLeaf="false" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Object"  href="ilr:8C84873B19D52A010000EB54AB006708B40A#1" />
+</Model.GeneralizableElement.supertypes>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

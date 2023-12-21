@@ -1,0 +1,6 @@
+#!/bin/ksh
+
+ps -ef | grep TCSInterface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/tcspid
+
+kill -9 `cat /usr/local/itransport/shutdown/tcspid`
+

@@ -1,0 +1,12 @@
+//
+// User Messages
+//
+ActiveCurrency=The currency is not active.
+GetExchangeRate=The exchange rate was not found.
+DeleteCurrency=Cannot delete currency. It is referenced in other tables. 
+DateRange=Date time duration overlapped.
+ActiveDate=Active date cannot be after Expiration date.
+ExpireDate=Expiration date cannot be before Active date.
+SameCurrency=From and To Currencies cannot be the same.
+Active=Cannot set base currency as inactive.
+InvalidCurrency=The currency code is not valid.

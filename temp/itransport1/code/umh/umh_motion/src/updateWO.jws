@@ -1,0 +1,67 @@
+import java.util.ArrayList;
+import java.lang.System;
+import umh.motion.dao.DaoFactory;
+
+/**
+ * @Author Suharman
+ *
+ */
+
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class updateWO
+{
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *   <UpdateWorkOrderSet>     
+     *     <WorkOrder xm:multiple="String wonum in wonumArr, String wostatus in woStatusArr, String acknowledgetime in acknowledgeTimeArr, String arrivaltime in arrivalTimeArr, String secondarrivaltime in secondArrivalTimeArr, String completetime in completeTimeArr, String secondcompletetime in secondCompleteTimeArr, String actualfailureclass in actualFailureClassArr, String actualproblemcode in actualProblemCodeArr, String actualcausecode in actualCauseCodeArr, String actualremedycode in actualRemedyCodeArr, String ctremark in ctRemarkArr, String weather in weatherArr, String contractor in contractorArr, String itscstaffname in itscStaffNameArr, String itscverifydate in itscVerifyDateArr, String worktype in workTypeArr, String defectfound in defectFoundArr, String defectfoundrmk in defectFoundRmkArr">
+     *       <WONumber>{wonum}</WONumber>
+     *       <WOStatus>{wostatus}</WOStatus>
+     *       <AcknowledgeTime>{acknowledgetime}</AcknowledgeTime>
+     *       <ArrivalTime>{arrivaltime}</ArrivalTime>
+     *       <SecondArrivalTime>{secondarrivaltime}</SecondArrivalTime>
+     *       <CompleteTime>{completetime}</CompleteTime>
+     *       <SecondCompleteTime>{secondcompletetime}</SecondCompleteTime>
+     *       <ActualFailureClass>{actualfailureclass}</ActualFailureClass>
+     *       <ActualProblemCode>{actualproblemcode}</ActualProblemCode>
+     *       <ActualCauseCode>{actualcausecode}</ActualCauseCode>
+     *       <ActualRemedyCode>{actualremedycode}</ActualRemedyCode>
+     *       <CTRemark>{ctremark}</CTRemark>
+     *       <Weather>{weather}</Weather>
+     *       <Contractor>{contractor}</Contractor>
+     *       <ITSCStaffName>{itscstaffname}</ITSCStaffName>
+     *       <ITSCVerifyDate>{itscverifydate}</ITSCVerifyDate>
+     *       <WorkType>{worktype}</WorkType>
+     *       <DefectFound>{defectfound}</DefectFound>
+     *       <DefectFoundRmk>{defectfoundrmk}</DefectFoundRmk>
+     *     </WorkOrder>
+     *     <User>
+     *        <UserName>{username}</UserName>
+     *        <Password>{password}</Password>
+     *     </User>
+     *   </UpdateWorkOrderSet>
+     *
+     *
+     * ::
+     * @jws:return-xml xml-map::
+     *     <updateWorkOrderResponse xmlns="http://umh.motion/">
+     *     <xm:use call="umh.motion.jws.motionFunctions.UpdateWorkOrder(java.util.ArrayList return)"/>
+     *     </updateWorkOrderResponse>
+     *
+     *
+     *
+     * ::
+     */
+    public ArrayList updateWorkOrder(String[] wonumArr, String[] woStatusArr, String[] acknowledgeTimeArr, String[] arrivalTimeArr, String[] secondArrivalTimeArr, String[] completeTimeArr, String[] secondCompleteTimeArr, String[] actualFailureClassArr, String[] actualProblemCodeArr, String[] actualCauseCodeArr, String[] actualRemedyCodeArr, String[] ctRemarkArr, String[] weatherArr, String[] contractorArr, String[] itscStaffNameArr, String[] itscVerifyDateArr, String[] workTypeArr, String[] defectFoundArr, String[] defectFoundRmkArr, String username, String password)
+    {
+        DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("updateWorkOrder() username="+ username + ", password="+ password);
+        ArrayList list = dao.getWorkorderDao().updateWorkOrder(wonumArr, woStatusArr, acknowledgeTimeArr, arrivalTimeArr, secondArrivalTimeArr, completeTimeArr, secondCompleteTimeArr, actualFailureClassArr, actualProblemCodeArr, actualCauseCodeArr, actualRemedyCodeArr, ctRemarkArr, weatherArr, contractorArr, itscStaffNameArr, itscVerifyDateArr, workTypeArr, defectFoundArr, defectFoundRmkArr, username, password); 
+
+        return list;
+    }
+}

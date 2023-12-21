@@ -1,0 +1,106 @@
+// All messages for MR
+// User Messages
+
+catalogs=localCatalog,mroNetwork
+
+keywordSearch=Keyword
+descriptionSearch=Description
+
+favoriteAdded={0} has been added to your favorite items.
+
+// The following entries are for the TYPE column of the requisition search results tables
+favoriteReqType=Favorite
+draftReqType=Draft
+openReqType=Open
+
+// The following entries are for the Ref Type column of the history table
+deskReqRef=DESKREQ
+prRef=PR
+poRef=PO
+
+// The following key if to display the number of
+// matching records on an item search
+searchCount={0} Items
+
+// Describes all the actions that can be placed on the menu or toolbar
+// Format is key=short description (toolbar), long description (menu), icon (menu & toolbar)
+
+draft=Save as Draft Req,Save as Draft Req,
+recurring=Add Req to Favorites,Add Req to Favorites,
+
+// All the following messages that are for the MR components.
+invalidVendorStoreCombination=Cannot specify a vendor and a storeroom together.
+nullItemWithStore=An item is necessary to request material from a storeroom.
+mrnumnull=Requisition number cannot be empty.
+invalidRequiredDate=The required date cannot be earlier than today''s date.
+invalidavaildate=Availability date is not valid.
+invalidStatus=Requisition status is not valid.
+addstatus=Material request status cannot be added without a requisition.
+addline=Items can only be requested via a requisition.
+// addonlyinwappr {0} = mr status code for WAPPR
+addonlyinwappr=Items can only be added when the requisition is {0}.
+invalidstatuschange=Change status is not valid.
+invalidquantity=Requested quantity is not valid.
+invalidcost=Unit cost is not valid.
+invalidstore=Storeroom is not valid.
+delete=The requisition cannot be deleted.
+deletestatus=Status lines cannot be deleted.
+// deleteline {0} = mr status code for WAPPR
+deleteline=Line items can only be deleted when requisition is {0}.
+itemdescriptionempty=The requisition line requires either the item or the description to be specified.
+invalidtype=Requisition type is not valid.
+mrlinelocation=Location has to be of type courier, operating, or labor.
+mrlinewpop=Task number is not valid.
+mrlinewonum=Cannot specify a work order whose status is {0}, {1}, {2}, or {3}.
+companyDisabled=Cannot specify a company that is disabled.
+companyInvalid=Company is not valid.
+orderunit=Order unit is not valid.
+manufacturer=Unknown manufacturer
+itemnum=Item number is not valid.
+mrlineeqnum=Equipment has to be in a location of type courier, operating, or labor.
+laborcode=Laborcode is not valid.
+copy=Requisitions cannot be copied.
+shipTo=Shipto is not valid.
+mrWonum=Either the work order number is not valid, or the status of the specified workorder is WAPPR, COMP, CLOSE, or CAN.
+mrEqnum=Equipment has to be in a location of type courier, operating, or labor.
+scharges=Service charge code is not valid.
+invalidCategory=The commodity must exist in the valuelist.
+mrlineComplete=The complete flag on the requisition line cannot be empty.
+itemNotInStore=Item {0} does not exist in storeroom {1}.
+mrlineRoteqnum=Equipment has to be a rotating equipment.
+directReqInvalid=Please enter Y or N.
+orderunit=Order unit is not valid.
+eqwolocglNull=At least one of location, equipment, workorder or charge account must be specified.
+agreementponumNonNull=Ageement purchase order cannot be specified.
+mrNotEditable=This requisition cannot be modified.
+unsavedMRExists=Only one requisition can be open at a time.  You have a requisition open.  Either save or cancel this existing requisition, before editing another separate requisition.
+ItemNotInStoreroom=Cannot request {0} from this storeroom. It is not a stocked item in this storeroom.
+
+// added for common fld validation
+notValidApprovedMR={0} {1} is not a valid approved requisition.
+
+//in front of reorder errors
+reordererror=This requisition cannot be submitted because information is missing or incorrect. {0}
+
+// confirmation that an item was added to the req
+mrlineAdded={0} has been added to your requisition.
+InvalidMRNum=Please enter a requisition number that already exists.
+mrCannotBeApproved=This requisition cannot be approved because there are no lines.
+LocationNotOfTypeStoreRoom=Vendors associated with storeroom type locations cannot be specified.
+QtyNullForMaterialLine=A quantity must be entered before adding an item to your requisition.
+
+// confirmation that the req was saved
+tempsaveconf=Template {0} has been saved.
+tempnewconf=Template {0} has been created from requisition {1}.
+reqdraftconf=Requisition {0} has been saved as a draft.
+reqsaveconf=Requisition {0} has been saved.
+wfsaveconf=Requisition {0} has been saved and routed.
+NoItemDescription=An itemnum or a description must be entered before adding an item to your requisition.
+cannotDistIfNotWappr=Distribution allowed only for requisitions with status {0}.
+cannotCreateMRCostForRot=Cannot distribute cost for rotating items.
+mrcostsuminvalid=The cost on the requisition line # {0} is not correctly distributed.
+cannotAdd=Lines can only be added to requisitions with status {0}.
+
+// Development Messages
+atLeastOneMRCost=A requisition line must have at least once MRCost Line associated with it.
+issuedMoreThanThisQty=The quantity cannot be less than what has been already issued.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<roadDetailList>
+    <roadDetailModel>
+        <ACTIVE_IND>1</ACTIVE_IND>
+        <CRT_USRID_NUM>NGYS</CRT_USRID_NUM>
+        <EXPRSWY_IND>Y</EXPRSWY_IND>
+        <EXPRSWY_MAIN_RD_IND>N</EXPRSWY_MAIN_RD_IND>
+        <RD_CATG_CD>RDCT1</RD_CATG_CD>
+        <RD_CD>1ARC</RD_CD>
+        <RD_NAM>1ARC</RD_NAM>
+        <ZONE_CATG_CD>G1</ZONE_CATG_CD>
+    </roadDetailModel>
+</roadDetailList>

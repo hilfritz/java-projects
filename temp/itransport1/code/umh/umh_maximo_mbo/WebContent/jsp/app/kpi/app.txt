@@ -1,0 +1,3 @@
+QUERYALL=All KPIs
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search

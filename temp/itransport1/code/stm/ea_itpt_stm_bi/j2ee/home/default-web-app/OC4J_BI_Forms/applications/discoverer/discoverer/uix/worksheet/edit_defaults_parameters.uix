@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui"
+      xmlns:templates="http://www.oracle.com/discoverer/portletprovider">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="edit_defaults_train_template.uit"/>
+    <templateImport source="edit_defaults_parameters_template.uit"/>
+    <templateImport source="../common/message_box_template.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+        <data name="stateData">
+          <method class="oracle.discoverer.applications.portletprovider.view.StateData"
+                  method="getStateData"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="${uix.data.nls.ws_parameters_title}"/>
+          </metaContainer>
+          <contents>
+            <body>
+              <contents>
+                <form name="editParametersForm"
+                      destination="${uix.data.contextData.portalBaseURL}"
+                      method="POST">
+                  <contents>
+                    <formValue name="navNextEventName" value="SetParameter"/>
+                    <formValue name="navBackEventName"
+                               value="BackWorksheetParameters"/>                    
+                    <formValue name="navCurrentValue" value="3"/>
+                    <formValue name="targetPage"
+                               value="${uix.data.stateData.targetPage}"/>
+                    <formValue name="stateString"
+                               value="${uix.data.stateData.stateString}"/>
+                    <formValue name="parameterStateKey"
+                               value="${uix.eventResult.parametersStateKey}"/>
+                    <tableLayout width="90%" summary="">
+                      <contents>
+                        <rowLayout>
+                          <contents>
+                            <templates:message_box_template/>
+                          </contents>
+                        </rowLayout>
+                        <rowLayout>
+                          <contents>
+                            <pageLayout
+                                        title="${uix.data.nls.ws_parameters_title}">
+                              <pageStatus>
+                                <styledText styleClass="OraInstructionText"
+                                            text="${uix.data.nls.ws_parameters_header_desc}"/>
+                              </pageStatus>
+                              <pageButtons>
+                                <pageButtonBar>
+                                  <contents>
+                                    <button textAndAccessKey="${uix.data.nls.help_button_prompt}"
+                                            destination="${uix.helpTopic.ws_pm}"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.cancel_button_prompt}"
+                                      event="CancelWorksheetUpdate"
+                                      unvalidated="true"/>
+                                    <switcher childName="${uix.data.contextData.portletId}">
+                                      <case name="1">
+                                        <rowLayout>
+                                          <contents>  
+                                            <navigationBar name="navBar" minValue="1"
+                                              maxValue="3" value="3"
+                                              formSubmitted="true"/>
+                                            <spacer width="5"/>
+                                            <submitButton textAndAccessKey="${uix.data.nls.continue_button_prompt}"
+                                              event="SetParameter"/>
+                                          </contents>  
+                                        </rowLayout>
+                                      </case>
+                                      <case name="2">
+                                        <navigationBar name="navBar" minValue="1"
+                                                   maxValue="4" value="3"
+                                                   formSubmitted="true"/>
+                                    </case>
+                                    </switcher>
+                                  </contents>
+                                </pageButtonBar>
+                              </pageButtons>
+                              <location>
+                                <switcher childName="${uix.data.contextData.portletId}">
+                                  <case name="1">
+                                    <templates:edit_defaults_train_template trainValue="3"/>
+                                  </case>
+                                  <case name="2">
+                                    <templates:gauges_edit_defaults_train_template trainValue="3"/>
+                                  </case>
+                                </switcher>
+                              </location>
+                              <contents>
+                                <templates:edit_defaults_parameters_template/>
+                              </contents>
+                            </pageLayout>
+                          </contents>
+                        </rowLayout>
+                      </contents>
+                    </tableLayout>
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <!-- Handle loading of the parameter values -->
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.WorksheetParametersData"
+              method="loadEditParametersPage"/>
+    </event>
+  </handlers>
+</page>

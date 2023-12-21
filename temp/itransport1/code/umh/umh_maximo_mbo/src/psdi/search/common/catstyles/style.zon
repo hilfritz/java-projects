@@ -1,0 +1,50 @@
+$control: 1
+zonespec:
+{
+	element: CATEGORY_ID
+		/field=yes
+
+	element: CATEGORY_DESCRIPTION
+		/field=yes
+		
+	element: L1ASSETCLASS_ID
+		/field=yes
+
+	element: L1ASSETCLASS_DESCRIPTION
+		/field=yes
+
+	element: L2ASSETCLASS_ID
+		/field=yes
+
+	element: L2ASSETCLASS_DESCRIPTION
+		/field=yes
+
+	element: L3ASSETCLASS_ID
+		/field=yes
+
+	element: L3ASSETCLASS_DESCRIPTION
+		/field=yes
+
+	element: L4ASSETCLASS_ID
+		/field=yes
+
+	element: L4ASSETCLASS_DESCRIPTION
+		/field=yes
+
+	element: L5ASSETCLASS_ID
+		/field=yes
+
+	element: L5ASSETCLASS_DESCRIPTION
+		/field=yes
+
+	element: ITEMS
+
+	element: *
+
+}
+$$
+
+
+
+
+

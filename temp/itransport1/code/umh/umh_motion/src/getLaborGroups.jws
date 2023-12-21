@@ -1,0 +1,41 @@
+import java.util.ArrayList;
+import java.lang.System;
+import umh.motion.dao.DaoFactory;
+
+/**
+ * @Author Suharman
+ *
+ */
+
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class getLaborGroups
+{
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *     <Parameter>
+     *     <Group>{siteid}</Group>
+     *     </Parameter>
+     * ::
+     * @jws:return-xml xml-map::
+     *     <getLaborGroupsResponse xmlns="http://umh.motion/">
+     *     <xm:use call="umh.motion.jws.motionFunctions.GetLaborGroups(java.util.ArrayList return)"/>
+     *     </getLaborGroupsResponse>
+     *
+     *
+     *
+     * ::
+     */
+    public ArrayList getLaborGroups(String siteid)
+    {
+        DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("getLaborGroups() siteid="+ siteid);
+        ArrayList list = dao.getLaborGroupsDao().getLaborGroups(siteid); 
+
+        return list;
+    }
+}

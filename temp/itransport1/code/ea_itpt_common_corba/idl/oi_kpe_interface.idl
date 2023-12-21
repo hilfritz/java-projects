@@ -1,0 +1,67 @@
+#include "oi_emas_data.idl"
+#include "oi_kpe_data.idl"
+#include "oi_kpe_itpms.idl"
+
+module itransport
+{
+module oim
+{
+module oie
+{
+module corba
+{
+interface KPE_OI_Interface
+{
+long KO_Ping();
+
+long KO_LinkDown();
+
+long KO_LinkUp();
+
+long KO_Ack_Recommendation(in long irID, in long ipID, in short actionTaken); //actionTaken: 0--reject, 1--accept
+
+long KO_KPE_IR(in itransport::IR ir);//ok
+
+long KO_Traffic_Data(in itransport::KPETrafficMeasureSeq trafficData);//ok
+
+long KO_Signboard_Display(in string equipmentID, in string bitmapDisplay, in string textDisplay); //ok
+
+long KO_Equipment_Refresh(in string equipmentID);//eqt status changed, need notify GIS to refresh
+
+long KO_Data_Ready();//when all initial data being passed from KPE server to KPE interface, need notify GIS to refresh all eqt
+};
+};
+};
+
+module kpeintf
+{
+module corba
+{
+interface OI_KPE_Interface
+{
+long OK_Ping();
+
+oneway void OK_ShutDown();
+
+long OK_IR(in itransport::IR ir); //ok
+
+long OK_VMS_Display(in string equipmentID, in string bitmapDisplay, in string textDisplay);
+
+long OK_VMS_Status(in string equipmentID, in boolean status);
+
+long OK_PTZ_Status(in string cameraID, in boolean status);
+
+long OK_IR_Recommended_Action(in long irID, in long ipID, in string action); //ok
+
+long OK_Update_Label_Config(in short labelCategory, in ITransportKPE::LabelDataSeq labelData); //ok
+
+long OK_TravelTime(in long long dateTime, in ITransportKPE::TravelTimeDataSeq travelTimeList); //ok
+
+long OK_FusedTrafficData(in long long dateTime, in ITransportKPE::TrafficDataSeq fusedData);
+
+long OK_GetEqtStatus(out itransport::KPEEqtStatusSeq statusList);//for IW to get all current equipment status
+};
+};
+};
+};
+};

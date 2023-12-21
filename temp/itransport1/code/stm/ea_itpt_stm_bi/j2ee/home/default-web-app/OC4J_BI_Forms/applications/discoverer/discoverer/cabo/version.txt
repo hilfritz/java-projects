@@ -1,0 +1,5 @@
+ComponentBuildVersion=3.2.2.0.24
+ComponentBuildMode=nondebug
+Copyright=Copyright ¬ 2001, 2005, Oracle.  All rights reserved.
+ComponentNumber=10.1.2.65.0
+ReleaseDescription=BI Beans 10.1.2 Production Release

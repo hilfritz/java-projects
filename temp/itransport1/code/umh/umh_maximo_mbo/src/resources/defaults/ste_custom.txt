@@ -1,0 +1,125 @@
+// All the messages for STE Customization
+// User Messages
+
+deletecompany=This company cannot be deleted. It is being used in other applications.
+CannotDeleteParentCompany=This company cannot be deleted. It is being used as the parent of another company.
+type=Company type is not valid.
+taxcode=Tax code is not valid.
+contact=Company contact is not valid.
+missingcompany=This company does not exist.
+location=Location is not valid.
+disabled=The value for the disabled field is not valid.
+currency=Currency code is not valid.
+InvalidCompany=Company is not valid.
+CompCodeNotFound=A company was not found for company code {0}.
+MNetIDNotFound=A company was not found for e-commerce supplier ID {0}.
+DunsNumNotFound=A company was not found for DUNS number {0}.
+CatalogNameRequired=A catalog name is required for this vendor.
+InvalidCompanyBranch=The company branch {0} is an invalid company.
+companyDisabled=You must enter a valid company that is not disabled.
+CannotBeParent={0} is a child company. It cannot become a parent of another company.
+catalognameexist=Catalog Name {0} already exists.
+requiredeqnum=Equipment No is required for this application.
+requiredeqtype=Equipment Type is required for this application.
+requiredeqcode=Equipment Code is required for this application.
+requiredeqfelscode=Equipment FELS Code is required for this application.
+
+//Not Allowed Messages
+noDivisionCodeAllowed=Division Location Type is not allowed for PM type POLE-PAINT.
+maximumUserExceeded=Total number of users logged in has exceeded. \nPlease Contact System Administrator for more details.
+
+
+
+//================================================
+//Florence : Fields Validation for Phase 2
+//================================================
+InvalidPriority=Priority is not valid.
+InvalidLocationType=Location Type is not valid.
+InvalidInstallationContract=Installation Contract is not valid.
+InvalidMaintenanceContract=Maintenance Contract is not valid.
+InvalidEquipmentType=Equipment Type is not valid.
+
+requiredlocation=Location is required for this application.
+requiredmtcode=MT Code is required for this application.
+
+
+
+
+
+//Missing Messages
+missingagency=This agency does not exist.
+missingagencylist=This agency list does not exist.
+missingaspdesc=This aspect description does not exist.
+missingaspecttypes=This aspect type does not exist.
+missingcomponenttype=This component type does not exist.
+missingcontractroute=This contract route does not exist.
+missingcontractype=This contrat type does not exist.
+missingctrldesc=This controller description does not exist.
+missingenvcondition=This environment condition does not exist.
+missingequipmenttype=This equipment type does not exist.
+missingequipmentype=This equipment type does not exist.
+missingfaultystatus=This faulty status does not exist.
+missingfeatdesc=This feature description does not exist.
+missingfeedercable=This feeder cable does not exist.
+missingfunctionlist=This function list does not exist.
+missingposition=This position does not exist.
+missinglooppriority=This loop priority does not exist.
+missingpmtype=This PM type does not exist.
+missingFrequency=This PM does not have a frequency.Please Update the frequency
+missingFrequencyUnit=This PM does not have a frequency unit.Please Update the frequency unit
+missingpolecomponenttyp=This Component does not exist.
+missingpolecomponenttype=This Component Type does not exist.
+missingservicecontract=This Contract does not exist.
+missingEqPoleType=This Equipment Pole Type does not exist.
+missingDepartmentList=This Department does not exist.
+missingMTCodeType=This MT Code does not exist.
+
+//Added by athau 2006 Jul 03
+missingltaofficer=LTA Officer does not exist
+
+// Development Messages
+updatedDetectorLoop=Detector Loops have been created for this location.\nPlease go to the TLS Detector Loop to  update the data.
+updatedContractorSchedule=Contractor Schedules have been reset.Please update the data.
+duplicateIntersectionNo=Intersection No is being used in other Traffic Signal ID. Please update the data.
+
+
+// Date validation Messages
+NotifyDateAfterAcknowledged=Notify Date/Time must be earlier than Acknowledged Date/Time.
+NotifyDateAfterArrivedOnSite=Notify Date/Time must be earlier than Arrived on Site Date/Time.
+NotifyDateAfterJobCompleted=Notify Date/Time must be earlier than Job Completed Date/Time.
+AcknowledgedDateAfterArrivedOnSite=Acknowledged Date/Time must be earlier than Arrived on Site Date/Time.
+AcknowledgedDateAfterJobCompleted=Acknowledged Date/Time must be earlier than Job Completed Date/Time.
+ArrivedOnSiteDateAfterJobCompleted=Arrived on Site Date/Time must be earlier than Job Completed Date/Time.
+JobCompletedDateBeforeNotifyDate=Job Completed Date/Time must be later than Notify Date/Time.
+JobCompletedDateBeforeArrivedOnSite=Job Completed Date/Time must be later than Arrived on Site Date/Time.
+JobCompletedDateBeforeAcknowledged=Job Completed Date/Time must be later than Acknowledged Date/Time.
+ArrivedOnSiteDateBeforeNotifyDate=Arrived on Site Date/Time must be later than Notify Date/Time.
+ArrivedOnSiteDateBeforeAcknowledged=Arrived on Site Date/Time must be later than Acknowledged Date/Time.
+AcknowledgedDateBeforeNotifyDate=Acknowledged Date/Time must be later than Notify Date/Time.
+YstartLessThanRequired=Start Date must be greater than Last Entered End Date + {0} days.
+NImposeRestrictionRemark=Please enter reason for not imposing restriction in the remarks field.
+NImposeStart=Please enter the No Input Date.
+YImposeStart=Please enter the Input Start Date.
+YstartLessThanLatest=Start Date must be greater than Latest Loops Reinstatement Date.
+YstartInBetweenStart=Start Date can not be in between Last Entered Start Date and Last Entered End Date.
+invalidFrequency=Frequency can not be less than 1.
+PMWOActualServiceStartDate=Actual Service Start Date/Time is a required field for {0}.
+PMWOActualServiceCompDate=Actual Service Completion Date/Time is a required field for {0}.
+PMWOReportedFailureCode=Failure Class is a required field for {0}.
+PMWOReportedProblemCode=Problem Code is a required field for {0}.
+PMWORequiredScheduleDate=Schedule Date must be assigned.
+PMWORequiredDefectFound=Please key in Failure Class for defect found Equipment.
+PMWORequiredDefectFoundWO=Defect found Equipment must be selected in Workorder.
+FollowUpCMWOLoopDeptBlank=Dept/Agency must be input at the Task WO.
+FollowUpCMWOLoopReisntatementDateBlank=Loops Reinstatement Date must be input at the Task WO.
+FollowUpCMWOLoopReinstatementNotifyDate=Loops Reinstatement Date must be later than Notify Date/Time.
+OutStandingWOImposeRestriction=Please Close All Workorder Before Continue Imposing Restriction.
+AlarmCloseOnFaultDetectedOnEarly=Fault Detected On must be earlier than the date or time of the Alarm Closed On.
+
+//Added by athau 2006 Jul 03
+copexist=WONUM {0} exists.
+
+//Added by athau 2010 Jan 29
+missingequipment=Equipment {0} is not exist or disabled.
+
+maxdaylessthanminday = PM duration maximum days is less than minimum days

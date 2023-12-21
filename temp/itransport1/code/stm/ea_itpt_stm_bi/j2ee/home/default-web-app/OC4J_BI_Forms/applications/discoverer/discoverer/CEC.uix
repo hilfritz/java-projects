@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/ConnectionAccessTypes.uit"/>
+    <templateImport source="/templates/Locales.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="${uix.data.nls[uix.eventResult.title]}" allowCaching="true">
+          <contents>
+            <body>
+              <contents>
+                <form name="CreateConnectionForm" method="POST">
+                  <boundAttribute name="destination">
+                    <concat>
+                      <contextProperty select="ui:contextURI" />
+                      <dataObject select="ACTION_SERVLET" source="constants" />
+                      cec
+                    </concat>
+                  </boundAttribute>
+                  <contents>
+                    <template:commonPageLayout helpID="disco_vw_cec" title="${uix.data.nls[uix.eventResult.title]}" preferencesRendered="false">
+                      <pageButtons>
+                        <pageButtonBar>
+                          <contents>
+                            <button textAndAccessKey="${uix.data.nls['button.cancel']}" shortDesc="${uix.data.nls['text.cancel']}" destination="cec?event=cancelModifyConnection"/>
+                            <submitButton formName="CreateConnectionForm" textAndAccessKey="${uix.data.nls['button.apply']}"  shortDesc="${uix.data.nls['text.apply']}" name="event" value="finishConnection" />
+                            <submitButton formName="CreateConnectionForm" textAndAccessKey="${uix.data.nls['button.apply.and.connect']}"  shortDesc="${uix.data.nls['text.apply.and.connect']}" name="event" value="finishAndConnect" />
+                          </contents>
+                        </pageButtonBar>
+                      </pageButtons>
+                      <pageStatus>
+                        <flowLayout>
+                          <contents>
+                            <styledText styleClass="OraInstructionText" text="${uix.data.nls['cec.text.instructions']}" />
+                          </contents>
+                        </flowLayout>
+                      </pageStatus>
+                      <contents>
+                        <html:noscript>
+                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.noscript']}" />
+                        </html:noscript>
+                          <header text="${uix.data.nls['cec.text.connectionDetails.header']}">
+                            <contents>
+                              <tableLayout summary="">
+                                <contents>
+                                <rowLayout>
+                                  <contents>
+                                    <cellFormat columnSpan="3">
+                                      <contents>
+                                        <rowLayout>
+                                          <contents>
+                                            <messageStyledText required="yes" text="" />
+                                            <spacer width="5" height="1" />
+                                            <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.required.field']}" />
+                                          </contents>
+                                        </rowLayout>
+                                      </contents>
+                                    </cellFormat>
+                                  </contents>
+                                </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat hAlign="right">
+                                        <contents>
+                                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.connectionAccessType']}" labeledNodeId="${uix.data.constants.CONN_ACCESS_TYPE_PARAM}" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <spacer width="10" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <template:connectionAccessTypes name="${uix.data.constants.CONN_ACCESS_TYPE_PARAM}" selectedValue="${uix.eventResult.connectionAccessType}" id="${uix.data.constants.CONN_ACCESS_TYPE_PARAM}">
+                                            <primaryClientAction>
+                                              <fireAction event="changeConnectionType" formSubmitted="true"/>
+                                            </primaryClientAction>
+                                            <contents>
+                                            </contents>
+                                          </template:connectionAccessTypes>
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat hAlign="right">
+                                        <contents>
+                                        <rowLayout>
+                                        <contents>
+                                        <messageStyledText required="yes" text="" />
+                <spacer width="5" height="1" />
+                                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['cec.text.name']}" labeledNodeId="${uix.data.constants.CONN_NAME_PARAM}" />
+                                          </contents>
+                                          </rowLayout>
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <spacer width="10" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <textInput columns="30" name="${uix.data.constants.CONN_NAME_PARAM}"   text="${uix.eventResult.connectionName}" id="${uix.data.constants.CONN_NAME_PARAM}"/>
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat hAlign="right" vAlign="top">
+                                        <contents>
+                                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['cec.text.description']}" labeledNodeId="${uix.data.constants.CONN_DESC_PARAM}"/>
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <spacer width="10" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <textInput columns="60" rows="4" name="${uix.data.constants.CONN_DESC_PARAM}"   text="${uix.eventResult.connectionDescription}" id="${uix.data.constants.CONN_DESC_PARAM}"/>
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat hAlign="right">
+                                        <contents>
+                                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['cec.text.locale']}" labeledNodeId="${uix.data.constants.LOCALE_PARAM}"/>
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <spacer width="10" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <template:locales name="${uix.data.constants.LOCALE_PARAM}" selectedValue="${uix.eventResult.connectionLocale}" id="${uix.data.constants.LOCALE_PARAM}">
+                                            <contents>
+                                            </contents>
+                                          </template:locales>
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                </contents>
+                              </tableLayout>
+                            </contents>
+                          </header>
+                          <rowLayout>
+                            <contents>
+                            &nbsp;
+                            </contents>
+                          </rowLayout>
+                          <header text="${uix.data.nls['cec.text.accountDetails.header']}">
+                            <contents>
+                              <tableLayout summary="">
+                                <contents>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat hAlign="right">
+                                        <contents>
+                                        <rowLayout>
+                                        <contents>
+                                        <messageStyledText required="yes" text="" />
+                <spacer width="5" height="1" />
+                                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.userName']}" labeledNodeId="${uix.data.constants.USER_NAME_PARAM}" />
+                                          </contents>
+                                          </rowLayout>
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <spacer width="10" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <textInput columns="30" name="${uix.data.constants.USER_NAME_PARAM}"   text="${uix.eventResult.userName}" id="${uix.data.constants.USER_NAME_PARAM}"/>
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat hAlign="right">
+                                        <contents>
+                                        <rowLayout>
+                                        <contents>
+                                        <messageStyledText required="yes" text="" />
+                <spacer width="5" height="1" />
+                                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.password']}" labeledNodeId="${uix.data.constants.PASSWORD_PARAM}"/>
+                                          </contents>
+                                          </rowLayout>
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <spacer width="10" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <textInput columns="30" name="${uix.data.constants.PASSWORD_PARAM}" secret="true" id="${uix.data.constants.PASSWORD_PARAM}"/>
+                                          <spacer width="5" height="0" rendered="true" />
+                                          <button textAndAccessKey="${uix.data.nls['button.changePassword']}" shortDesc="${uix.data.nls['text.changePassword']}" rendered="${uix.eventResult.passwordRendered}" >
+                                            <boundAttribute name="destination">
+                                              <concat>
+                                                <contextProperty select="ui:contextURI" />
+                                                <dataObject select="ACTION_SERVLET" source="constants" />
+                                                existconn?event=startChangePassword&amp;
+                                                <dataObject select="CONN_KEY" source="constants" />=<dataObject default="${uix.eventResult.connectionKey}" />
+                                                &amp;<dataObject select="CLIENT_TYPE_PARAM" source="constants" />=<dataObject select="clientType" default="${uix.eventResult.clientType}" />
+                                              </concat>
+                                            </boundAttribute>
+                                          </button>
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat hAlign="right">
+                                        <contents>
+                                        <rowLayout>
+                                        <contents>
+                                        <messageStyledText required="yes" text="" />
+                <spacer width="5" height="1" />
+                                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.database']}" labeledNodeId="${uix.data.constants.DATABASE_PARAM}" />
+                                          </contents>
+                                          </rowLayout>
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <spacer width="10" />
+                                        </contents>
+                                      </cellFormat>
+                                      <cellFormat>
+                                        <contents>
+                                          <textInput columns="30" name="${uix.data.constants.DATABASE_PARAM}"   text="${uix.eventResult.databaseIdentifier}" id="${uix.data.constants.DATABASE_PARAM}"/>
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                  <rowLayout>
+                                    <contents>
+                                      <cellFormat columnSpan="3">
+                                        <contents>
+                                          <spacer height="10" />
+                                        </contents>
+                                      </cellFormat>
+                                    </contents>
+                                  </rowLayout>
+                                </contents>
+                              </tableLayout>
+                              <spacer height="12" />
+                              <tip shortDesc="tip">
+                                <contents>
+                                  <styledText text="${uix.data.nls['cec.text.eulRespTiptText']}" />
+                                </contents>
+                              </tip>
+                            </contents>
+                          </header>
+                        </contents>
+                      </template:commonPageLayout>
+                    <formValue name="${uix.data.constants.CONN_KEY}" value="${uix.eventResult.connectionKey}" />
+                    <formValue name="${uix.data.constants.CONN_TYPE_PARAM}" value="PRIV" />
+                    <formValue name="${uix.data.constants.CLIENT_TYPE_PARAM}" value="${uix.eventResult.clientType}" />
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.viewer.view.dataprovider.CECProxy" method="retrieveMutableConnectionData" />
+    </event>
+  </handlers>
+</page>

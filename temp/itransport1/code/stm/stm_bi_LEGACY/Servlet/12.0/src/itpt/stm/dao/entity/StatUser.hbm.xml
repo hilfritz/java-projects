@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC 
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="itpt.stm.dao.entity.StatUser" table="STM_USER"
+		schema="DBO" lazy="true">
+
+		<id name="userId" type="long" column="USER_ID" length="5">
+			<generator class="assigned" />
+		</id>
+
+		<property name="username" type="string" column="USERNAME"
+			length="20" not-null="true" />
+
+		<property name="password" type="string" column="PASSWORD"
+			length="30" not-null="true" />
+
+		<property name="accessLevel" type="integer" column="ACCESS_LEVEL"
+			length="1" not-null="true" />
+
+		<property name="status" type="integer" column="STATUS"
+			length="1" not-null="true" />
+
+		<property name="attempt" type="integer" column="ATTEMPT"
+			length="10" not-null="true" />
+
+		<property name="activeTime" type="timestamp" column="ACTIVE_TIME"
+			length="7" />
+
+		<property name="realName" type="string" column="REAL_NAME"
+			length="50" />
+
+		<property name="disabled" type="string" column="DISABLED"
+			length="1" not-null="true" />
+
+		<property name="inactiveTime" type="timestamp" column="INACTIVE_TIME"
+			length="7" />
+
+		<property name="statusDiscoverer" type="string" column="STATUS_DIS"
+			length="1" />
+
+		<property name="sessionIdentification" type="string" column="SESSION_ID"
+			length="200" />
+
+		<set name="groups" inverse="true" cascade="all">
+			<key>
+				<column name="USER_ID" />
+			</key>
+			<one-to-many class="itpt.stm.dao.entity.StatGroupUserAssoc" />
+		</set>
+	</class>
+</hibernate-mapping>

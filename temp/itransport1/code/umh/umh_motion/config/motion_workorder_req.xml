@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<motion_workorder_req_temp>
+<column>
+    <name>LOGDATETIME</name>
+    <type>DATE</type>
+    <format></format>
+</column>
+<column>
+    <name>ASSET_CODE</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+<column>
+    <name>REPORTED_PROBLEM_CODE</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+<column>
+    <name>REPORTED_FAILURE_CLASS</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+<column>
+    <name>WO_DESCRIPTION</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+<column>
+    <name>REPORTED_BY</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+<column>
+    <name>REPORT_TIME</name>
+    <type>DATE</type>
+    <format></format>
+</column>
+<column>
+    <name>WO_PRIORITY</name>
+    <type>INTEGER</type>
+    <format></format>
+</column>
+<column>
+    <name>WONUM</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+<column>
+    <name>REMARKS</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+<column>
+    <name>USERNAME</name>
+    <type>STRING</type>
+    <format></format>
+</column>
+</motion_workorder_req_temp>  

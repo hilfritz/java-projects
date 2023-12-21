@@ -1,0 +1,31 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4,75 [en] (WinNT; U) [Netscape]">
+   <title>Hilfe: Ergebnisse der Package-Erstellung</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Inhalt</a></div>
+
+<h2> Ergebnisse der Package-Erstellung
+</h2>
+
+Diese Seite enthält Informationen zu den Ergebnissen der Erstellung. Die Ergebnisse werden separat für das aggregierte Modell und für das Cross-Selling-Modell angezeigt. Es werden folgende Details gemeldet:
+
+<ul><li><b>Datum/Uhrzeit des Erstellens:</b> Das Datum und die Uhrzeit der Modell-Erstellung.
+    <li><b>Regeln:</b> Die Gesamtanzahl der Regeln im Modell.
+    <li><b>Durchschnittliche Profilgröße:</b> Ein Benutzerprofil besteht aus verschiedenen Elementen. Die durchschnittliche Profilgröße entspricht der durchschnittlichen Anzahl der Elemente in Benutzerprofilen, die für die Erstellung des Modells verwendet wurden.
+    <li><b>Durchschnittliche Ausführungszeit:</b> Die erwartete durchschnittliche Ausführungszeit für eine Empfehlungsanforderung.
+    <li><b>Durchschnittliche Genauigkeit:</b> Der Durchschnitt der erwarteten Genauigkeit von Empfehlungen. Die Größe der verwendeten Genauigkeit wird <i>Erinnerung</i> genannt und häufig in dem Feld für den Informationsaufruf verwendet.
+</ul> <b>Interpretieren des Genauigkeitswertes</b>: Wenn Ihnen der Wert für die Genauigkeit zu niedrig erscheint, denken Sie daran, dass die Genauigkeit, die über einen erneuten Aufruf ermittelt wird, nicht mit der Genauigkeit des Klassifizierungsmodells verglichen werden sollte, bei dem ein Prozentsatz von 80-90 % als guter Wert betrachtet wird. Die besten Ergebnisse, die in der Forschungsliteratur für den Aufruf aufgeführt werden, liegen bei ungefähr 10 %. Im folgenden Beispiel wird veranschaulicht, warum ein Wert von 10 % als positiv interpretiert werden kann: Angenommen, ein Kundenprofil enthält 100 Artikel. Während der Bewertungsstufe der Modellerstellung werden 80 % des Profils zur Ermittlung der übrigen 20 % herangezogen. Anschließend wird ermittelt, ob beliebige Vorhersagen vorliegen, die mit den im Profil verbleibenden Artikeln übereinstimmen. Wenn beispielsweise eine Übereinstimmung bei 2 Artikeln vorhanden ist, läge die Genauigkeit (Aufruf) bei 2/20 = 10 %. Wenn der Katalog 10.000 Artikel enthält und willkürliche Empfehlungen vorgelegt werden, liegt die Trefferwahrscheinlichkeit bei 20/10000 (ein Wert von 0,2 %). Die Genauigkeit (der Aufruf) von willkürlichen Empfehlungen in diesem Beispiel beträgt 0,2 %. Daher ist ein Aufruf mit einem Wert von 10 % ein positiver Wert.
+
+</ul> <b>Aggregiertes Modell:</b> Dieses Modell wird für alle Empfehlungs-APIs mit Ausnahme von Cross-Selling verwendet. Es können auch alle Datenquellen als Eingabe für die Vorhersage von Interessendimensionen verwendet werden.
+<p>
+
+<b>Cross-Selling-Modell:</b> Dieses Modell wird nur bei Cross-Selling-Methoden verwendet. Es werden nur Navigations- oder Erwerbstypen der Datenquelle für die Eingabe zugelassen. Außerdem ist es erforderlich, dass die Interessendimension direkt mit dem Typ der Eingabedatenquelle in Beziehung steht. Wenn der Datenquelltyp beispielsweise PURCHASING lautet, muss auch die Interessendimension PURCHASING lauten.
+
+<p>
+</body>
+</html>

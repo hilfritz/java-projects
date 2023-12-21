@@ -1,0 +1,117 @@
+# Name Server Port and Address
+NameServerPort=${ea_nameserver_port}
+NameServerAddress=${ea_nameserver_ip}
+
+SendInitData=true
+
+# Timer Profiles
+# Disable or Enabe the timerEnable to use the Timer
+timerEnable=true
+timerOneMinute=true
+timerFiveMinute=true
+timerTenSecond=true
+
+
+# Please provide Context Name
+ITPTContextName=itptea/itpt/ea_itpt
+EAContextName=itptea/ea/itpt_ea
+
+
+# Please provide Log File Prefix for Logger properties
+LogFilePrefix=$oim_log_dir/easimulatorlog_
+LogFileExtension=.log
+
+
+AlertIDFile=$oim_home_dir/data/eaclient/Water.jpg
+
+
+# Please provide User ID and Password for JEyes and EA
+EAUserID=ea
+EAPassword=ea
+ITPTUserID=itpt
+ITPTPassword=itpt
+
+log4jProps=$oim_home_dir/data/log4j_easim.properties
+
+
+XMLDataStructPath=$oim_home_dir/data/eaclient/InterfaceData.xml
+
+
+LogLevel=0
+Verbose=true
+MainSleepTime=10
+Session_Timeout=60
+AgentEnableLocator=false
+vbroker.agent.enableLocator=false
+ORBDefaultInitRef=corbaloc:iiop:${oim_visinotify_ip}:${oie_visinotify_port}
+
+SystemSettingGetValue=600
+
+enInitData=true
+
+# Timer Properties
+enTmr=true
+enTmrOne=true
+enTmrFive=false
+endTmrTen=false
+
+# Enable the Traffic Alarm Pending
+enTrAP=true
+
+# Enable the Technical Alarm Pending
+enTcAP=true
+
+# Enable the Equipment Status Initial All
+enESIA=true
+
+# Enable the VMS MSg Initial ALl
+enVIA=true
+
+# Enable the End of Initial Sending
+enEOS=true
+
+# Enable the Traffic Measure
+enTM=true
+
+# Enable the Adjusted Speed
+enAS=true
+
+# Enable the LOS Set Travel
+enLST=true
+
+# Enable the Travel Time
+enTT=true
+
+# Enable the PGS Car Park
+enPCP=true
+
+# Enables the display of the System Properties of ORB
+enDispProp=true
+
+# Enable the Listener Port and Host IP Address Mode
+enHostPort=false
+
+# ORB Host IP and Listener Port Properties
+ORBHostIP=${ea_nameserver_ip}
+ORBListernerPort=${ea_nameserver_port}
+
+# Enable event Batch Mode
+enEventBatch=true
+
+# Visibroker Event Batch Properties
+vbroker.orb.supplier.eventBatch=false
+
+# Enable the License Directory
+enlcnseDir=true
+
+# Visibroker License Directory
+borland.enterprise.licenseDir=/usr/local/BES/var/
+
+#enable ping ITPT_EA success
+enPing= true
+
+#enable EA to respond to login
+enLogin=true
+
+
+

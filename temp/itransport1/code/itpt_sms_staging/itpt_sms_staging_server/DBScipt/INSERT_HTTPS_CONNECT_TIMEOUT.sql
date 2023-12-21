@@ -1,0 +1,1 @@
+insert into SMS_Staging_Configuration (ConfigKey, ConfigValue) values ("send_sms_https_connect_timeout_ms","7000");

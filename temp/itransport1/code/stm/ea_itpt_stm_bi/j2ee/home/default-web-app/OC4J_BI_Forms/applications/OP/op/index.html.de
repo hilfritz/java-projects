@@ -1,0 +1,18 @@
+<html>
+<head>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=iso-8859-1"><title>OracleAS 10g Personalization Admin</title></head>
+<body bgcolor="white">
+<img src="images/corporate_branding.gif">
+<br>
+<img src="images/product_branding.gif">
+<font size="+1">
+<ul>
+<li><a href="Admin">Admin-UI von Personalization</a>
+<li><a href="Message">Message Log Viewer</a>
+<li><a href="javaDoc/">REAPI javaDoc</a>
+<li><a href="/redemo/">REAPI Demo-Testservlet</a>
+<li><a href="http://otn.oracle.com/products/personalization/content.html">Produktseite zu OTN Personalization</a>
+</ul>
+</font>
+</body>
+</html>

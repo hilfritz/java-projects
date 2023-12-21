@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui" bindingLanguage="el"
+                    expressionLanguage="el"
+                    xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+                    xmlns:html="http://www.w3.org/TR/REC-html40"
+                    xmlns:ui="http://xmlns.oracle.com/uix/ui"
+                    targetNamespace="http://www.oracle.com/discoverer/portletprovider"
+                    localName="display_customize_portlet_options_template">
+  <type>
+    <attribute name="showButtons" javaType="boolean"/>
+  </type>
+  <content>
+    <dataScope>
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+      </provider>
+      <contents>
+        <rowLayout width="100%">
+          <contents>
+            <cellFormat hAlign="left">
+              <contents>
+                <styledText styleClass="OraInstructionText"
+                            text="${uix.data.nls.portlet_options_desc}"/>
+              </contents>
+            </cellFormat>
+            <cellFormat hAlign="right">
+              <contents>
+                <submitButton textAndAccessKey="${uix.data.nls.update_button_prompt}"
+                              rendered="${uix.rootAttr.showButtons}"
+                              event="UpdatePortletOptions"/>
+              </contents>
+            </cellFormat>
+          </contents>
+        </rowLayout>
+        <labeledFieldLayout columns="1" width="80%">
+          <contents>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraInstructionText"
+                            text="${uix.data.nls.portlet_title_label}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.eventResult.portletTitle}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraInstructionText"
+                            text="${uix.data.nls.low_low_number_of_wbs_to_show}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.eventResult.numberToShowValue}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraInstructionText"
+                            text="${uix.data.nls.low_display_columns_label}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.data.nls.low_portlet_options_name_choice}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnDescription}">
+              <contents>
+                <spacer/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnDescription}">
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.data.nls.low_portlet_options_desc_choice}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnModifiedDate}">
+              <contents>
+                <spacer/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnModifiedDate}">
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.data.nls.low_portlet_options_modified_date_choice}"/>
+              </contents>
+            </rowLayout> 
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnCreationDate}">
+              <contents>
+                <spacer/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnCreationDate}">
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.data.nls.low_portlet_options_creation_date_choice}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnOwner}">
+              <contents>
+                <spacer/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${'on' == uix.eventResult.displayColumnOwner}">
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.data.nls.low_portlet_options_owner_choice}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${uix.eventResult.showDisplayFilter}">
+              <contents>
+                <styledText styleClass="OraInstructionText"
+                            text="${uix.data.nls.low_low_filter_wbs_by}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout rendered="${uix.eventResult.showDisplayFilter}">
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.eventResult.displayFilter}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraInstructionText"
+                            text="${uix.data.nls.portlet_options_launch_viewer_label}"/>
+              </contents>
+            </rowLayout>
+            <rowLayout>
+              <contents>
+                <styledText styleClass="OraDataText"
+                            text="${uix.eventResult.launchViewerNewWindow}"/>
+              </contents>
+            </rowLayout>
+          </contents>
+        </labeledFieldLayout>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

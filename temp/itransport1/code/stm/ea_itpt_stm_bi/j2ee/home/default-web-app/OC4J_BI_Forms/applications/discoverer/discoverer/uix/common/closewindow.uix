@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" xmlns="http://xmlns.oracle.com/uix/controller" xmlns:ctrl="http://xmlns.oracle.com/uix/controller" xmlns:html="http://www.w3.org/TR/REC-html40" xmlns:ui="http://xmlns.oracle.com/uix/ui">
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider />
+      <contents>
+        <document>          
+          <contents>
+            <body>
+              <contents>                
+                <script>
+                  <contents>                    
+                    window.close();
+                  </contents>
+                </script>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <null/>
+    </event>
+  </handlers>
+</page>

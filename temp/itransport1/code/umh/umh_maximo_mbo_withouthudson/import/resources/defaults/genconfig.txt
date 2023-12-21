@@ -1,0 +1,2 @@
+//Exception messages
+differentsite=The query for this portlet is associated with a different site than the one you are logged into. To view this result set you must either change your current site, or reconfigure this portlet to display a query for your current site.

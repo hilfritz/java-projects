@@ -1,0 +1,40 @@
+/*
+	Date Submitted: Wed Oct 22 14:43:33 EDT 2003
+	Project Name: CONDOR
+	Script Name:  C:\Sqlb612\issue034966CONDOR.ora
+	Description : Add an entry to sigoption table
+	Specification Name/Bug Number(Issue Number) : 
+	Status : DRAFT
+	Applies to : CONDOR
+	Create Index : No 
+*/
+
+/************** Add TASKSTATUS sig option on app WOTRACK **************/
+
+insert into sigoption
+(app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+select 'WOTRACK','TASKSTATUS','MENUOPTION','Task Status',NULL,NULL,NULL,NULL,NULL,'N',NULL,'N'
+from dummy_table
+where not exists (select * from sigoption where optionname = 'TASKSTATUS' and app ='WOTRACK')
+;
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'WOTRACK','TASKSTATUS','1',grpname  from maxgroups 
+where not exists (select * from maxuserauth where app='WOTRACK' and optionname='TASKSTATUS')
+;
+
+
+
+/************** Add CHLDSTATUS sig option on app WOTRACK **************/
+
+insert into sigoption
+(app, optionname, optiontype, description, menugroup, menuposition,toolbargroup, toolbarposition, image, accessokwhenappro,accesskey,esigenabled)
+select 'WOTRACK','CHLDSTATUS','MENUOPTION','Task Status',NULL,NULL,NULL,NULL,NULL,'N',NULL,'N'
+from dummy_table
+where not exists (select * from sigoption where optionname = 'CHLDSTATUS' and app ='WOTRACK')
+;
+
+insert into maxuserauth (app, optionname, optionvalue, name)
+select 'WOTRACK','CHLDSTATUS','1',grpname  from maxgroups 
+where not exists (select * from maxuserauth where app='WOTRACK' and optionname='CHLDSTATUS')
+;

@@ -1,0 +1,28 @@
+!**/src/**
+*.log
+
+##############################
+## Eclipse
+##############################
+.settings/
+bin/
+tmp/
+.idea
+.idea/
+.metadata
+.metadata/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.loadpath
+*.iml
+*.iml~
+.project
+.classpath
+
+##############################
+## OS X
+##############################
+.DS_Store

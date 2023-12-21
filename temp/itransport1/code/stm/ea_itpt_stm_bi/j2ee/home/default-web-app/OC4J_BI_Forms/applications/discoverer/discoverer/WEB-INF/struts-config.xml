@@ -1,0 +1,271 @@
+<?xml version = '1.0' encoding = 'windows-1252'?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+  <form-beans>
+    <form-bean name="ApplicationForm" type="oracle.discoverer.applications.framework.ApplicationForm"/>
+    <form-bean name="ConnectionForm" type="oracle.discoverer.applications.viewer.forms.ConnectionForm"/>
+    <form-bean name="CreateConnectionForm" type="oracle.discoverer.applications.viewer.forms.CreateConnectionForm"/>
+    <form-bean name="ResponsibilityForm" type="oracle.discoverer.applications.viewer.forms.ResponsibilityForm"/>
+    <form-bean name="EULForm" type="oracle.discoverer.applications.viewer.forms.EULForm"/>
+    <form-bean name="WorksheetForm" type="oracle.discoverer.applications.viewer.forms.WorksheetForm"/>
+    <form-bean name="ExplorerForm" type="oracle.discoverer.applications.viewer.forms.ExplorerForm"/>
+    <form-bean name="ExplorerSearchForm" type="oracle.discoverer.applications.viewer.forms.ExplorerSearchForm"/>
+    <form-bean name="EmailForm" type="oracle.discoverer.applications.viewer.forms.EmailForm"/>
+    <form-bean name="PasswordForm" type="oracle.discoverer.applications.viewer.forms.PasswordForm"/>
+    <form-bean name="MissingPasswordForm" type="oracle.discoverer.applications.viewer.forms.MissingPasswordForm"/>
+    <form-bean name="ExistingConnectionForm" type="oracle.discoverer.applications.viewer.forms.ExistingConnectionForm"/>
+    <form-bean name="ExportForm" type="oracle.discoverer.applications.viewer.forms.ExportForm"/>
+    <form-bean name="ExportErrorForm" type="oracle.discoverer.applications.viewer.forms.ExportErrorForm"/>
+    <form-bean name="ServletErrorForm" type="oracle.discoverer.applications.viewer.forms.ServletErrorForm"/>
+    <form-bean name="PDFContentForm" type="oracle.discoverer.applications.viewer.forms.PDFContentForm" />
+    <form-bean name="PDFOptionsForm" type="oracle.discoverer.applications.viewer.forms.PDFOptionsForm" />
+    <form-bean name="PDFForm" type="oracle.discoverer.applications.viewer.forms.PDFForm" />
+    <form-bean name="URLApiForm" type="oracle.discoverer.applications.viewer.forms.URLApiForm" />
+    <form-bean name="GridForm" type="oracle.discoverer.applications.viewer.forms.GridForm" />
+    <form-bean name="ExitForm" type="oracle.discoverer.applications.viewer.forms.ExitForm" />
+    <form-bean name="PortalForm" type="oracle.discoverer.applications.viewer.forms.PortalForm" />
+    <form-bean name="OptionsForm" type="oracle.discoverer.applications.viewer.forms.OptionsForm" />
+    <form-bean name="ModifyOptionsForm" type="oracle.discoverer.applications.viewer.forms.ModifyOptionsForm" />
+    <form-bean name="SaveAsForm" type="oracle.discoverer.applications.viewer.forms.SaveAsForm" />
+    <form-bean name="WorksheetOptionsForm" type="oracle.discoverer.applications.viewer.forms.WorksheetOptionsForm" />
+    <form-bean name="PlusForm" type="oracle.discoverer.applications.viewer.forms.PlusForm" />
+  </form-beans>
+  <global-exceptions>
+    <exception handler="oracle.discoverer.applications.framework.GlobalExceptionHandler" key="global.error.message" path="ErrorPage.uix" scope="request" type="java.lang.Throwable"/>
+  </global-exceptions>
+  <global-forwards>
+    <forward name="producct disabled" path="/Disabled.uix" />
+    <forward name="viewer home page" path="/app/connection?event=displayConnections&amp;clientType=viewer" />
+    <forward name="plus home page" path="/app/connection?event=displayConnections&amp;clientType=plus" />
+    <forward name="unhandled error" path="/ErrorPage.uix"/>
+    <forward name="webquery error page" path="/WebQueryErrorPage.uix"/>    
+    <forward name="unsupported event" path="/ErrorPage.uix"/>
+    <forward name="error handling event" path="/ErrorPage.uix"/>
+    <forward name="waiting for results" path="/QueryProgress.uix" />
+    <forward name="validating params" path="/QueryProgress.uix" />
+    <forward name="query redirect" path="/QueryRedirect.uix" />
+    <forward name="results ready" path="/Worksheet.uix"/>
+    <forward name="execution failed" path="/Worksheet.uix"/>
+    <forward name="illegal" path="/ErrorPage.uix"/>
+    <forward name="not implemented" path="/ErrorPage.uix"/>
+    <forward name="needs parameters" path="/NeedsParameters.uix"/>
+    <forward name="execution cancelled" path="/QueryCancelled.uix"/>
+    <forward name="execution needed" path="/QueryConfirmation.uix"/>
+    <forward name="needs confirmation" path="/QueryConfirmation.uix"/>
+    <forward name="needs confirmation batch refresh" path="/QueryBatchConfirmation.uix"/>
+    <forward name="needs password" path="/Password.uix"/>
+    <forward name="password expired" path="/PasswordExpired.uix" />
+    <forward name="password will expire" path="/PasswordWillExpire.uix" />
+    <forward name="display lov" path="/ParameterLov.uix"/>
+    <forward name="connection list" path="/ViewerConnections.uix"/>
+    <forward name="logged out" path="/LoggedOut.uix"/>
+    <forward name="long running operation" path="/Progress.uix"/>
+    <forward name="start email" path="/Email.uix"/>
+    <forward name="connected" path="/WorkbookList.uix"/>
+    <forward name="connected plus" path="/PlusWindow.uix" />
+    <forward name="connected plus olap" path="/PlusWindow.uix" />
+    <forward name="cec connection" path="/CEC.uix"/>
+    <forward name="plus plugin" path="/PlusLaunch.uix" />
+    <forward name="print progress" path="/PrintProgress.uix"/>
+    <forward name="workbook save warning" path="SaveWorkbookWarning.uix" />
+    <forward name="close browser window" path="CloseWindow.uix" />
+    <forward name="explorer modified" path="/WorkbookList.uix"/>
+    <forward name="show memory page" path="/Memory.uix"/>
+  </global-forwards>
+  <action-mappings>
+    <action path="/urlapi" input="/ErrorPage.uix" type="oracle.discoverer.applications.viewer.controllers.APIController" name="URLApiForm" scope="request">
+      <forward name="htme export ready" path="/export" />
+    </action>
+    <action path="/directPartialConnect" input="/ViewerConnections.uix" type="oracle.discoverer.applications.viewer.controllers.ConnectionController" name="ConnectionForm" scope="request">
+      <forward name="needs eul" path="/SelectEUL.uix" />
+      <forward name="needs responsibility" path="/SelectResp.uix" />
+    </action>
+    <action path="/partialConnect" input="/TemporaryConnectionPage.uix" type="oracle.discoverer.applications.viewer.controllers.PartialConnectionController" name="URLApiForm" scope="request">
+    	<forward name="Temporary Connection Attempt" path="/TemporaryConnectionPage.uix"/>
+      <forward name="needs eul" path="/SelectEUL.uix" />
+      <forward name="needs responsibility" path="/SelectResp.uix" />
+    </action>
+    <action path="/seleul" input="/SelectEUL.uix" type="oracle.discoverer.applications.viewer.controllers.PartialConnectionController" name="EULForm" scope="request">
+      <forward name="needs eul" path="/SelectEUL.uix" />
+      <forward name="needs responsibility" path="/SelectResp.uix" />
+    </action>
+    <action path="/selresp" input="/SelectResp.uix" type="oracle.discoverer.applications.viewer.controllers.PartialConnectionController" name="ResponsibilityForm" scope="request">
+      <forward name="needs eul" path="/SelectEUL.uix" />
+      <forward name="needs responsibility" path="/SelectResp.uix" />
+    </action>
+    <action path="/exit" input="/app/connection?event=displayConnections" type="oracle.discoverer.applications.viewer.controllers.ConnectionController" name="ExitForm" scope="request">
+    </action>    
+    <action path="/connection" input="/app/connection?event=displayConnections" type="oracle.discoverer.applications.viewer.controllers.ConnectionController" name="ConnectionForm" scope="request">
+    </action>
+    <action path="/supplypassword" input="/Password.uix" type="oracle.discoverer.applications.viewer.controllers.ConnectionController" name="MissingPasswordForm" scope="request">
+    </action>
+    <action path="/supplyportletpassword" input="/Password.uix" type="oracle.discoverer.applications.viewer.controllers.PortalController" name="MissingPasswordForm" scope="request">
+    </action>
+    <action path="/econnection" input="/app/connection?event=displayConnections" type="oracle.discoverer.applications.viewer.controllers.ConnectionController" name="ExistingConnectionForm" scope="request">
+    </action>
+    <action path="/cecexpiry" input="/app/connection?event=displayConnections"  type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="ApplicationForm" scope="request">
+      <forward name="needs eul" path="/CECSelectEUL.uix" />
+      <forward name="needs responsibility" path="/CECSelectResp.uix" />
+      <forward name="password will expire" path="/CECPasswordWillExpire.uix" />
+    </action>
+    <action path="/cecexpirystartchangepassword" input="/CECPasswordChangeWillExpire.uix" type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="ExistingConnectionForm" scope="request">
+      <forward name="change password" path="/CECPasswordChangeWillExpire.uix" />
+      <forward name="needs eul" path="/CECSelectEUL.uix" />
+      <forward name="needs responsibility" path="/CECSelectResp.uix" />
+    </action>
+    <action path="/cecexpirychangepassword" input="/CECPasswordExpired.uix" type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="PasswordForm" scope="request">
+      <forward name="change password" path="/PasswordExpired.uix" />
+      <forward name="needs eul" path="/CECSelectEUL.uix" />
+      <forward name="needs responsibility" path="/CECSelectResp.uix" />
+    </action>
+    <action path="/existconn" input="/app/connection?event=displayConnections" type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="ExistingConnectionForm" scope="request">
+      <forward name="delete confirmation" path="/DeleteConnection.uix" />
+      <forward name="change password" path="/ChangePassword.uix" />
+    </action>
+    <action path="/changepassword" input="/ChangePassword.uix" type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="PasswordForm" scope="request">
+      <forward name="change password" path="/ChangePassword.uix" />
+      <forward name="needs eul" path="/SelectEUL.uix" />
+      <forward name="needs responsibility" path="/SelectResp.uix" />
+    </action>
+    <action path="/connstartchangepassword" input="/PasswordChangeWillExpire.uix" type="oracle.discoverer.applications.viewer.controllers.PartialConnectionController" name="ApplicationForm" scope="request">
+      <forward name="change password" path="/PasswordChangeWillExpire.uix" />
+    </action>
+    <action path="/econnstartchangepassword" input="/PasswordChangeWillExpire.uix" type="oracle.discoverer.applications.viewer.controllers.PartialConnectionController" name="ExistingConnectionForm" scope="request">
+      <forward name="change password" path="/PasswordChangeWillExpire.uix" />
+    </action>
+    <action  path="/connchangepassword" input="/PasswordExpired.uix" type="oracle.discoverer.applications.viewer.controllers.PartialConnectionController" name="PasswordForm" scope="request">
+      <forward name="change password" path="/PasswordExpired.uix" />
+      <forward name="needs eul" path="/SelectEUL.uix" />
+      <forward name="needs responsibility" path="/SelectResp.uix" />
+    </action>
+    <action path="/cec" input="/CEC.uix" type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="CreateConnectionForm" scope="request">
+      <forward name="needs eul" path="/CECSelectEUL.uix" />
+      <forward name="needs responsibility" path="/CECSelectResp.uix" />
+      <forward name="password will expire" path="/CECPasswordWillExpire.uix" />
+      <forward name="password expired" path="/CECPasswordExpired.uix" />
+    </action>
+    <action path="/ceceul" input="/CECSelectEUL.uix" type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="EULForm" scope="request">
+      <forward name="needs eul" path="/CECSelectEUL.uix" />
+      <forward name="needs responsibility" path="/CECSelectResp.uix" />
+    </action>
+    <action path="/cecresp" input="/CECSelectResp.uix" type="oracle.discoverer.applications.viewer.controllers.SavedConnectionController" name="ResponsibilityForm" scope="request">
+      <forward name="needs eul" path="/CECSelectEUL.uix" />
+      <forward name="needs responsibility" path="/CECSelectResp.uix" />
+    </action>
+    <action path="/explorer" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.ExplorerController" name="ExplorerForm" scope="request">
+    </action>
+    <action path="/explsearch" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.ExplorerController" name="ExplorerSearchForm" scope="request">
+    </action>
+    <action path="/open" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.ExplorerController" name="WorksheetForm" scope="request">
+      <forward name="open failed" path="/WorkbookList.uix"/>
+    </action>
+    <action path="/grid" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.GridController" name="GridForm" scope="request">
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+      <forward name="long running operation" path="/Progress.uix"/>
+      <forward name="display format customizer" path="/FormatCustomizer.uix" />
+      <forward name="display layout customizer" path="/LayoutCustomizer.uix" />
+      <forward name="display worksheet options" path="/WorksheetOptions.uix" />
+      <forward name="display advanced sort" path="/AdvancedSortPage.uix" />
+      <forward name="show drill page" path="/DrillPage.uix"/>
+      <forward name="drill out popup window" path="/DrillOutWindow.uix" />
+    </action>
+    <action path="/lov" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.LOVController" name="ApplicationForm" scope="request">
+      <forward name="lov modified" path="/LOV.uix"/>
+    </action>
+    <action path="/sortcust" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.SortCustomizerController" name="ApplicationForm" scope="request">
+      <forward name="display advanced sort" path="/AdvancedSortPage.uix" />
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/fmtcust" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.FormatCustomizerController" name="ApplicationForm" scope="request">
+      <forward name="display format customizer" path="/FormatCustomizer.uix" />    
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/lytcust" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.LayoutCustomizerController" name="ApplicationForm" scope="request">
+      <forward name="display layout customizer" path="/LayoutCustomizer.uix" />    
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/wkscust"  input="/Worksheet.uix" type="oracle.discoverer.applications.viewer.controllers.WorksheetCustomizerController" name="WorksheetOptionsForm" scope="request">
+      <forward name="display worksheet options" path="/WorksheetOptions.uix" />
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/export" input="/ExportTypes.uix" type="oracle.discoverer.applications.viewer.controllers.ExportController" name="ApplicationForm" scope="request">
+      <forward name="export types" path="/ExportTypes.uix" />
+      <forward name="email export types" path="/EmailExportTypes.uix" />
+      <forward name="empty error page" path="/EmptyErrorPage.uix" />
+      <forward name="exported document" path="/export/document" />
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/exporterr" input="/ExportTypes.uix" type="oracle.discoverer.applications.viewer.controllers.ExportController" name="ExportErrorForm" scope="request">
+      <forward name="export types" path="/ExportTypes.uix" />
+      <forward name="email export types" path="/EmailExportTypes.uix" />
+      <forward name="empty error page" path="/EmptyErrorPage.uix" />
+    </action>
+    <action path="/exportdata" input="/ExportTypes.uix" type="oracle.discoverer.applications.viewer.controllers.ExportController" name="ExportForm" scope="request">
+      <forward name="export types" path="/ExportTypes.uix" />
+      <forward name="email export types" path="/EmailExportTypes.uix" />
+      <forward name="long running operation" path="/ExportProgress.uix"/>
+      <forward name="export complete" path="/ExportReady.uix"/>
+      <forward name="exported document" path="/export/document" />
+    </action>
+    <action path="/pdfcont" input="/PDFPageContent.uix" type="oracle.discoverer.applications.viewer.controllers.ExportController" name="PDFContentForm" scope="request">
+      <forward name="pdf content options" path="/PDFPageContent.uix" />
+      <forward name="pdf layout options" path="/PDFPrintOptions.uix" />
+      <forward name="pdf ready" path="/PDFReady.uix"/>
+      <forward name="pdf sample ready" path="/PDFSampleReady.uix"/>
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/pdfopt" input="/PDFPrintOptions.uix" type="oracle.discoverer.applications.viewer.controllers.ExportController" name="PDFOptionsForm" scope="request">
+      <forward name="pdf content options" path="/PDFPageContent.uix" />
+      <forward name="pdf layout options" path="/PDFPrintOptions.uix" />
+      <forward name="pdf ready" path="/PDFReady.uix"/>
+      <forward name="pdf sample ready" path="/PDFSampleReady.uix"/>
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/pdf" input="/QueryRedirect.uix" type="oracle.discoverer.applications.viewer.controllers.ExportController" name="PDFForm" scope="request">
+      <forward name="pdf content options" path="/PDFPageContent.uix" />
+      <forward name="pdf layout options" path="/PDFPrintOptions.uix" />
+      <forward name="pdf ready" path="/PDFReady.uix"/>
+      <forward name="pdf sample ready" path="/PDFSampleReady.uix"/>
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/parameters" input="/NeedsParameters.uix" type="oracle.discoverer.applications.viewer.controllers.ParametersController" name="ApplicationForm" scope="request">
+      <forward name="parameters modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/email" input="/Email.uix" type="oracle.discoverer.applications.viewer.controllers.ExportController" name="EmailForm" scope="request">
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/portal" input="/app/connection?event=displayConnections" type="oracle.discoverer.applications.viewer.controllers.PortalController" name="PortalForm" scope="request">
+      <forward name="save and return event" path="/portletprovider/viewer?event=saveAndReturnToPortal" />
+      <forward name="cancel and return event" path="/portletprovider/viewer?event=cancelAndReturnToPortal" />
+    </action>    
+    <action path="/applyoptions" input="/Options.uix" type="oracle.discoverer.applications.viewer.controllers.OptionsController" name="OptionsForm" scope="request">
+      <forward name="options" path="/Options.uix" />
+    </action>
+    <action path="/options" input="/Options.uix" type="oracle.discoverer.applications.viewer.controllers.OptionsController" name="ModifyOptionsForm" scope="request">
+      <forward name="options" path="/Options.uix" />
+    </action>
+    <action path="/plus" input="/app/connection?event=displayConnections" type="oracle.discoverer.applications.viewer.controllers.ConnectionController" name="PlusForm" scope="request">
+      <forward name="plus plugin source" path="/plus?pluginsrc=true" />
+    </action>
+    <action path="/save" input="/WorkbookList.uix" type="oracle.discoverer.applications.viewer.controllers.SavePresentationController" name="ApplicationForm" scope="request">
+      <forward name="begin save as" path="/SaveAs.uix" />
+      <forward name="begin save" path="/SaveConfirmation.uix" />
+    </action>
+    <action path="/saveas" input="/SaveAs.uix" type="oracle.discoverer.applications.viewer.controllers.SavePresentationController" name="SaveAsForm" scope="request">
+    	<forward name="begin save as" path="/SaveAs.uix" />
+    	<forward name="grid modified" path="/QueryRedirect.uix"/>
+    	<forward name="overwrite workbook warning" path="OverwriteWarning.uix" />
+    </action>
+    <action path="/drill" input="/Worksheet.uix" type="oracle.discoverer.applications.viewer.controllers.DrillPageController" name="ApplicationForm" scope="request">
+      <forward name="show drill page" path="/DrillPage.uix"/>
+      <forward name="grid modified" path="/QueryRedirect.uix"/>
+    </action>
+    <action path="/about" input="/app/about?event=showAboutPage" type="oracle.discoverer.applications.viewer.controllers.AboutPageController" name="ApplicationForm" scope="request">
+      <forward name="show about page" path="/AboutPage.uix"/>
+    </action>
+    <action path="/servleterr" input="/ErrorPage.uix" type="oracle.discoverer.applications.viewer.controllers.ConnectionController" name="ServletErrorForm" scope="request">
+    </action>
+  </action-mappings>
+  <controller locale="true" nocache="false"/>
+  <message-resources parameter="ApplicationResources" factory="oracle.discoverer.applications.viewer.resources.ApplicationMessageResourcesFactory"/>
+</struts-config>

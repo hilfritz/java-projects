@@ -1,0 +1,690 @@
+module itransport
+{
+typedef sequence<octet> OctetList;
+typedef sequence<long> IntList;
+typedef sequence<long long> LongList;
+typedef sequence<float> FloatList;
+typedef sequence<boolean> BooleanList;
+typedef sequence<wchar> CharList;
+typedef sequence<string> StringList;
+
+// Contains Full Graphic VMS Image 
+struct FgVmsBitmap{
+	string equipId;
+	string systemId;
+	long long dateTime;
+	string roadName;
+	OctetList image;
+};
+typedef sequence<FgVmsBitmap> FgVmsBitmapSeq;
+
+//eRMS - inserted the structure for View Job Detail data
+struct structViewjobdetail
+{
+string job_num; //Job ID
+string pwas_app_ref_num; //LTA-Prompt Application / Notification Number
+string app_id_num; //Application Number
+long long app_dt; //Application Date
+string app_st_cd; //Application Status Code
+string app_st_cd_desc; //Application Status Description
+long long upd_dttm; //Updated Date and Time
+string pblic_usr_nam; //Name
+string biz_tel_num; //Telephone Number
+string biz_hp_num; //Hand Phone Number
+string email_addr_txt; //Email Address
+string svc_dept_nam; //Department/Firm
+long num_rd_cnt; //Total Number of Roads
+long utlty_lgth_cnt; //Utility Length (m)
+string cntrt_nam; //Contractor Name
+string firm_nam; //Contractor company
+string cntrt_email_addr_txt; //Contractor Email Address
+long sup_num; //Supervisor Number
+string sup_nam; //Supervisor Name
+string sup_tel_num; //Supervisor Telephone No 
+string sup_hp_num; //Supervisor Hand phone No
+long long est_cmnce_dt; //Estimated commencement Date
+long long est_cmpl_dt; //Estimated Completion Date 
+long long appr_est_cmnce_dt; //Approved commencement date
+long long appr_est_cmpl_dt; //Approved completion date
+long long actl_cmnce_dt; //Actual commencement date
+long long actl_cmpl_dt; //Actual completion date
+long att_num; //Attachment Number
+string file_nam; //Attachment file name
+};
+typedef sequence<structViewjobdetail> ViewJobDetailList;
+
+//eRMS - inserted the structure for Application Road Details data
+struct structApplicationroaddetail
+{
+string app_id_num; //Application Number - reference to view job detail
+string rd_nam; //Road Name
+string rd_cd; //eRMS Road Code 
+string rd_loc_fr_txt; //Location From
+string rd_loc_to_txt; //Location To
+long long est_cmnce_dt; //Estimated commencement Date
+long long est_cmpl_dt; //Estimated Completion Date 
+string wrk_loc_cd; //Work location code 
+string wrk_loc_desc_txt; //Work location description
+};
+typedef sequence<structApplicationroaddetail> ApplicationRoadDetailList;
+
+//eRMS - inserted the structure for Road Details data
+struct structRoaddetail
+{
+string rd_nam; //Road Name
+string rd_cd; //eRMS Road Code 
+string rd_catg_cd; //Road Category Code 
+string rd_catg_desc; //Road Category Description
+string exprswy_ind; //Expressway Indicator
+string crt_usrid_num; //Road owner
+string exprswy_main_rd_ind; //Main road indicator
+string zone_catg_cd; //Zone Category Code 
+string zone_catg_desc; //Zone Category Description
+long active_ind; //Status
+};
+typedef sequence<structRoaddetail> RoadDetailList;
+
+//eRMS - inserted the structure for Maintain Road Restriction data
+struct structMaintainroadrestriction
+{
+string rd_nam; //Road Name
+string rd_loc_txt; //eRMS Road Code
+long long rstrict_fr_dt; //Restriction from date
+long long rstrict_to_dt; //Restriction to date 
+long active_ind; //Status
+};
+typedef sequence<structMaintainroadrestriction> MaintainRoadRestrictionList;
+
+//eRMS - inserted the structure for Expressway Work Allowed data
+struct structExpresswayworkallow
+{
+long rd_num; //Road Number 
+string rd_nam; //Road Name
+long exprswy_allw_num; //Expressway allowable sequence Number 
+string allw_str_time; //Work start time
+string allw_end_time; //Work end time
+string day_wk_cd; //Day indicator code 
+string day_wk_desc; //Day indicator description
+long active_ind; //Status
+long long deactv_dt; //Deactivation date
+string exprswy_dirctn_cd; //Expressway direction code 
+string exprswy_dirctn_desc; //Expressway direction description
+string tm_ind; //Time Indicator
+long svc_dept_num; //Service department Number
+};
+typedef sequence<structExpresswayworkallow> ExpresswayWorkAllowList;
+
+
+//inserted the road work real time coordinates
+struct structroadworkrealcoord
+{
+string id; //ir id
+string event_log_sheet; //event log sheet
+string seq; //sequence id
+string xcoord; //x coordinates
+string ycoord; //y coordinates
+string length; //y coordinates
+};
+typedef sequence<structroadworkrealcoord> RoadRealCoordListSeq;
+
+//inserted the structure for the road work real time data
+struct structroadworkreal
+{
+string num; //incident id
+string typ; // type of incident
+long long sdt_time; //start date and time
+long long edt_time; //end date and time
+string road_name; //road name
+string dir; //road name
+string state; //state of the incident
+string subtyp; //source of incident notification
+string subtyp_desc; //source of incident notification description
+string ld1; //lane blockage
+string wpno; //work permit no
+string srvcdept; //service department
+string sprvsrname; //supervisor name
+string sprvsrno; //supervisor no
+RoadRealCoordListSeq coords; //road works coordinates
+string coordid;// comment, not use in i-transport
+string comm;// comment, not use in i-transport
+};
+typedef sequence<structroadworkreal> RoadWorkRealTimeList;
+
+//this structure is in traffic.smart and is used for Web Server and Telecom Server
+struct structincident
+{
+string num; //incident id
+string typ; // type of incident
+long sdt_date; //start date
+long sdt_time; //start time
+long edt_date; //end date
+long edt_time; //end time
+string ori; //source of incident notification
+string ver; //verification state
+string road_name; //road name
+long upid1; //upstream link id 1
+long dnid1; //downstream link id 1
+long upid2; //same as upstream link ID 1
+long dnid2; //same as downstream link ID 1
+string ptz; //empty, not use in i-transport
+string ptzpos; //empty, not use in i-transport
+string ld1; //lane blockage
+string ld2; //emptyp, not use in i-transport
+string comm;// comment, not use in i-transport
+long cnum; //empty, not use in i-transport
+string others; //empty, not use in i-transport
+};
+typedef sequence<structincident> IncidentList;
+
+//this structure is in traffic.smart and is used for Web Server and Telecom Server
+struct structalert
+{
+string id; //technical alarm id
+long s_date; //alarm start date
+long s_time; //alarm start time
+long e_date; //alarm end date
+long e_time; //alarm end time
+string equip_id; //empty, not use in i-transport
+long link_id; //empty, not use in i-transport
+long node_id; //node id
+octet status; //blackout and flashing yellow
+};
+typedef sequence<structalert> AlertList;
+
+//this structure is used to pass incident information from OI engine to TI-Hub
+struct structPartialIR
+{
+long id; //incident id
+octet zone_id; //zone id
+octet type;	//type of incident
+long long sdt_date;	//incident start date an time
+long long edt_date;	//incident end date and time
+octet dir;	//direction
+string road_name;	//road name
+float up_point;	//upstream kilo-meter mark
+float dn_point;	//downstream kilo-meter mark
+long up_link_id;	//upstream link id
+long dn_link_id;	//downstream link id
+double start_x_coor; // incident start point x coordinate
+double start_y_coor; // incident start point y coordinate
+double end_x_coor; // incident end point x coordinate
+double end_y_coor; // incident end point y coordinate
+long up_node_id;  //upstream node id
+long dn_node_id; //downstream node id
+string up_node_desc; //upstream node description
+string dn_node_desc; //downstream node description
+long up_site_id; //upstream site id
+long dn_site_id; //downstream site id
+long dist_to_upnode; //distance to upstream node, in meter
+octet loc_type;	//the location type, can be expressway, tunnel or arterial
+octet loc_code;	//the location code, can be main carriage way, entrance or exit
+string loc_detail; //entrance or exit name fro expressway
+octet veri_state; //verification state
+string lane_blockage; //lane blockage
+octet source;	//incident source
+long cause;	//id of another incident that cause this incident
+float dist_to_link_upnode; //distance to upstream link, in meter
+boolean congt_status; //congestion status
+long long congt_sdt_date;	//congestion start date and time
+long long congt_end_date;	//congestion end date and time
+float q_end_point; //queue end point for one dir, in kilo-meter mark
+double q_end_x_coor;//queue end point x coordinate
+double q_end_y_coor;//queue end point y coordinate
+long long time_of_removal;	//date and time of blockage removed
+octet type_detail; //detail information of the type
+long fatal_no;	//number of fatal injury
+long serious_no;	//number of serious injury
+long slight_no;	//number of slight injury
+octet visibility; //bisibility
+boolean req_ip;//request IP flag
+boolean simulate_flag;//incident simulated flag
+string comments;//for mediacorp
+long long dispatch_vrs_time; //change request from LTA MJR #134
+long long dispatch_ltm_time; //change request from LTA MJR #134
+long display_link_id; // added for RP147
+long nb_of_veh; //added for RP147
+long important; // added for RP147
+string congEndLocation;
+string other_source; // for LTOC C3
+string cam_id; // for LTOC C3
+double max_q_length; // for LTOC C3
+double tunnel_x; // for LTOC C3
+double tunnel_y; // for LTOC C3
+string fax_comments; // for LTOC C3
+};
+typedef sequence<structPartialIR> PartialIRList;
+
+
+//this structure is used to pass incident information from TI-Hub to the Traffic Expert Module
+struct structTEMIR
+{
+long id; //incident id
+octet type;	//type of incident
+long long sdt_date;	//incident start date an time
+long long edt_date;	//incident end date and time
+octet dir;	//direction
+string road_name;	//road name
+float up_point;	//upstream kilo-meter mark
+float dn_point;	//downstream kilo-meter mark
+long up_node_id;  //upstream node id
+long dn_node_id; //downstream node id
+long up_site_id; //upstream site id
+long dn_site_id; //downstream site id
+octet loc_type;	//the location type, can be expressway, tunnel or arterial
+octet loc_code;	//the location code, can be main carriage way, entrance or exit
+string loc_detail; //entrance or exit name fro expressway
+octet veri_state; //verification state
+string lane_blockage; //lane blockage
+long cause;	//id of another incident that cause this incident
+boolean congt_status; //congestion status
+long long congt_sdt_date;	//congestion start date and time
+long long congt_edt_date;	//congestion end date and time
+float q_end_point; //queue end point for one dir, in kilo-meter mark
+long long time_of_removal;	//date and time of blockage removed
+octet type_detail; //detail information of the type
+long display_link_id; // added for RP147
+long nb_of_veh; // added for RP147
+long important; // added for RP147
+};
+typedef sequence<structTEMIR> TEMIRList;
+
+//this structure is used to pass incident information from TI-Hub to the Simulation Module
+struct structSIMIR
+{
+long id; //incident id
+octet type;	//type of incident
+long long sdt_date;	//incident start date an time
+long long edt_date;	//incident end date and time
+float up_point;	//upstream kilo-meter mark
+float dn_point;	//downstream kilo-meter mark
+long up_link_id;	//upstream link id
+long dn_link_id;	//downstream link id
+long up_node_id;  //upstream node id
+long dn_node_id; //downstream node id
+octet loc_type; //location, can be expressway, tunnel or arterial
+octet loc_code; //location code, can be main carriage way, entrance or exit
+string road_name; //IR road name
+octet veri_state; //verification state
+string lane_blockage; //lane blockage
+float dist_to_link_upnode; //distance to upstream link, in meter
+boolean congt_status; //congestion status
+long long congt_sdt_date;	//congestion start date and time
+long long congt_edt_date;	//congestion end date and time
+float q_end_point; //queue end point for one dir, in kilo-meter mark
+long long time_of_removal;	//date and time of blockage removed
+octet type_detail; //detail information of the type
+octet visibility; //visibility for weather
+octet dir; //IR direction
+string loc_detail; //IR location detail, entrance or exit code
+long cause; //IR cause
+long display_link_id; // added for RP147
+long nb_of_veh; // added for RP147
+long important; // added for RP147
+};
+
+struct structDisseIncident
+{
+long id; //incident id
+octet zone_id; //zone id
+octet type;	//type of incident
+long long sdt_date;	//incident start date an time
+long long edt_date;	//incident end date and time
+octet dir;	//direction
+string road_name;	//road name
+float up_point;	//upstream kilo-meter mark
+float dn_point;	//downstream kilo-meter mark
+long up_link_id;	//upstream link id
+long dn_link_id;	//downstream link id
+double start_x_coor; // incident start point x coordinate
+double start_y_coor; // incident start point y coordinate
+double end_x_coor; // incident end point x coordinate
+double end_y_coor; // incident end point y coordinate
+long up_node_id;  //upstream node id
+long dn_node_id; //downstream node id
+string up_node_desc; //upstream node description
+string dn_node_desc; //downstream node description
+long dist_to_upnode; //distance to upstream node, in meter
+octet loc_type;	//the location type, can be expressway, tunnel or arterial
+octet loc_code;	//the location code, can be main carriage way, entrance or exit
+string loc_detail; //entrance or exit name fro expressway
+string lane_blockage; //lane blockage
+octet source;	//incident source
+boolean congt_status; //congestion status
+long long congt_sdt_date;	//congestion start date and time
+long long congt_edt_date;	//congestion end date and time
+float q_end_point; //queue end point for one dir, in kilo-meter mark
+double q_end_x_coor;//queue end point x coordinate
+double q_end_y_coor;//queue end point y coordinate
+long long time_of_removal;	//date and time of blockage removed
+octet type_detail; //detail information of the type
+long fatal_no;	//number of fatal injury
+long serious_no;	//number of serious injury
+long slight_no;	//number of slight injury
+string comments; //for mediacorp
+octet veri_state; //verification state, added on 20090506 for LTA MJR #134 
+long long dispatch_vrs; //dispatch time to VRS, added on 20090506 for LTA MJR #134
+long long dispatch_ltm; //dispatch time to LTM, added on 20090506 for LTA MJR #134
+long display_link_id; // added for RP147
+long nb_of_veh; // added for RP147
+long important; // added for RP147
+long up_site_id; //upstream site id for LTOC C3
+long dn_site_id; //downstream site id for LTOC C3
+long cause;	//id of another incident that cause this incident for LTOC C3
+float dist_to_link_upnode; //distance to upstream link, in meter for LTOC C3
+string congEndLocation; // for LTOC C3
+string other_source; // for LTOC C3
+string cam_id; // for LTOC C3
+double max_q_length; // for LTOC C3
+double tunnel_x; // for LTOC C3
+double tunnel_y; // for LTOC C3
+string fax_comments; // for LTOC C3
+};
+typedef sequence<structDisseIncident> DisseIncidentList;
+
+struct structGlideAlarm
+{
+string alarm_id; //alarm ID
+long node_id;	//node id
+long long start_date;	// date and time of the start status
+long long end_date; //date and time of the end status
+long status;	//alarm status
+};
+typedef sequence<structGlideAlarm> GlideAlarmList;
+
+struct structGlideAlarmDissem
+{
+string alarm_id; //alarm ID
+long node_id;	//node id
+long long start_date;	// date and time of the start status
+long long end_date; //date and time of the end status
+long status;	//alarm status
+double x_coor;
+double y_coor;
+string road_name;
+};
+typedef sequence<structGlideAlarmDissem> GlideAlarmDissemList;
+
+
+struct structPoint
+{
+double x_coor;	//x coordinate
+double y_corr;	//y coordinate
+};
+typedef sequence<structPoint> PointList;
+
+struct structIPCmd
+{
+long cmd_id;
+string sys_id;
+string eqt_ctrl_type;
+string eqt_site_id;
+string cmd_parameter_list;
+string eqt_ope_status;
+string eqt_tagging_status;
+string cmd_status;//OA, OR, MA, NA, NR;O-Original, M-modified, N-New, R-Rejected, A-Accept
+long ack;//Chen Gang--Nov. 24, 2004
+};
+typedef sequence<structIPCmd> IPCmdList;
+
+
+
+struct structAIDTrafficAlert
+{
+long aid_segment_id;
+long long det_time;
+boolean eway_flag;
+long start_point;
+long end_point;
+short duration;
+string road_name;
+float start_km;
+float end_km;
+short eway_dir;
+};
+typedef sequence<structAIDTrafficAlert> AIDTrafficAlertList;
+
+      struct Traffic_Alert_Inference{
+                     string alert_id;
+                     string userId;
+                     long long detectDate;
+                     octet zoneId;
+                     long long ackDate;
+
+                     long startPoint;
+                     long endPoint;
+                     boolean eway_Flag;
+                     long duration;
+                     string roadname;
+                     long segment_id;
+                     char qualif;
+                     float start_km_mark;
+                     float end_km_mark;
+                     string start_point_desc;
+                     string end_point_desc;
+                     short eway_dir;
+      };
+
+//added by Wang Dongyun on 20050117 for KPE
+struct structTravelTime
+{
+string entrance_name;
+string exit_name;
+long travel_time;
+};
+typedef sequence<structTravelTime> TravelTimeList;
+
+// added for sysaw
+struct structSystemInfo
+{
+string hostName;
+string ipAddress;
+float cpuUsage;
+float totalSpace;
+float spaceUsed;
+string networkStatus;
+string appStatus;
+};
+
+
+
+struct structKPEFusedData
+{
+long long data_time;
+long link_id;
+long speed;
+long vol;
+long occ;
+};
+typedef sequence<structKPEFusedData> KPEFusedDataList;
+
+// For NEA Weather Data structure
+struct structNEAWeatherData
+{
+long long record_datetime; //Record datetime
+string id; //ID
+string name; //Name
+string status; //Status
+float latitude; //Latitude
+float longitude; //Longitude
+float dbt_1m_f;
+string dbt_1m_f_unit;
+float tb1_rainfall_5min_total_f;
+string tb1_rainfall_5min_total_f_unit;
+float tb1_rainfall_30min_total_f;
+string tb1_rainfall_30min_total_f_unit;
+float tb1_rainfall_1hr_total_f;
+string tb1_rainfall_1hr_total_f_unit;
+};
+typedef sequence<structNEAWeatherData> NEAWeatherDataList;
+
+// For NEA Ambient PSI structure
+struct structNEAAmbientPSI
+{
+long long record_datetime; //Record datetime
+string id; //ID
+string name; //Name
+string status; //Status
+float latitude; //Latitude
+float longitude; //Longitude
+float npsi;
+float npsi_co;
+float npsi_so2;
+float npsi_no2;
+float npsi_o3;
+float npsi_pm10;
+float npsi_pm25;
+float npsi_pm25_3hr;
+float no2_1hr_max;
+string no2_1hr_max_unit;
+float o3_8hr_max;
+string o3_8hr_max_unit;
+float so2_24hr;
+string so2_24hr_unit;
+float pm25_24hr;
+string pm25_24hr_unit;
+float pm10_24hr;
+string pm10_24hr_unit;
+float co_8hr_max;
+string co_8hr_max_unit;
+};
+typedef sequence<structNEAAmbientPSI> NEAAmbientPSIList;
+
+struct structNEA2HrNowCast
+{
+long long FORECAST_DATETIME;
+string VALID_TIME;
+string LOCATION_NAME;
+float LOCATION_LAT;
+float LOCATION_LON;
+string FORECAST;
+};
+typedef sequence<structNEA2HrNowCast> NEA2HrNowCastList;
+
+struct structNEA24HrForeCast
+{
+long long FORECAST_DATETIME;
+float TEMPERATURE_HIGH;
+float TEMPERATURE_LOW;
+string TEMPERATURE_UNIT;
+float RELATIVE_HUMIDITY_HIGH;
+float RELATIVE_HUMIDITY_LOW;
+string RELATIVE_HUMIDITY_UNIT;
+string WIND_DIRECTION;
+string WIND_SPEED;
+string FORECAST_WHOLE_SINGPAORE;
+
+string FORECAST_TEXT;
+string FORECAST_PAST;
+
+string NIGHT_PERIOD;
+string NIGHT_WF_EAST;
+string NIGHT_WF_WEST;
+string NIGHT_WF_NORTH;
+string NIGHT_WF_SOUTH;
+string NIGHT_WF_CENTRAL;
+
+string MORNING_PERIOD;
+string MORNING_WF_EAST;
+string MORNING_WF_WEST;
+string MORNING_WF_NORTH;
+string MORNING_WF_SOUTH;
+string MORNING_WF_CENTRAL;
+
+string AFTERNOON_WF_PERIOD;
+string AFTERNOON_WF_EAST;
+string AFTERNOON_WF_WEST;
+string AFTERNOON_WF_NORTH;
+string AFTERNOON_WF_SOUTH;
+string AFTERNOON_WF_CENTRAL;
+
+string NEXT_NIGHT_WF_PERIOD;
+string NEXT_NIGHT_WF_EAST;
+string NEXT_NIGHT_WF_WEST;
+string NEXT_NIGHT_WF_NORTH;
+string NEXT_NIGHT_WF_SOUTH;
+string NEXT_NIGHT_WF_CENTRAL;
+};
+typedef sequence<structNEA24HrForeCast> NEA24HrForeCastList;
+
+struct structNEA4DaysOutlook
+{
+long long FORECAST_DATETIME;
+
+string DAY1;
+string DAY1_FORECAST_TEXT;
+string DAY1_FORECAST;
+float DAY1_TEMPERATURE_HIGH;
+float DAY1_TEMPERATURE_LOW;
+string DAY1_TEMPERATURE_UNIT;
+float DAY1_RELATIVE_HUMIDITY_HIGH;
+float DAY1_RELATIVE_HUMIDITY_LOW;
+string DAY1_RELATIVE_HUMIDITY_UNIT;
+string DAY1_WIND_DIRECTION;
+string DAY1_WIND_SPEED;
+
+string DAY2;
+string DAY2_FORECAST_TEXT;
+string DAY2_FORECAST;
+float DAY2_TEMPERATURE_HIGH;
+float DAY2_TEMPERATURE_LOW;
+string DAY2_TEMPERATURE_UNIT;
+float DAY2_RELATIVE_HUMIDITY_HIGH;
+float DAY2_RELATIVE_HUMIDITY_LOW;
+string DAY2_RELATIVE_HUMIDITY_UNIT;
+string DAY2_WIND_DIRECTION;
+string DAY2_WIND_SPEED;
+
+string DAY3;
+string DAY3_FORECAST_TEXT;
+string DAY3_FORECAST;
+float DAY3_TEMPERATURE_HIGH;
+float DAY3_TEMPERATURE_LOW;
+string DAY3_TEMPERATURE_UNIT;
+float DAY3_RELATIVE_HUMIDITY_HIGH;
+float DAY3_RELATIVE_HUMIDITY_LOW;
+string DAY3_RELATIVE_HUMIDITY_UNIT;
+string DAY3_WIND_DIRECTION;
+string DAY3_WIND_SPEED;
+
+string DAY4;
+string DAY4_FORECAST_TEXT;
+string DAY4_FORECAST;
+float DAY4_TEMPERATURE_HIGH;
+float DAY4_TEMPERATURE_LOW;
+string DAY4_TEMPERATURE_UNIT;
+float DAY4_RELATIVE_HUMIDITY_HIGH;
+float DAY4_RELATIVE_HUMIDITY_LOW;
+string DAY4_RELATIVE_HUMIDITY_UNIT;
+string DAY4_WIND_DIRECTION;
+string DAY4_WIND_SPEED;
+};
+typedef sequence<structNEA4DaysOutlook> NEA4DaysOutlookList;
+
+// Added on 2017/05/25 for PUB CCTV enhancement
+struct structPubCCTVInfo
+{
+string ID;
+string RD_NAME;
+float PUB_X;
+float PUB_Y;
+float ITPT_X;
+float ITPT_Y;
+float DIST;
+float LAT;
+float LON;
+string URL_SOURCE;
+string URL_BIG;
+string URL_SMALL;
+long long PUB_DATE;
+long long RETRIEVAL_DATE;
+};
+typedef sequence<structPubCCTVInfo> PubCCTVInfoList;
+
+// For UMH SMS In Data structure
+struct structUMHSMSInData
+{
+long long received_time; //Receive datetime
+string message; //sms message
+};
+typedef sequence<structUMHSMSInData> UMHSMSInDataList;
+};

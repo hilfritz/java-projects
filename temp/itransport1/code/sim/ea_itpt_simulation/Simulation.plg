@@ -1,0 +1,144 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: Simulation - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\WEESIM~1\LOCALS~1\Temp\RSP5F0.tmp" with contents
+[
+/nologo /MDd /GX /ZI /Od /I "C:\BES\include" /I "C:\BES\include\stubs" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /FR"Debug/" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"F:\VCProg\Simulation\Calibration.cpp"
+"F:\VCProg\Simulation\ChildFrm.cpp"
+"F:\VCProg\Simulation\CorbaClientIFM.cpp"
+"F:\VCProg\Simulation\CorbaServerDEM.cpp"
+"F:\VCProg\Simulation\CorbaServerDEMImpl.cpp"
+"F:\VCProg\Simulation\CorbaServerIFM.cpp"
+"F:\VCProg\Simulation\CorbaServerIFMImpl.cpp"
+"F:\VCProg\Simulation\CorbaSIM.cpp"
+"F:\VCProg\Simulation\DataForCalib.cpp"
+"F:\VCProg\Simulation\DataForOD.cpp"
+"F:\VCProg\Simulation\DBConnect.cpp"
+"F:\VCProg\Simulation\DBDlg.cpp"
+"F:\VCProg\Simulation\DetData.cpp"
+"F:\VCProg\Simulation\GetOffset.cpp"
+"F:\VCProg\Simulation\GlideSite.cpp"
+"F:\VCProg\Simulation\IPCmd.cpp"
+"F:\VCProg\Simulation\LinkData.cpp"
+"F:\VCProg\Simulation\LinkDataCalib.cpp"
+"F:\VCProg\Simulation\Logger.cpp"
+"F:\VCProg\Simulation\MainFrm.cpp"
+"F:\VCProg\Simulation\SIMDevEngine.cpp"
+"F:\VCProg\Simulation\SimIP.cpp"
+"F:\VCProg\Simulation\SimIR.cpp"
+"F:\VCProg\Simulation\SimPty.cpp"
+"F:\VCProg\Simulation\SimRequest.cpp"
+"F:\VCProg\Simulation\Simulation.cpp"
+"F:\VCProg\Simulation\SimulationDoc.cpp"
+"F:\VCProg\Simulation\SimulationView.cpp"
+"F:\VCProg\Simulation\SocketReceiver.cpp"
+"F:\VCProg\Simulation\SocketServer.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\WEESIM~1\LOCALS~1\Temp\RSP5F0.tmp" 
+Creating temporary file "C:\DOCUME~1\WEESIM~1\LOCALS~1\Temp\RSP5F1.tmp" with contents
+[
+imagehlp.lib /nologo /subsystem:windows /incremental:yes /pdb:"Debug/Simulation.pdb" /debug /machine:I386 /out:"Debug/Simulation.exe" /pdbtype:sept /libpath:"C:\BES\lib" 
+.\Debug\dem_simIDL_c.obj
+.\Debug\dem_simIDL_s.obj
+.\Debug\ifm_simIDL_c.obj
+.\Debug\ifm_simIDL_s.obj
+.\Debug\itransportIDL_c.obj
+.\Debug\itransportIDL_s.obj
+.\Debug\sim_ifmIDL_c.obj
+.\Debug\sim_ifmIDL_s.obj
+.\Debug\Calibration.obj
+.\Debug\ChildFrm.obj
+.\Debug\CorbaClientIFM.obj
+.\Debug\CorbaServerDEM.obj
+.\Debug\CorbaServerDEMImpl.obj
+.\Debug\CorbaServerIFM.obj
+.\Debug\CorbaServerIFMImpl.obj
+.\Debug\CorbaSIM.obj
+.\Debug\DataForCalib.obj
+.\Debug\DataForOD.obj
+.\Debug\DBConnect.obj
+.\Debug\DBDlg.obj
+.\Debug\DetData.obj
+.\Debug\DirDialog.obj
+.\Debug\GetOffset.obj
+.\Debug\GlideSite.obj
+.\Debug\IPCmd.obj
+.\Debug\LinkData.obj
+.\Debug\LinkDataCalib.obj
+.\Debug\Logger.obj
+.\Debug\MainFrm.obj
+.\Debug\ReportCtrl.obj
+.\Debug\SIMDevEngine.obj
+.\Debug\SimIP.obj
+.\Debug\SimIR.obj
+.\Debug\SIMOpeEngine.obj
+.\Debug\SimPty.obj
+.\Debug\SimRequest.obj
+.\Debug\Simulation.obj
+.\Debug\SimulationDoc.obj
+.\Debug\SimulationView.obj
+.\Debug\SocketReceiver.obj
+.\Debug\SocketServer.obj
+.\Debug\StdAfx.obj
+.\Debug\Simulation.res
+.\GetExtAEI.lib
+]
+Creating command line "link.exe @C:\DOCUME~1\WEESIM~1\LOCALS~1\Temp\RSP5F1.tmp"
+<h3>Output Window</h3>
+Compiling...
+Calibration.cpp
+ChildFrm.cpp
+CorbaClientIFM.cpp
+CorbaServerDEM.cpp
+CorbaServerDEMImpl.cpp
+CorbaServerIFM.cpp
+CorbaServerIFMImpl.cpp
+CorbaSIM.cpp
+f:\vcprog\simulation\corbasim.cpp(494) : warning C4291: 'void *__cdecl itransport::StringList::operator new(unsigned int,char *,int)' : no matching operator delete found; memory will not be freed if initialization throws an exception
+        f:\vcprog\simulation\itransportidl_c.h(3067) : see declaration of 'new'
+f:\vcprog\simulation\corbasim.cpp(495) : warning C4291: 'void *__cdecl itransport::FloatList::operator new(unsigned int,char *,int)' : no matching operator delete found; memory will not be freed if initialization throws an exception
+        f:\vcprog\simulation\itransportidl_c.h(2627) : see declaration of 'new'
+DataForCalib.cpp
+DataForOD.cpp
+DBConnect.cpp
+DBDlg.cpp
+DetData.cpp
+GetOffset.cpp
+GlideSite.cpp
+IPCmd.cpp
+LinkData.cpp
+LinkDataCalib.cpp
+Logger.cpp
+MainFrm.cpp
+Generating Code...
+c:\program files\microsoft visual studio\vc98\mfc\include\afxtempl.h(1210) : warning C4786: 'CMap<CString,char const *,std::vector<CLinkData,std::allocator<CLinkData> >,std::vector<CLinkData,std::allocator<CLinkData> > &>::CMap<CString,char const *,std::vector<CLinkData,std::allocator<CLinkData> >,std::vector<CLinkData,std::allocator<CLinkData> > &>' : identifier was truncated to '255' characters in the debug information
+c:\program files\microsoft visual studio\vc98\mfc\include\afxtempl.h(1273) : warning C4786: 'CMap<CString,char const *,std::vector<CLinkData,std::allocator<CLinkData> >,std::vector<CLinkData,std::allocator<CLinkData> > &>::~CMap<CString,char const *,std::vector<CLinkData,std::allocator<CLinkData> >,std::vector<CLinkData,std::allocator<CLinkData> > &>' : identifier was truncated to '255' characters in the debug information
+c:\program files\microsoft visual studio\vc98\mfc\include\afxtempl.h(1210) : warning C4786: 'CMap<CString,char const *,std::vector<CGlideSite,std::allocator<CGlideSite> >,std::vector<CGlideSite,std::allocator<CGlideSite> > &>::CMap<CString,char const *,std::vector<CGlideSite,std::allocator<CGlideSite> >,std::vector<CGlideSite,std::allocator<CGlideSite> > &>' : identifier was truncated to '255' characters in the debug information
+c:\program files\microsoft visual studio\vc98\mfc\include\afxtempl.h(1273) : warning C4786: 'CMap<CString,char const *,std::vector<CGlideSite,std::allocator<CGlideSite> >,std::vector<CGlideSite,std::allocator<CGlideSite> > &>::~CMap<CString,char const *,std::vector<CGlideSite,std::allocator<CGlideSite> >,std::vector<CGlideSite,std::allocator<CGlideSite> > &>' : identifier was truncated to '255' characters in the debug information
+Compiling...
+SIMDevEngine.cpp
+SimIP.cpp
+SimIR.cpp
+SimPty.cpp
+SimRequest.cpp
+Simulation.cpp
+SimulationDoc.cpp
+SimulationView.cpp
+SocketReceiver.cpp
+SocketServer.cpp
+Generating Code...
+Linking...
+
+
+
+<h3>Results</h3>
+Simulation.exe - 0 error(s), 6 warning(s)
+</pre>
+</body>
+</html>

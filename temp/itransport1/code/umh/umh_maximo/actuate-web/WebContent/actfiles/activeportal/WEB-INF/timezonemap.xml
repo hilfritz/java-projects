@@ -1,0 +1,2690 @@
+<?xml version="1.0"?>
+<!DOCTYPE SystemTimeZones>
+<SystemTimeZones name="Standard" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Header>
+		<Copyright>
+			Actuate Corporation
+			Copyright(C) 2003 Actuate Corporation. All rights reserved.
+		</Copyright>
+		<Version>
+			<Name>RELEASE 1.0</Name>
+			<Major>1</Major>
+			<Minor>1</Minor>
+		</Version>
+		<Default ID="PST"/>
+	</Header>
+
+	<!-- 
+		Terms and Abbreviations used in Timezonemap.xml:
+		
+		GMT = Greenwich Mean Time
+		UTC = Coordinated Universal Time, civil time, the one most often used by "ordinary" people
+		PST = Pacific Standard Time (GMT-8:00)
+		DST = Day Light Saving Time
+	-->
+
+	<!-- TimeZone ID="PST" -->
+
+		<!-- DisplayName>Pacific Standard Time</DisplayName -->
+		<!-- DisplayName = Mnemonic label that lets the user know which time zone they are observing -->
+		
+		<!-- TimeOffsetInMinutes>-480</TimeOffsetInMinutes --> 
+		<!-- 
+			TimeOffsetInMinutes = Regular time before day light saving is applied
+			GMT-8:00 = -480 minutes (-8 * 60 = -480) 
+		-->
+
+		<!-- DstOffsetInMinutes>-420</DstOffsetInMinutes -->	
+		<!-- 
+			DstOffsetInMinutes = Time after day light saving is applied 
+			GMT-7:00 (Regular Time + 1:00 for DST) = -420 minutes (-7 * 60 = -420)
+		-->
+		
+		<!-- DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule -->   
+		<!-- First Sunday in April 2 am to last Sunday in October 2 am -->
+		        
+		<!--			
+			There are 10 fields in the DstRule:
+			
+			The format of DST rule is
+			<DstRule>
+				FirstYear Observed 
+				BeginMonth BeginWeek BeginWeekday BeginMinute,
+				EndMonth EndWeek EndWeekday EndMinute
+			</DstRule>
+
+			FirstYear: Four digit representation of the year in which this rule first goes into effect.  In most cases,
+			we use '0000', an indication saying that day light saving has been in effect since the beginning of 
+			time.  
+			
+			Observed: 0 or 1, to specify a period of years for which daylight-saving time is not observed. 
+			
+				1 = Daylight-saving time is in effect during this period 
+				0 = Daylight-saving time is not in effect during this period
+
+					Easier way to figure this out is:
+
+						Use 1 if: BeginMonth < EndMonth, regardless of the year
+						Use 0 if: BeginMonth > EndMonth, regardless of the year
+						(i.e. In US, BeginMonth is April(4) and EndMonth is October(10), so in this case:
+				 		BeginMonth(4) < EndMonth(10) is TRUE, so we use 1 for the Observed field.) 
+
+			BeginMonth: The month from (0 - 11), where 0 = January and 11 = December.
+
+			BeginWeek: A week of the month from (0 - 4), or -1 if the following field is to represent a day within the month.
+			
+				Case 1 (BeginWeek is 0 - 4):
+				
+					Look at the calendar, and figure out which week the starting date falls into.
+					For example, for PST, day light saving starts on April 7, 2002.  April 7th on the year 2002 falls into the 1st 
+					week of April.  April 7th is Sunday.  Count the number of Sundays in the week of 
+					April.  7th is the 1st Sunday.  But since we start counting from zero, 1st week is indicated by 0.  
+					
+					0 = 1st day of the week specified in the month
+					1 = 2nd day of the week specified in the month
+					2 = 3rd day of the week specified in the month
+					3 = 4th day of the week specified in the month
+					4 = 5th day of the week specified in the month
+						(Some months doesn't have 5th day of the week, in this case this is will be the 4th day of the week)
+					
+				Case 2 (BeginWeek is -1):
+				
+					If you choose -1, that means you want to specify the day of the month for your starting and ending date for
+					day light saving clearly by yourself.  More on this on next field (WeekDay).
+
+			BeginWeekDay: A day of the week from (0 - 6), where 0 = Sunday, or, if the week_ field is -1, 
+			a day of the month from (1 - 31).
+			
+				If you chose Case 1 for the BeginWeek field:
+					
+					WeekDay field is the day of the week, which day light saving starts/ started (Sunday - Saturday)
+						Sunday = 0, Monthday = 1, ... , and Saturday = 6.
+				
+				If you chose Case 2 for the BeginWeek field:
+					
+					WeekDay field is the day of the month, which day light saving starts/ started
+						e.g. April 7, 2002. WeekDay = 7 (7th of April)
+						
+			BeginMinute: Minutes after 12:00 AM, from (0 - 1439). For example, 120 = 2 AM.
+			
+				Your DST includes the date, day of the week, and the time.  
+				For example, PST DST starts on April 7, 2002, Sunday at 2:00:00 AM.  
+				To figure out the BeginMinute field, count from 0:00:00 AM (Midnight) up to the starting time.  In our case,
+				2:00:00 AM - 0:00:00 AM = 2:00:00 AM.  Your time  advanced 2 hours (+2 hr) since midnight (0:00:00 AM).
+				Since this field requires time in minutes, you must convert +2 hr into minutes:
+				
+					+2 hr * (60 min / 1 hr) = +120 min
+									
+				You do not need to indicate the + for the positive integer, since time is always positive.
+				|+120 min| = 120 min.  BeginMinute = 120
+				
+				* PITFALL: Make sure you convert your time to army style time format before you begin your calculation!
+					
+					02:00:00 - 00:00:00 = 02:00:00 = 02 hr (same as +2 hr)  
+					
+					If begin DST time is 10:00:00 PM, and you don't convert to army style format (24-hr base),
+						
+						10:00:00 - 00:00:00 = 10 hr = 600 min (WRONG!)
+					
+					Should convert to 24-hr based time format: 10:00:00 PM = 22:00:00.  Now re-do the calculation:
+					
+						22:00:00 - 00:00:00 = 22 hr = 1320 min (CORRECT)
+					
+			EndMonth: Same usage as BeginMonth.  Refer to BeginMonth.  Only difference is to use the ending date of
+			DST instead of the beginning date.
+			
+			EndWeek: Same usage as BeginWeek.  Refer to BeginWeek.  Only difference is to use the ending date of
+			DST instead of the beginning date.
+			
+			EndWeekDay: Same usage as BeginWeekDay.  Refer to BeginWeekDay.  Only difference is to use the
+			ending date of DST instead of the beginning date.
+			
+			EndMinute: Same usage as BeginMinute.  Refer to BeginMinute.  Only difference is to use the ending date
+			of DST instead of the beginning date.
+		-->						
+					
+	<!-- /TimeZone -->
+
+
+
+<!-- BEGIN WINDOWS 2000 TIME ZONE NAMES -->
+
+<!-- 
+
+    When ADT submit a schedule, it uses the time zone from Win32's
+    GetTimeZoneInformation which are the following. Windows store it
+    registry
+    HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\TimeZones\*
+
+    It's populated from hivesft.inf file when Windows is installed
+
+-->
+
+     <TimeZone ID="Dateline Standard Time">
+	  <DisplayName>GMT-12:00 Eniwetok, Kwajalein</DisplayName>
+	  <TimeOffsetInMinutes>-720</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-720</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Samoa Standard Time">
+	  <DisplayName>GMT-11:00 Midway Island, Samoa</DisplayName>
+	  <TimeOffsetInMinutes>-660</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-660</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Hawaiian Standard Time">
+	  <DisplayName>GMT-10:00 Hawaii</DisplayName>
+	  <TimeOffsetInMinutes>-600</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-600</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Alaskan Standard Time">
+	  <DisplayName>GMT-9:00 Alaska</DisplayName>
+     	  <TimeOffsetInMinutes>-540</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-480</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120 </DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Pacific Standard Time">
+	  <DisplayName>GMT-8:00 Pacific Time (US)</DisplayName>
+	  <TimeOffsetInMinutes>-480</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-420</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="US Mountain Standard Time">
+	  <DisplayName>GMT-7:00 Arizona</DisplayName>
+	  <TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-420</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Mountain Standard Time">
+	  <DisplayName>GMT-7:00 Mountain Time (US)</DisplayName>
+	  <TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Central America Standard Time">
+	  <DisplayName>GMT-6:00 Central America</DisplayName>
+	  <TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-360</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Central Standard Time">
+	  <DisplayName>GMT-6:00 Central Time (US)</DisplayName>
+	  <TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Mexico Standard Time">
+	  <DisplayName>GMT-6:00 Mexico City</DisplayName>
+	  <TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Canada Central Standard Time">
+	  <DisplayName>GMT-6:00 Saskatchewan</DisplayName>
+	  <TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-360</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="SA Pacific Standard Time">
+	  <DisplayName>GMT-5:00 Bogota, Lima, Quito</DisplayName>
+	  <TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-300</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Eastern Standard Time">
+	  <DisplayName>GMT-5:00 Eastern Time (US)</DisplayName>
+	  <TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="US Eastern Standard Time">
+	  <DisplayName>GMT-5:00 Indiana (East)</DisplayName>
+	  <TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-300</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Atlantic Standard Time">
+	  <DisplayName>GMT-4:00 Atlantic Time (Canada)</DisplayName>
+	  <TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-180</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="SA Western Standard Time">
+	  <DisplayName>GMT-4:00 Caracas, La Paz</DisplayName>
+	  <TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-240</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Pacific SA Standard Time">
+	  <DisplayName>GMT-4:00 Santiago</DisplayName>
+	  <TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-180</DstOffsetInMinutes>
+	  <DstRule>0000 1 9 1 6 0 2 1 6 0</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Newfoundland Standard Time">
+	  <DisplayName>GMT-3:30 Newfoundland</DisplayName>
+	  <TimeOffsetInMinutes>-210</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-150</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="E. South America Standard Time">
+	  <DisplayName>GMT-3:00 Brasilia</DisplayName>
+	  <TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-120</DstOffsetInMinutes>
+	  <DstRule>0000 1 9 2 0 120 1 1 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="SA Eastern Standard Time">
+	  <DisplayName>GMT-3:00 Buenos Aires</DisplayName>
+	  <TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-180</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Greenland Standard Time">
+	  <DisplayName>GMT-3:00 Greenland</DisplayName>
+	  <TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-120</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Mid-Atlantic Standard Time">
+	  <DisplayName>GMT-2:00 Mid-Atlantic</DisplayName>
+	  <TimeOffsetInMinutes>-120</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-60</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 8 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Azores Standard Time">
+	  <DisplayName>GMT-1:00 Azores</DisplayName>
+	  <TimeOffsetInMinutes>-60</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>0</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Cape Verde Standard Time">
+	  <DisplayName>GMT-1:00 Cape Verde Is.</DisplayName>
+	  <TimeOffsetInMinutes>-60</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>-60</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Greenwich Standard Time">
+	  <DisplayName>GMT Casablanca, Monrovia</DisplayName>
+	  <TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>0</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="GMT Standard Time">
+	  <DisplayName>GMT Greenwich Mean Time : Dublin</DisplayName>
+	  <TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>60</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 60 9 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="W. Europe Standard Time">
+	  <DisplayName>GMT+1:00 Amsterdam, Berlin</DisplayName>
+	  <TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>120</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Central Europe Standard Time">
+	  <DisplayName>GMT+1:00 Belgrade</DisplayName>
+	  <TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>120</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Romance Standard Time">
+	  <DisplayName>GMT+1:00 Brussels, Madrid</DisplayName>
+	  <TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>120</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Central European Standard Time">
+	  <DisplayName>GMT+1:00 Sarajevo</DisplayName>
+	  <TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>120</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="W. Central Africa Standard Time">
+	  <DisplayName>GMT+1:00 WC Africa</DisplayName>
+	  <TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>60</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="GTB Standard Time">
+	  <DisplayName>GMT+2:00 Athens, Istanbul, Minsk</DisplayName>
+	  <TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>180</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="E. Europe Standard Time">
+	  <DisplayName>GMT+2:00 Bucharest</DisplayName>
+	  <TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>180</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 0 8 4 0 60</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Egypt Standard Time">
+	  <DisplayName>GMT+2:00 Cairo</DisplayName>
+	  <TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>180</DstOffsetInMinutes>
+	  <DstRule>0000 1 4 0 5 120 8 4 3 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="South Africa Standard Time">
+	  <DisplayName>GMT+2:00 Harare, Pretoria</DisplayName>
+	  <TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>120</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="FLE Standard Time">
+	  <DisplayName>GMT+2:00 Helsinki, Riga, Tallinn</DisplayName>
+	  <TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>180</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Jerusalem Standard Time">
+	  <DisplayName>GMT+2:00 Jerusalem</DisplayName>
+	  <TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>120</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Arabic Standard Time">
+	  <DisplayName>GMT+3:00 Baghdad</DisplayName>
+	  <TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>240</DstOffsetInMinutes>
+	  <DstRule>0000 1 3 0 0 180 9 0 0 240</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Arab Standard Time">
+	  <DisplayName>GMT+3:00 Kuwait, Riyadh</DisplayName>
+	  <TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>180</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Russian Standard Time">
+	  <DisplayName>GMT+3:00 Moscow, Volgograd</DisplayName>
+	  <TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>240</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="E. Africa Standard Time">
+	  <DisplayName>GMT+3:00 Nairobi</DisplayName>
+	  <TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>180</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Iran Standard Time">
+	  <DisplayName>GMT+3:30 Tehran</DisplayName>
+	  <TimeOffsetInMinutes>210</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>270</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 0 0 120 8 3 2 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Arabian Standard Time">
+	  <DisplayName>GMT+4:00 Abu Dhabi, Muscat</DisplayName>
+	  <TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>240</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Caucasus Standard Time">
+	  <DisplayName>GMT+4:00 Baku, Tbilisi</DisplayName>
+	  <TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>300</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Afghanistan Standard Time">
+	  <DisplayName>GMT+4:30 Kabul</DisplayName>
+	  <TimeOffsetInMinutes>270</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>270</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Ekaterinburg Standard Time">
+	  <DisplayName>GMT+5:00 Ekaterinburg</DisplayName>
+	  <TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>360</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="West Asia Standard Time">
+	  <DisplayName>GMT+5:00 Islamabad, Karachi</DisplayName>
+	  <TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>300</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="India Standard Time">
+	  <DisplayName>GMT+5:30 Calcutta, New Delhi</DisplayName>
+	  <TimeOffsetInMinutes>330</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>330</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Nepal Standard Time">
+	  <DisplayName>GMT+5:45 Kathmandu</DisplayName>
+	  <TimeOffsetInMinutes>345</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>345</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="N. Central Asia Standard Time">
+	  <DisplayName>GMT+6:00 Almaty</DisplayName>
+	  <TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>420</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Central Asia Standard Time">
+	  <DisplayName>GMT+6:00 Astana, Dhaka</DisplayName>
+	  <TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>360</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Sri Lanka Standard Time">
+	  <DisplayName>GMT+6:00 Sri Jayawardenepura</DisplayName>
+	  <TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>360</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Myanmar Standard Time">
+	  <DisplayName>GMT+6:30 Rangoon</DisplayName>
+	  <TimeOffsetInMinutes>390</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>390</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="SE Asia Standard Time">
+	  <DisplayName>GMT+7:00 Bangkok, Hanoi</DisplayName>
+	  <TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>420</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="North Asia Standard Time">
+	  <DisplayName>GMT+7:00 Krasnoyarsk</DisplayName>
+	  <TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>480</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="China Standard Time">
+	  <DisplayName>GMT+8:00 Beijing, Chongqing</DisplayName>
+	  <TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>480</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="North Asia East Standard Time">
+	  <DisplayName>GMT+8:00 Irkutsk</DisplayName>
+	  <TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>540</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Malay Peninsula Standard Time">
+	  <DisplayName>GMT+8:00 Kuala Lumpur</DisplayName>
+	  <TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>480</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="W. Australia Standard Time">
+	  <DisplayName>GMT+8:00 Perth</DisplayName>
+	  <TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>480</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Taipei Standard Time">
+	  <DisplayName>GMT+8:00 Taipei</DisplayName>
+	  <TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>480</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Tokyo Standard Time">
+	  <DisplayName>GMT+9:00 Osaka, Sapporo, Tokyo</DisplayName>
+	  <TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>540</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Korea Standard Time">
+	  <DisplayName>GMT+9:00 Seoul</DisplayName>
+	  <TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>540</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Yakutsk Standard Time">
+	  <DisplayName>GMT+9:00 Yakutsk</DisplayName>
+	  <TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>600</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Cen. Australia Standard Time">
+	  <DisplayName>GMT+9:30 Adelaide</DisplayName>
+	  <TimeOffsetInMinutes>570</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>630</DstOffsetInMinutes>
+	  <DstRule>0000 0 9 4 0 120 2 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="AUS Central Standard Time">
+	  <DisplayName>GMT+9:30 Darwin</DisplayName>
+	  <TimeOffsetInMinutes>570</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>570</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="E. Australia Standard Time">
+	  <DisplayName>GMT+10:00 Brisbane</DisplayName>
+	  <TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>600</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="AUS Eastern Standard Time">
+	  <DisplayName>GMT+10:00 Canberra, Sydney</DisplayName>
+	  <TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>660</DstOffsetInMinutes>
+	  <DstRule>0000 0 9 4 0 120 2 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="West Pacific Standard Time">
+	  <DisplayName>GMT+10:00 Guam</DisplayName>
+	  <TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>600</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Tasmania Standard Time">
+	  <DisplayName>GMT+10:00 Hobart</DisplayName>
+	  <TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>660</DstOffsetInMinutes>
+	  <DstRule>0000 0 9 0 0 120 2 4 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Vladivostok Standard Time">
+	  <DisplayName>GMT+10:00 Vladivostok</DisplayName>
+	  <TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>660</DstOffsetInMinutes>
+	  <DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Central Pacific Standard Time">
+	  <DisplayName>GMT+11:00 Magadan</DisplayName>
+	  <TimeOffsetInMinutes>660</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>660</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="New Zealand Standard Time">
+	  <DisplayName>GMT+12:00 Auckland</DisplayName>
+	  <TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>780</DstOffsetInMinutes>
+	  <DstRule>0000 1 9 0 0 120 2 2 0 120</DstRule>
+     </TimeZone>
+
+     <TimeZone ID="Fiji Standard Time">
+	  <DisplayName>GMT+12:00 Fiji, Kamchatka, Marshal Is.</DisplayName>
+	  <TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>720</DstOffsetInMinutes>
+     </TimeZone>
+
+     <TimeZone ID="Tonga Standard Time">
+	  <DisplayName>GMT+13:00 Nuku'alofa</DisplayName>
+	  <TimeOffsetInMinutes>780</TimeOffsetInMinutes>
+	  <DstOffsetInMinutes>780</DstOffsetInMinutes>
+     </TimeZone>
+
+<!-- END WINDOWS 2000 TIME ZONE NAMES -->
+
+<!-- BEGIN JSP'S TIME ZONE NAMES -->
+
+	<TimeZone ID="Pacific/Niue">
+		<DisplayName>GMT-11:00 Alofi, Niue</DisplayName>
+		<TimeOffsetInMinutes>-660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Apia">
+		<DisplayName>GMT-11:00 Apia, Samoa</DisplayName>
+		<TimeOffsetInMinutes>-660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="MIT">
+		<DisplayName>GMT-11:00 West Samoa Time</DisplayName>
+		<TimeOffsetInMinutes>-660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Pago_Pago">
+		<DisplayName>GMT-11:00 Samoa Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Tahiti">
+		<DisplayName>GMT-10:00 Papeete, Tahiti</DisplayName>
+		<TimeOffsetInMinutes>-600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Fakaofo">
+		<DisplayName>GMT-10:00 Fakaofo, Tokelau</DisplayName>
+		<TimeOffsetInMinutes>-600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Honolulu">
+		<DisplayName>GMT-10:00 Honolulu, Hawaii, USA</DisplayName>
+		<TimeOffsetInMinutes>-600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="HST">
+		<DisplayName>GMT-10:00 Hawaiian Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Adak">
+		<DisplayName>GMT-10:00 Adak, Alaska, USA</DisplayName>
+		<TimeOffsetInMinutes>-600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-540</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Rarotonga">
+		<DisplayName>GMT-10:00 Rarotonga, Cook Is.</DisplayName>
+		<TimeOffsetInMinutes>-600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Marquesas">
+		<DisplayName>GMT-9:30 Taiohae, Marquesas Is.</DisplayName>
+		<TimeOffsetInMinutes>-570</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-570</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Gambier">
+		<DisplayName>GMT-9:00 Gambier Is., French Polynesia</DisplayName>
+		<TimeOffsetInMinutes>-540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-540</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Anchorage">
+		<DisplayName>GMT-9:00 Anchorage, Alaska, USA</DisplayName>
+		<TimeOffsetInMinutes>-540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-480</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="AST">
+		<DisplayName>GMT-9:00 Alaska Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-480</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Pitcairn">
+		<DisplayName>GMT-8:00 Adamstown, Pitcairn, UK</DisplayName>
+		<TimeOffsetInMinutes>-480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Vancouver">
+		<DisplayName>GMT-8:00 Vancouver, Brit. Columbia</DisplayName>
+		<TimeOffsetInMinutes>-480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-420</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Tijuana">
+		<DisplayName>GMT-8:00 Tijuana, Mexico</DisplayName>
+		<TimeOffsetInMinutes>-480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-420</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Los_Angeles">
+		<DisplayName>GMT-8:00 Los Angeles, California</DisplayName>
+		<TimeOffsetInMinutes>-480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-420</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="PST">
+		<DisplayName>GMT-8:00 Pacific Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-420</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Dawson_Creek">
+		<DisplayName>GMT-7:00 Dawon Creek, Canada</DisplayName>
+		<TimeOffsetInMinutes>-480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-420</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Phoenix">
+		<DisplayName>GMT-7:00 Phoenix, Arizona, USA</DisplayName>
+		<TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="PNT">
+		<DisplayName>GMT-7:00 Mountain Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Edmonton">
+		<DisplayName>GMT-7:00 Edmonton, Alberta, Canada</DisplayName>
+		<TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Mazatlan">
+		<DisplayName>GMT-7:00 Mazatlan, Mexico</DisplayName>
+		<TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Denver">
+		<DisplayName>GMT-7:00 Denver, Colorado, USA</DisplayName>
+		<TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="MST">
+		<DisplayName>GMT-7:00 Mountain Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Belize">
+		<DisplayName>GMT-6:00 Belmopan, Belize</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Regina">
+		<DisplayName>GMT-6:00 Regina, Saskatchewan</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Galapagos">
+		<DisplayName>GMT-6:00 Galapagos Is., Ecuador</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Guatemala">
+		<DisplayName>GMT-6:00 Guatemala, Guatemala</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Tegucigalpa">
+		<DisplayName>GMT-6:00 Tegucigalpa, Honduras</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/El_Salvador">
+		<DisplayName>GMT-6:00 San Salvador, El Salvador</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Costa_Rica">
+		<DisplayName>GMT-6:00 San Jose, Costa Rica</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Winnipeg">
+		<DisplayName>GMT-6:00 Winnipeg, Manitoba, Canada</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Easter">
+		<DisplayName>GMT-6:00 Easter Is., Chile</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+		<DstRule>0000 0 3 0 6 1320 9 1 6 1320</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Mexico_City">
+		<DisplayName>GMT-6:00 Mexico City, Mexico</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Chicago">
+		<DisplayName>GMT-6:00 Chicago, Illinois, USA</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+
+	<TimeZone ID="CST">
+		<DisplayName>GMT-6:00 Central Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Porto_Acre">
+		<DisplayName>GMT-5:00 Rio Branco, Acre, Brazil</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Bogota">
+		<DisplayName>GMT-5:00 Bogota, Colombia</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Guayaquil">
+		<DisplayName>GMT-5:00 Guayaquil, Ecuador</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Jamaica">
+		<DisplayName>GMT-5:00 Kingston, Jamaica</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Cayman">
+		<DisplayName>GMT-5:00 Georgetown, Grand Cayman</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Managua">
+		<DisplayName>GMT-6:00 Managua, Nicaragua</DisplayName>
+		<TimeOffsetInMinutes>-360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Panama">
+		<DisplayName>GMT-5:00 Panama, Panama</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Lima">
+		<DisplayName>GMT-5:00 Lima, Peru</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Indianapolis">
+		<DisplayName>GMT-5:00 Indianapolis, Indiana, USA</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="IET">
+		<DisplayName>GMT-5:00 Eastern Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Nassau">
+		<DisplayName>GMT-5:00 Nassau, Bahamas</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Montreal">
+		<DisplayName>GMT-5:00 Montreal, Quebec, Canada</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Havana">
+		<DisplayName>GMT-5:00 Havana, Cuba</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 0  9 4 0 60</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Port-au-Prince">
+		<DisplayName>GMT-5:00 Port-au-Prince, Haiti</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Grand_Turk">
+		<DisplayName>GMT-5:00 Grand Turk</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 0 9 4 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/New_York">
+		<DisplayName>GMT-5:00 New York, New York, USA</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="EST">
+		<DisplayName>GMT-5:00 Eastern Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Antigua">
+		<DisplayName>GMT-4:00 Saint John's, Antigua</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Anguilla">
+		<DisplayName>GMT-4:00 The Valley, Anguilla, UK</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Curacao">
+		<DisplayName>GMT-4:00 Curacao</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Aruba">
+		<DisplayName>GMT-4:00 Oranjestad, Aruba, Netherlands</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Barbados">
+		<DisplayName>GMT-4:00 Bridgetown, Barbados</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/La_Paz">
+		<DisplayName>GMT-4:00 La Paz, Bolivia</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Manaus">
+		<DisplayName>GMT-4:00 Manaus, Amazonas, Brazil</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Dominica">
+		<DisplayName>GMT-4:00 Roseau, Dominica</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Santo_Domingo">
+		<DisplayName>GMT-4:00 Santo Domingo</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Grenada">
+		<DisplayName>GMT-4:00 Sain George's, Grenada</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Guadeloupe">
+		<DisplayName>GMT-4:00 Basse-Terre, Guadeloupe</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Guyana">
+		<DisplayName>GMT-4:00 Georgetown, Guyana</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/St_Kitts">
+		<DisplayName>GMT-4:00 Basseterre, Saint Kitts</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/St_Lucia">
+		<DisplayName>GMT-4:00 Castries, Saint Lucia</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Martinique">
+		<DisplayName>GMT-4:00 Fort-de-France, Martinique</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Montserrat">
+		<DisplayName>GMT-4:00 Plymouth, Montserrat, UK</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Puerto_Rico">
+		<DisplayName>GMT-4:00 San Juan, Puerto Rico</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="PRT">
+		<DisplayName>GMT-4:00 Atlantic Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Port_of_Spain">
+		<DisplayName>GMT-4:00 Port of Spain, Trinidad</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/St_Vincent">
+		<DisplayName>GMT-4:00 Kingstown, Saint Vincent</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Tortola">
+		<DisplayName>GMT-4:00 Tortola (Atlantic Standard Time)</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/St_Thomas">
+		<DisplayName>GMT-4:00 Saint Thomas</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Caracas">
+		<DisplayName>GMT-4:00 Caracas, Venezuela</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Antarctica/Palmer">
+		<DisplayName>GMT-4:00 Palmer, Antarctica</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Bermuda">
+		<DisplayName>GMT-4:00 Bermuda, Bermuda, UK</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Cuiaba">
+		<DisplayName>GMT-4:00 Cuiaba, Mato Grosso, Brazil</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 0 1 3 0 0 9 2 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Halifax">
+		<DisplayName>GMT-4:00 Halifax, Nova Scotia, Canada</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Stanley">
+		<DisplayName>GMT-4:00 Stanley, Falkland Is., UK</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 0 3 3 0 120 8 0 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Thule">
+		<DisplayName>GMT-4:00 Qaanaaq, Greenland, Denmark</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 1 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Asuncion">
+		<DisplayName>GMT-4:00 Asuncion, Paraguay</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 0 3 1 0 0 8 0 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Santiago">
+		<DisplayName>GMT-4:00 Santiago, Chile</DisplayName>
+		<TimeOffsetInMinutes>-240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+		<DstRule>0000 0 2 2 0 0 9 2 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/St_Johns">
+		<DisplayName>GMT-4:00 Saint John's, Antigua</DisplayName>
+		<TimeOffsetInMinutes>-210</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-150</DstOffsetInMinutes>
+		<DstRule>0000 0 2 2 0 0 9 2 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="CNT">
+		<DisplayName>GMT-3:30 Newfoundland Standard Time</DisplayName>
+		<TimeOffsetInMinutes>-210</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-150</DstOffsetInMinutes>
+		<DstRule>0000 0 2 2 0 0 9 2 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Fortaleza">
+		<DisplayName>GMT-3:00 Fortaleza, Ceara, Brazil</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-120</DstOffsetInMinutes>
+		<DstRule>0000 0 1 3 0 0 9 2 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Cayenne">
+		<DisplayName>GMT-3:00 Cayenne, French Guiana</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Paramaribo">
+		<DisplayName>GMT-3:00 Paramaribo, Suriname</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Montevideo">
+		<DisplayName>GMT-3:00 Montevideo, Uruguay</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Buenos_Aires">
+		<DisplayName>GMT-3:00 Buenos Aires, Argentina</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="AGT">
+		<DisplayName>GMT-3:00 Argentine Time</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Godthab">
+		<DisplayName>GMT-3:00 Nuuk, Greenland, Denmark</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 6 1320 9 3 6 1380</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Miquelon">
+		<DisplayName>GMT-3:00 Saint-Pierre, Miquelon</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-120</DstOffsetInMinutes>
+		<DstRule>0000 1 3 1 0 120 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Sao_Paulo">
+		<DisplayName>GMT-3:00 Sao Paulo, Brazil</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-120</DstOffsetInMinutes>
+		<DstRule>0000 0 1 3 0 0 9 2 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="BET">
+		<DisplayName>GMT-3:00 Brazil Time</DisplayName>
+		<TimeOffsetInMinutes>-180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-120</DstOffsetInMinutes>
+		<DstRule>0000 0 1 3 0 0 9 2 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="America/Noronha">
+		<DisplayName>GMT-2:00 Fernando de Noronha</DisplayName>
+		<TimeOffsetInMinutes>-120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/South_Georgia">
+		<DisplayName>GMT-2:00 South Georgia</DisplayName>
+		<TimeOffsetInMinutes>-120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Jan_Mayen">
+		<DisplayName>GMT+1:00 Jan Mayen, Norway</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Cape_Verde">
+		<DisplayName>GMT-1:00 Praia, Cape Verde</DisplayName>
+		<TimeOffsetInMinutes>-60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>-60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="America/Scoresbysund">
+		<DisplayName>GMT-1:00 Ittoqqortoormiit</DisplayName>
+		<TimeOffsetInMinutes>-60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 0 9 4 0 60</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Azores">
+		<DisplayName>GMT-1:00 Azores, Portugal</DisplayName>
+		<TimeOffsetInMinutes>-60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 0 9 4 0 60</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Ouagadougou">
+		<DisplayName>GMT+0:00 Ouagadougou</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Abidjan">
+		<DisplayName>GMT+0:00 Abidjan, Cote D'lvoire</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Accra">
+		<DisplayName>GMT+0:00 Accra, Ghana</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Banjul">
+		<DisplayName>GMT+0:00 Banjul, Gambia</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Conakry">
+		<DisplayName>GMT+0:00 Conakry, Guinea</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Bissau">
+		<DisplayName>GMT+0:00 Bissau, Guinea Bissau</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Reykjavik">
+		<DisplayName>GMT+0:00 Reykjavik, Iceland</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Monrovia">
+		<DisplayName>GMT+0:00 Monrovia, Liberia</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Casablanca">
+		<DisplayName>GMT+0:00 Casablanca, Morocco</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Timbuktu">
+		<DisplayName>GMT+0:00 Timbuktu</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Nouakchott">
+		<DisplayName>GMT+0:00 Nouakchott, Mauritania</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/St_Helena">
+		<DisplayName>GMT+0:00 Jamestown, Saint Helena</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Freetown">
+		<DisplayName>GMT+0:00 Freetown, Sierra Leone</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Dakar">
+		<DisplayName>GMT+0:00 Dakar, Senegal</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Sao_Tome">
+		<DisplayName>GMT+0:00 Sao Tome</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Lome">
+		<DisplayName>GMT+0:00 Lome, Togo</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="GMT">
+		<DisplayName>GMT+0:00 Greenwich Mean Time</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="UTC">
+		<DisplayName>GMT+0:00 Coordinated Universal Time</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>0</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Faeroe">
+		<DisplayName>GMT+0:00 Western European Time</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 60 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Atlantic/Canary">
+		<DisplayName>GMT+0:00 Las Palmas, Canary Is., Spain</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 60 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Dublin">
+		<DisplayName>GMT+0:00 Dublin, Ireland</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 60 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Lisbon">
+		<DisplayName>GMT+0:00 Lisbon, Portugal</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 60 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/London">
+		<DisplayName>GMT+0:00 London, England, UK</DisplayName>
+		<TimeOffsetInMinutes>0</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 60 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Luanda">
+		<DisplayName>GMT+1:00 Africa/Luanda</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Porto-Novo">
+		<DisplayName>GMT+1:00 Porto Novo, Benin</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Bangui">
+		<DisplayName>GMT+1:00 Bangui, Central African Republic</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Kinshasa">
+		<DisplayName>GMT+1:00 Kinshasa, Congo Dem. Rep.</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Douala">
+		<DisplayName>GMT+1:00 Douala (Western African Time)</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Libreville">
+		<DisplayName>GMT+1:00 Libreville, Gabon</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Malabo">
+		<DisplayName>GMT+1:00 Malabo, Equatorial Guinea</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Niamey">
+		<DisplayName>GMT+1:00 Niamey, Niger</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Lagos">
+		<DisplayName>GMT+1:00 Lagos, Nigeria</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Ndjamena">
+		<DisplayName>GMT+1:00 Ndjamena, Chad</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Tunis">
+		<DisplayName>GMT+1:00 Tunis, Tunisia</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Algiers">
+		<DisplayName>GMT+1:00 Algiers, Algeria</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>60</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Andorra">
+		<DisplayName>GMT+1:00 Andorra La Vella, Andorra</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+		
+	<TimeZone ID="Europe/Tirane">
+		<DisplayName>GMT+1:00 Tirane, Albania</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 9 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Vienna">
+		<DisplayName>GMT+1:00 Vienna, Austria</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Brussels">
+		<DisplayName>GMT+1:00 Brussels, Belgium</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Zurich">
+		<DisplayName>GMT+1:00 Zurich, Switzerland</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Prague">
+		<DisplayName>GMT+1:00 Prague, Czech Republic</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Berlin">
+		<DisplayName>GMT+1:00 Berlin, Berlin, Germany</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Copenhagen">
+		<DisplayName>GMT+1:00 Copenhagen, Denmark</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Madrid">
+		<DisplayName>GMT+1:00 Madrid, Spain</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Gibraltar">
+		<DisplayName>GMT+1:00 Gibraltar, Gibraltar, UK</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Budapest">
+		<DisplayName>GMT+1:00 Budapest, Hungary</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Rome">
+		<DisplayName>GMT+1:00 Rome, Italy</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Vaduz">
+		<DisplayName>GMT+1:00 Vaduz, Liechtenstein</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Luxembourg">
+		<DisplayName>GMT+1:00 Luxembourg, Luxembourg</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Tripoli">
+		<DisplayName>GMT+2:00 Tripoli, Libya</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Monaco">
+		<DisplayName>GMT+1:00 Monaco, Monaco</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Malta">
+		<DisplayName>GMT+1:00 Valletta, Malta</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Windhoek">
+		<DisplayName>GMT+1:00 Windhoek, Namibia</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 0 3 1 0 120 8 0 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Amsterdam">
+		<DisplayName>GMT+1:00 Amsterdam, Netherlands</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Oslo">
+		<DisplayName>GMT+1:00 Oslo, Norway</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Warsaw">
+		<DisplayName>GMT+1:00 Warsaw, Poland</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Stockholm">
+		<DisplayName>GMT+1:00 Stockholm, Sweden</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Belgrade">
+		<DisplayName>GMT+1:00 Belgrade, Serbia, Yugoslavia</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Paris">
+		<DisplayName>GMT+1:00 Paris, France</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="ECT">
+		<DisplayName>GMT+1:00 Central European Standard Time</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Bujumbura">
+		<DisplayName>GMT+2:00 Bujumbura, Burundi</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Gaborone">
+		<DisplayName>GMT+2:00 Gaborone, Botswana</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Lubumbashi">
+		<DisplayName>GMT+2:00 Lubumbashi</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Maseru">
+		<DisplayName>GMT+2:00 Maseru, Lesotho</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Blantyre">
+		<DisplayName>GMT+2:00 Blantyre (Central African Time)</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Maputo">
+		<DisplayName>GMT+2:00 Maputo, Mozambique</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Kigali">
+		<DisplayName>GMT+2:00 Kigali, Rwanda</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Khartoum">
+		<DisplayName>GMT+2:00 Khartoum, Sudan</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Mbabane">
+		<DisplayName>GMT+2:00 Mbabane, Swaziland</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Lusaka">
+		<DisplayName>GMT+2:00 Lusaka, Zambia</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Harare">
+		<DisplayName>GMT+2:00 Harare, Zimbabwe</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="CAT">
+		<DisplayName>GMT+2:00 CAT (Central African Time)</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Johannesburg">
+		<DisplayName>GMT+2:00 Johannesburg</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Sofia">
+		<DisplayName>GMT+2:00 Sofia, Bulgaria</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Minsk">
+		<DisplayName>GMT+2:00 Minsk, Belarus</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Nicosia">
+		<DisplayName>GMT+2:00 Nicosia, Cyprus</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Tallinn">
+		<DisplayName>GMT+2:00 Tallinn, Estonia</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Cairo">
+		<DisplayName>GMT+2:00 Cairo, Egypt</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 3 5 0 8 4 5 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="ART">
+		<DisplayName>GMT+2:00 ART(Eastern European Time)</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 3 5 0 8 4 5 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Helsinki">
+		<DisplayName>GMT+2:00 Helsinki, Finland</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Athens">
+		<DisplayName>GMT+2:00 Athens, Greece</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Jerusalem">
+		<DisplayName>GMT+2:00 Jerusalem, Israel</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 5 60 9 1 1 60</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Amman">
+		<DisplayName>GMT+2:00 Amman, Jordan</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 4 0 8 3 4 60</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Beirut">
+		<DisplayName>GMT+2:00 Beirut, Lebanon</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 0 9 4 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Vilnius">
+		<DisplayName>GMT+2:00 Vilnius, Lithuania</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Riga">
+		<DisplayName>GMT+2:00 Riga, Latvia</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Chisinau">
+		<DisplayName>GMT+2:00 Kishinev, Moldova</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Bucharest">
+		<DisplayName>GMT+2:00 Bucharest, Romania</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Kaliningrad">
+		<DisplayName>GMT+2:00 Kaliningrad, Russia</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Damascus">
+		<DisplayName>GMT+2:00 Damascus, Syria</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 1 0 9 0 2 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Kiev">
+		<DisplayName>GMT+2:00 Kiev, Ukraine</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Istanbul">
+		<DisplayName>GMT+2:00 Istanbul, Turkey</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="EET">
+		<DisplayName>GMT+2:00 Eastern European Time</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 3 3 5 0 8 4 5 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Bahrain">
+		<DisplayName>GMT+3:00 Al Manamah, Bahrain</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Djibouti">
+		<DisplayName>GMT+3:00 Djibouti, Djibouti</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Asmera">
+		<DisplayName>GMT+3:00 Asmera, Eritrea</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Addis_Ababa">
+		<DisplayName>GMT+3:00 Addis Ababa, Ethiopia</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="EAT">
+		<DisplayName>GMT+3:00 EAT (Eastern African Time)</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>		
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Nairobi">
+		<DisplayName>GMT+3:00 Nairobi, Kenya</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Comoro">
+		<DisplayName>GMT+3:00 Moroni, Comoros</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Kuwait">
+		<DisplayName>GMT+3:00 Kuwait City, Kuwait</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Antananarivo">
+		<DisplayName>GMT+3:00 Antananarivo</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Qatar">
+		<DisplayName>GMT+3:00 Ad Dawhah, Qatar</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Mogadishu">
+		<DisplayName>GMT+3:00 Mogadishu, Somalia</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Dar_es_Salaam">
+		<DisplayName>GMT+3:00 Dar es Salaam</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Africa/Kampala">
+		<DisplayName>GMT+3:00 Kampala, Uganda</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Aden">
+		<DisplayName>GMT+3:00 Aden, Yemen</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Mayotte">
+		<DisplayName>GMT+3:00 Mamoutzou, Mayotte, France</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Riyadh">
+		<DisplayName>GMT+3:00 Riyadh, Saudi Arabia</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Baghdad">
+		<DisplayName>GMT+3:00 Baghdad, Iraq</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>240</DstOffsetInMinutes>
+		<DstRule>0000 1 3 0 1 180 9 0 2 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Simferopol">
+		<DisplayName>GMT+2:00 Europe/Simferopol</DisplayName>
+		<TimeOffsetInMinutes>120</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>180</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 180 9 4 0 240</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Moscow">
+		<DisplayName>GMT+3:00 Moscow, Russia</DisplayName>
+		<TimeOffsetInMinutes>180</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>240</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Tehran">
+		<DisplayName>GMT+3:30 Tehran, Iran</DisplayName>
+		<TimeOffsetInMinutes>210</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>270</DstOffsetInMinutes>
+		<DstRule>0000 1 2 3 4 0 8 3 1 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="MET">
+		<DisplayName>GMT+1:00 MET (Middle Europe Time)</DisplayName>
+		<TimeOffsetInMinutes>60</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>120</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Dubai">
+		<DisplayName>GMT+4:00 Dubai, United Arab Emirates</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Mauritius">
+		<DisplayName>GMT+4:00 Port Louis, Mauritius</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Muscat">
+		<DisplayName>GMT+4:00 Muscat, Oman</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Reunion">
+		<DisplayName>GMT+4:00 Saint-Denis, Reunion (French)</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Mahe">
+		<DisplayName>GMT+4:00 Mahe (Seychelles Time)</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>240</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Yerevan">
+		<DisplayName>GMT+4:00 Yerevan, Armenia</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="NET">
+		<DisplayName>GMT+4:00 NET</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Baku">
+		<DisplayName>GMT+4:00 Baku, Azerbaijan</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 60 9 4 0 60</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Aqtau">
+		<DisplayName>GMT+4:00 Aqtau, Kazakstan</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Europe/Samara">
+		<DisplayName>GMT+4:00 Samara, Russia</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Kabul">
+		<DisplayName>GMT+4:30 Kabul, Afghanistan</DisplayName>
+		<TimeOffsetInMinutes>270</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>270</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Kerguelen">
+		<DisplayName>GMT+5:00 Port-aux-Francais, Kerguelen</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Tbilisi">
+		<DisplayName>GMT+4:00 Asia/Tbilisi</DisplayName>
+		<TimeOffsetInMinutes>240</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 0 9 4 0 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Chagos">
+		<DisplayName>GMT+6:00 Indian Ocean Territory Time</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Maldives">
+		<DisplayName>GMT+5:00 Male, Maldives</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Dushanbe">
+		<DisplayName>GMT+5:00 Dushanbe, Tajikistan</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Ashkhabad">
+		<DisplayName>GMT+5:00 Ashgabat, Turkmenistan</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Tashkent">
+		<DisplayName>GMT+5:00 Tashkent, Uzbekistan</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Karachi">
+		<DisplayName>GMT+5:00 Karachi, Pakistan</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+		<DstRule>0000 1 3 1 0 0 9 2 2 0</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="PLT">
+		<DisplayName>GMT+5:00 PLT (Pakistan Time)</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>300</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Bishkek">
+		<DisplayName>GMT+5:00 Bishkek, Kyrgyzstan</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 150 9 4 0 150</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Aqtobe">
+		<DisplayName>GMT+5:00 Aqtobe, Kazakstan </DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0  180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Yekaterinburg">
+		<DisplayName>GMT+5:00 Sverdlovsk, Russia</DisplayName>
+		<TimeOffsetInMinutes>300</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Calcutta">
+		<DisplayName>GMT+5:30 Kolkatta, India</DisplayName>
+		<TimeOffsetInMinutes>330</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>330</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="IST">
+		<DisplayName>GMT+5:30 IST (India Standard Time)</DisplayName>
+		<TimeOffsetInMinutes>330</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>330</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Katmandu">
+		<DisplayName>GMT+5:45 Katmandu (Nepal Time)</DisplayName>
+		<TimeOffsetInMinutes>345</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>345</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Antarctica/Mawson">
+		<DisplayName>GMT+6:00 Mawson Time</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Thimbu">
+		<DisplayName>GMT+6:00 Thimbu (Bhutan Time)</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Colombo">
+		<DisplayName>GMT+6:00 Colombo, Sri Lanka</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Dacca">
+		<DisplayName>GMT+6:00 Dhaka, Bangladesh</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="BST">
+		<DisplayName>GMT+6:00 BST (Bangladesh Time)</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>360</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Alma-Ata">
+		<DisplayName>GMT+6:00 Almaty, Kazakstan</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Novosibirsk">
+		<DisplayName>GMT+6:00 Novosibirsk, Russia</DisplayName>
+		<TimeOffsetInMinutes>360</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Cocos">
+		<DisplayName>GMT+6:30 Cocos (Cocos Island Time)</DisplayName>
+		<TimeOffsetInMinutes>390</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>390</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Rangoon">
+		<DisplayName>GMT+6:30 Rangoon, Myanmar</DisplayName>
+		<TimeOffsetInMinutes>390</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>390</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Indian/Christmas">
+		<DisplayName>GMT+7:00 The Settlement, Christmas Is.</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Jakarta">
+		<DisplayName>GMT+7:00 Jakarta, Java, Indonesia</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Phnom_Penh">
+		<DisplayName>GMT+7:00 Phnom Penh, Cambodia</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Vientiane">
+		<DisplayName>GMT+7:00 Vientiane, Laos</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Saigon">
+		<DisplayName>GMT+7:00 Saigon, Vietnam</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="VST">
+		<DisplayName>GMT+7:00 VST (Indochina Time)</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Bangkok">
+		<DisplayName>GMT+7:00 Bangkok, Thailand</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>420</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Krasnoyarsk">
+		<DisplayName>GMT+7:00 Krasnoyarsk, Russia</DisplayName>
+		<TimeOffsetInMinutes>420</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Antarctica/Casey">
+		<DisplayName>GMT+8:00 Casey, Antarctica</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Australia/Perth">
+		<DisplayName>GMT+8:00 Perth, Western Australia</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Brunei">
+		<DisplayName>GMT+8:00 Brunei Darussalam</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Hong_Kong">
+		<DisplayName>GMT+8:00 Hong Kong, China</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Ujung_Pandang">
+		<DisplayName>GMT+8:00 Ujung Pandang</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Ishigaki">
+		<DisplayName>GMT+8:00 Ishigaki</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Macau">
+		<DisplayName>GMT+8:00 Macau, China</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Kuala_Lumpur">
+		<DisplayName>GMT+8:00 Kuala Lumpur, Malaysia</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Manila">
+		<DisplayName>GMT+8:00 Manila, Philippines</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Singapore">
+		<DisplayName>GMT+8:00 Singapore, Singapore</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Taipei">
+		<DisplayName>GMT+8:00 Taipei, Taiwan</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Shanghai">
+		<DisplayName>GMT+8:00 Shanghai, China</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="CTT">
+		<DisplayName>GMT+8:00 China Standard Time</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Ulan_Bator">
+		<DisplayName>GMT+8:00 Ulan Bator (Ulaanbaatar Time)</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>480</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Irkutsk">
+		<DisplayName>GMT+8:00 Irkutsk, Russia</DisplayName>
+		<TimeOffsetInMinutes>480</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>540</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Jayapura">
+		<DisplayName>GMT+9:00 Jayapura, Irian Jaya, Indonesia</DisplayName>
+		<TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>540</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Pyongyang">
+		<DisplayName>GMT+9:00 Pyongyang, North Korea</DisplayName>
+		<TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>540</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Seoul">
+		<DisplayName>GMT+9:00 Seoul, South Korea</DisplayName>
+		<TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>540</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Palau">
+		<DisplayName>GMT+9:00 Koror, Palau</DisplayName>
+		<TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>540</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Tokyo">
+		<DisplayName>GMT+9:00 Tokyo, Japan</DisplayName>
+		<TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>540</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="JST">
+		<DisplayName>GMT+9:00 Japan Standard Time</DisplayName>
+		<TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>540</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Yakutsk">
+		<DisplayName>GMT+9:00 Yakutsk</DisplayName>
+		<TimeOffsetInMinutes>540</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>600</DstOffsetInMinutes>
+		<DstRule>0000 0 2 4 0 180 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Australia/Darwin">
+		<DisplayName>GMT+9:30 Darwin, Northern Territory</DisplayName>
+		<TimeOffsetInMinutes>570</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>570</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="ACT">
+		<DisplayName>GMT+9:30 Central Standard Time (Australia)</DisplayName>
+		<TimeOffsetInMinutes>570</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>570</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Australia/Adelaide">
+		<DisplayName>GMT+9:30 Adelaide, South Australia</DisplayName>
+		<TimeOffsetInMinutes>570</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>630</DstOffsetInMinutes>
+		<DstRule>0000 0 2 4 0 180 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Antarctica/DumontDUrville">
+		<DisplayName>GMT+10:00 Dumont-D'Urville</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Truk">
+		<DisplayName>GMT+10:00 Truk Time</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Guam">
+		<DisplayName>GMT+10:00 Guam, Mariana Is., USA</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Saipan">
+		<DisplayName>GMT+10:00 Saipan, Northern Mariana Is.</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Port_Moresby">
+		<DisplayName>GMT+10:00 Port Moresby</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Australia/Brisbane">
+		<DisplayName>GMT+10:00 Brisbane, Queensland</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>600</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Vladivostok">
+		<DisplayName>GMT+10:00 Vladivostok, Russia</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Australia/Sydney">
+		<DisplayName>GMT+10:00 Sydney, New South Wales</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+		<DstRule>0000 0 9 4 0 120 2 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="AET">
+		<DisplayName>GMT+10:00 Eastern Standard Time (Australia)</DisplayName>
+		<TimeOffsetInMinutes>600</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+		<DstRule>0000 0 2 4 0 180 9 4 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Australia/Lord_Howe">
+		<DisplayName>GMT+10:30 Lord Howe Is.</DisplayName>
+		<TimeOffsetInMinutes>630</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>690</DstOffsetInMinutes>
+		<DstRule>0000 0 9 4 0 120 2 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Ponape">
+		<DisplayName>GMT+11:00 Ponape Time</DisplayName>
+		<TimeOffsetInMinutes>660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Efate">
+		<DisplayName>GMT+11:00 Efate (Vanuatu Time)</DisplayName>
+		<TimeOffsetInMinutes>660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Guadalcanal">
+		<DisplayName>GMT+11:00 Solomon Island Time</DisplayName>
+		<TimeOffsetInMinutes>660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="SST">
+		<DisplayName>GMT+11:00 SST (Solomon Island Time)</DisplayName>
+		<TimeOffsetInMinutes>660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Noumea">
+		<DisplayName>GMT+11:00 Noumea, New Caledonia</DisplayName>
+		<TimeOffsetInMinutes>660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>660</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Magadan">
+		<DisplayName>GMT+11:00 Magadan, Russia</DisplayName>
+		<TimeOffsetInMinutes>660</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Norfolk">
+		<DisplayName>GMT+11:30 Kingston, Norfolk Is., Australia</DisplayName>
+		<TimeOffsetInMinutes>690</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>690</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Kosrae">
+		<DisplayName>GMT+12:00 Kosrae Time</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Tarawa">
+		<DisplayName>GMT+12:00 Tarawa, Kiribati</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Majuro">
+		<DisplayName>GMT+12:00 Majuro, Marshall Is.</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Nauru">
+		<DisplayName>GMT+12:00 Makwa, Nauru</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Funafuti">
+		<DisplayName>GMT+12:00 Funafuti, Tuvalu</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Wake">
+		<DisplayName>GMT+12:00 Wake Time</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Wallis">
+		<DisplayName>GMT+12:00 Mata-Utu, Wallis and Futuna</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Fiji">
+		<DisplayName>GMT+12:00 Suva, Fiji</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Antarctica/McMurdo">
+		<DisplayName>GMT+12:00 McMurdo, Antarctica</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>780</DstOffsetInMinutes>
+		<DstRule>0000 0 2 3 0 180 9 1 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Kamchatka">
+		<DisplayName>GMT+12:00 Kamchatka, Russia</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>780</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Auckland">
+		<DisplayName>GMT+12:00 Auckland, New Zealand</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>780</DstOffsetInMinutes>
+		<DstRule>0000 0 2 3 0 180 9 1 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="NST">
+		<DisplayName>GMT+12:00 NST (New Zealand Standard Time)</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>720</DstOffsetInMinutes>
+		<DstRule>0000 0 2 3 0 180 9 1 0 120</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Chatham">
+		<DisplayName>GMT+12:45 Chatham Is., New Zealand</DisplayName>
+		<TimeOffsetInMinutes>765</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>825</DstOffsetInMinutes>
+		<DstRule>0000 0 2 3 0 225 9 1 0 165</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Enderbury">
+		<DisplayName>GMT+13:00 Phoenix Standard Time</DisplayName>
+		<TimeOffsetInMinutes>780</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>780</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Tongatapu">
+		<DisplayName>GMT+13:00 Tonga Time</DisplayName>
+		<TimeOffsetInMinutes>780</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>780</DstOffsetInMinutes>
+	</TimeZone>
+	
+	<TimeZone ID="Asia/Anadyr">
+		<DisplayName>GMT+12:00 Anadyr, Russia</DisplayName>
+		<TimeOffsetInMinutes>720</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>780</DstOffsetInMinutes>
+		<DstRule>0000 1 2 4 0 120 9 4 0 180</DstRule>
+	</TimeZone>
+	
+	<TimeZone ID="Pacific/Kiritimati">
+		<DisplayName>GMT+14:00 Kiritimati, Christmas Is., Kiribati</DisplayName>
+		<TimeOffsetInMinutes>840</TimeOffsetInMinutes>
+		<DstOffsetInMinutes>840</DstOffsetInMinutes>
+	</TimeZone>
+
+<!-- END JSP'S TIME ZONE NAMES -->
+
+</SystemTimeZones>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:bibeans="http://xmlns.oracle.com/bibeans"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui"
+      xmlns:templates="http://www.oracle.com/discoverer/portletprovider">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="../common/message_box_template.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+        <data name="stateData">
+          <method class="oracle.discoverer.applications.portletprovider.view.StateData"
+                  method="getStateData"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="${uix.data.nls.ws_parameters_lov_title}"/>
+          </metaContainer>
+          <contents>
+            <body>
+              <contents>
+                <form name="lovForm"
+                      destination="${uix.data.contextData.portalBaseURL}"
+                      method="POST">
+                  <contents>
+                    <formValue name="targetPage"
+                               value="${uix.data.stateData.targetPage}"/>
+                    <formValue name="stateString"
+                               value="${uix.data.stateData.stateString}"/>
+                    <rowLayout>
+                      <contents>
+                        <templates:message_box_template/>
+                      </contents>
+                    </rowLayout>
+                    <rowLayout>
+                      <contents>
+                        <bibeans:lovContainer biLovContainer="${uix.eventResult.lov}"/>
+                      </contents>
+                    </rowLayout>
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.WorksheetParametersData"
+              method="loadParametersLOVPage"/>
+    </event>
+  </handlers>
+</page>

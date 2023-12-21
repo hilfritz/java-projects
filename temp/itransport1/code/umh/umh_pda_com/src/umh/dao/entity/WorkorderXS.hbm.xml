@@ -1,0 +1,513 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.entity.WorkorderXS" table="WORKORDER" schema="MAXIMO">
+    <id
+        name="wonum" 
+        type="string"
+        column="WONUM" 
+        length="20"
+    >
+        <generator class="assigned" />
+    </id>
+
+     <property name="rowstamp" type="string" column="ROWSTAMP" length="40" not-null="true" />
+     <property name="parent" type="string" column="PARENT" length="20" not-null="true" />
+     <property name="status" type="string" column="STATUS" length="20" not-null="true"  />
+     <property name="statusdate" type="timestamp" column="STATUSDATE" length="7" not-null="true" />
+     <property name="worktype" type="string" column="WORKTYPE" length="5" />
+     <property name="leadcraft" type="string" column="LEADCRAFT" length="20" />
+     <property name="description" type="string" column="DESCRIPTION" length="250" />
+     <property name="eqnum" type="string" column="EQNUM" length="30" />
+     <property name="location" type="string" column="LOCATION" length="20" />
+     <property name="jpnum" type="string" column="JPNUM" length="10" />
+     <property name="faildate" type="timestamp" column="FAILDATE" length="7" />
+     <property name="changeby" type="string" column="CHANGEBY" length="18" />
+     <property name="changedate" type="timestamp" column="CHANGEDATE" length="7" />
+     <property name="estdur" type="double" column="ESTDUR" length="126" not-null="true" />
+     <property name="estlabhrs" type="double" column="ESTLABHRS" length="126" not-null="true" />
+     <property name="estmatcost" type="double" column="ESTMATCOST" length="10" not-null="true" />
+     <property name="estlabcost" type="double" column="ESTLABCOST" length="10" not-null="true" />
+     <property name="esttoolcost" type="double" column="ESTTOOLCOST" length="10" not-null="true" />
+     <property name="pmnum" type="string" column="PMNUM" length="12" />
+     <property name="actlabhrs" type="double" column="ACTLABHRS" length="126" not-null="true" />
+     <property name="actmatcost" type="double" column="ACTMATCOST" length="10" not-null="true" />
+     <property name="actlabcost" type="double" column="ACTLABCOST" length="10" not-null="true" />
+     <property name="acttoolcost" type="double" column="ACTTOOLCOST" length="10" not-null="true" />
+     <property name="haschildren" type="string" column="HASCHILDREN" length="1" not-null="true" />
+     <property name="outlabcost" type="double" column="OUTLABCOST" length="10" not-null="true" />
+     <property name="outmatcost" type="double" column="OUTMATCOST" length="10" not-null="true" />
+     <property name="outtoolcost" type="double" column="OUTTOOLCOST" length="10" not-null="true" />
+     <property name="historyflag" type="string" column="HISTORYFLAG" length="1" not-null="true" />
+     <property name="contract" type="string" column="CONTRACT" length="15" />
+     <property name="wopriority" type="integer" column="WOPRIORITY" length="22"  />
+     <property name="wopm6" type="string" column="WOPM6" length="10" />
+     <property name="wopm7" type="double" column="WOPM7" length="15" />
+     <property name="targcompdate" type="timestamp" column="TARGCOMPDATE" length="7" />
+     <property name="targstartdate" type="timestamp" column="TARGSTARTDATE" length="7" />
+     <property name="woeq1" type="string" column="WOEQ1" length="10" />
+     <property name="woeq2" type="string" column="WOEQ2" length="10" />
+     <property name="woeq3" type="string" column="WOEQ3" length="10" />
+     <property name="woeq4" type="string" column="WOEQ4" length="10" />
+     <property name="woeq5" type="double" column="WOEQ5" length="10" />
+     <property name="woeq6" type="timestamp" column="WOEQ6" length="7" />
+     <property name="woeq7" type="double" column="WOEQ7" length="15" />
+     <property name="woeq8" type="string" column="WOEQ8" length="10" />
+     <property name="woeq9" type="string" column="WOEQ9" length="10" />
+     <property name="woeq10" type="string" column="WOEQ10" length="10" />
+     <property name="woeq11" type="string" column="WOEQ11" length="10" />
+     <property name="woeq12" type="double" column="WOEQ12" length="10" />
+     <property name="wo1" type="string" column="WO1" length="10" />
+     <property name="wo2" type="string" column="WO2" length="10" />
+     <property name="wo3" type="string" column="WO3" length="10" />
+     <property name="wo4" type="string" column="WO4" length="10" />
+     <property name="wo5" type="string" column="WO5" length="10" />
+     <property name="wo6" type="string" column="WO6" length="10" />
+     <property name="wo7" type="string" column="WO7" length="10" />
+     <property name="wo8" type="string" column="WO8" length="10" />
+     <property name="wo9" type="string" column="WO9" length="10" />
+     <property name="wo10" type="string" column="WO10" length="10" />
+     <property name="ldkey" type="double" column="LDKEY" length="22" />
+     <property name="reportedby" type="string" column="REPORTEDBY" length="50" />
+     <property name="reportdate" type="timestamp" column="REPORTDATE" length="7" />
+     <property name="phone" type="string" column="PHONE" length="20" />
+     <property name="problemcode" type="string" column="PROBLEMCODE" length="20" />
+     <property name="calendar" type="string" column="CALENDAR" length="8" />
+     <property name="interruptable" type="string" column="INTERRUPTABLE" length="1" not-null="true" />
+     <property name="downtime" type="string" column="DOWNTIME" length="1" not-null="true" />
+     <property name="actstart" type="timestamp" column="ACTSTART" length="7" />
+     <property name="actfinish" type="timestamp" column="ACTFINISH" length="7" />
+     <property name="schedstart" type="timestamp" column="SCHEDSTART" length="7" />
+     <property name="schedfinish" type="timestamp" column="SCHEDFINISH" length="7" />
+     <property name="remdur" type="double" column="REMDUR" length="126" />
+     <property name="crewid" type="string" column="CREWID" length="8" />
+     <property name="supervisor" type="string" column="SUPERVISOR" length="20" />
+     <property name="woeq13" type="timestamp" column="WOEQ13" length="7" />
+     <property name="woeq14" type="double" column="WOEQ14" length="15" />
+     <property name="wopm1" type="string" column="WOPM1" length="10" />
+     <property name="wopm2" type="string" column="WOPM2" length="10" />
+     <property name="wopm3" type="string" column="WOPM3" length="10" />
+     <property name="wopm4" type="double" column="WOPM4" length="10" />
+     <property name="wopm5" type="string" column="WOPM5" length="10" />
+     <property name="wojp1" type="string" column="WOJP1" length="10" />
+     <property name="wojp2" type="string" column="WOJP2" length="10" />
+     <property name="wojp3" type="string" column="WOJP3" length="10" />
+     <property name="wojp4" type="double" column="WOJP4" length="10" />
+     <property name="wojp5" type="timestamp" column="WOJP5" length="7" />
+     <property name="wol1" type="string" column="WOL1" length="10" />
+     <property name="wol2" type="string" column="WOL2" length="10" />
+     <property name="wol3" type="double" column="WOL3" length="10" />
+     <property name="wol4" type="timestamp" column="WOL4" length="7" />
+     <property name="wolablnk" type="string" column="WOLABLNK" length="20" />
+     <property name="respondby" type="timestamp" column="RESPONDBY" length="7" />
+     <property name="eqlocpriority" type="double" column="EQLOCPRIORITY" length="22" />
+     <property name="calcpriority" type="double" column="CALCPRIORITY" length="22" />
+     <property name="chargestore" type="string" column="CHARGESTORE" length="1" not-null="true" />
+     <property name="failurecode" type="string" column="FAILURECODE" length="20" />
+     <property name="wolo1" type="string" column="WOLO1" length="10" />
+     <property name="wolo2" type="string" column="WOLO2" length="10" />
+     <property name="wolo3" type="string" column="WOLO3" length="10" />
+     <property name="wolo4" type="string" column="WOLO4" length="10" />
+     <property name="wolo5" type="string" column="WOLO5" length="10" />
+     <property name="wolo6" type="double" column="WOLO6" length="10" />
+     <property name="wolo7" type="timestamp" column="WOLO7" length="7" />
+     <property name="wolo8" type="double" column="WOLO8" length="15" />
+     <property name="wolo9" type="string" column="WOLO9" length="10" />
+     <property name="wolo10" type="double" column="WOLO10" length="22" />
+     <property name="glaccount" type="string" column="GLACCOUNT" length="20" />
+     <property name="estservcost" type="double" column="ESTSERVCOST" length="10" not-null="true" />
+     <property name="actservcost" type="double" column="ACTSERVCOST" length="10" not-null="true" />
+     <property name="disabled" type="string" column="DISABLED" length="1" not-null="true" />
+     <property name="estatapprlabhrs" type="double" column="ESTATAPPRLABHRS" length="126" not-null="true" />
+     <property name="estatapprlabcost" type="double" column="ESTATAPPRLABCOST" length="10" not-null="true" />
+     <property name="estatapprmatcost" type="double" column="ESTATAPPRMATCOST" length="10" not-null="true" />
+     <property name="estatapprtoolcost" type="double" column="ESTATAPPRTOOLCOST" length="10" not-null="true" />
+     <property name="estatapprservcost" type="double" column="ESTATAPPRSERVCOST" length="10" not-null="true" />
+     <property name="wosequence" type="double" column="WOSEQUENCE" length="22" />
+     <property name="hasfollowupwork" type="string" column="HASFOLLOWUPWORK" length="1" not-null="true" />
+     <property name="worts1" type="string" column="WORTS1" length="10" />
+     <property name="worts2" type="string" column="WORTS2" length="10" />
+     <property name="worts3" type="string" column="WORTS3" length="10" />
+     <property name="worts4" type="timestamp" column="WORTS4" length="7" />
+     <property name="worts5" type="double" column="WORTS5" length="15" />
+     <property name="wfid" type="double" column="WFID" length="22" />
+     <property name="wfactive" type="string" column="WFACTIVE" length="1" not-null="true" />
+     <property name="sourcesysid" type="string" column="SOURCESYSID" length="10" />
+     <property name="ownersysid" type="string" column="OWNERSYSID" length="10" />
+     <property name="followupfromwonum" type="string" column="FOLLOWUPFROMWONUM" length="20" />
+     <property name="pmduedate" type="timestamp" column="PMDUEDATE" length="7" />
+     <property name="pmextdate" type="timestamp" column="PMEXTDATE" length="7" />
+     <property name="pmnextduedate" type="timestamp" column="PMNEXTDUEDATE" length="7" />
+     <property name="woassignmntqueueid" type="string" column="WOASSIGNMNTQUEUEID" length="20" />
+     <property name="worklocation" type="string" column="WORKLOCATION" length="20" />
+     <property name="wowq1" type="string" column="WOWQ1" length="1" />
+     <property name="wowq2" type="string" column="WOWQ2" length="1" />
+     <property name="wowq3" type="string" column="WOWQ3" length="1" />
+     <property name="wojp6" type="string" column="WOJP6" length="10" />
+     <property name="wojp7" type="string" column="WOJP7" length="10" />
+     <property name="wojp8" type="string" column="WOJP8" length="10" />
+     <property name="wojp9" type="double" column="WOJP9" length="10" />
+     <property name="wojp10" type="timestamp" column="WOJP10" length="7" />
+     <property name="wo11" type="double" column="WO11" length="10" />
+     <property name="wo12" type="double" column="WO12" length="10" />
+     <property name="wo13" type="timestamp" column="WO13" length="7" />
+     <property name="wo14" type="timestamp" column="WO14" length="7" />
+     <property name="wo15" type="double" column="WO15" length="15" />
+     <property name="wo16" type="double" column="WO16" length="15" />
+     <property name="wo17" type="string" column="WO17" length="20" />
+     <property name="wo18" type="string" column="WO18" length="10" />
+     <property name="wo19" type="double" column="WO19" length="22" />
+     <property name="wo20" type="string" column="WO20" length="1" />
+     <property name="externalrefid" type="string" column="EXTERNALREFID" length="10" />
+     <property name="apiseq" type="string" column="APISEQ" length="50" />
+     <property name="interid" type="string" column="INTERID" length="50" />
+     <property name="migchangeid" type="string" column="MIGCHANGEID" length="50" />
+     <property name="sendersysid" type="string" column="SENDERSYSID" length="50" />
+     <property name="expdone" type="string" column="EXPDONE" length="25" />
+     <property name="fincntrlid" type="string" column="FINCNTRLID" length="8" />
+     <property name="generatedforpo" type="string" column="GENERATEDFORPO" length="8" />
+     <property name="genforpolineid" type="double" column="GENFORPOLINEID" length="22" />
+     <property name="orgid" type="string" column="ORGID" length="8" not-null="true" />
+     <property name="siteid" type="string" column="SITEID" length="8" not-null="true" />
+     <property name="taskid" type="double" column="TASKID" length="22" />
+     <property name="inspector" type="string" column="INSPECTOR" length="20" />
+     <property name="measurementvalue" type="double" column="MEASUREMENTVALUE" length="15" scale="3" />
+     <property name="measuredate" type="timestamp" column="MEASUREDATE" length="7" />
+
+     <property name="observation" type="string" column="OBSERVATION" length="8" />
+
+     <property name="pointnum" type="string" column="POINTNUM" length="8" />
+
+     <property name="wojo1" type="string" column="WOJO1" length="10" />
+
+     <property name="wojo2" type="string" column="WOJO2" length="10" />
+
+     <property name="wojo3" type="string" column="WOJO3" length="10" />
+
+     <property name="wojo4" type="double" column="WOJO4" length="15" />
+
+     <property name="wojo5" type="string" column="WOJO5" length="10" />
+
+     <property name="wojo6" type="string" column="WOJO6" length="10" />
+
+     <property name="wojo7" type="string" column="WOJO7" length="10" />
+
+     <property name="wojo8" type="string" column="WOJO8" length="10" />
+
+     <property name="changechildstatus" type="string" column="CHANGECHILDSTATUS" length="1" not-null="true" />
+     <property name="istask" type="string" column="ISTASK" length="1" not-null="true" />
+     <property name="intersecNum" type="string" column="INTERSEC_NUM" length="20" />
+     <property name="locRegion" type="string" column="LOC_REGION" length="20" />
+     <property name="locDivision" type="string" column="LOC_DIVISION" length="20" />
+     <property name="eqptTyp" type="string" column="EQPT_TYP" length="30" />
+     <property name="notifyDt" type="timestamp" column="NOTIFY_DT" length="7" />
+     <property name="manAckTm" type="timestamp" column="MAN_ACK_TM" length="7" />
+
+     <property name="manInprgTm" type="timestamp" column="MAN_INPRG_TM" length="7" />
+
+     <property name="manJobdoneTm" type="timestamp" column="MAN_JOBDONE_TM" length="7" />
+
+     <property name="manJobdoneFnlTm" type="timestamp" column="MAN_JBDONE_FNL_TM" length="7" />
+
+     <property name="smsAckTm" type="timestamp" column="SMS_ACK_TM" length="7" />
+
+     <property name="smsInprgTm" type="timestamp" column="SMS_INPRG_TM" length="7" />
+
+     <property name="smsJobdoneTm" type="timestamp" column="SMS_JOBDONE_TM" length="7" />
+
+     <property name="reptType" type="string" column="REPT_TYPE" length="20" />
+
+     <property name="reptNam" type="string" column="REPT_NAM" length="50" />
+
+     <property name="reptCntctNum" type="string" column="REPT_CNTCT_NUM" length="20" />
+
+     <property name="reptDt" type="timestamp" column="REPT_DT" length="7" />
+
+     <property name="reptFailurecode" type="string" column="REPT_FAILURECODE" length="20" />
+
+     <property name="reptProblemcode" type="string" column="REPT_PROBLEMCODE" length="20" />
+
+     <property name="csoName" type="string" column="CSO_NAME" length="50" />
+
+     <property name="allowDownTm" type="double" column="ALLOW_DOWN_TM" length="126" />
+
+     <property name="eotReqDt" type="timestamp" column="EOT_REQ_DT" length="7" />
+
+     <property name="eotDurHr" type="double" column="EOT_DUR_HR" length="126" />
+
+     <property name="agency" type="string" column="AGENCY" length="20" />
+
+     <property name="envCond" type="string" column="ENV_COND" length="8" />
+
+     <property name="alarmId" type="string" column="ALARM_ID" length="50" />
+
+     <property name="alarmCloseTime" type="timestamp" column="ALARM_CLOSE_TIME" length="7" />
+
+     <property name="faultOnSiteIndi" type="double" column="FAULT_ON_SITE_INDI" length="22" />
+
+     <property name="cmpType" type="string" column="CMP_TYPE" length="10" />
+
+     <property name="cmpQtyRepl" type="double" column="CMP_QTY_REPL" length="22" />
+
+     <property name="cmpPoleNo" type="double" column="CMP_POLE_NO" length="22" />
+
+     <property name="telcoOfficer" type="string" column="TELCO_OFFICER" length="20" />
+
+     <property name="telcoLtaOfficer" type="string" column="TELCO_LTA_OFFICER" length="20" />
+
+     <property name="telcoStatus" type="string" column="TELCO_STATUS" length="18" />
+
+     <property name="telcoDocket" type="string" column="TELCO_DOCKET" length="15" />
+
+     <property name="telcoReferDt" type="timestamp" column="TELCO_REFER_DT" length="7" />
+
+     <property name="telcoActionDt" type="timestamp" column="TELCO_ACTION_DT" length="7" />
+
+     <property name="telcoClearDt" type="timestamp" column="TELCO_CLEAR_DT" length="7" />
+
+     <property name="telcoExpCompDt" type="timestamp" column="TELCO_EXP_COMP_DT" length="7" />
+
+     <property name="pwgrdFaultNum" type="string" column="PWGRD_FAULT_NUM" length="18" />
+
+     <property name="pwgrdStatus" type="string" column="PWGRD_STATUS" length="18" />
+
+     <property name="pwgrdReferDt" type="timestamp" column="PWGRD_REFER_DT" length="7" />
+
+     <property name="pwgrdActionDt" type="timestamp" column="PWGRD_ACTION_DT" length="7" />
+
+     <property name="pwgrdClearDt" type="timestamp" column="PWGRD_CLEAR_DT" length="7" />
+
+     <property name="ltaClass" type="string" column="LTA_CLASS" length="20" />
+
+     <property name="imp6mthRstn" type="string" column="IMP_6MTH_RSTN" length="1" />
+
+     <property name="nimpReason" type="string" column="N_IMP_REASON" length="100" />
+
+     <property name="expDt6mth" type="timestamp" column="EXP_DT_6MTH" length="7" />
+
+     <property name="deptNro" type="string" column="DEPT_NRO" length="15" />
+
+     <property name="locTyp" type="string" column="LOC_TYP" length="30" />
+
+     <property name="engineer" type="string" column="ENGINEER" length="50" />
+
+     <property name="engPhone" type="string" column="ENG_PHONE" length="20" />
+
+     <property name="engAppt" type="string" column="ENG_APPT" length="20" />
+
+     <property name="isChargeable" type="string" column="IS_CHARGEABLE" length="1" />
+
+     <property name="faultDetectDt" type="timestamp" column="FAULT_DETECT_DT" length="7" />
+
+     <property name="isTelcoFault" type="string" column="IS_TELCO_FAULT" length="1" />
+
+     <property name="isPwgrdFault" type="string" column="IS_PWGRD_FAULT" length="1" />
+
+     <property name="pwgrdOfficer" type="string" column="PWGRD_OFFICER" length="20" />
+
+     <property name="pwgrdLtaOfficer" type="string" column="PWGRD_LTA_OFFICER" length="20" />
+
+     <property name="ifms" type="string" column="IFMS" length="12" />
+
+     <property name="reptRmk" type="string" column="REPT_RMK" length="250" />
+
+     <property name="allowRespTm" type="double" column="ALLOW_RESP_TM" length="126" />
+
+     <property name="assContractor" type="string" column="ASS_CONTRACTOR" length="20" />
+
+     <property name="schPmDt" type="timestamp" column="SCH_PM_DT" length="7" />
+
+     <property name="actPmDt" type="timestamp" column="ACT_PM_DT" length="7" />
+
+     <property name="tskCausecode" type="string" column="TSK_CAUSECODE" length="20" />
+
+     <property name="tskRemedycode" type="string" column="TSK_REMEDYCODE" length="20" />
+
+     <property name="reptFdbckDt" type="timestamp" column="REPT_FDBCK_DT" length="7" />
+
+     <property name="rectifyStatus" type="string" column="RECTIFY_STATUS" length="1" />
+
+     <property name="locDesc" type="string" column="LOC_DESC" length="150" />
+
+     <property name="defectFound" type="string" column="DEFECT_FOUND" length="1" />
+
+     <property name="rmk" type="string" column="RMK" length="80" />
+
+     <property name="responseDur" type="double" column="RESPONSE_DUR" length="126" />
+
+     <property name="monLvl" type="string" column="MON_LVL" length="1" />
+
+     <property name="ctrlrInstlCtrtr" type="string" column="CTRLR_INSTL_CTRTR" length="8" />
+
+     <property name="feederCable" type="string" column="FEEDER_CABLE" length="2" />
+
+     <property name="assCntrtlogin" type="string" column="ASS_CNTRTLOGIN" length="18" />
+     <property name="routeToMteam" type="string" column="ROUTE_TO_MTEAM" length="1" />
+     <property name="eotPropDt" type="timestamp" column="EOT_PROP_DT" length="7" />
+     <property name="eotActCompDt" type="timestamp" column="EOT_ACT_COMP_DT" length="7" />
+     <property name="reptCmpPoleno" type="double" column="REPT_CMP_POLENO" length="22" />
+     <property name="reptCmpType" type="string" column="REPT_CMP_TYPE" length="10" />
+     <property name="eqLocDesc" type="string" column="EQ_LOC_DESC" length="120" />
+     <property name="loopsFaulty" type="string" column="LOOPS_FAULTY" length="1" />
+     <property name="lstSvcDt" type="timestamp" column="LST_SVC_DT" length="7" />
+     <property name="dlpInfo" type="string" column="DLP_INFO" length="250" />
+
+     <property name="eotDurDay" type="double" column="EOT_DUR_DAY" length="15" />
+
+     <property name="totalDownTm" type="double" column="TOTAL_DOWN_TM" length="15" />
+
+     <property name="totalCompTm" type="double" column="TOTAL_COMP_TM" length="15" />
+
+     <property name="cmpModel" type="string" column="CMP_MODEL" length="15" />
+
+     <property name="actStrtPmDt" type="timestamp" column="ACT_STRT_PM_DT" length="7" />
+
+     <property name="actCompPmDt" type="timestamp" column="ACT_COMP_PM_DT" length="7" />
+
+     <property name="compjncShtDwnTm" type="timestamp" column="COMPJNC_SHT_DWN_TM" length="7" />
+
+     <property name="compjncBootUpTm" type="string" column="COMPJNC_BOOT_UP_TM" length="20" />
+
+     <property name="rmkCt" type="string" column="RMK_CT" length="250" />
+
+     <property name="rmkMt" type="string" column="RMK_MT" length="250" />
+
+     <property name="rmkActCt" type="string" column="RMK_ACT_CT" length="250" />
+
+     <property name="rmkActTelco" type="string" column="RMK_ACT_TELCO" length="250" />
+
+     <property name="rmkActPwgrd" type="string" column="RMK_ACT_PWGRD" length="250" />
+
+     <property name="rmkFaultTelco" type="string" column="RMK_FAULT_TELCO" length="250" />
+
+     <property name="rmkFaultPwgrd" type="string" column="RMK_FAULT_PWGRD" length="250" />
+
+     <property name="rmkFolAct" type="string" column="RMK_FOL_ACT" length="250" />
+
+     <property name="rmkFol" type="string" column="RMK_FOL" length="250" />
+
+     <property name="rmkExtReason" type="string" column="RMK_EXT_REASON" length="250" />
+
+     <property name="rmkRemedy" type="string" column="RMK_REMEDY" length="250" />
+
+     <property name="rmkChargeable" type="string" column="RMK_CHARGEABLE" length="250" />
+
+     <property name="ctrtLtaOfficer" type="string" column="CTRT_LTA_OFFICER" length="20" />
+
+     <property name="targRespDt" type="timestamp" column="TARG_RESP_DT" length="7" />
+
+     <property name="downDur" type="double" column="DOWN_DUR" length="126" />
+
+     <property name="fdbckRespDur" type="double" column="FDBCK_RESP_DUR" length="126" />
+
+     <property name="targReptFdbckDt" type="timestamp" column="TARG_REPT_FDBCK_DT" length="7" />
+
+     <property name="isDlp" type="string" column="IS_DLP" length="1" />
+
+     <property name="superOrigin" type="string" column="SUPER_ORIGIN" length="20" />
+
+     <property name="toGenPmFollowup" type="string" column="TO_GEN_PM_FOLLOWUP" length="1" />
+
+     <property name="rmkVerMt" type="string" column="RMK_VER_MT" length="250" />
+
+     <property name="rmkVerCt" type="string" column="RMK_VER_CT" length="250" />
+
+     <property name="verDt" type="timestamp" column="VER_DT" length="7" />
+
+     <property name="originWo" type="string" column="ORIGIN_WO" length="20" />
+
+     <property name="hasFwWo" type="string" column="HAS_FW_WO" length="1" />
+
+     <property name="isVerifiedPm" type="string" column="IS_VERIFIED_PM" length="1" />
+
+     <property name="rmkRptfltMt" type="string" column="RMK_RPTFLT_MT" length="250" />
+
+     <property name="rmkRptfltCt" type="string" column="RMK_RPTFLT_CT" length="250" />
+
+     <property name="mtVerifyName" type="string" column="MT_VERIFY_NAME" length="50" />
+
+     <property name="rmkEscalation" type="string" column="RMK_ESCALATION" length="250" />
+
+     <property name="assCtrtNam" type="string" column="ASS_CTRT_NAM" length="50" />
+
+     <property name="originTsk" type="string" column="ORIGIN_TSK" length="20" />
+
+     <property name="pwgrdExpCompDt" type="timestamp" column="PWGRD_EXP_COMP_DT" length="7" />
+
+     <property name="isDowntime" type="string" column="IS_DOWNTIME" length="1" />
+
+     <property name="isAvToOps" type="string" column="IS_AV_TO_OPS" length="1" />
+
+     <property name="isCmSch" type="string" column="IS_CM_SCH" length="1" />
+
+     <property name="isLd" type="string" column="IS_LD" length="1" />
+
+     <property name="eqPriority" type="double" column="EQ_PRIORITY" length="22" />
+
+     <property name="mtCode" type="string" column="MT_CODE" length="1" />
+
+     <property name="department" type="string" column="DEPARTMENT" length="50" />
+
+     <property name="ltstReinstDt" type="timestamp" column="LTST_REINST_DT" length="7" />
+
+     <property name="reinstDt" type="timestamp" column="REINST_DT" length="7" />
+
+     <property name="eotdate" type="timestamp" column="EOTDATE" length="7" />
+
+     <property name="jobdonedate" type="timestamp" column="JOBDONEDATE" length="7" />
+
+     <property name="updateDur" type="double" column="UPDATE_DUR" length="15" />
+
+     <property name="isIntermittent" type="string" column="IS_INTERMITTENT" length="1" />
+
+     <property name="pbPedNo" type="double" column="PB_PED_NO" length="22" />
+
+     <property name="isPmWithinRange" type="string" column="IS_PM_WITHIN_RANGE" length="1" />
+
+     <property name="schCompDt" type="timestamp" column="SCH_COMP_DT" length="7" />
+
+     <property name="weatherCondSunny" type="string" column="WEATHER_COND_SUNNY" length="1" not-null="true" />
+
+     <property name="weatherCondDrizz" type="string" column="WEATHER_COND_DRIZZ" length="1" not-null="true" />
+
+     <property name="weatherCondRain" type="string" column="WEATHER_COND_RAIN" length="1" not-null="true" />
+
+     <property name="weatherCondHrain" type="string" column="WEATHER_COND_HRAIN" length="1" not-null="true" />
+
+     <property name="weatherCondLight" type="string" column="WEATHER_COND_LIGHT" length="1" not-null="true" />
+
+     <property name="actCompDt" type="timestamp" column="ACT_COMP_DT" length="7" />
+
+     <property name="pdaAckTm" type="timestamp" column="PDA_ACK_TM" length="7" />
+
+     <property name="pdaInprgTm" type="timestamp" column="PDA_INPRG_TM" length="7" />
+
+     <property name="pdaJobdoneTm" type="timestamp" column="PDA_JOBDONE_TM" length="7" />
+
+     <property name="actCompDur" type="double" column="ACT_COMP_DUR" length="126" />
+
+     <property name="initialRespTm" type="double" column="INITIAL_RESP_TM" length="126" />
+
+     <property name="finalRespTm" type="double" column="FINAL_RESP_TM" length="126" />
+
+     <property name="manFinalTm" type="timestamp" column="MAN_FINAL_TM" length="7" />
+
+     <property name="actPmDur" type="double" column="ACT_PM_DUR" length="126" />
+
+     <property name="weatherCondThund" type="string" column="WEATHER_COND_THUND" length="1" />
+
+     <property name="planned" type="string" column="PLANNED" length="1" not-null="true" />
+
+     <property name="allowRepairTm" type="double" column="ALLOW_REPAIR_TM" length="126" />
+
+     <property name="pdaInprgSimnum" type="string" column="PDA_INPRG_SIMNUM" length="20" />
+    
+     <property name="pdaInprgscdSimnum" type="string" column="PDA_INPSCD_SIMNUM" length="20" />
+
+     <property name="pdaJobdoneSimnum" type="string" column="PDA_JOBDONE_SIMNUM" length="20" />
+    
+     <property name="pdaJobdonescdSimnum" type="string" column="PDA_JOBDONESCD_SIM" length="20" />
+
+    </class>
+</hibernate-mapping>

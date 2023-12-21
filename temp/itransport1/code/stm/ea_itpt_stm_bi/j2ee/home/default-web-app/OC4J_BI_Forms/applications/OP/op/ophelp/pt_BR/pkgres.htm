@@ -1,0 +1,31 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+   <title>Ajuda: Resultados do Build de Pacote</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Conteúdo</a></div>
+
+<h2> Resultados do Build de Pacote
+</h2>
+
+Esta página exibe informações sobre os resultados do build. Os resultados são exibidos separadamente para o modelo agregado e para o modelo de venda cruzada. Os seguintes detalhes são informados:
+
+<ul><li><b>Data/Horário construído:</b> O modelo de data e horário foi construído.
+    <li><b>Regras:</b> O número total de regras no modelo.
+    <li><b>Tamanho de perfil médio:</b> Um perfil de usuário consiste em vários itens. O tamanho de perfil médio é o número médio de itens em perfis de usuário que foram utilizados para a construção do modelo.
+    <li><b>Tempo médio de execução:</b> O tempo de execução médio esperado para uma solicitação de recomendação.
+    <li><b>Precisão média:</b> A média da precisão esperada de recomendações. A medida da precisão utilizada é conhecida como <i>chamar novamente</i>, uma medida normalmente utilizada no campo de recuperação de informações.
+</ul> <b>Como Interpretar o Valor de Precisão</b>: Se o valor de precisão parece ser baixo, lembre-se de que a precisão medida através de chamar novamente não deve ser comparada à precisão do modelo de classificação, onde 80-90% é considerado bom. Os melhores resultados relatados na literatura de pesquisa para chamar novamente estão em torno de 10%. Para compreender porque um valor de 10% é bom, considere o exemplo a seguir: Considere um perfil de cliente com 100 itens. No estágio de avaliação da construção do modelo, utilizamos 80% do perfil para prever os demais 20 e, então, determinar se alguma previsão coincide com os itens do perfil. Se, por exemplo, 2 itens coincidirem, a precisão (chamar novamente) será de 2/20 = 10%. Se o catálogo contiver 10.000 itens e fizermos recomendações aleatórias, as chances de obter uma correta será de 20/10000, o que representa 0,2%. A precisão (chamar novamente) de recomendações aleatórias neste exemplo é de 0,2%. Por isso, considera-se novas chamadas de 10% como um valor muito bom.
+
+</ul> <b>Modelo Agregado:</b> Este tipo de modelo é utilizado para todas as APIs de recomendação, exceto a venda cruzada. Ele também permite todos os tipos de origens de dados como entradas para o prognóstico de quaisquer dimensões de interesse.
+<p>
+
+<b>Modelo de Venda Cruzada:</b> Este tipo de modelo é utilizado apenas para operações de API de venda cruzada. Ele permite apenas dados de navegação ou de compras para entrada, e requer que a dimensão de interesse da saída seja igual ao tipo de origem de dados dos dados de entrada. Por exemplo, se o tipo de origem de dados for PURCHASING (compras), a dimensão de interesse poderá ser apenas PURCHASING.
+
+<p>
+</body>
+</html>

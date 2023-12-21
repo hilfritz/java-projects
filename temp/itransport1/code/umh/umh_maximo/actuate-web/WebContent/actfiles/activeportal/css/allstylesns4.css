@@ -1,0 +1,265 @@
+/** 
+ * Actuate Corporation
+ * Copyright (C) 2003 Actuate Corporation. All rights reserved.
+ *
+ * Style sheet for Netscape 4.x
+ * Same with allstyles.css except for the Font, we default to
+ * Arial Unicode MS
+ */
+
+
+/** COLOR STYLES */
+#colorBannerBG, #cellSidebar,.cellSidebar, #cellBannerLinks { background-color: #31659C; }
+#colorLightBG, .colorLightBG { background-color: #efebde; }
+#colorBG, #cellChannel, .colorBG { background-color: #b5b29c; }
+#colorJobSeparator, #colorFileSeparator { background-color: #9090A0; }
+#colorTitleSeparator { background-color: #C0C0C0; }
+#colorFrameSeparator { background-color: #000000; }
+
+/** FIELD STYLES */
+.loginField { width: 320pt; }
+.querySortField { width: 260pt; }
+.queryFilterField { width: 200pt; }
+.queryFinishField { width: 300pt; }
+
+/** MISC STYLES */
+#smallInset, .smallInset { padding-left: 5px; }
+.i18nTest { font-family: 'Arial Unicode MS', Tahoma, sans-serif; }
+.upperEdge { background-color: #efebde; border-top: 1px solid #b5b29c;  }
+.propertysheet { background-color: #efebde; padding: 0px; border-top: 1px solid #b5b29c; border-left: 1px solid #b5b29c; border-right: 1px solid #b5b29c; border-bottom: 1px solid #b5b29c; }
+.propertysheet2 { background-color: #efebde; border: 1px solid #b5b29c; height: 90%; }
+.filter { background-color: #efebde; padding: 0px; border-top: 1px solid #b5b29c; border-left: 1px solid #b5b29c; border-right: 1px solid #b5b29c; border-bottom: 1px solid #b5b29c; }
+.filterBrowseRC { background-color: #efebde; border-top: 1px solid #b5b29c; border-left: 1px solid #b5b29c; border-right: 1px solid #b5b29c; border-bottom: 1px solid #b5b29c; }
+#requestHeading, .requestHeading { background-color: #efebde; border-top: 1px solid #b5b29c; border-bottom: 1px solid #b5b29c; }
+.requestRows { background-color: #ffffff; border-bottom: 1px solid #b5b29c; }
+
+/** <TD> CELL STYLES */
+#cellMyDocuments,.cellMyDocuments { text-align: right; }
+#cellSidebar { text-align: left; }
+#cellActiveTab, .cellActiveTab { background: #efebde; text-align: center; }
+.newCellActiveTab		  { background: #efebde; text-align: center; color: #0000A0; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; padding-left: 10px; padding-right: 2 px; }
+.newCellInactiveTab		  { background: #b5b29c; text-align: center; color: #ffffff;font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none;padding-left: 10px; padding-right: 2 px;}
+#cellInactiveTab, .cellInactiveTab { background: #b5b29c; text-align: center; }
+#cellSidebarSelected, .cellSidebarSelected { background-color: #9CCFFF; text-align: left; }
+#cellChannel, .cellChannel { background-color: #31659C; text-align: left; }
+#cellChannelStatic { background-color: #31659C; text-align: center; }
+#cellChannelSelected { background-color: #9CCFFF; text-align: left; }
+#cellBannerLinks { text-align: right; }
+.cellFileBar { background-color: #b5b29c; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; color: rgb(255,255,255); }
+.cellQueryActiveTab		  { background: #b5b29c; text-align: center; color: #0000A0; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 13pt; text-decoration: none; padding: 15px 60px 15px 60 px; }
+.cellQueryInactiveTab 	  { background: #b5b29c; text-align: center; color: #ffffff;font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 13pt; text-decoration: none;padding:15px 60px 15px 60px;}
+
+/** FONT STYLES */
+#fntGlobalPropName, .fntGlobalPropName { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-style: normal; font-variant: normal; color: rgb(156,207,255); }
+#fntGlobalPropValue, .fntGlobalPropValue { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-style: normal; font-variant: normal; color: rgb(255,255,255); }
+#fntBannerText, .fntBannerText { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,160); }
+#fntRequestBar, #fntFileBar, .fntRequestBar, .fntFileBar { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; color: rgb(255,255,255); }
+#fntFileDetailBar { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; color: rgb(0,0,160); }
+#fntFileTime, #fntFileSize ,.fntFileSize, #fntRequestTime, .fntRequestTime,.fntFileTime { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 8pt; }
+.fntFileDescription  { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,0); }
+#fntRequestResult { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 8pt; }
+#fntFileDetail, #fntNewRequestProperty, #fntNewRequestPropertyHighlighted, .fntNewRequestProperty, .fntNewRequestPropertyHighlighted { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,0); }
+#fntFilterElements, .fntFilterElements { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 8pt; color: rgb(0,0,0); }
+#fntMyDocuments, .fntMyDocuments { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(255,255,255); }
+#fntChannelStatic { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; color: rgb(255,255,225) }
+#fntFolderPath, .fntFolderPath { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,160); }
+#fntLoginText, #fntNewRequestStatus, #fntStatus, .fntQuery { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,0); }
+#fntLoginMessage, .fntLoginMessage { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(255,0,0); font-weight: bold; }
+#fntNewRequestStatusHighlight, #fntStatusHighlight  { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,200); }
+#fntPathSeparator, .fntPathSeparator { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,160); }
+#fntChannelDetail { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,0); }
+#fntOptions, #fntOptionsBar, #fntOptionsBold, #fntRequestColTitle, #fntRequestDetail { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; }
+.fntOptions, .fntOptionsBar, .fntOptionsBold, .fntRequestColTitle, .fntRequestDetail { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; }
+#fntMyDocuments, #fntOptionsBold, #fntOptionsBar, #fntRequestColTitle, #fntNewRequestPropertyHighlighted, .fntNewRequestPropertyHighlighted { font-weight: bold;  }
+.fntMyDocuments, .fntOptionsBold, .fntOptionsBar, .fntRequestColTitle, #fntNewRequestPropertyHighlighted, .fntNewRequestPropertyHighlighted { font-weight: bold;  }
+#fntOptionsBar { color: rgb(255,255,255); }
+.fntOptionsBar { color: rgb(255,255,255); }
+#fntRequestColTitle { color: rgb(0,0,0); }
+#fntParameter, #fntParameterGroup, .fntParameter, .fntParameterGroup { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,0); }
+#fntParameterGroup, .fntParameterGroup { font-weight: bold; }
+#fntParameterType, .fntParameterType { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 8pt; }
+#fntErrorCode { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; color: rgb(160,0,0); }
+#fntErrorDescription { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; color: rgb(160,0,0); }
+#fntErrorRequestName { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 16pt; font-weight: bold; color: rgb(0,0,160); }
+#fntErrorMessage { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 14pt; font-weight: bold; color: rgb(200,64,64); }
+#fntCalendarDayOfMonth { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 12px; color: rgb(0,0,0); }
+#fntCalendarMonth { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 14px; color: rgb(0,0,0); }
+#fntCalendarYear { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 14px; color: rgb(0,0,0); }
+#fntCalendarDayOfWeek { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 12px; font-weight: bold; color: rgb(0,0,0); }
+#fntDisabledLink, .fntDisabledLink { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(196,196,196); text-decoration: underline; }
+
+/** HYPERLINK STYLES */
+.lnkBanner { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-style: normal; font-variant: normal; text-transform: none; color: rgb(255,255,255); }
+.lnkBanner:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-style: normal; font-variant: normal; text-transform: none; color: rgb(255,207,0); }
+.lnkSidebar { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; font-style: normal; font-variant: normal; text-transform: none; text-decoration: none; color: rgb(255,255,255); }
+.lnkSidebar:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; font-style: normal; font-variant: normal; text-transform: none; text-decoration: none; color: rgb(255,207,0); }
+.lnkSidebarSelected { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; font-style: normal; font-variant: normal; text-transform: none; text-decoration: none; color: rgb(49,101,156); }
+.lnkSidebarSelected:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; font-style: normal; font-variant: normal; text-transform: none; text-decoration: none; color: red; }
+.lnkChannel { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: normal; font-style: normal; font-variant: normal; text-decoration: none; color: rgb(255,255,255); }
+.lnkChannel:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: normal; font-style: normal; font-variant: normal; text-transform: none; text-decoration: none; color: rgb(255,207,0); }
+.lnkChannelSelected { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: normal; font-style: normal; font-variant: normal; font-weight: none; text-decoration: none; color: rgb(49,101,156); }
+.lnkChannelSelected:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: normal; font-style: normal; font-variant: normal; text-transform: none; text-decoration: none; color: red; }
+.lnkFolder, .lnkFilename, .lnkFolderPath { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,160); }
+.lnkFolder:hover, .lnkFilename:hover, .lnkFolderPath:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: red; }
+.lnkRequestDetail { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,160); text-transform: none; text-decoration: none; }
+.lnkRequestDetail:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: red; text-transform: none; text-decoration: none; }
+.lnkRequestType { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,160);  }
+.lnkRequestType:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: red;  }
+.lnkImageIcon { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; font-weight: bold; font-style: normal; font-variant: normal; text-transform: none; text-decoration: none; color: rgb(0,0,128); }
+.lnkTab { color: #ffffff; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; }
+.lnkTabDisabled { color: #7f7f7f; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; }
+.lnkTabHover, .lnkTab:hover { color: #0000A0; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; }
+.lnkTabSelected { color: #0000A0; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; }
+.lnkMyDocuments { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: rgb(0,0,160); font-weight: bold; }
+.lnkMyDocuments:hover { font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-size: 9pt; color: red; font-weight: bold; }
+.lnkErrorBack { color: #0000A0; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; }
+.lnkErrorBack:hover { color: #A00000; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; }
+.lnkSubmit { color: #000000; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 9pt; text-decoration: none; }
+.lnkQueryTab {color: #ffffff; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 13pt; text-decoration: none; }
+.lnkQueryTab:hover { color: #0000A0; font-family: 'Arial Unicode MS', Tahoma, sans-serif; font-weight: bold; font-size: 13pt; text-decoration: none; }
+
+/*
+	Viewer Toolbar (viewnavigation.jsp, searchtoolbar.jsp, searchframe.jsp
+ */
+.LinkOff
+{
+	color: #FFFFFF;
+	font-family: 'Arial Unicode MS', Tahoma, sans-serif;
+	font-size: 10pt;
+}
+
+.LinkOver
+{
+	color: #FF0000;
+	font-family: 'Arial Unicode MS', Tahoma, sans-serif;
+	font-size: 10pt;
+}
+
+.LinkDisable
+{
+	color: #99CCCC;
+	font-family: 'Arial Unicode MS', Tahoma, sans-serif;
+	font-size: 10pt;
+}
+
+/*
+	Viewer Download Page (viewer/saveas.jsp)
+ */
+.title
+{
+	margin-top: 10;
+	color: #ffffff;
+	font-weight: bold;
+	background-color: #31699C; 
+}
+.filterGray {
+	height: 32;
+	vertical-align: middle;
+	background-color: #d6d3ce;
+}
+.button 
+{
+	font-size: 8pt;
+}
+
+
+
+/** 
+ * STRUTED ACTIVE PORTAL STYLES
+ *
+ * @date		11/11/2002
+ */
+
+
+TD
+{
+	font-family: 'Arial Unicode MS', Tahoma, sans-serif;
+	font-size: 9pt;
+	font-style: normal;
+	font-variant: normal;
+	color: black;
+}
+
+
+/* file folders */ 
+TD.fileName
+{
+    WIDTH: 50%;
+    WHITE-SPACE: nowrap
+}
+TD.versionName
+{
+    WIDTH: 22%;
+    WHITE-SPACE: nowrap
+}
+TD.timeStamp
+{
+    WIDTH: 20%;
+    WHITE-SPACE: nowrap
+}
+TD.fileSize
+{
+    WIDTH: 8%;
+    WHITE-SPACE: nowrap;
+    TEXT-ALIGN: right
+}
+TD.detail
+{
+    WHITE-SPACE: nowrap;
+    TEXT-ALIGN: right
+}
+TR.fileSeparator
+{
+    HEIGHT: 1px;
+    BACKGROUND-COLOR: #b5b29c
+}
+
+INPUT.command 
+{
+	width:100px; 
+	font-family: 'Arial Unicode MS', Tahoma, sans-serif;
+	font-size: 9pt;
+	font-style: normal;
+	font-variant: normal;
+	color: black;
+}
+
+/* /query/create.do */
+	.columns 
+	{ 
+		width: 100%; height: 240;
+		font-family: sans-serif;
+		font-size: 9pt;
+		font-style: normal;
+		font-variant: normal;
+		color: black;
+	}
+
+	.htmlControl
+	{ 
+		font-family: 'Arial Unicode MS', Tahoma, sans-serif;
+		font-size: 9pt;
+		font-style: normal;
+		font-variant: normal;
+		color: black;
+	}
+
+	.htmlControlFullWidth
+	{
+		width: 100%;
+		font-family: 'Arial Unicode MS', Tahoma, sans-serif;
+		font-size: 9pt;
+		font-style: normal;
+		font-variant: normal;
+		color: black;
+	}
+	
+	.fullHeight
+	{
+		height: 100%;
+		background: blue;
+	}
+	
+
+/* Options - General page */
+.optionPageInput { width: 300px; }

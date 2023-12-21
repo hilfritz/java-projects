@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="UMHServer" default="jarBuild" basedir=".">
+	<description>
+		This buildfile is used to build the UMHServer JAR file.
+	</description>
+
+	<target name="init" description="Initializes the directories and file names">
+		<property name="umhserver.rootdir" value="."/>
+
+		<property name="version.num" value="1.00"/>
+        <buildnumber file="${umhserver.rootdir}/build.num"/>
+
+		<property name="umhserver.lib" value="C:/UMH/Common Lib"/>
+        <property name="umhserver.lib.httpcore" value="${umhserver.lib}/httpcore-4.0.1.jar"/>
+		<property name="umhserver.lib.httpclient" value="${umhserver.lib}/httpclient-4.0.3.jar"/>
+		<property name="umhserver.lib.backportutil" value="${umhserver.lib}/backport-util-concurrent.jar"/>
+		<property name="umhserver.lib.hibernate" value="${umhserver.lib}/hibernate3.jar"/>
+		<property name="umhserver.lib.asm" value="${umhserver.lib}/asm.jar"/>
+		<property name="umhserver.lib.cgilib" value="${umhserver.lib}/cglib-2.1.jar"/>
+		<property name="umhserver.lib.commonslogging" value="${umhserver.lib}/commons-logging-1.1.1.jar"/>
+		<property name="umhserver.lib.commonscollections" value="${umhserver.lib}/commons-collections-3.2.jar"/>
+		<property name="umhserver.lib.commonsconfiguration" value="${umhserver.lib}/commons-configuration-1.5.jar"/>
+		<property name="umhserver.lib.commonslang" value="${umhserver.lib}/commons-lang-2.3.jar"/>
+		<property name="umhserver.lib.commonsbeanutils" value="${umhserver.lib}/commons-beanutils.jar"/>
+		<property name="umhserver.lib.commonscodec" value="${umhserver.lib}/commons-codec-1.3.jar"/>
+		<property name="umhserver.lib.crimson" value="${umhserver.lib}/crimson.jar"/>
+        <property name="umhserver.lib.dom4j" value="${umhserver.lib}/dom4j-1.6.1.jar"/>
+		<property name="umhserver.lib.ehcache" value="${umhserver.lib}/ehcache-1.1.jar"/>
+		<property name="umhserver.lib.ezmorph" value="${umhserver.lib}/ezmorph-1.0.6.jar"/>
+		<property name="umhserver.lib.oracle" value="${umhserver.lib}/classes12.zip"/>
+		<property name="umhserver.lib.jakartaoro" value="${umhserver.lib}/jakarta-oro-2.0.8.jar"/> 
+		<property name="umhserver.lib.jakartaregexp" value="${umhserver.lib}/jakarta-regexp-1.5.jar"/>   
+		<property name="umhserver.lib.jce" value="${umhserver.lib}/jce1_2_2.jar"/>
+		<property name="umhserver.lib.jsonlib" value="${umhserver.lib}/json-lib-2.3-jdk13.jar"/>
+		<property name="umhserver.lib.jta" value="${umhserver.lib}/jta.jar"/>
+		<property name="umhserver.lib.junit" value="${umhserver.lib}/junit.jar"/>
+		<property name="umhserver.lib.log4j" value="${umhserver.lib}/log4j-1.2.15.jar"/>
+		<property name="umhserver.lib.sax" value="${umhserver.lib}/sax.jar"/>
+        <property name="umhserver.lib.sunjce" value="${umhserver.lib}/sunjce_provider.jar"/>
+        <property name="umhserver.lib.uuid" value="${umhserver.lib}/uuid-2.1.5.jar"/>
+		<property name="umhserver.lib.antlr" value="${umhserver.lib}/antlr-2.7.5H3.jar"/>
+		<property name="umhserver.lib.mbo" value="${umhserver.lib}/mbo.jar"/>
+
+	    <property name="umhserver.builddir" value="build" />
+		<property name="umhserver.sourcedir" value="${umhserver.rootdir}/src"/>
+		
+		<property name="umhserver.jarfile" value="${umhserver.rootdir}/UMHServer.jar"/>
+		
+		<property name="umhserver.hibernateconfigxmlfile" value="hibernate.cfg.xml"/>
+
+		<property name="umhserver.classpath" value="${umhserver.lib.httpcore};${umhserver.lib.httpclient};${umhserver.lib.backportutil};${umhserver.lib.hibernate};
+		${umhserver.lib.asm};${umhserver.lib.cgilib};${umhserver.lib.commonslogging};${umhserver.lib.commonscollections};${umhserver.lib.commonsconfiguration};${umhserver.lib.commonslang};
+		${umhserver.lib.commonsbeanutils};${umhserver.lib.commonscodec};${umhserver.lib.crimson};${umhserver.lib.dom4j};${umhserver.lib.ehcache};${umhserver.lib.ezmorph};
+		${umhserver.lib.oracle};${umhserver.lib.jakartaoro};${umhserver.lib.jakartaregexp};${umhserver.lib.jakartaregexp};${umhserver.lib.jce};${umhserver.lib.jsonlib};
+		${umhserver.lib.jta};${umhserver.lib.junit};${umhserver.lib.log4j};${umhserver.lib.sax};${umhserver.lib.sunjce};${umhserver.lib.sunjce};${umhserver.lib.uuid};${umhserver.lib.antlr};
+		${umhserver.lib.mbo};
+		"/>
+		
+		<mkdir dir="${umhserver.builddir}"/>
+	</target>
+
+	<target name="compile" depends="init" description="Compile the java files">
+		<javac destdir="${umhserver.builddir}" 
+               classpath=".;${umhserver.classpath}" 
+               srcdir="${umhserver.sourcedir}"
+               debug="true" 
+              deprecation="on">
+            <include name="**/*.java" />
+        </javac>
+	</target>
+
+	<target name="jarBuild" depends="compile" description="Build the jar file">
+		<jar destfile="${umhserver.jarfile}" index="true">
+            <fileset dir="${umhserver.builddir}">
+                <include name="**/*.class"/>
+            </fileset>
+			<fileset dir="${umhserver.sourcedir}">
+				<include name="${umhserver.hibernateconfigxmlfile}"/>
+		        <include name="**/*.xml" />
+			</fileset>
+            <manifest>
+                <attribute name="Class-Path" value="${umhserver.classpath}"/>
+            	<attribute name="Implementation-Version" 
+            	                     value="${version.num}-b${build.number}"/>
+            </manifest>
+        </jar>
+	</target>
+</project>

@@ -1,0 +1,50 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:B38FDC4AFFE833010000AB2AB601E801420A#1"  isLeaf="false"  isRoot="false"  creationDate="28 Nov 2011 08:17:48 GMT"  editable="true"  lastModificationDate="28 Nov 2011 08:17:48 GMT"  isAbstract="false"  name="emasarterial"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:B28FDC4AFFE833010000AB2AB601E801420A#1"  isRoot="false"  isSingleton="false"  creationDate="28 Nov 2011 08:17:48 GMT"  editable="true"  visibility="public_vis"  lastModificationDate="28 Nov 2011 08:17:48 GMT"  isAbstract="true"  implicit="false"  isLeaf="false"  name="ActionEmasArterial"  bindingMode="single"  visible="true" >
+<Model.GeneralizableElement.supertypes>
+<DefaultBusinessModel.Class name="Action"  href="ilr:A08EDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.GeneralizableElement.supertypes>
+<Model.Namespace.contents>
+<DefaultBusinessModel.Constructor xmi.id="a3"  xmi.uuid="ilr:5D90DC4AFFE833010000AB2AB601E801420A#1"  final="false"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="ActionEmasArterial"  visible="true" >
+</DefaultBusinessModel.Constructor>
+<DefaultBusinessModel.Method xmi.id="a4"  xmi.uuid="ilr:5E90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getPicCodeMin"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a5"  xmi.uuid="ilr:E8AFDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Method xmi.id="a6"  xmi.uuid="ilr:5F90DC4AFFE833010000AB2AB601E801420A#1"  final="true"  editable="true"  isQuery="false"  visibility="public_vis"  static="false"  name="getPicCodeMax"  visible="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Parameter xmi.id="a7"  xmi.uuid="ilr:E9AFDC4AFFE833010000AB2AB601E801420A#1"  editable="true"  name="RETURN"  direction="return_dir"  visible="true" >
+<Model.TypedElement.type>
+<DefaultBusinessModel.PrimitiveType name="int"  href="ilr:7A84873B19D52A010000EB54AB006708B40A#1" />
+</Model.TypedElement.type>
+</DefaultBusinessModel.Parameter>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Method>
+<DefaultBusinessModel.Properties xmi.id="a8"  xmi.uuid="ilr:5C90DC4AFFE833010000AB2AB601E801420A#1"  editable="false"  name="lastUpdate"  values="0"  tagId="lastUpdate"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="ActionEmasArterial"  xmi.idref="a2"  xmi.uuid="ilr:B28FDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

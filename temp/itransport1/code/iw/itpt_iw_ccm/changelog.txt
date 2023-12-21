@@ -1,0 +1,7 @@
+Changes in 7.0.2 (27/6/2011)
+- Add Messaging function, which includes sending, receiving and querying
+message log 
+- Fix local database loading function list issue
+
+Changes in 7.0.1 (10/6/2011)
+- Add i-tranport equipments for UMH call-in technical alarms

@@ -1,0 +1,57 @@
+/*
+
+	Project Name: V510
+	Script Name:  V510_26.ora
+	Description : Add attribute to MaxVarInput for the new WOGENEMAIL MaxVar.
+			Adds a MaxVar (per Site) to tell the PMCronTask where to mail the results of the work order generation process.
+	Specification Name/Bug Number(Issue Number) : 027777CR, 027777
+
+*/
+
+/************** Add Column to MAXVARINPUT Table **************/
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values (
+'MAXVARINPUT','WOGENEMAIL','WOGENEMAIL',56,'ALN',254,0,'Y',NULL,NULL,'N','N',NULL,NULL,'N','N','N','Email address where to send Wogen CronTask output','N',NULL,'Wogen Email',999,NULL
+)
+;
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values (
+'MAXVARINPUT','WOGENEMAIL','WOGENEMAIL',56,'ALN',254,0,'Y',NULL,NULL,'N','N',NULL,NULL,'N','N','N','Email address where to send Wogen CronTask output','N',NULL,'Wogen Email',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+;
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent,
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('MAXVARINPUT','WOGENEMAIL',NULL,NULL,'N',NULL,'N','N','N','N','N')
+;
+
+
+
+/************** Freeform Txn -- Add default data for new MaxVar WOGENEMAIL **************/
+
+insert into maxvartype (varname, vartype, defaultvalue, description)
+values ('WOGENEMAIL', 'SITE', null, 'Email address where to send WOGEN results')
+;
+
+
+
+/************** Freeform Txn -- Create a MaxVar entry for every site. **************/
+
+insert into maxvars (varname, siteid)
+	select 'WOGENEMAIL', siteid from site
+;
+
+

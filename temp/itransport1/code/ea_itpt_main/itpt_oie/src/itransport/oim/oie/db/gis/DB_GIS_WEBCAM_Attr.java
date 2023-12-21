@@ -1,0 +1,37 @@
+package itransport.oim.oie.db.gis;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import itransport.oim.oie.db.ope.DB_ZoneEquip;
+import itransport.utils.DB_Connection;
+
+public class DB_GIS_WEBCAM_Attr {
+	public static byte getZoneID(String equipment_id) throws SQLException {
+		final String sql = "SELECT ZONE_ID FROM gisdbo.GIS_WEBCAM WHERE EQT_ID = ?";
+
+		Connection con = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
+		try {
+			con = DB_Connection.getOperationConnection();
+			st = con.prepareStatement(sql);
+			st.setString(1, equipment_id);
+			rs = st.executeQuery();
+
+			if (rs.next()) {
+				return rs.getByte("ZONE_ID");
+			} else {
+				return DB_ZoneEquip.INVALIDATE_ZONE_ID;
+			}
+		} catch (SQLException e) {
+			throw e;
+		} finally {
+			DB_Connection.close(rs);
+			DB_Connection.close(st);
+			DB_Connection.close(con);
+		}
+	}
+}

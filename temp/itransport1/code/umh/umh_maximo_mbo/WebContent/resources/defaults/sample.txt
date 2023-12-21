@@ -1,0 +1,29 @@
+// This is the format of a message file that can be loaded and parsed by the Message class.
+// These lines are comments and are ignored and can be placed anywhere in the file
+// (as long as they are on their own line).
+//
+// Format for the file is:
+//
+//              key=message text
+//
+// Where key is used internally by the application to identify a particular
+// piece of text. 
+//
+// There should usually be one file used per application as the file size
+// has a direct correlation to performance. 
+//
+1=This is a message that has a lookup key of 1.
+2=This is a message that can be looked up by a key of 2.
+key1=This is a message that has a lookup key of key1.  Keys do not need to be numeric.
+//
+// Messages can also contain place holders for variables that are filled
+// in at runtime. The format is shown in the next message.
+mgs=The {0} is not valid.
+//
+// The {0} states the 1st replaceable element.  The length of the replacement element is unlimited.
+// Format characters can also be placed inside the {} so that the presentation
+// of the message can be tailored e.g. {0, date} will display as a date,
+// {0, number, integer} to show the whole part of the number only.
+
+// See the Javadoc for the java.text.MessageFormat class in the JDK for details of the format characters.
+

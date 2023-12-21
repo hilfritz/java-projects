@@ -1,0 +1,463 @@
+module itransportEA {
+	typedef sequence<octet> byteSeq;
+	typedef sequence<long> longSeq;
+	typedef sequence<string> stringSeq;
+	typedef sequence<short> shortSeq;
+	typedef unsigned short Word;
+
+	exception AuthenticationFailedException {};
+	exception InvalidSessionIdException {};
+	
+	struct PartnerData {
+		long long notifyDateTime; 
+		long long arrivalDateTime; 
+		long long departDateTime; 
+		string officerName;
+		string vehicleNo;
+		octet partnerType; 
+	}; 
+	typedef sequence<PartnerData> PartnerDataSeq;
+	
+	struct TowingData {
+		long long notifyDateTime; 
+		long long arrivalDateTime; 
+		long long departDateTime; 
+		string officerName;
+		string towedVehicleNo;
+		string towingVehicleNo;
+		octet towedVehicleCat;
+		octet towingVehicleCat;
+		string towingCompany;
+		string reportNo;
+		string carParkNo;
+		octet towingType;  
+	}; 
+	typedef sequence<TowingData> TowingDataSeq;
+	
+	struct IncidentData {
+		long incidentID;
+		long eaIncidentID;
+		octet incidentType;
+		octet state;
+		long long startDateTime;
+		long long endDateTime;
+		boolean congStatus;
+		string roadName;
+		octet direction;
+		float upPoint; // in km-mark
+		float dnPoint; // in km-mark 
+		long upNode; // junction ID
+		long dnNode; // junction ID
+		string laneBlockage;
+		string cameraID;
+		long cause;
+		octet source;
+		string sourceOther;
+		octet locationType;
+		octet locationCode;
+		string locationDetail;
+		PartnerDataSeq partner;
+		TowingDataSeq towing;
+		long long congStartDateTime;
+		long long congEndDateTime;
+		float congEndPointKm;
+		octet accidentType;
+		string accidentTypeOther;
+		octet roadState;
+		short fatalNo;
+		short seriousNo;
+		short slightNo;
+		long long timeOfRemoval;
+		string damage;
+		octet dangerType;
+		string dangerTypeOther;
+		string workPermitNo;
+		string contractCompany;
+		string supervisorName;
+		string supervisorContactNo;
+		octet roadWorkType;
+		string roadWorkTypeOther;
+		string valuable;
+		boolean clearByTP;
+		string clearTPOfficer;
+		string unattendedVehicleOther;
+		octet breakDownType;
+		string breakDownTypeOther;
+		short obstacleType;
+		string obstacleTypeOther;
+		octet trafficState;
+		octet weatherEvent;
+		octet weatherDetail;
+		octet opinion;
+		octet visibility;
+		string comments;
+	};
+	typedef sequence<IncidentData> IncidentDataSeq;
+	
+	struct LabelData {
+		short labeID;
+		string labelDesc;
+		short displaySeq;
+	}; 
+	typedef sequence<LabelData> LabelDataSeq;
+
+	struct RemoteCtrlData {
+		string equipType;
+		string equipID;
+		string cmdCode;
+		any cmdvalue;
+	};
+	typedef sequence<RemoteCtrlData> RemoteCtrlDataSeq;
+
+	struct PPCmdData {
+		long cmdID;
+		string sysID;
+		RemoteCtrlData ctrl;
+	};
+	typedef sequence<PPCmdData> PPCmdDataSeq;
+	
+	struct PredefPlanData {
+		long ppID;
+		string ppDesc;
+		short ppType;
+		long externalID;
+		short inhibition;
+		short fireMode;
+		short deactivation;
+		PPCmdDataSeq cmdList;
+	};
+	typedef sequence<PredefPlanData> PredefPlanDataSeq;
+	
+	struct VMSMsgData {
+		short categoryID;
+		string equipType;
+		string equipID;
+		string corridorCode;
+		octet inhibition;
+		long long lastUpdateTime;
+		any page;
+	};
+	typedef sequence<VMSMsgData> VMSMsgDataSeq;
+	
+	struct LineTextData {
+		string colorMsg;
+		string textMsg;
+	};
+	typedef sequence<LineTextData> LineTextDataSeq;
+	
+	struct EAPageData {
+		octet pageMode;
+		short templateID;
+		byteSeq graphicContents;
+		shortSeq pictoID;
+		LineTextDataSeq lineSeq;
+	};
+	typedef sequence<EAPageData> EAPageDataSeq;
+
+	struct EAMsgPageData {
+		octet displayMode;
+		octet toggleMode;
+		EAPageDataSeq eaPageDatSeq;
+	};
+	typedef sequence <EAMsgPageData> EAMsgPageDataSeq;
+
+	struct PGSPageData {
+		LineTextDataSeq lineSeq;
+	};
+	typedef sequence<PGSPageData> PGSPageDataSeq;  
+	
+	struct PGSMsgPageData {
+		octet messageMode;
+		octet displayMode;
+		short toggleTime;
+		short scrollingTime;
+		boolean schedule;
+		long long startDateTime;
+		long long endDateTime;
+		PGSPageDataSeq pgsPageSeq;
+	};
+	typedef sequence<PGSMsgPageData> PGSMsgPageDataSeq;
+	
+	struct EquipStatusData {
+		long long detTime;
+		string equipType;
+		string equipID;
+		string statusCode;
+		long statusValue;
+
+	};
+	typedef sequence<EquipStatusData> EquipStatusDataSeq;
+
+	struct DimLvl {
+		short dimLevel;
+		octet dimMode;
+	};
+
+	struct TechAlarmData {
+		string alarmID;
+		string equipID;
+		string failureClass;
+		long alarmCode;
+		long long detTime;
+		short status;
+	};
+	typedef sequence<TechAlarmData> TechAlarmDataSeq;
+
+	struct TrafficMeasureData {
+		string equipID;
+		long long detTime;
+		short laneID;
+		short laneType;
+		short measureType;
+		float averageSpeed;
+		unsigned short averageOccupancy;
+		float averageHeadway;
+		unsigned long volume;
+		unsigned short classCount1;
+		unsigned short classCount2;
+		unsigned short classCount3;
+		unsigned short classCount4;
+		unsigned short classCount5;
+	}; 
+	typedef sequence<TrafficMeasureData> TrafficMeasureDataSeq;
+
+	struct TrafficAlertData {
+		string alertID;
+		long long detTime;
+		string equipID;
+		short laneAffected;
+		string incidentType;
+	};
+	typedef sequence<TrafficAlertData> TrafficAlertDataSeq;
+
+	struct TravelTimeData {
+		long ODID;
+		octet travelTime; 
+		octet confidenceLevel; 
+		short measureType;
+		long long timeStamp;
+	};
+	typedef sequence< TravelTimeData > TravelTimeDataSeq;
+	
+	struct CMSInfoData {
+		string cmsID; 
+		long capacity; 
+		long avaiLots; 
+		long long detTime;
+	};
+	typedef sequence< CMSInfoData > CMSInfoDataSeq;	
+	
+	struct AlertSnapshotData {
+		string alertID; 
+		byteSeq snapshotFile; 
+	};
+	typedef sequence< AlertSnapshotData > AlertSnapshotDataSeq;
+
+	struct PictogramData {
+		long graphicID; 
+		long width; 
+		long height; 
+		long long checksum; 
+		byteSeq graphicContent; 
+		string description; 
+	};
+	typedef sequence< PictogramData > PictogramDataSeq;
+
+	struct LOSData {
+		string equipID;
+		long long detTime;
+		octet laneID;
+		octet laneType;
+		octet levelCode; 
+	};
+	typedef sequence< LOSData > LOSDataSeq;
+	
+	struct PhaseSplitDetailStruct {
+		char phaseId;
+		Word splitVal;		// (bit 15 set for seconds, clear for percent)
+		octet features;
+		char nextPhase;
+		octet allowLateDemands;
+	};
+	typedef sequence<PhaseSplitDetailStruct> PhaseSplitDetailStructSeq;	
+	
+	struct SplitPlanStruct {
+		Word siteID;
+		Word planNo;
+		octet flags;
+		Word dcl;
+		Word lateDemandThreshold;
+		sequence <PhaseSplitDetailStruct> phaseSeq;
+	};
+	typedef sequence<SplitPlanStruct> SplitPlanStructSeq;
+
+	struct SitePlanStatusStruct {
+		Word siteId;
+		octet planNos;
+		octet specialFacilities;
+		octet locks;
+	 };
+	typedef sequence<SitePlanStatusStruct> SitePlanStatusStructSeq;
+
+	struct SitePhaseStatusStruct {
+		Word siteId;
+		Word phaseData;
+		Word phaseTimes;
+		Word phaseSts;
+	 };
+	typedef sequence<SitePhaseStatusStruct> SitePhaseStatusStructSeq;
+
+	struct SMHeaderStruct {
+		octet ssNo;
+		octet ds;
+		Word nomCL;
+		Word actCL;
+		Word rl;
+		Word repSA;
+		octet byte1;
+		octet byte3;
+		octet byte4;
+		octet byte5;
+		octet byte6;
+		octet byte7;
+		octet byte8;
+		octet byte9;
+		octet byte10;
+	};
+
+	struct SMLaneDataStruct {
+		octet ds;
+		Word volume;
+	};
+	
+	struct SMSALKDataStruct {
+		Word siteID;
+		Word salkNo;
+		octet phaseTime;
+		octet voteValue;
+		octet byte1;
+		octet byte6;
+		octet byte7;
+		sequence<SMLaneDataStruct> laneData;
+	};
+
+	struct SMPlan0DataStruct {
+		sequence<octet> phaseTimes;
+	};
+
+	struct SMStruct {
+		string regionName;
+		SMHeaderStruct header;
+		sequence <SMSALKDataStruct> salkData;
+		SMPlan0DataStruct plan0;
+	};
+	typedef sequence <SMStruct> SMStructSeq;
+
+	struct GLIDEDetVolumeData {
+		long siteID;
+		short armNo;
+		octet detId;
+		long volume;
+		long long timeStamp;
+	};
+	typedef sequence< GLIDEDetVolumeData > GLIDEDetVolumeDataSeq;
+
+	struct FusedLinkSpeedData {
+		long linkID;
+		float fusedSpeed;
+		long long timeStamp;
+	};
+	typedef sequence< FusedLinkSpeedData > FusedLinkSpeedDataSeq;
+
+	struct AdjustedSpeedData {
+		string equipID;
+		float adjustedSpeed;
+		short measureType;
+		long long timestamp;
+	};
+
+	typedef sequence< AdjustedSpeedData > AdjustedSpeedDataSeq;
+
+		
+interface itransport_EA_Interface {
+
+	long ITPT_EA_Login(in string userName, in string password) raises (AuthenticationFailedException);
+	long ITPT_EA_Logout(in long sessionID) raises (InvalidSessionIdException);
+	long ITPT_EA_Ping (in long sessionID) raises (InvalidSessionIdException);
+	long ITPT_EA_Ctrl_Mode (in long sessionID, in short mode) raises (InvalidSessionIdException);
+	long ITPT_EA_IR (in long sessionID, inout IncidentData incidentRecord) raises (InvalidSessionIdException);
+	long ITPT_EA_IR_Finished (in long sessionID, in long eaIncidentID) raises (InvalidSessionIdException);
+	long ITPT_EA_IR_GetList (in long sessionID, out IncidentDataSeq irList) raises (InvalidSessionIdException);
+	long ITPT_EA_Equip_Status_Poll (in long sessionID, in string systemID, in string equipmentID, out EquipStatusDataSeq statusList) raises (InvalidSessionIdException);
+	long ITPT_EA_Equip_StatusAll_Poll (in long sessionID, in string systemID, out EquipStatusDataSeq statusList) raises (InvalidSessionIdException);
+	long ITPT_EA_RemoteControl (in long sessionID, in string systemID, in string execID, in string cmdID, in RemoteCtrlData ctrlDetail) raises (InvalidSessionIdException);
+	long ITPT_EA_PP_Insert (in long sessionID, in PredefPlanData pp, out long eaPlanID) raises (InvalidSessionIdException);
+	long ITPT_EA_PP_Update (in long sessionID, in PredefPlanData pp) raises (InvalidSessionIdException);
+	long ITPT_EA_PP_Delete (in long sessionID, in long eaPlanID) raises (InvalidSessionIdException);
+	long ITPT_EA_PP_GetList (in long sessionID, out PredefPlanDataSeq ppList) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSCate_Insert (in long sessionID, in short categoryID, in string categoryName) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSCate_Update (in long sessionID, in short categoryID, in string categoryName) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSCate_Delete (in long sessionID, in short categoryID) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSLibrary_Get (in long sessionID, in short categoryID, in string equipType, in string corridorCode, out VMSMsgDataSeq msgList) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSLibrary_Set (in long sessionID, in short categoryID, in string equipType, in string corridorCode, in VMSMsgDataSeq msgList) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSMessage_Get (in long sessionID, in string equipType, in string equipmentID, out VMSMsgData msg) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSLibrary_GetUpdate (in long sessionID, in string equipType, in long long startTime, in long long endTime, out VMSMsgDataSeq msgList) raises (InvalidSessionIdException);
+	long ITPT_EA_Tagging (in long sessionID, in string equipmentID, in short mode) raises (InvalidSessionIdException);
+	long ITPT_EA_Traffic_Alert_Ack (in long sessionID, in string alertID, in short status) raises (InvalidSessionIdException);
+	long ITPT_EA_Tech_Alarm_Ack (in long sessionID, in string systemID, in string alarmID) raises (InvalidSessionIdException);
+	long ITPT_EA_IR_Label_Update (in long sessionID, in short labelCategory, in LabelDataSeq labelDataList) raises (InvalidSessionIdException);
+	long ITPT_EA_PastTrafficMeasure_Get (in long sessionID, in long long startTime, in long long endTime) raises (InvalidSessionIdException);
+	long ITPT_EA_TravelTime_Get (in long sessionID, out TravelTimeDataSeq ttList) raises (InvalidSessionIdException);
+	long ITPT_EA_PastTravelTime_Get (in long sessionID, in long long startTime, in long long endTime, out TravelTimeDataSeq ttList) raises (InvalidSessionIdException);
+	long ITPT_EA_SystemSettings_Set (in long sessionID, in string configParamName, in string configParamValue) raises (InvalidSessionIdException);
+	long ITPT_EA_SystemSettings_Get (in long sessionID, in string configParamName, out string configParamValue) raises (InvalidSessionIdException);
+	long ITPT_EA_PGSCarparkData_Get (in long sessionID, in string carparkID, out CMSInfoData carparkInfo) raises (InvalidSessionIdException);
+	long ITPT_EA_PGSPastCarparkData_Get (in long sessionID, in long long startTime, in long long endTime) raises (InvalidSessionIdException);
+	long ITPT_EA_AlertSnapshot_Get (in long sessionID, in string alertID) raises (InvalidSessionIdException);
+	long ITPT_EA_FusedLinkSpeed_Set (in long sessionID, in FusedLinkSpeedDataSeq fusedLinkSpeedDataList) raises (InvalidSessionIdException);
+	long ITPT_EA_IR_SetList (in long sessionID, in IncidentDataSeq irList) raises (InvalidSessionIdException);
+	long ITPT_EA_TravelTime_Update (in long sessionID, in TravelTimeDataSeq ttList) raises (InvalidSessionIdException);
+	long ITPT_EA_SitePlan_Set (in long sessionID, in SplitPlanStructSeq splitPlanStructList) raises (InvalidSessionIdException);
+	long ITPT_EA_SitePlan_Change (in long sessionID, in SitePlanStatusStructSeq sitePlanStatusStructList) raises (InvalidSessionIdException);
+	long ITPT_EA_PhaseTime_Changes (in long sessionID, in SitePhaseStatusStructSeq sitePhaseStatusStructList) raises (InvalidSessionIdException);
+	long ITPT_EA_CycleTime_Set (in long sessionID, in SMStructSeq smStructList) raises (InvalidSessionIdException);
+	long ITPT_EA_GLIDEDet_Volume_Set (in long sessionID, in GLIDEDetVolumeDataSeq glideDetVolumeDataList) raises (InvalidSessionIdException);
+	long ITPT_EA_PastTechAlarm_Get (in long sessionID, in string systemID, in long long startTime, in long long endTime, out TechAlarmDataSeq alarmList) raises (InvalidSessionIdException);
+	long ITPT_EA_PastTrafficAlert_Get (in long sessionID, in long long startTime, in long long endTime, out TrafficAlertDataSeq alertList) raises (InvalidSessionIdException);
+	long ITPT_EA_DefaultVMSMessage (in long sessionID, in string equipmentID, in VMSMsgData msg) raises (InvalidSessionIdException);
+	long ITPT_EA_Shutdown_Signal (in long sessionID, in long long shutdowndateTime, in short status) raises (InvalidSessionIdException);
+	long ITPT_EA_VMSDisplayAll_Poll (in long sessionID, in string systemID, out VMSMsgDataSeq msgList) raises (InvalidSessionIdException);
+
+}; // end of itransport_EA_Interface
+
+interface EA_itransport_Interface {
+
+	long EA_ITPT_Login (in string userName, in string password, in long long startDT, in long long endDT) raises (AuthenticationFailedException);
+	long EA_ITPT_Logout (in long sessionID) raises (InvalidSessionIdException);
+	long EA_ITPT_Ping (in long sessionID) raises (InvalidSessionIdException);
+	long EA_ITPT_Traffic_Measure (in long sessionID, in TrafficMeasureDataSeq tmList) raises (InvalidSessionIdException);
+	long EA_ITPT_Traffic_Alert (in long  sessionID, in TrafficAlertData alert) raises (InvalidSessionIdException);
+	long EA_ITPT_Equip_Status (in long sessionID, in EquipStatusDataSeq statusList) raises (InvalidSessionIdException);
+	long EA_ITPT_Tech_Alarm (in long sessionID, in TechAlarmDataSeq alarmList) raises (InvalidSessionIdException);
+	long EA_ITPT_TechAlarm_Pending (in long sessionID, in string systemID, in TechAlarmDataSeq alarmList) raises (InvalidSessionIdException);
+	long EA_ITPT_TrafficAlert_Pending (in long sessionID, in TrafficAlertDataSeq alertList) raises (InvalidSessionIdException);
+	long EA_ITPT_Equip_Status_InitialAll (in long sessionID, in string systemID, in EquipStatusDataSeq statusList) raises (InvalidSessionIdException);
+	long EA_ITPT_End_Of_InitialSending (in long sessionID) raises (InvalidSessionIdException);
+	long EA_ITPT_RemoteCtrl_Resp (in long sessionID, in string execID, in string cmdID, in long execStatus) raises (InvalidSessionIdException);
+	long EA_ITPT_TravelTime_Update (in long sessionID, in TravelTimeDataSeq ttList) raises (InvalidSessionIdException);
+	long EA_ITPT_VMSMessage_Update (in long sessionID, in string equipType, in string equipmentID, in VMSMsgData msg) raises (InvalidSessionIdException);
+	long EA_ITPT_PGSCarparkData_Set (in long sessionID, in CMSInfoDataSeq carparkInfoList) raises (InvalidSessionIdException);
+	long EA_ITPT_LOS_Set (in long sessionID, in LOSDataSeq losDataList) raises (InvalidSessionIdException);
+	long EA_ITPT_AdjustedSpeed_Set (in long sessionID, in AdjustedSpeedDataSeq adjustedSpeedDataList) raises (InvalidSessionIdException);
+	long EA_ITPT_PGSPastCarparkData_Start (in long sessionID, in long numOfCarparks) raises (InvalidSessionIdException);
+	long EA_ITPT_PGSPastCarparkData_End (in long sessionID) raises (InvalidSessionIdException);
+	long EA_ITPT_AlertSnapshot (in long sessionID, in string alertID, in AlertSnapshotData snapshot) raises (InvalidSessionIdException);
+	long EA_ITPT_VMSMessage_InitialAll (in long sessionID, in string systemID, in VMSMsgDataSeq vmsMsgDataList) raises (InvalidSessionIdException);
+	long EA_ITPT_PGSPastCarparkData_Set (in long sessionID, in CMSInfoDataSeq carparkInfoList) raises (InvalidSessionIdException);
+	long EA_ITPT_PastTrafficMeasure_Start (in long sessionID, in long numOfDetectors) raises (InvalidSessionIdException);
+	long EA_ITPT_PastTrafficMeasure_End (in long sessionID) raises (InvalidSessionIdException);
+	long EA_ITPT_PastTrafficMeasure_Set (in long sessionID, in TrafficMeasureDataSeq tmList) raises (InvalidSessionIdException);
+
+}; //end of EA_itransport_Interface
+
+};// end of module

@@ -1,0 +1,167 @@
+/*
+	V510_37.sqs
+
+	Script Name:  C:\Temp\SingleChangeV50SP1.sqs
+	Description : Add new attribute to ChangeStatus nonpersistent sets.
+	Specification Name/Bug Number(Issue Number) : 07759CR
+*/
+
+/************** Add Column to WOCHANGESTATUS Table **************/
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ( 
+'WOCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',5,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL
+)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ( 
+'WOCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',5,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('WOCHANGESTATUS','SINGLECHANGE',NULL,NULL,'N',NULL,'N','N','N','N','N')
+go
+
+
+
+/************** Add Column to RFQCHANGESTATUS Table **************/
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ( 
+'RFQCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',4,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record',999,NULL
+)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ( 
+'RFQCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',4,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('RFQCHANGESTATUS','SINGLECHANGE',NULL,NULL,'N',NULL,'N','N','N','N','N')
+go
+
+
+
+/************** Add Column to POCHANGESTATUS Table **************/
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ( 
+'POCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',4,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL
+)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ( 
+'POCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',4,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('POCHANGESTATUS','SINGLECHANGE',NULL,NULL,'N',NULL,'N','N','N','N','N')
+go
+
+
+
+/************** Add Column to PRCHANGESTATUS Table **************/
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ( 
+'PRCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',4,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL
+)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ( 
+'PRCHANGESTATUS','SINGLECHANGE','SINGLECHANGE',4,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('PRCHANGESTATUS','SINGLECHANGE',NULL,NULL,'N',NULL,'N','N','N','N','N')
+go
+
+
+
+/************** Add Column to INVOICECHGSTAT Table **************/
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ( 
+'INVOICECHGSTAT','SINGLECHANGE','SINGLECHANGE',5,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL
+)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ( 
+'INVOICECHGSTAT','SINGLECHANGE','SINGLECHANGE',5,'INTEGER',4,0,'Y',NULL,NULL,'N','N',NULL,NULL,'Y','N','N','Is this a status change for a single record?','N',NULL,'Single Record?',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('INVOICECHGSTAT','SINGLECHANGE',NULL,NULL,'N',NULL,'N','N','N','N','N')
+go
+
+

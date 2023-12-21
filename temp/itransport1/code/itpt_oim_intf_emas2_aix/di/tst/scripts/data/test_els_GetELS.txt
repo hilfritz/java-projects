@@ -1,0 +1,5 @@
+# Test inputs for GetELS 
+######################################################################
+4			# tester command (4: test GetELS)
+520			# ELSID to retrieve 
+0			# tester command (0: Exit)

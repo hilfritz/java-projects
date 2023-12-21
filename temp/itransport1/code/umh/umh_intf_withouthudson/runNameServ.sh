@@ -1,0 +1,1 @@
+vbj -Dborland.enterprise.licenseDir=/app/mxadmin/BorlandEnterpriseServer/var/servers/umhservapp/adm -Dvbroker.se.iiop_tp.scm.iiop_tp.listener.port=21000 -DORBInitRef=NameService=corbaloc:iiop:192.168.10.10:21000/NameService com.inprise.vbroker.naming.ExtFactory

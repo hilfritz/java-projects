@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui"
+      xmlns:templates="http://www.oracle.com/discoverer/portletprovider">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="../common/message_box_template.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+        <data name="stateData">
+          <method class="oracle.discoverer.applications.portletprovider.view.StateData"
+                  method="getStateData"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="${uix.data.nls.low_portlet_options_page_title}"/>
+          </metaContainer>
+          <contents>
+            <body>
+              <contents>
+                <form name="pageForm"
+                      destination="${uix.data.contextData.portalBaseURL}"
+                      method="POST">
+                  <contents>
+                    <formValue name="stateString"
+                               value="${uix.data.stateData.stateString}"/>
+                    <tableLayout width="90%" summary="">
+                      <contents>
+                        <rowLayout>
+                          <contents>
+                            <templates:message_box_template/>
+                          </contents>
+                        </rowLayout>
+                        <rowLayout>
+                          <contents>
+                            <pageLayout
+                                        title="${uix.data.nls.portlet_options_edit_defaults_page_header}">
+                              <pageButtons>
+                                <pageButtonBar>
+                                  <contents>
+                                    <button textAndAccessKey="${uix.data.nls.help_button_prompt}"
+                                            destination="${uix.helpTopic.clws_po}"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.cancel_button_prompt}"
+                                                  event="CancelListOfWorksheetsUpdate"/>
+                                    <submitButton textAndAccessKey="${uix.data.nls.continue_button_prompt}"
+                                                  event="SetPortletOptions"/>
+                                  </contents>
+                                </pageButtonBar>
+                              </pageButtons>
+                              <pageStatus>
+                                <styledText styleClass="OraInstructionText"
+                                            text="${uix.data.nls.portlet_options_edit_defaults_page_header_desc}"/>
+                              </pageStatus>
+                              <contents>
+                                <header
+                                        text="${uix.data.nls.display_options_header}">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText"
+                                                text="${uix.data.nls.low_portlet_options_display_header_desc}"/>
+                                    <spacer height="8"/>
+                                    <labeledFieldLayout cols="1" labelWidth="20%">
+                                      <contents>
+                                        <inlineMessage>
+                                          <contents>
+                                            <spacer height="8"/>
+                                          </contents>
+                                        </inlineMessage>
+                                        <rowLayout>
+                                          <contents>
+                                            <styledText styleClass="OraInstructionText"
+                                                        text="${uix.data.nls.portlet_title_label}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <textInput columns="50"
+                                                       name="portletTitle"
+                                                       text="${uix.eventResult.portletTitle}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <inlineMessage>
+                                          <contents>
+                                            <spacer height="8"/>
+                                          </contents>
+                                        </inlineMessage>
+                                        <rowLayout>
+                                          <contents>
+                                            <styledText styleClass="OraInstructionText"
+                                                        text="${uix.data.nls.low_num_of_wbs}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <radioButton name="numberToShow"
+                                                         text="${uix.data.nls.low_portlet_options_show_all}"
+                                                         value="ALL"
+                                                         selected="${'ALL' == uix.eventResult.numberToShow}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <spacer/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <radioButton name="numberToShow"
+                                                         text="${uix.data.nls.low_portlet_options_limit_list_to}"
+                                                         value="LIMIT"
+                                                         selected="${'LIMIT' == uix.eventResult.numberToShow}"/>
+                                            <spacer width="8"/>
+                                            <choice name="numberToShowValue"
+                                                    selectedValue="${uix.eventResult.numberToShowValue}">
+                                              <contents>
+                                                <option text="5" value="5"/>
+                                                <option text="10" value="10"/>
+                                                <option text="15" value="15"/>
+                                                <option text="20" value="20"/>
+                                                <option text="25" value="25"/>
+                                              </contents>
+                                            </choice>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <styledText styleClass="OraInstructionText"
+                                                        text="${uix.data.nls.low_display_columns_label}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <checkBox name="displayColumnName"
+                                                      checked="true"
+                                                      disabled="true"
+                                                      text="${uix.data.nls.low_portlet_options_name_choice}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <spacer/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <checkBox name="displayColumnDescription"
+                                                      checked="${'on' == uix.eventResult.displayColumnDescription}"
+                                                      text="${uix.data.nls.low_portlet_options_desc_choice}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <spacer/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <checkBox name="displayColumnModifiedDate"
+                                                      checked="${'on' == uix.eventResult.displayColumnModifiedDate}"
+                                                      text="${uix.data.nls.low_portlet_options_modified_date_choice}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <spacer/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <checkBox name="displayColumnCreationDate"
+                                                      checked="${'on' == uix.eventResult.displayColumnCreationDate}"
+                                                      text="${uix.data.nls.low_portlet_options_creation_date_choice}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <spacer/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout>
+                                          <contents>
+                                            <checkBox name="displayColumnOwner"
+                                                      checked="${'on' == uix.eventResult.displayColumnOwner}"
+                                                      text="${uix.data.nls.low_portlet_options_owner_choice}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <inlineMessage>
+                                          <contents>
+                                            <spacer height="8"/>
+                                          </contents>
+                                        </inlineMessage>
+                                        <rowLayout
+                                                   rendered="${uix.eventResult.showDisplayFilter}">
+                                          <contents>
+                                            <styledText styleClass="OraInstructionText"
+                                                        text="${uix.data.nls.low_low_filter_wbs_by}"/>
+                                          </contents>
+                                        </rowLayout>
+                                        <rowLayout
+                                                   rendered="${uix.eventResult.showDisplayFilter}">
+                                          <contents>
+                                            <textInput name="displayFilter"
+                                                       columns="20"
+                                                       text="${uix.eventResult.displayFilter}"/>
+                                          </contents>
+                                        </rowLayout>
+                                      </contents>
+                                    </labeledFieldLayout>
+                                  </contents>
+                                </header>
+                                <header
+                                        text="${uix.data.nls.viewer_options_header}">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText"
+                                                text="${uix.data.nls.low_portlet_options_viewer_header_desc}"/>
+                                    <spacer height="4"/>
+                                    <messageComponentLayout cols="1"
+                                                            promptWidth="20%">
+                                      <contents>                                        
+                                        <messageCheckBox name="launchViewerNewWindow"
+                                                         checked="${'on' == uix.eventResult.launchViewerNewWindow}"
+                                                         text="${uix.data.nls.portlet_options_launch_viewer_new_window_checkbox}"/>
+                                      </contents>
+                                    </messageComponentLayout>
+                                  </contents>
+                                </header>
+                              </contents>
+                            </pageLayout>
+                          </contents>
+                        </rowLayout>
+                      </contents>
+                    </tableLayout>
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.ListOfWorksheetsPortletOptionsData"
+              method="loadCustomizePortletOptionsPage"/>
+    </event>
+  </handlers>
+</page>

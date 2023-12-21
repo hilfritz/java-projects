@@ -1,0 +1,46 @@
+##############################################################################
+#
+# Properties of Dissemination Server Web Service
+#
+##############################################################################
+
+
+##############################################################################
+# Parameters for MYSQL DB
+##############################################################################
+#MYSQL_HOSTNAME=localhost
+#MYSQL_HOSTNAME=10.66.66.12
+MYSQL_HOSTNAME=136.10.3.68
+MYSQL_PORT=3306
+MYSQL_DBNAME=DissemDB
+
+
+# For JSP authenicate web service to external party
+LOGIN_USRENAME=DissemCorba
+#LOGIN_PASSWORD=Mgpk714v8CWaN7/RijNvIQ==
+LOGIN_PASSWORD=9(&1-i848`lo==
+
+# For JSP web service to external party
+WEBSVC_USRENAME=DissemJSP
+WEBSVC_PASSWORD=9(&1;)&`lo7:'==
+#WEBSVC_USRENAME=DissemCorba
+#WEBSVC_PASSWORD=R6jAKSXxvsFIoA8YaXWIAw==
+#WEBSVC_PASSWORD=Mgpk714v8CWaN7/RijNvIQ==
+
+# For Axis web service
+XMLFileDir=/usr/local/apache-tomcat-6.0.18/webapps/Dissem/wsInf/xmls
+ImageFileDir=/usr/local/apache-tomcat-6.0.18/webapps/Dissem/wsInf/images
+StaticFileDir=/usr/local/apache-tomcat-6.0.18/webapps/Dissem/wsInf/staticfiles
+ERPFile=dissemEPxml
+RoadworkFile=dissemROxml
+PlannedRoadOpeningFile=dissemPRxml
+IncidentFile=dissemICxml
+TrafficInfoFile=dissemTDxml
+TravelTimeFile=dissemTTxml
+AlarmFile=dissemTAxml
+VMSFile=dissemVMxml
+PGSFile=dissemPGxml
+TrafficTimeFile=dissemTDTimexml
+TrafficSpeedFile=dissemTSpdxml
+TrafficVolumeFile=dissemTVolxml
+EATravelTimeFile=dissemTTEaxml

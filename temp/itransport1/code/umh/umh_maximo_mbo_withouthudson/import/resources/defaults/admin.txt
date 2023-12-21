@@ -1,0 +1,11 @@
+// All the messages that are for the administration components.
+connected=Connected to Server
+disconnected=Disconnected from Server
+connecting=Connecting to Server
+shutdown=Are you sure? This will logoff all users of this server!
+passwd=Error in Username or Password
+nyi=Sorry, This Feature is Not Yet Implemented
+exit=Are you sure you want to exit?
+start=Attempt to start remote server?
+started=Server Started
+host=Host: {0}

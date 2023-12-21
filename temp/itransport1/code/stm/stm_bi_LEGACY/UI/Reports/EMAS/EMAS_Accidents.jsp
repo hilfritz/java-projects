@@ -1,0 +1,157 @@
+<%-- 
+    Document    : EMAS_Accidents.jsp
+    Created     : Feb 8, 2012, 10:46:05 AM
+
+    History     : 
+
+    Date           User        Comments
+    24.05.2012      HT         Modified 
+--%>
+
+<%@ include file="../../websession.jsp"%>
+
+<html>
+    
+    <head>
+        <meta http-equiv="Content-Language" content="en-us">
+        <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+        <meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+        <meta name="ProgId" content="FrontPage.Editor.Document">
+        <title>EXPRESSWAY - Accident Along Expressway</title>
+        <link type="text/css" href="../../css/jspPages.css" rel="Stylesheet"/>    
+    </head>
+    
+    <%@ include file="../../webspecifics.jsp"%>
+    
+    <script language="javascript">
+        function validateForm(form)
+        {
+		  var getNewDate = new Date();		  
+
+		  var getSetDate = new Date(form.SelYear.value, form.SelMonth.value-1, getNewDate.getDate());
+
+  	 	  document.TowServRepCfgFrm.SetKey.value = setKeyDB(getNewDate, getSetDate);
+
+                form.submit();
+
+            return true;	
+        }
+    </script>
+    
+    <body>
+
+        <div align="center">
+
+            <div align="center" style="width: 1024px;">
+                <br>
+                    <p><b><font color="#000000" size="3" face="Arial">Accident Along Expressway</font></b></p>
+                    <br>
+                    <table>
+                        <tr>
+                            <td align="left">
+                            <ol>
+                                <font face="Bookman Old Style" size="2" color="#000000"><li>Select year and month.</li></font>
+                                <font face="Bookman Old Style" size="2" color="#000000"><li>Select towing type.</li></font>
+                                <font face="Bookman Old Style" size="2" color="#000000"><li>Select report display format.</li></font>
+                                <font face="Bookman Old Style" size="2" color="#000000"><li>Click "Submit" button to generate report.</li></font>
+                            </ol>
+                            </td>
+                        </tr>
+                    </table>
+                <br>
+
+                <form name="TowServRepCfgFrm" method="POST" action="<%=EMASDir%>RepGenEMAS.jsp?Sel=13" target="_self">
+
+                    <table border="1" cellpadding="0" cellspacing="0"width="75%" style="border-style:1px ridge #2e4057">
+
+                        <tr>
+                            <td width="50%" height="30">
+                                <p align="center"><font face="Bookman Old Style" size="2" color="#2e4057"><b>Year&nbsp;<select size="1" name="SelYear">
+                        <%
+                                Calendar cal = Calendar.getInstance();
+                                int currYear = cal.get(Calendar.YEAR);
+                                int currMon = cal.get(Calendar.MONTH)+1;
+                                int year = 0;
+                                String mon = null;
+                                for (int i=4;i>=0;i--)
+                                {      
+                                        year = currYear - i;
+                                        if (year==currYear)
+                                        {
+                        %>    
+                                <option value=<%=year%> selected><%=year%></option>
+                        <%
+                                        }
+                                        else
+                                        {
+                        %>
+                                <option value=<%=year%>><%=year%></option>
+                        <%
+                                        }
+                                }
+                        %>
+
+                                </select>&nbsp;Month&nbsp;<select size="1" name="SelMonth">
+                        <%
+                                for (int i=1;i<=12;i++)
+                                {
+                                        if (i>=10)
+                                                mon = ""+i;
+                                        else
+                                                mon = "0"+i;
+                                        if (i==currMon)
+                                        {
+                        %>
+                                <option value=<%=mon%> selected><%=mon%></option>
+                        <%
+                                        }
+                                        else
+                                        {
+                        %>
+                                <option value=<%=mon%>><%=mon%></option>
+                        <%
+                                        }
+                                }
+                        %>
+                                </select></b></font>
+                            </td>
+
+                            <td width="50%" height="30" align="center">
+                                <p align="center"><font face="Bookman Old Style" size="2" color="#2e4057"><b>Types</b>&nbsp;
+                                    <select size="1" name="SelType">
+                                            <option value="1">Assist</option>     
+                                            <option value="3">Move-off</option>
+                                            <option value="13">All</option>    
+                                    </select>
+                                </p>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td width="100%" colspan="2" height="30">
+                                <p align="center">
+                                    <font color="#2e4057" face="Bookman Old Style" size="2"><b>&nbsp;Report Format:&nbsp;</b>
+                                    &nbsp;<input type="radio" value="PDF" name="DisplayType" checked>PDF&nbsp;&nbsp; 
+                                    <input type="radio" value="HTMLCSS" name="DisplayType">HTML&nbsp;&nbsp; 
+                                    <input type="radio" value="CSV" name="DisplayType">CSV</font>
+                                </p>
+                            </td>
+                        </tr>
+                        
+                    </table>
+                                
+                    <input type="hidden" name="SetKey" value="">
+                    
+                </form>
+
+                <p align="center">
+                    <input type="button" value="Submit" id="jButton" tabindex="3"  onClick="javascript: return validateForm(TowServRepCfgFrm);">
+                </p>
+            
+            </div>
+                                
+        </div>
+                                
+    </body>
+
+</html>

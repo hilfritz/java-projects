@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<parent>
+		<artifactId>itpt_corba_runnable_jar</artifactId>
+		<groupId>itransport</groupId>
+		<version>RP147-SNAPSHOT</version>
+		<relativePath>../pom-corba-runnable-jar.xml</relativePath>
+	</parent>
+
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>itransport.tim</groupId>
+	<artifactId>itpt_tim</artifactId>
+	<version>RP147-SNAPSHOT</version>
+	
+	<dependencies>
+		<dependency>
+			<groupId>commons-dbcp</groupId>
+			<artifactId>commons-dbcp</artifactId>
+			<version>1.4</version>
+			<type>jar</type>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>commons-pool</groupId>
+			<artifactId>commons-pool</artifactId>
+			<version>1.5.6</version>
+			<type>jar</type>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j-rolling-appender</artifactId>
+			<version>20110725-1953-1.2.15</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+	<properties>
+		<project.scriptTemplate>${basedir}/resources/templates/start_tihub.vm</project.scriptTemplate>
+		<project.dataTemplate>${basedir}/resources/templates/tihub.properties.vm</project.dataTemplate>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>visibroker-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>generate-java-files-from-idl-files</id>
+						<configuration>
+							<outputDirectory>target/generated</outputDirectory>
+							<sources>
+								<source>${project.idl.directory}/itransportIDL.idl</source>
+								<source>${project.idl.directory}/itransportIDL_ea.idl</source>
+								<source>${project.idl.directory}/oi_emas2_data.idl</source>
+								<source>${project.idl.directory}/oi_st_data.idl</source>
+								<source>${project.idl.directory}/oi_kpe_data.idl</source>
+								<source>${project.idl.directory}/oi_glide_data.idl</source>
+								<source>${project.idl.directory}/ts_oie_data.idl</source>
+								<source>${project.idl.directory}/erp_oie_data.idl</source>
+								<source>${project.idl.directory}/je1_oie_data.idl</source>
+								<source>${project.idl.directory}/oi_umh_data.idl</source>
+								<source>${project.idl.directory}/oi_kpe_itpms.idl</source>
+								<source>${project.idl.directory}/oi_tcs_data.idl</source>
+								<source>${project.idl.directory}/dem_oieIDL.idl</source>
+								<source>${project.idl.directory}/oie_demIDL.idl</source>
+								<source>${project.idl.directory}/dem_dissIDL.idl</source>
+								<source>${project.idl.directory}/dem_temIDL.idl</source>
+								<source>${project.idl.directory}/tem_demIDL.idl</source>
+								<source>${project.idl.directory}/sysaw_tim.idl</source>
+								<source>${project.idl.directory}/dem_simIDL.idl</source>
+								<source>${project.idl.directory}/dem_webIDL.idl</source>
+							</sources>
+							<includes />
+							<options />
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

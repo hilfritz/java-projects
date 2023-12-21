@@ -1,0 +1,9 @@
+SCC = This is a Source Code Control file
+
+[Simulation.dsp]
+SCC_Aux_Path = "F:\VCRepository\Simulation"
+SCC_Project_Name = "$/Simulation", ILAAAAAA
+
+[Simulation.dsw]
+SCC_Aux_Path = "E:\LDS\SimulationDB"
+SCC_Project_Name = "$/ITransport.Simulation/IMPLEMENTATION/Simulation", HRAAAAAA

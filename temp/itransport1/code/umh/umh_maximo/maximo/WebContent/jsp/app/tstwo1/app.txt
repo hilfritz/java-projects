@@ -1,0 +1,23 @@
+QUERYALL=All Work Orders
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search
+SUMMARYWO=Work Order {0} is now a Summary Work Order
+DETAILWO=Work Order {0} is now a Detail Work Order
+REMOVESAFETY=Are you sure you want to remove this Safety Plan?
+REMOVEWORK=Are you sure you want to remove this Work Plan?
+SAFETYPLANCHECKBOX=You must select at least one checkbox for this option
+NOWP=You cannot perform this action if there is not a Work Plan.
+NOTAPPROVED=You cannot report actuals on unapproved Work Orders.
+NOCATALOGS=There are no catalogs to choose from.
+ALREADYATTOP=You are already at the top of the hierarchy.
+NEEDTOSAVE=You need to save before traversing hierarchy.
+PARENTASSIGNED=Work Order {0} has been assigned a new parent {1}
+FOLLOWUPWO=Work Order {0} has been generated.
+ROUTEAPPLIED=Route has been applied.
+workplanWO=The work plan of work order {0} has been removed.
+safeplanWO=The safety plan of work order {0} has been removed.
+//for print documents action
+workpackrpt=woprint_act.rox
+NOASSIGNMENTS=You cannot perform this action if there are no assignments.
+NORESERVES=You cannot perform this action if there are no inventory reservations.
+NOWPTOOL=You cannot perform this action if there are no work plan tools.

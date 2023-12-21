@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+
+<project name="MAXIMO" default="earBuild" basedir=".">
+	<description>
+		This buildfile is used to build the MAXIMO Enterprise Archive File(acweb.ear). 
+		To build the file run ant tool from the MAXIMO root directory. The ear file
+		will get created in the build directory.
+	</description>
+
+	<taskdef name="changeContextRoot" classname="psdi.ant.ChangeWebModuleContextTask" classpath="." />
+	<!--                                                                                      -->
+	<!-- This target sets up all the environment properties to be used by other targets       -->
+	<!-- of this file. Note that these properties can be referenced directly in the batch     -->
+	<!-- file using the -D parameter to the ant tool, if you need to override the values that -->
+	<!-- are specified here. It is recommended to that you override the values from the batch -->
+	<!-- file.                                                                                -->
+	<!--                                                                                      -->
+
+	<target name="init" 
+	        description="Initializes the directories and file names">
+
+		<property name="maximo.acweb_contextroot" value="/acweb"/>
+	        
+		<!-- This property indicates MAXIMO installation directory. -->
+		<property name="maximo.rootdir" value="."/>
+
+		<!-- This property indicates directory where the files need to be created. -->
+		<property name="maximo.builddir" value="${maximo.rootdir}/build"/>
+
+		<property name="maximo.acwebear" value="acweb.ear"/>
+		<property name="maximo.acwebwar" value="acweb.war"/>
+
+		<property name="maximo.acwebwebxmlfile" value="${maximo.rootdir}/WebContent/actfiles/activeportal/WEB-INF/web.xml"/>
+        <property name="maximo.acwebappxmlfile" value="${maximo.rootdir}/src/META-INF/acweb-application.xml"/>
+
+        <property name="acweb.lib.acweb" value="acweb.jar"/>
+		<property name="acweb.lib.axis" value="axis.jar"/>
+		<property name="acweb.lib.commonsdiscovery" value="commons-discovery.jar"/>
+		<property name="acweb.lib.commonslogging" value="commons-logging.jar"/>
+		<property name="acweb.lib.i18n" value="i18n.jar"/>
+		<property name="acweb.lib.idapi" value="idapi.jar"/>
+		<property name="acweb.lib.jaxrpc" value="jaxrpc.jar"/>
+		<property name="acweb.lib.log4j124" value="log4j-1.2.4.jar"/>
+		<property name="acweb.lib.resources" value="resources.jar"/>
+		<property name="acweb.lib.resourcesenUS" value="resources_en_US.jar"/>
+		<property name="acweb.lib.saaj" value="saaj.jar"/>
+		<property name="acweb.lib.struts" value="struts.jar"/>
+		<property name="acweb.lib.wsdl4j" value="wsdl4j.jar"/>
+		<property name="acweb.lib.xerces" value="xerces.jar"/>
+        <property name="acweb.javadlls" value="javadlls.jar"/>
+        <property name="acweb.activation" value="activation.jar"/>
+        <property name="acweb.mail" value="mail.jar"/>
+		<property name="acweb.encrypt" value="encrypt.jar"/>
+                		
+		<property name="maximo.acwebwarfile" value="${maximo.builddir}/${maximo.acwebwar}"/>
+		<property name="maximo.acwebearfile" value="${maximo.builddir}/${maximo.acwebear}"/>
+		
+		
+		<!-- This property indicates all the common third party dependent library jar files that  -->
+		<!-- need to be included in the EAR file.                                                 -->		
+		<!-- File included are:                                                                   -->				
+		<!--     B2B client jar file:  B2B Client jar file                                        -->		
+		<!--     B2B server jar file:  B2B Server jar file                                        -->		
+		<property name="acweb.commonlibs1" value="${acweb.lib.acweb} ${acweb.lib.axis} ${acweb.lib.commonsdiscovery} ${acweb.lib.commonslogging} ${acweb.lib.i18n} "/>
+		<property name="acweb.commonlibs2" value="${acweb.lib.idapi} ${acweb.lib.jaxrpc} ${acweb.lib.log4j124} ${acweb.lib.resources} ${acweb.lib.resourcesenUS} "/>
+		<property name="acweb.commonlibs3" value="${acweb.lib.saaj} ${acweb.lib.struts} ${acweb.lib.wsdl4j} ${acweb.lib.xerces} "/>
+		<property name="acweb.commonlibs4" value="${acweb.javadlls} ${acweb.activation} ${acweb.mail} ${acweb.encrypt} "/>
+		<!-- This property indicate a class path manifest entry value for modules that depend   -->
+		<!-- on these classes.                                                                  -->
+		<!-- File included are:                                                                 -->		
+		<!--     mbo jar file:    MAXIMO Business object classes                                -->		
+		<!--     common libraries: All the common library files                                 -->		
+		<!--     inet jar file:    SQL Server JDBC driver (can be removed if you use oracle)    -->		
+		<property name="maximo.acwebclasspath" value="${acweb.commonlibs1} ${acweb.commonlibs2} ${acweb.commonlibs3}"/>
+		<!-- Create the build directory, if it is not already created. -->
+		<mkdir dir="${maximo.builddir}"/>
+
+		<changeContextRoot weburi="${maximo.acwebwar}"
+                         contextroot="${maximo.acweb_contextroot}" 
+                         appxml="${maximo.acwebappxmlfile}"/>
+	</target>
+	
+	<!--                                                                                     -->
+	<!-- This target builds a acweb war file, which contains a servlet for loading MAXIMO      -->
+	<!-- Business Objects. This target does not need to be changed for any customization.    -->
+	<!--                                                                                     -->
+
+	<target name="acwebWarBuild" 
+	        depends="init" 
+	        description="Builds the MAXIMO Web Application Archive File for Business Objects (mbo.war) file">
+	        
+		<xmlvalidate file="${maximo.acwebwebxmlfile}" warn="false">
+		  <dtd publicId="-//Sun Microsystems, Inc.//DTD Web Application 2.2//EN"
+		       location="${maximo.rootdir}/WebContent/WEB-INF/web-app_2_2.dtd"/>
+		</xmlvalidate>
+		
+		<war destfile="${maximo.acwebwarfile}" webxml="${maximo.acwebwebxmlfile}" index="true">
+			<fileset dir="${maximo.rootdir}/WebContent/actfiles/activeportal">
+				<include name="channels/**/*.*"/>
+				<include name="common/**/*.*"/>
+				<include name="css/**/*.*"/>
+				<include name="downloads/**/*.*"/>
+				<include name="dtd/**/*.*"/>
+				<include name="eanalysis/**/*.*"/>
+				<include name="errors/**/*.*"/>
+				<include name="filesfolders/**/*.*"/>
+				<include name="help/**/*.*"/>
+				<include name="images/**/*.*"/>
+				<include name="js/**/*.*"/>
+				<include name="logs/**/*.*"/>
+				<include name="newrequest/**/*.*"/>
+				<include name="options/**/*.*"/>
+				<include name="portlets**/*.*"/>
+				<include name="private/**/*.*"/>
+				<include name="requests/**/*.*"/>
+				<include name="viewer/**/*.*"/>
+				<include name="WEB-INF/**/*.*"/>
+                <exclude name="WEB-INF/web.xml"/>
+				<include name="authenticate.jsp"/>
+				<include name="login.jsp"/>
+				<include name="logout.jsp"/>
+			</fileset>
+  		</war>
+	</target>
+	
+	
+	<!--                                                                                     -->
+	<!-- This target builds a maximo EAR file, which contains a all files needed to run      -->
+	<!-- MAXIMO Application. This target include all the required modules of MAXIMO.         -->
+	<!-- If you have added any additional modules to MAXIMO application, make sure to        -->
+	<!-- include the module jar files in this target, so that the modules get added to the   -->
+	<!-- EAR file. This target also adds any third-party dependent libraries used by MAXIMO  -->
+	<!-- like JDBC drivers, xml parsers etc. If you have extended MAXIMO and your extension  -->
+	<!-- code depends on any third party libraries, include them in this target.             -->
+	<!--                                                                                     -->
+
+	<target name="earBuild" 
+	        depends="init, acwebWarBuild" 
+	        description="Builds the MAXIMO Enterprise Archive File (acweb.ear) file">
+
+
+		<xmlvalidate file="${maximo.acwebappxmlfile}" warn="false">
+		  <dtd publicId="-//Sun Microsystems, Inc.//DTD J2EE Application 1.2//EN"
+		       location="${maximo.rootdir}/src/META-INF/application_1_2.dtd"/>
+		</xmlvalidate>
+	        
+		<ear destfile="${maximo.acwebearfile}" appxml="${maximo.acwebappxmlfile}">
+
+			<!-- WEB Application Modules files -->
+			<fileset dir="${maximo.builddir}">
+				<include name="${maximo.acwebwar}"/>
+			</fileset>
+
+			<!-- Third-party library jar files -->
+			<!-- Commented by Suharman 11/10/2010 -->
+			<!--
+			<fileset dir="${maximo.rootdir}/WebContent/actfiles/activeportal/WEB-INF/lib" includes="${acweb.commonlibs1}" />
+            <fileset dir="${maximo.rootdir}/WebContent/actfiles/activeportal/WEB-INF/lib" includes="${acweb.commonlibs2}" />
+            <fileset dir="${maximo.rootdir}/WebContent/actfiles/activeportal/WEB-INF/lib" includes="${acweb.commonlibs3}" />
+            <fileset dir="${maximo.rootdir}/WebContent/actfiles/activeportal/javadlls" includes="${acweb.commonlibs4}" />
+            -->
+		</ear>
+		
+	</target>
+
+</project>

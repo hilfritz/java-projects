@@ -1,0 +1,31 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:57D6BC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:34 GMT"  isRoot="false"  isAbstract="false"  editable="true"  creationDate="14 Oct 2009 02:15:48 GMT"  isLeaf="false"  visible="true"  name="ifm" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Package name="cbr"  href="ilr:24D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="db"  href="ilr:44D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="common"  href="ilr:0AD6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="demifm"  href="ilr:50D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="fact"  href="ilr:61D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="ruleengine"  href="ilr:FED5BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="ifmintf"  href="ilr:37D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="ime"  href="ilr:30D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="logger"  href="ilr:10D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="maintenancegui"  href="ilr:21D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="operationgui"  href="ilr:FDD5BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="stub"  href="ilr:60D6BC942F7E2A010000292554006708B40A#1" />
+<DefaultBusinessModel.Package name="utils"  href="ilr:26D6BC942F7E2A010000292554006708B40A#1" />
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

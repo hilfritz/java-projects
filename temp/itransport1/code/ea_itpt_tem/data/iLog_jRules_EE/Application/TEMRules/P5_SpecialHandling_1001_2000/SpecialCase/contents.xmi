@@ -1,0 +1,28 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:16CBCA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.RulePackage xmi.id="a1"  xmi.uuid="ilr:2FDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:52 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:52 GMT"  name="SpecialCase"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Rule.DefaultRule xmi.id="a2"  xmi.uuid="ilr:2EDA22AE09C4400100002C1BE5005608B40A#1"  annotation="(&quot;6|ACCIDENT ON&#47;JAM ON,PIE(TUAS)&#47;KJE(PIE)|0|0&quot;);"  creationDate="28 Aug 2013 08:35:52 GMT"  editable="true"  packet="SPECIALHANDLING"  lastModificationDate="2 Apr 2013 09:23:00 GMT"  active="true"  name="R1500_Case721"  historyVersion="false"  priority="1500" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a3"  xmi.uuid="ilr:A9DD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event1: TEMEventDetail(?type1: getType(); ?locCode1: getLocCode(); ?roadName1: getRoadName(); ?eveLoc1: getDnPointKm(); getMultiEventType() == 1; ?type1 == 0; getDir() == 1; ?roadName1.equals(&quot;PIE&quot;); getCongtStatus() == 1);&#10;  ?event2: TEMEventDetail(?type2: getType(); ?locCode2: getLocCode(); ?roadName2: getRoadName(); ?eveLoc2: getDnPointKm(); getMultiEventType() == 2; (?type2 == 0 || ?type2 == 8); getDir() == 1; ?roadName1.equals(&quot;KJE&quot;); getCongtStatus() == 1);&#10;  ?tid: TIDSignDetail((getEqtSiteID() == &quot;amvms_v2108&quot; || getEqtSiteID() == &quot;amvms_v2107&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P5_SpecialHandling_1001_2000.SpecialCase.R1500_Case721 was fired.&quot;);&#10;  modify ?tid&#10;  {&#10;    setPicCode(6);&#10;    setMsg(&quot;ACCIDENT ON&#47;JAM ON,PIE(TUAS)&#47;KJE(PIE)&quot;);&#10;    setFlashCode(0);&#10;    setDelay(0);&#10;  }&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+</Model.Namespace.contents>
+</Rule.RulePackage>
+</XMI.content>
+</XMI>

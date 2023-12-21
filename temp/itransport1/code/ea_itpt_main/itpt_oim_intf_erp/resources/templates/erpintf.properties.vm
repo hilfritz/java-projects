@@ -1,0 +1,63 @@
+##################################################
+##             ERP INTERFACE CONF               ##
+##################################################
+
+#ERP system Sunday running hours
+sun=no
+sun_from_time=0
+sun_to_time=0
+
+#ERP system Saterday running hours
+sat=yes
+sat_from_time=1200
+sat_to_time=2000
+
+#ERP system holiday running hours
+holiday=no
+holiday_from_time=0
+holiday_to_time=0
+
+#ERP system weekday running hours
+from_time=700
+to_time=2230
+
+#the runing time to get the ERP past data and ERP rate related data
+pastdata_run_time=1220
+
+#parameters connect to ERP system (Oracle)
+url=$db_erp_url
+username=$db_erp_login_unencrypted
+password=$db_erp_pwd_encrypted
+
+#parameters to connect to i-transport historical database (Oracle)
+url_His_itDB=$db_hist_url
+username_His_itDB=$db_erp_hist_login_unencrypted
+password_His_itDB=$db_erp_hist_pwd_encrypted
+
+#parameters to connect to i-transport operational database (Oracle)
+url_itDB=$db_ope_url
+username_itDB=$db_erp_ope_login_unencrypted
+password_itDB=$db_erp_ope_pwd_encrypted
+
+#get ERP charge rate time, format:(h)hmm
+TIME_OF_GET_RATE=430
+
+
+# LOGS
+log4j.rootLogger=$oim_log_level, stdout, interface
+
+# console appender
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.Target=System.out
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.Threshold=WARN
+
+### log file appender
+log4j.appender.interface = org.apache.log4j.DailyRollingFileAppender
+log4j.appender.interface.File = $oim_log_dir/erpintf.log
+log4j.appender.interface.Append = true
+log4j.appender.interface.DatePattern = '.'yyy-MM-dd'.txt'
+log4j.appender.interface.layout = org.apache.log4j.PatternLayout
+log4j.appender.interface.layout.ConversionPattern =%d %5p [%c:%L] - %m%n

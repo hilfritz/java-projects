@@ -1,0 +1,101 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.RulePackage xmi.id="a1"  xmi.uuid="ilr:A5CDBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:17 GMT"  isAbstract="false"  editable="true"  name="CTE"  isLeaf="false"  creationDate="16 Jul 2010 01:50:57 GMT"  isRoot="false" >
+<Model.Namespace.contents>
+<Rule.DefaultRule xmi.id="a2"  xmi.uuid="ilr:BACBBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_CTE_AYE__NULL_dir2"  creationDate="16 Jul 2010 01:50:57 GMT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a3"  xmi.uuid="ilr:53CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;CTE&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;NULL&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setUpToExit_CTE_AYE_NULL_dir2 was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;AYE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a4"  xmi.uuid="ilr:41CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_CTE_AYE__USERANGOON"  creationDate="16 Jul 2010 01:50:57 GMT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a5"  xmi.uuid="ilr:2ECFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;CTE&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;U.SERANGOON&quot;); ?iFMBase.getDir() == 2);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setAtAftExit_CTE_AYE_USERANGOON was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;PIE(CHANGI)&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a6"  xmi.uuid="ilr:A4CBBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_CTE_SLE__NULL_dir1"  creationDate="16 Jul 2010 01:50:57 GMT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a7"  xmi.uuid="ilr:91CEBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;CTE&quot;); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;NULL&quot;); ?iFMBase.getDir() == 1);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setUoToExit_CTE_SLE_NULL_dir1 was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;SLE&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a8"  xmi.uuid="ilr:34CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_CTE_AYE__CAIRNHILL"  creationDate="16 Jul 2010 01:50:57 GMT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a9"  xmi.uuid="ilr:4DCFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getDir() == 2; (?iFMBase.getRoadName().equalsIgnoreCase(&quot;CTE&quot;) || ?iFMBase.getRoadName().equalsIgnoreCase(&quot;TUN&quot;)); ?config.getReferedUpToExit().equalsIgnoreCase(&quot;CAIRNHILL&quot;));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setUpToExit_CTE_AYE_CAIRNHILL was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;KG JAVA TUNNEL&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a10"  xmi.uuid="ilr:F3CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_CTE_USERANGOON"  creationDate="16 Jul 2010 01:50:57 GMT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a11"  xmi.uuid="ilr:9FCFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;CTE&quot;); (?config.getReferedUpToExit().equalsIgnoreCase(&quot;U.SERANGOON&quot;) || ?config.getReferedUpToExit().equalsIgnoreCase(&quot;UPP SERANGOON&quot;)));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setUpToExit_CTE_USERANGOON was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;PIE(CHANGI)&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a12"  xmi.uuid="ilr:D5CBBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_CTE_AYE__ORCHARD_HAVELOCK"  creationDate="16 Jul 2010 01:50:57 GMT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a13"  xmi.uuid="ilr:7FCFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getDir() == 2; (?iFMBase.getRoadName().equalsIgnoreCase(&quot;CTE&quot;) || ?iFMBase.getRoadName().equalsIgnoreCase(&quot;TUN&quot;)); (?config.getReferedUpToExit().equalsIgnoreCase(&quot;ORCHARD&quot;) || ?config.getReferedUpToExit().equalsIgnoreCase(&quot;HAVELOCK&quot;)));&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setUpToExit_CTE_AYE_ORCHARD_HAVELOCK was fired.&quot;);&#10;  ?config.setEventUpToInfoArray(&quot;TO&quot;,&quot;CHIN SWEE TUNNEL&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a14"  xmi.uuid="ilr:95CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="28 Feb 2011 08:38:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setUpToExit_CTE_SLE__CLEMENCEAU_MERCHANT"  creationDate="16 Jul 2010 01:50:57 GMT" >
+ currentDefinition="a15" <Basics.BusinessElement.currentDefinition>
+<Language.TRL name="TRL"  xmi.idref="a15"  xmi.uuid="ilr:6F84068E626B2E010000EB54AB006708B40A#1" />
+</Basics.BusinessElement.currentDefinition>
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.TRL xmi.id="a15"  xmi.uuid="ilr:6F84068E626B2E010000EB54AB006708B40A#1"  editable="true"  name="TRL" >
+<Basics.TokenModelDefinition.tokenModelText>&lt;ilr-xml-object class=&quot;ilog.rules.brl.IlrJRulesTokenModel&quot;  version=&quot;2&quot; &gt;&#13;&#10; &lt;ilr-xml-property name=&quot;properties&quot;  type=&quot;object&quot; &gt;&#13;&#10;&lt;ilr-xml-handler class=&quot;ilog.rules.util.xml.IlrXmlObjectHandler&quot;  version=&quot;1&quot; &gt;&#13;&#10;  &lt;ilr-xml-object class=&quot;ilog.rules.util.xml.IlrXmlObjectBase&quot;  version=&quot;1&quot; &gt;&#13;&#10;   &lt;ilr-xml-property name=&quot;useEvent&quot;  type=&quot;string&quot; &gt;true&lt;&#47;ilr-xml-property&gt;&#13;&#10;  &lt;&#47;ilr-xml-object&gt;&#13;&#10;&lt;&#47;ilr-xml-handler&gt;&#13;&#10; &lt;&#47;ilr-xml-property&gt;&#13;&#10; &lt;ilr-token-root&gt;&#13;&#10;  &lt;List i=&quot;-1&quot; &gt;&#13;&#10;  &lt;Multiple i=&quot;1&quot; &gt;&#13;&#10;  &lt;MultipleGenerator t=&quot;+&quot;  i=&quot;0&quot;  generator=&quot;1&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_condition&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MultipleGenerator&gt;&#13;&#10;  &lt;MaskChoice i=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;there is a&quot; &#47;&gt;&#13;&#10;  &lt;OptionalList i=&quot;1&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;Class t=&quot;TEMBase&quot;  i=&quot;2&quot; &#47;&gt;&#13;&#10;  &lt;OptionalList i=&quot;4&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;OptionalList i=&quot;5&quot;  p=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice t=&quot;?iFMBase&quot;  i=&quot;2&quot; &#47;&gt;&#13;&#10;  &lt;&#47;OptionalList&gt;&#13;&#10;  &lt;OptionalText i=&quot;8&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;OptionalText i=&quot;9&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_condition&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;MaskChoice i=&quot;2&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;there is a&quot; &#47;&gt;&#13;&#10;  &lt;OptionalList i=&quot;1&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;Class t=&quot;Config&quot;  i=&quot;2&quot; &#47;&gt;&#13;&#10;  &lt;OptionalList i=&quot;4&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;OptionalList i=&quot;5&quot;  p=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice t=&quot;?config&quot;  i=&quot;2&quot; &#47;&gt;&#13;&#10;  &lt;&#47;OptionalList&gt;&#13;&#10;  &lt;OptionalText i=&quot;8&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;OptionalText i=&quot;9&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_condition&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;MaskChoice i=&quot;3&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;evaluate&quot; &#47;&gt;&#13;&#10;  &lt;Expression i=&quot;12&quot; &gt;&#13;&#10;  &lt;List i=&quot;0&quot; &gt;&#13;&#10;  &lt;Member t=&quot;?iFMBase.getDir()&quot;  i=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;MaskChoice i=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;=&quot; &#47;&gt;&#13;&#10;  &lt;Value t=&quot;1&quot;  i=&quot;1&quot; &#47;&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_val&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;List&gt;&#13;&#10;  &lt;Choice i=&quot;1&quot;  c=&quot;and&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_op&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Choice&gt;&#13;&#10;  &lt;Text t=&quot;(&quot;  i=&quot;2&quot;  d=&quot;_openpar&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_openpar&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Text&gt;&#13;&#10;  &lt;List i=&quot;3&quot; &gt;&#13;&#10;  &lt;Member t=&quot;?iFMBase.getRoadName().equalsIgnoreCase(&amp;quot;CTE&amp;quot;)&quot;  i=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;MaskChoice i=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;&amp;lt;none&amp;gt;&quot; &#47;&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_val&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;List&gt;&#13;&#10;  &lt;Choice i=&quot;4&quot;  c=&quot;or&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_op&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Choice&gt;&#13;&#10;  &lt;List i=&quot;5&quot; &gt;&#13;&#10;  &lt;Member t=&quot;?iFMBase.getRoadName().equalsIgnoreCase(&amp;quot;TUN&amp;quot;)&quot;  i=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;MaskChoice i=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;&amp;lt;none&amp;gt;&quot; &#47;&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_val&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;List&gt;&#13;&#10;  &lt;Text t=&quot;)&quot;  i=&quot;6&quot;  d=&quot;_closepar&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_closepar&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Text&gt;&#13;&#10;  &lt;Choice i=&quot;7&quot;  c=&quot;and&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_op&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Choice&gt;&#13;&#10;  &lt;Text t=&quot;(&quot;  i=&quot;8&quot;  d=&quot;_openpar&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_openpar&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Text&gt;&#13;&#10;  &lt;List i=&quot;9&quot; &gt;&#13;&#10;  &lt;Member t=&quot;?config.getReferedUpToExit().equalsIgnoreCase(&amp;quot;CLEMENCEAU&amp;quot;)&quot;  i=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;MaskChoice i=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;&amp;lt;none&amp;gt;&quot; &#47;&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_val&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;List&gt;&#13;&#10;  &lt;Choice i=&quot;10&quot;  c=&quot;or&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_op&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Choice&gt;&#13;&#10;  &lt;List i=&quot;11&quot; &gt;&#13;&#10;  &lt;Member t=&quot;?config.getReferedUpToExit().equalsIgnoreCase(&amp;quot;MERCHANT&amp;quot;)&quot;  i=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;MaskChoice i=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;&amp;lt;none&amp;gt;&quot; &#47;&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_val&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;List&gt;&#13;&#10;  &lt;Text t=&quot;)&quot;  i=&quot;12&quot;  d=&quot;_closepar&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_closepar&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;Text&gt;&#13;&#10;  &lt;MultipleGenerator t=&quot;+&quot;  i=&quot;13&quot;  generator=&quot;1&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_test&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MultipleGenerator&gt;&#13;&#10;  &lt;&#47;Expression&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_condition&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;&#47;Multiple&gt;&#13;&#10;  &lt;Multiple i=&quot;3&quot; &gt;&#13;&#10;  &lt;MultipleGenerator t=&quot;+&quot;  i=&quot;0&quot;  generator=&quot;1&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_action&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MultipleGenerator&gt;&#13;&#10;  &lt;MaskChoice i=&quot;1&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;execute&quot; &#47;&gt;&#13;&#10;  &lt;OptionalText i=&quot;8&quot;  p=&quot;1&quot; &gt;&#13;&#10;  &lt;Multiple i=&quot;1&quot; &gt;&#13;&#10;  &lt;ListItem i=&quot;0&quot; &gt;&#13;&#10;  &lt;Member t=&quot;ilogger(&amp;quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setUpToExit_CTE_SLE_CLEMENCEAU_MERCHANT was fired.&amp;quot;)&quot;  i=&quot;1&quot; &#47;&gt;&#13;&#10;  &lt;MaskChoice i=&quot;2&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;&amp;lt;none&amp;gt;&quot; &#47;&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_statement&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;ListItem&gt;&#13;&#10;  &lt;ListItem i=&quot;1&quot; &gt;&#13;&#10;  &lt;Member t=&quot;?config.setEventUpToInfoArray(&amp;quot;TO&amp;quot;,&amp;quot;KG JAVA TUNNEL&amp;quot;)&quot;  i=&quot;1&quot; &#47;&gt;&#13;&#10;  &lt;MaskChoice i=&quot;2&quot; &gt;&#13;&#10;  &lt;Choice i=&quot;0&quot;  c=&quot;&amp;lt;none&amp;gt;&quot; &#47;&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_statement&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;ListItem&gt;&#13;&#10;  &lt;MultipleGenerator t=&quot;+&quot;  i=&quot;2&quot;  generator=&quot;1&quot; &gt;&#13;&#10;  &lt;ilr-token-tag&gt;_statement&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MultipleGenerator&gt;&#13;&#10;  &lt;&#47;Multiple&gt;&#13;&#10;  &lt;&#47;OptionalText&gt;&#13;&#10;  &lt;ilr-token-tag&gt;_action&lt;&#47;ilr-token-tag&gt;&#13;&#10;  &lt;&#47;MaskChoice&gt;&#13;&#10;  &lt;&#47;Multiple&gt;&#13;&#10;  &lt;OptionalText i=&quot;4&quot;  p=&quot;0&quot; &#47;&gt;&#13;&#10;  &lt;&#47;List&gt;&#13;&#10; &lt;&#47;ilr-token-root&gt;&#13;&#10;&lt;&#47;ilr-xml-object&gt;&#13;&#10;</Basics.TokenModelDefinition.tokenModelText>
+</Language.TRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a16"  xmi.uuid="ilr:87CCBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:32 GMT"  active="true"  editable="true"  historyVersion="false"  priority="29835"  name="R29835_setAtAftExit_CTE_SLE__USERANGOON"  creationDate="16 Jul 2010 01:50:57 GMT" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:96CDBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a17"  xmi.uuid="ilr:11CFBC942F7E2A010000292554006708B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?iFMBase: TEMBase();&#10;  ?config: Config();&#10;  evaluate (?iFMBase.getRoadName().equalsIgnoreCase(&quot;CTE&quot;); ?config.getReferedAtAftExit().equalsIgnoreCase(&quot;U.SERANGOON&quot;); ?iFMBase.getDir() == 1);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.CTE.R29835_setAtAftExit_CTE_SLE_USERANGOON was fired.&quot;);&#10;  ?config.setEventATorAFTInfoArray(&quot;AFT&quot;,&quot;JLN BAHAGIA&quot;);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+</Model.Namespace.contents>
+</Rule.RulePackage>
+</XMI.content>
+</XMI>

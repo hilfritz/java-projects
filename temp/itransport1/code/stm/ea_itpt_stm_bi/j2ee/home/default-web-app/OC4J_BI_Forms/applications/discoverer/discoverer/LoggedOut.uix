@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:bibeans="http://xmlns.oracle.com/bibeans"
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="${uix.data.nls['logout.text.loggedOut']}" allowCaching="true">
+          <contents>
+            <body>
+              <contents>
+                <template:commonPageLayout helpID="disco_vw_logged_out" title="${uix.data.nls['logout.text.loggedOut']}">
+                  <contents>
+                    <html:noscript>
+                      <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.noscript']}" />
+                    </html:noscript>
+                    <rowLayout>
+                      <contents>
+                        <styledText styleClass="OraInstructionText" text="${uix.data.nls['logout.text.disconnected']}" />
+                      </contents>
+                    </rowLayout>
+                    <rowLayout>
+                      <contents>
+                        <spacer width="1" height="10" />
+                      </contents>
+                    </rowLayout>
+                    <rowLayout>
+                      <contents>
+                        <link text="${uix.data.nls['logout.text.loginAgain']}" >
+                          <boundAttribute name="destination">
+                            <concat>
+                              <contextProperty select="ui:contextURI" />
+                              <dataObject select="ACTION_SERVLET" source="constants" />
+                              connection?event=displayConnections&amp;clientType=
+                              <dataObject default="${uix.eventResult.clientType}" />
+                            </concat>
+                          </boundAttribute>
+                        </link>
+                      </contents>
+                    </rowLayout>
+                  </contents>
+                </template:commonPageLayout>
+              </contents>
+            </body>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.viewer.view.dataprovider.LoggedOutProxy" method="retrieveLogoutData" />
+    </event>
+  </handlers>
+</page>

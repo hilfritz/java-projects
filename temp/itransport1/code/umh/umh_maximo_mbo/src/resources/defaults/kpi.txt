@@ -1,0 +1,11 @@
+//User messages
+kpicreated=KPI was successfully created.
+
+//Exception messages
+sqlerror=Please check the SELECT Statement and WHERE Clause for this KPI. Following errors occured: {0}.
+notvalidmsg=SQL Statment is not properly contructed. The following errors occured : {0}.
+notvalid=SQL Statment is not properly contructed.
+noselect=Please enter a valid SELECT statment. 
+other=The following error(s) occured : {0}. 
+DeleteKPIG=KPI is referenced by a KPI Graph Portlet and cannot be deleted.
+DeleteKPIL=KPI is referenced by a KPI List Portlet and cannot be deleted.

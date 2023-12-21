@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="tip" id="612" name="TIP (2 pictos, 2 lines)">
+<size height="82" width="280" />
+<background id="0" />
+<textlines>
+<textline id="1" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="2" y="3" />
+<characters>20</characters>
+</textline>
+<textline id="2" align="left">
+<fontsize height="14" width="10" />
+<linespace></linespace>
+<characterspace>4</characterspace>
+<position x="2" y="65" />
+<characters>20</characters>
+</textline>
+</textlines>
+<pictures>
+<picture id="1">
+<size height="40" width="40" />
+<position x="80" y="21" />
+</picture>
+<picture id="2">
+<size height="40" width="40" />
+<position x="160" y="21" />
+</picture>
+</pictures>
+</template>

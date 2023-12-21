@@ -1,0 +1,45 @@
+##################################################
+##           RIMSRO INTERFACE CONF              ##
+##################################################
+
+#Properties for Connection to Oracle
+hostname=136.10.38.3
+listener_port=1521
+service_id=ssro
+username=ro_interface
+password=V0R+eQeyHE9lHTVL8uaaDQ==
+retrieving_time=23:00
+
+# LOGS
+log4j.rootLogger=$oim_log_level, stdout, interface
+
+# Real Time Road Works Retrieval Task Settings
+realtimeroadworks_init_delay=60000
+realtimeroadwork_retrieval_period=300000
+
+# Determine how many days of ended Real Time Road Works incident to be retrieved 
+realtimeroadwork_retrieval_pastDataDayLength=30
+
+# eRMS
+erms_first_start_init_delay=300000
+erms_viewjobdetail_time=23:00
+erms_applicationroaddetail_time=23:00
+erms_roaddetail_time=23:00
+erms_maintroadrestrict_time=23:00
+erms_exprswywrkallw_time=23:00
+
+# console appender
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.Target=System.out
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.layout.ConversionPattern=%d{ABSOLUTE} %5p %c{1}:%L - %m%n
+log4j.appender.stdout.Threshold=WARN
+
+### glideintf file appender
+log4j.appender.interface = org.apache.log4j.DailyRollingFileAppender
+log4j.appender.interface.File = $oim_log_dir/rimsrointf.log
+log4j.appender.interface.Append = true
+log4j.appender.interface.DatePattern = '.'yyyy-MM-dd'.txt'
+log4j.appender.interface.layout = org.apache.log4j.PatternLayout
+log4j.appender.interface.layout.ConversionPattern =%d %5p [%c:%L] - %m%n

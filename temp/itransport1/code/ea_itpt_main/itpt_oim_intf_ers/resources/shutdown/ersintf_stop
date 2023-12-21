@@ -1,0 +1,7 @@
+#!/bin/ksh
+
+ps -ef | grep ERSInterface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/erspid
+
+kill -9 `cat /usr/local/itransport/shutdown/erspid`
+
+rm -f erspid

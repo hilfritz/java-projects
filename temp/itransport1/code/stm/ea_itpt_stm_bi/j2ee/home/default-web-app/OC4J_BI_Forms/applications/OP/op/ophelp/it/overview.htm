@@ -1,0 +1,41 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+
+<title>Guida: Panoramica di OracleAS Personalization
+</title>
+</head>
+
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Sommario</a></div>
+
+<h2><a NAME="over01"></a>Panoramica di OracleAS Personalization
+</h2>
+
+<a NAME="over03"></a>
+Oracle Application Server Personalization (OracleAS Personalization, OP) utilizza dati dai database Oracle per creare suggerimenti per applicazioni Web.
+<p>
+
+OP è basato sulla tecnologia di data mining e modeling e consente di creare un modello previsionale di preferenze dei clienti utilizzando i dati raccolti da un sito Web sui comportamenti di navigazione dei clienti stessi nonché dati demografici. 
+<p>
+
+<a NAME="over04"></a>
+I dati comportamentali raccolti possono includere dati storici e attuali sulla navigazione e le preferenze del cliente, sia impliciti che espliciti. OP costruisce, quindi, un modello in base ai dati raccolti (e memorizzati nelle tabelle del database Oracle) e lo utilizza per creare suggerimenti personalizzati in tempo reale. 
+<p>
+
+OracleAS Personalization <!-- uses the information in Oracle database tables to create 
+recommendations for web applications. It --> è composto dai componenti riportati di seguito:
+<ul><li><b>Insieme RE (Recommendation Engine):</b> una collection di RE correlati. I RE in un insieme creano suggerimenti basati sul package attualmente distribuito.
+    <li><b>RE:</b> raccoglie ed elabora dati dall'applicazione Web di chiamata restituendo a tale applicazione dei suggerimenti personalizzati.
+    <li><b>Package:</b> un oggetto creato utilizzando l'interfaccia utente di amministrazione per pianificare la creazione dei modelli. I package definiscono le impostazioni di creazione e altri attributi necessari per creare modelli di data mining.
+    <li><b>MOR (Mining Object Repository):</b> gestisce i metadati e i risultati del modello definiti dallo schema di data mining di OP; fornisce algoritmi per il data mining di base e le funzioni amministrative per utenti OP.
+    <li><b>MTR (Mining Table Repository):</b> contiene lo schema fisso e i dati utilizzati per la creazione di package.
+    <li><b>REAPI:</b> una collection di classi che consentono a un'applicazione Web scritta in Java di raccogliere e preelaborare i dati che verranno utilizzati in OP per creare modelli e suggerimenti (vale a dire, per classificare prodotti per clienti particolari).
+</ul>
+L'interfaccia utente di amministrazione consente di utilizzare le funzioni di OracleAS Personalization per la creazione e la gestione di RE, insiemi RE e package, la pianificare di creazioni e distribuzioni di package nonché la pianificazione di report. Utilizzare la REAPI per raccogliere dati basati sul Web e ottenere suggerimenti.
+<p>
+</body>
+</html>

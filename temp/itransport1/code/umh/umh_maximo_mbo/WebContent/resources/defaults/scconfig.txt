@@ -1,0 +1,2 @@
+//User messages
+noaccess=You have not been given permission to personalize your Start Center. Contact your system administrator for more information.

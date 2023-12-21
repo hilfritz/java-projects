@@ -1,0 +1,16 @@
+QUERYALL=All Work Orders
+QUERYFIND=Quick Key Search
+QUERYALLBOOKMARKS=DONOTDISPLAY
+NOWP=You cannot perform this action if there is not a Work Plan.
+NOTAPPROVED=You cannot perform this action if the Work Order has not been approved.
+ALREADYATTOP=You are already at the top of the hierarchy.
+NEEDTOSAVE=You need to save before traversing hierarchy.
+PARENTASSIGNED=Work Order {0} has been assigned a new parent {1}
+ROUTEAPPLIED=Route has been applied.
+NOASSIGNMENTS=You cannot perform this action if there are no assignments.
+NORESERVES=You cannot perform this action if there are no inventory reservations.
+NOWPTOOL=You cannot perform this action if there are no work plan tools.
+FOLLOWUPWO=Work Order {0} has been generated.
+
+//for print documents action
+workpackrpt=woprint_act.rox

@@ -1,0 +1,58 @@
+#include "itransportIDL.idl"
+#include "itransportIDL_ea.idl"
+#include "sysaw_tim.idl"
+
+module itransport
+{
+module tem
+{
+module demtem
+{
+module corba
+{
+interface DEM_TEM
+{
+
+boolean DI_GLIDE_DS (in long long time, in string region_name, in itransport::IntList sa_no, in itransport::IntList ds);
+
+boolean DI_IR_New (in itransport::structTEMIR inc);
+
+boolean DI_IR_Update (in itransport::structTEMIR inc);
+
+boolean DI_IR_Finish (in long ir_id);
+
+
+boolean DI_IRList_New (in itransport::TEMIRList inc);
+
+boolean DI_IRList_Update (in itransport::TEMIRList inc);
+
+
+boolean DI_Activated_IP (in long ir_id, in long ip_id, in long long activated_date, in itransport::IPCmdList ap_list);
+
+boolean DI_Ping();
+
+//true: switch to manual, false: switch to automatic
+//return: -1 failed, 0 success
+long DI_IP_Manual(in boolean manaul,in long ir_id);
+
+boolean DI_Need_IP( in boolean flag);
+
+// notify tem to reload the property file
+boolean DI_Reload_Property_File (in string fileName, in OctetList pptyFile);
+
+// get the system information from the specified module
+boolean DI_Get_System_Info (in short interval, out itransport::SysInfo sysInfo);
+
+
+// get the property file from TEM
+boolean DI_Get_PptyFile (in string fileName, out itransport::OctetList pptyFile);
+
+// send application updates to TIM from Sysaw (via TIM)
+boolean DI_AppUpgrade(in string destination, in OctetList appFile);
+
+
+};
+};
+};
+};
+};

@@ -1,0 +1,19 @@
+// Doclink messages
+//
+// user messages
+//
+cannotdelete=Cannot delete this record.
+invalidkeyvalue=Key Value {0} is not valid.
+docAlreadyExists=Document {0} already exists.
+badInfoPath=Document path is {0}, but should equal document folder path {1}.
+doctypeBadMatch=Document exists in document folder {0}, which does not equal the requested folder.
+urltypeBadMatch=Document exists with type {0}, which does not equal the requested type.
+dupDocinfoURLShow=A document with the path {0} already exists.  You can attach that document by clicking on the Attach Documents icon and clicking on that document in the list.
+dupDocinfoURLHide=A document with the value {0} already exists.  Please specify a different value.
+//
+// development messages
+//
+// {0} = class name of DMSManager
+noDMSManager=Could not instantiate DMSManager class {0}.
+pathNotDir=The entered path {0} is not a directory.
+pathInvalid=The entered path {0} is not valid.

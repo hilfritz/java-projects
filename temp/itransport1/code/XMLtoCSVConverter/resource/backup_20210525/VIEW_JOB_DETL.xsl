@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:fo="http://www.w3.org/1999/XSL/Format" >
+<xsl:output method="text" omit-xml-declaration="yes" indent="no"/>
+<xsl:template match="/">JOB_NUM,PWAS_APP_REF_NUM,APP_ID_NUM,APP_DT,APP_ST_CD,UPD_DTTM,PBLIC_USR_NAM,BIZ_TEL_NUM,BIZ_HP_NUM,EMAIL_ADDR_TXT,SVC_DEPT_NAM,NUM_RD_CNT,UTLTY_LGTH_CNT,CNTRT_NAM,FIRM_NAM,EMAIL_ADDR_TXT,SUP_NUM,BIZ_TEL_NUM,BIZ_HP_NUM,RD_NAM,RD_LOC_FR_TXT,RD_LOC_TO_TXT,EST_CMNCE_DT,EST_CMPL_DT,WRK_DESC_TXT,RD_NAM,RD_LOC_FR_TXT,RD_LOC_TO_TXT,EST_CMNCE_DT,EST_CMPL_DT,EXCVAT_LOC_OTH_CD,EST_CMNCE_DT,EST_CMPL_DT,APPR_EST_CMNCE_DT,APPR_EST_CMPL_DT,ACTL_CMNCE_DT,ACTL_CMPL_DT,ATT_NUM,FILE_NAM
+<xsl:for-each select="//VIEW_JOB_DETL_List/VIEW_JOB_DETL">
+<xsl:value-of select="concat(JOB_NUM,',',PWAS_APP_REF_NUM,',',APP_ID_NUM,',',APP_DT,',',APP_ST_CD,',',UPD_DTTM,',',PBLIC_USR_NAM,',',BIZ_TEL_NUM,',',BIZ_HP_NUM,',',EMAIL_ADDR_TXT,',',SVC_DEPT_NAM,',',NUM_RD_CNT,',',UTLTY_LGTH_CNT,',',CNTRT_NAM ,',',FIRM_NAM,',',EMAIL_ADDR_TXT,',',SUP_NUM,',',BIZ_TEL_NUM,',',BIZ_HP_NUM,',',RD_NAM,',',RD_LOC_FR_TXT,',',RD_LOC_TO_TXT,',',EST_CMNCE_DT,',',EST_CMPL_DT,',',WRK_DESC_TXT,',',RD_NAM,',',RD_LOC_FR_TXT,',',RD_LOC_TO_TXT,',',EST_CMNCE_DT,',',EST_CMPL_DT,',',EXCVAT_LOC_OTH_CD,',',EST_CMNCE_DT,',',EST_CMPL_DT,',',APPR_EST_CMNCE_DT,',',APPR_EST_CMPL_DT,',',ACTL_CMNCE_DT,',',ACTL_CMPL_DT,',',ATT_NUM,',',FILE_NAM)"/>
+<xsl:text>&#xa;</xsl:text>
+</xsl:for-each>
+</xsl:template>
+</xsl:stylesheet>

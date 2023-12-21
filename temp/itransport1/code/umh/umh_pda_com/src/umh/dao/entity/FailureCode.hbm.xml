@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.entity.FailureCode" table="FAILURECODE" schema="MAXIMO">
+        <id name="failurecode" type="string" column="FAILURECODE" length="20"> 
+          <generator class="assigned" />
+        </id>
+        <property name="rowstamp" type="string" column="ROWSTAMP" length="40" />
+        <property name="description" type="string" column="DESCRIPTION" length="100" />
+        <property name="ldkey" type="double" column="LDKEY" length="10" scale="2" />
+        <property name="orgid" type="string" column="ORGID" length="8" />
+        <property name="siteid" type="string" column="SITEID" length="8" />
+        <property name="eqptFault" type="string" column="EQPT_FAULT" length="1" />
+    </class>
+</hibernate-mapping>

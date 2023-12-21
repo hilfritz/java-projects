@@ -1,0 +1,510 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.vo.CMWorkorderVO">
+        <id name="wonum">
+            <generator class="assigned"/>
+        </id>
+        <property name="eqnum" type="string"/>
+        <property name="eqptTyp" type="string"/>
+        <property name="faultDetectDt" type="timestamp"/>
+        <property name="reportdate" type="timestamp"/>
+        <property name="taskid" type="double"/>
+        <property name="parent" type="string"/>
+        <property name="location" type="string"/>
+        <property name="siteid" type="string"/>
+        <property name="pmTyp" type="string"/>
+     </class>
+     
+     <sql-query name="searchTotalCMWOByWonum">
+        <return-scalar column="total" type="long"/>
+        SELECT COUNT(DISTINCT wo.wonum) as total
+        FROM MAXIMO.WORKORDER wo, WFASSIGNMENT wf
+        WHERE wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is null 
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+     <sql-query name="searchCMWOByWonum">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        SELECT wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, '' as pmTyp 
+        FROM MAXIMO.WORKORDER wo, WFASSIGNMENT wf
+        WHERE wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is null
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+               wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, wo.NOTIFY_DT
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+    
+    <sql-query name="searchTotalPMWOByWonum">
+        <return-scalar column="total" type="long"/>
+        SELECT COUNT(DISTINCT wo.wonum) as total
+        FROM MAXIMO.WORKORDER wo, MAXIMO.PM pm, WFASSIGNMENT wf
+        WHERE wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is not null 
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+     <sql-query name="searchPMWOByWonum">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        SELECT wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, pm.PM_TYP as pmTyp
+        FROM MAXIMO.WORKORDER wo, MAXIMO.PM pm, WFASSIGNMENT wf
+        WHERE wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is not null
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+               wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, pm.PM_TYP, wo.NOTIFY_DT
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchTotalCMWOByEqnum">
+        <return-scalar column="total" type="long"/>
+        SELECT COUNT(DISTINCT wo.WONUM) as total
+        FROM MAXIMO.WORKORDER wo, WFASSIGNMENT wf, MAXIMO.LOCATIONS location
+        WHERE wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+) 
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is null 
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchCMWOByEqnum">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        SELECT wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, '' as pmTyp
+        FROM MAXIMO.WORKORDER wo, WFASSIGNMENT wf, MAXIMO.LOCATIONS location
+        WHERE wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+)
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is null 
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+             wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, wo.NOTIFY_DT
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+    
+    <sql-query name="searchTotalPMWOByEqnum">
+        <return-scalar column="total" type="long"/>
+        SELECT COUNT(DISTINCT wo.WONUM) as total
+        FROM MAXIMO.WORKORDER wo, MAXIMO.PM pm, WFASSIGNMENT wf, MAXIMO.LOCATIONS location
+        WHERE wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+)
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is not null 
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchPMWOByEqnum">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        SELECT wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, pm.PM_TYP as pmTyp
+        FROM MAXIMO.WORKORDER wo, MAXIMO.PM pm, WFASSIGNMENT wf, MAXIMO.LOCATIONS location
+        WHERE wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+)
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE = :worktype
+        AND wo.PARENT is not null 
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+               wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, pm.PM_TYP, wo.NOTIFY_DT
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchTotalCMWOByRfid">
+         <return-scalar column="total" type="long"/>
+        select COUNT(DISTINCT wo.WONUM) as total 
+        from MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, WFASSIGNMENT wf
+        where wo.EQNUM=equipment.EQNUM(+) 
+        and wo.LOCATION=location.LOCATION (+) 
+        and wo.SITEID=location.SITEID (+)
+        and wo.ORGID=location.ORGID (+) 
+        and wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        and wo.WORKTYPE= :worktype
+        AND wo.PARENT is null 
+        and (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchCMWOByRfid">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        select wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, '' as pmTyp
+        FROM MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, WFASSIGNMENT wf
+        WHERE wo.EQNUM=equipment.EQNUM(+) 
+        AND wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+) 
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE= :worktype
+        AND wo.PARENT is null 
+        AND (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+               wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, wo.NOTIFY_DT
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+    
+    <sql-query name="searchTotalPMWOByRfid">
+         <return-scalar column="total" type="long"/>
+        SELECT COUNT(DISTINCT wo.WONUM) as total 
+        FROM MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, MAXIMO.PM pm, WFASSIGNMENT wf
+        WHERE wo.EQNUM=equipment.EQNUM(+) 
+        AND wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+)
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE= :worktype
+        AND wo.PARENT is not null 
+        AND (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')  
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        ) 
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchPMWOByRfid">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        SELECT wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, pm.PM_TYP as pmTyp
+        FROM MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, MAXIMO.PM pm, WFASSIGNMENT wf
+        WHERE wo.EQNUM=equipment.EQNUM (+) 
+        AND wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+)
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE= :worktype
+        AND wo.PARENT is not null 
+        AND (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+             wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, pm.PM_TYP, wo.NOTIFY_DT
+        ORDER BY wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchTotalCMWOByAll">
+        <return-scalar column="total" type="long"/>
+        SELECT COUNT(DISTINCT wo.WONUM) as total 
+        FROM MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, WFASSIGNMENT wf
+        WHERE wo.EQNUM=equipment.EQNUM(+) 
+        AND wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+) 
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE= :worktype
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.PARENT is null 
+        AND (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchCMWOByAll">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        SELECT wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, '' as pmTyp
+        FROM MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, WFASSIGNMENT wf
+        WHERE wo.EQNUM=equipment.EQNUM(+) 
+        AND wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+) 
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE= :worktype
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.PARENT is null 
+        AND (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')
+        AND wo.WONUM = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+              wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, wo.NOTIFY_DT
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+    
+    <sql-query name="searchTotalPMWOByAll">
+        <return-scalar column="total" type="long"/>
+        SELECT COUNT(DISTINCT wo.WONUM) as total 
+        FROM MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, MAXIMO.PM pm, WFASSIGNMENT wf
+        WHERE wo.EQNUM=equipment.EQNUM(+) 
+        AND wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+)
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE= :worktype
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.PARENT is not null 
+        AND (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        ) 
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+
+    <sql-query name="searchPMWOByAll">
+        <return alias="" class="umh.dao.vo.CMWorkorderVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="faultDetectDt" column="faultDetectDt"/>
+            <return-property name="reportdate" column="reportdate"/>
+            <return-property name="taskid" column="taskid"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="pmTyp" column="pmTyp"/>
+        </return>
+        select wo.WONUM as wonum, wo.EQNUM as eqnum, wo.EQPT_TYP as eqptTyp, wo.FAULT_DETECT_DT as faultDetectDt, 
+               wo.REPORTDATE as reportdate, wo.TASKID as taskid, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',wo.LOCATION,null) as location, wo.SITEID as siteid, pm.PM_TYP as pmTyp
+        FROM MAXIMO.WORKORDER wo, MAXIMO.EQUIPMENT equipment, MAXIMO.LOCATIONS location, MAXIMO.PM pm, WFASSIGNMENT wf
+        WHERE wo.EQNUM=equipment.EQNUM(+) 
+        AND wo.LOCATION=location.LOCATION (+) 
+        AND wo.SITEID=location.SITEID (+)
+        AND wo.ORGID=location.ORGID (+)
+        AND wo.PMNUM = pm.PMNUM (+)
+        AND wo.STATUS in ('APPR', 'ACK', 'INPRG', 'EOT', 'RJEOT', 'REJECT') 
+        AND wo.WORKTYPE= :worktype
+        AND (wo.EQNUM LIKE UPPER(:eqnum) or location.LOCATION LIKE UPPER(:eqnum) and location.SITEID = 'TLS')
+        AND wo.WONUM LIKE UPPER(:wonum)
+        AND wo.PARENT is not null 
+        AND (equipment.eqptrfid LIKE :rfid or location.LOCRFID LIKE :rfid and location.SITEID = 'TLS')
+        AND wo.PARENT = wf.RECORDKEY
+        AND wo.SITEID = wf.SITEID
+        AND wf.ASSIGNSTATUS = 'ACTIVE'
+        AND (wf.ASSIGNCODE = :username OR 
+             wf.ASSIGNCODE = (SELECT LABORCODE FROM MAXUSERGROUPS grp WHERE grp.USRNAME=:username) OR 1 = ( 
+            SELECT 1 FROM MAXUSERGROUPS grp
+            WHERE grp.USRNAME = :username
+            AND grp.GRPNAME = :grpadminname)
+        )
+        GROUP BY wo.WONUM, wo.EQNUM, wo.EQPT_TYP, wo.FAULT_DETECT_DT, 
+             wo.REPORTDATE, wo.TASKID, wo.PARENT, wo.SITEID, wo.LOCATION, pm.PM_TYP, wo.NOTIFY_DT
+        order by wo.NOTIFY_DT desc
+    </sql-query>
+</hibernate-mapping>

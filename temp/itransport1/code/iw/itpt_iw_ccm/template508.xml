@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="CVMS" id="508" name="Road Info Message 2">
+	<size height="40" width="192" />
+	<background id="0" />
+	<textlines>
+		<fontsize height="7" width="5" />
+		<linespace>23</linespace>
+		<characterspace>2</characterspace>
+		<textline id="1" editable="false">
+			<position x="88" y="2" />
+			<characters>15</characters>
+		</textline>
+		<textline id="2" editable="false">
+			<position x="88" y="32" />
+			<characters>15</characters>
+		</textline>
+	</textlines>
+	<pictures>
+		<picture id="1" editable="true">
+			<size height="30" width="30" />
+			<position x="1" y="5" />
+		</picture>
+		<picture id="2" editable="true">
+			<size height="30" width="30" />
+			<position x="33" y="5" />
+		</picture>
+		<picture id="3" editable="true">
+			<size height="40" width="20" />
+			<position x="65" y="0" />
+		</picture>
+	</pictures>
+</template>

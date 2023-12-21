@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:bibeans="http://xmlns.oracle.com/bibeans"
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="printGridHeader">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.PrintGridHeaderProvider" method="getGridHeader" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="${uix.data.nls['options.pdf.PDFPrintOptions']}" allowCaching="true">
+          <contents>
+            <body>
+              <contents>      
+                <template:commonPageLayout helpID="disco_vw_pdf_setup" title="${uix.data.nls['options.pdf.PDFPrintOptions']}" prefReturnDestination="worksheet">
+                  <location>
+                    <breadCrumbs rendered="${uix.eventResult.notPortalMode}">
+                      <contents>
+                        <link  text="${uix.data.nls['breadcrumbs.text.connect']}" shortDesc="${uix.data.nls['breadcrumbs.text.connect']}">
+                          <boundAttribute name="destination">
+                            <concat>
+                              <contextProperty select="ui:contextURI" />
+                              <dataObject select="ACTION_SERVLET" source="constants" />
+                              connection?event=displayConnections&amp;clientType=
+                              <dataObject default="${uix.eventResult.clientType}" />
+                            </concat>
+                          </boundAttribute>
+                        </link>
+                        <link shortDesc="${uix.data.nls['breadcrumbs.text.workbooks']}"  text="${uix.data.nls['breadcrumbs.text.workbooks']}" destination="javascript:discoSWP('aForm','explorer?event=showWorkbooks');" />
+                        <link destination="javascript:discoSWP('aForm','pdf?event=PDFReturn');">
+                          <boundAttribute name="text">
+                            <concat>
+                              <dataObject default="${uix.eventResult.workbookName}" /> 
+                              &nbsp;-&nbsp;
+                              <dataObject default="${uix.eventResult.worksheetName}" />
+                            </concat>
+                          </boundAttribute>
+                          <boundAttribute name="shortDesc">
+                            <concat>
+                              <dataObject default="${uix.eventResult.workbookName}" /> 
+                              &nbsp;-&nbsp;
+                              <dataObject default="${uix.eventResult.worksheetName}" />
+                            </concat>
+                          </boundAttribute>
+                        </link>
+                        <link text="${uix.data.nls['breadcrumbs.text.printOptions']}" shortDesc="${uix.data.nls['breadcrumbs.text.printOptions']}"/>
+                      </contents>
+                    </breadCrumbs>
+                  </location>
+                  <pageButtons>
+                    <pageButtonBar>
+                      <contents>
+                        <button onClick="discoSWP('aForm','pdf?event=CancelPDFSettings');" textAndAccessKey="${uix.data.nls['button.cancel']}" shortDesc="${uix.data.nls['text.cancel']}" />
+                        <submitButton formName="PDFOptionsForm" textAndAccessKey="${uix.data.nls['options.pdf.generateSample']}" shortDesc="${uix.data.nls['options.pdf.generateSample']}" name="event" value="PDFOptionsAndSample" />
+                        <submitButton formName="PDFOptionsForm" textAndAccessKey="${uix.data.nls['options.pdf.generatePDF']}" shortDesc="${uix.data.nls['options.pdf.generatePDF']}" name="event" value="PDFOptionsAndPrint" />
+                      </contents>
+                    </pageButtonBar>
+                  </pageButtons>
+                  <userInfo>
+                    <flowLayout rendered="${uix.eventResult.connectedUserRendered}">
+                      <contents>
+                        <styledText styleClass="OraPageStampText" text="${uix.data.nls['logged.in']}" /> 
+                        <styledText styleClass="OraPageStampLabel" text="${uix.eventResult.connectedUser}" /> 
+                      </contents>
+                    </flowLayout>
+                  </userInfo>
+                  <pageStatus>
+                    <flowLayout>
+                      <contents>
+                        <styledText styleClass="OraInstructionText" text="${uix.data.nls['options.pdf.instructions']}" />
+                      </contents>
+                    </flowLayout>
+                  </pageStatus>
+                  <contents>
+                    <html:noscript>
+                      <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.noscript']}" />
+                    </html:noscript>
+                    <rowLayout width="100%">
+                      <contents>
+                        <form id="aForm" name="aForm" method="POST">
+                          <contents>
+                            <rawText   text="${uix.eventResult.concatScript}" />
+                            <formValue  name="${uix.data.constants.STATE_STRING_PARAM}"   rendered="${uix.eventResult.stateExists}" value="${uix.eventResult.stateStr}"/>
+                            <formValue  name="${uix.data.constants.STATE_STORE_ID_PARAM}"   rendered="${uix.eventResult.stateIDExists}" value="${uix.eventResult.stateID}"/>
+                          </contents>
+                        </form>
+                        <form name="PDFOptionsForm" method="POST">
+                          <boundAttribute name="destination">
+                            <concat>
+                              <contextProperty select="ui:contextURI" />
+                              <dataObject select="ACTION_SERVLET" source="constants" />
+                              pdfopt
+                            </concat>
+                          </boundAttribute>
+                          <contents>
+                            <formValue name="unitType" value="${uix.eventResult.unitType}" />
+                            <formValue name="requestedPage" value="NONE" />
+                            <formValue name="numberLocale" value="${uix.eventResult.numberLocale}" />
+                              <rowLayout>
+                                <contents>
+                                  <spacer width="1" height="12" />
+                                </contents>
+                              </rowLayout>
+                              <subTabLayout>
+                                <subTabs>
+                                  <subTabBar selectedIndex="1">
+                                    <contents>
+                                      <link text="${uix.data.nls['options.pdf.content']}"
+                                        onClick="submitForm('PDFOptionsForm',1,{'event':'PDFOptions','requestedPage':'CONTENT'});return false"
+                                        />
+                                      <link text="${uix.data.nls['options.pdf.pageSetup']}"
+                                        onClick="submitForm('PDFOptionsForm',1,{'event':'PDFOptions','requestedPage':'OPTIONS'});return false"
+                                        />
+                                    </contents>
+                                  </subTabBar>
+                                </subTabs>
+                                <contents>
+                                  <header text="${uix.data.nls['options.pdf.paperSetup']}">
+                                    <contents>
+                                      <tableLayout  summary="">
+                                        <contents>
+                                          <rowLayout>
+                                            <contents>
+                                            <cellFormat hAlign="right">
+                                              <contents>
+                                                <styledText styleClass="OraInstructionText" text="${uix.data.nls['options.pdf.paperSize']}" />
+                                              </contents>
+                                            </cellFormat>
+                                            <cellFormat>
+                                              <contents>
+                                                <spacer width="5" height="1" />
+                                              </contents>
+                                            </cellFormat>
+                                            <cellFormat>
+                                              <contents>
+                                                <choice name="${uix.data.constants.PAPER_SIZE_PARAM}" selectedValue="${uix.eventResult.selectedPaperSize}">
+                                                  <contents childData="${uix.eventResult.PageSizes}" >
+                                                    <option text="${uix.current.pageSizeName}" value="${uix.current.pageSizeID}" />
+                                                  </contents>
+                                                </choice>
+                                              </contents>
+                                            </cellFormat>
+                                            </contents>
+                                          </rowLayout>
+                                          <rowLayout>
+                                            <contents>
+                                            <cellFormat hAlign="right">
+                                              <contents>
+                                                <styledText styleClass="OraInstructionText" text="${uix.data.nls['options.pdf.pageOrientation']}" />
+                                              </contents>
+                                            </cellFormat>
+                                            <cellFormat>
+                                              <contents>
+                                                <spacer width="5" height="1" />
+                                              </contents>
+                                            </cellFormat>
+                                            <cellFormat>
+                                              <contents>
+                                                <radioSet>
+                                                  <contents>
+                                                    <radioButton name="${uix.data.constants.PAPER_ORIENTATION_PARAM}" text="${uix.data.nls['options.pdf.portrait']}" value="PORTRAIT" selectedValue="${uix.eventResult.selectedPageOrientation}" onClick="submitForm('PDFOptionsForm',1,{'event':'PDFOptions','requestedPage':'OPTIONS'});return false"/>
+                                                    <spacer width="5" height="1" />
+                                                    <radioButton name="${uix.data.constants.PAPER_ORIENTATION_PARAM}" text="${uix.data.nls['options.pdf.landscape']}" value="LANDSCAPE" selectedValue="${uix.eventResult.selectedPageOrientation}" onClick="submitForm('PDFOptionsForm',1,{'event':'PDFOptions','requestedPage':'OPTIONS'});return false"/>
+                                                  </contents>
+                                                </radioSet>
+                                              </contents>
+                                            </cellFormat>
+                                            </contents>
+                                          </rowLayout>
+                                        </contents>
+                                      </tableLayout>
+                                    </contents>
+                                  </header>
+                                  <header text="${uix.data.nls['options.pdf.header.margins']}">
+                                    <contents>
+                                      <messageComponentLayout width="10" rows="2" columns="2">
+                                        <contents>
+                                          <messageTextInput prompt="${uix.data.nls['options.pdf.top']}" tip="${uix.data.nls[uix.eventResult.unitsTypeLocaleResource]}" name="${uix.data.constants.PRINT_MARGIN_TOP_PARAM}" columns="5" text="${uix.eventResult.topMargin}"/>
+                                          <messageTextInput prompt="${uix.data.nls['options.pdf.left']}" name="${uix.data.constants.PRINT_MARGIN_LEFT_PARAM}" tip="${uix.data.nls[uix.eventResult.unitsTypeLocaleResource]}" columns="5" text="${uix.eventResult.leftMargin}"/>
+                                          <messageTextInput prompt="${uix.data.nls['options.pdf.bottom']}" name="${uix.data.constants.PRINT_MARGIN_BOTTOM_PARAM}" tip="${uix.data.nls[uix.eventResult.unitsTypeLocaleResource]}" columns="5" text="${uix.eventResult.bottomMargin}"/>
+                                          <messageTextInput prompt="${uix.data.nls['options.pdf.right']}" name="${uix.data.constants.PRINT_MARGIN_RIGHT_PARAM}" tip="${uix.data.nls[uix.eventResult.unitsTypeLocaleResource]}" columns="5" text="${uix.eventResult.rightMargin}"/>
+                                        </contents>
+                                      </messageComponentLayout>
+                                    </contents>
+                                  </header>
+                                  <spacer width="1" height="8" />
+                                  <header text="${uix.data.nls['scaling.text']}">
+                                    <contents>
+                                      <styledText styleClass="OraInstructionText" text="${uix.data.nls['options.pdf.scaling.instructions']}" />
+                                      <rowLayout>
+                                        <contents>
+                                          <spacer width="1" height="8" />
+                                        </contents>
+                                      </rowLayout>
+                                      <messageChoice prompt="${uix.data.nls['options.pdf.scale']}" name="${uix.data.constants.PRINT_SCALING_PARAM}" selectedValue="${uix.eventResult.selectedScale}">
+                                        <contents>
+                                          <option text="10%" value="10" />
+                                          <option text="20%" value="20" />
+                                          <option text="30%" value="30" />
+                                          <option text="40%" value="40" />
+                                          <option text="50%" value="50" />
+                                          <option text="60%" value="60" />
+                                          <option text="70%" value="70" />
+                                          <option text="80%" value="80" />
+                                          <option text="90%" value="90" />
+                                          <option text="100%" value="100" />
+                                          <option text="110%" value="110" />
+                                          <option text="120%" value="120" />
+                                          <option text="130%" value="130" />
+                                          <option text="140%" value="140" />
+                                          <option text="150%" value="150" />
+                                          <option text="160%" value="160" />
+                                          <option text="170%" value="170" />
+                                          <option text="180%" value="180" />
+                                          <option text="190%" value="190" />
+                                          <option text="200%" value="200" />
+                                        </contents>
+                                      </messageChoice>
+                                    </contents>
+                                  </header>
+                                  <spacer width="1" height="8" />
+                                  <header text="${uix.data.nls['options.pdf.columnSizes']}">
+                                    <contents>
+                                      <rowLayout>
+                                      <contents>
+                                      <styledText styleClass="OraInstructionText" text="${uix.data.nls['options.pdf.colSizesInstr']}" />
+                                      </contents>
+                                      </rowLayout>
+                                      <rowLayout>
+                                        <contents>
+                                          <spacer height="12" width="1" />
+                                        </contents>
+                                      </rowLayout>
+                                      <rowLayout>
+                                        <contents>
+                                          <include node="${uix.data.printGridHeader.grid}" />
+                                        </contents>
+                                      </rowLayout>
+                                      <rowLayout>
+                                        <contents>
+                                          <tip>
+                                            <contents>
+                                              <styledText>
+                                              <boundAttribute name="text">
+                                                <messageFormat format="${uix.data.nls['options.pdf.maxColSize']}">
+                                                  <dataObject default="${uix.eventResult.maxGraphWidth}" />
+                                                  <dataObject default="${uix.data.nls[uix.eventResult.unitsTypeLocaleResource]}" />
+                                                </messageFormat>
+                                              </boundAttribute>
+                                              </styledText>
+                                            </contents>
+                                          </tip>
+                                        </contents>
+                                      </rowLayout>
+                                      <rowLayout>
+                                      <contents>
+                                        <spacer height="12" width="1" />
+                                      </contents>
+                                      </rowLayout>
+                                      <rowLayout>
+                                      <contents>
+                                        <messageCheckBox name="${uix.data.constants.WRAP_TEXT_PARAM}" checked="${uix.eventResult.wrapText}" value="true" tip="${uix.data.nls['options.pdf.wrap.tipText']}" text="${uix.data.nls['options.pdf.wrap']}" />
+                                      </contents>
+                                      </rowLayout>
+                                      <rowLayout>
+                                        <contents>
+                                          <spacer width="1" height="12" />
+                                        </contents>
+                                      </rowLayout>
+                                     </contents>
+                                    </header>
+                                  </contents>
+                                </subTabLayout>
+                            <formValue name="${uix.data.constants.SOURCE_FORM_PARAM}" value="${uix.data.constants.PDF_FORM}" />
+                            <formValue name="${uix.data.constants.SOURCE_PARAM}" value="${uix.data.constants.PRINT_MODEL}" />
+                            <formValue  name="${uix.data.constants.STATE_STRING_PARAM}"   rendered="${uix.eventResult.stateExists}" value="${uix.eventResult.stateStr}"/>
+                            <formValue  name="${uix.data.constants.STATE_STORE_ID_PARAM}"   rendered="${uix.eventResult.stateIDExists}" value="${uix.eventResult.stateID}"/>
+                          </contents>
+                        </form>
+                      </contents>
+                    </rowLayout>
+                  </contents>
+                </template:commonPageLayout>
+              </contents>
+            </body>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.viewer.view.dataprovider.PrintOptionsProxy" method="retrievePrintData" />
+    </event>
+  </handlers>
+</page>

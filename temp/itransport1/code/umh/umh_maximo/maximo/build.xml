@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="MAXIMO" default="earBuild" basedir=".">
+	<description>
+		This buildfile is used to build the MAXIMO Enterprise Archive File(maximo.ear). 
+		To build the file run ant tool from the MAXIMO root directory. The ear file
+		will get created in the build directory.
+	</description>
+
+	<taskdef name="syncProperties" classname="psdi.ant.SyncPropertiesTask" classpath="./src" />
+    <taskdef name="changeContextRoot" classname="psdi.ant.ChangeWebModuleContextTask" classpath="./src" />
+	
+	<!--                                                                                      -->
+	<!-- This target sets up all the environment properties to be used by other targets       -->
+	<!-- of this file. Note that these properties can be referenced directly in the batch     -->
+	<!-- file using the -D parameter to the ant tool, if you need to override the values that -->
+	<!-- are specified here. It is recommended to that you override the values from the batch -->
+	<!-- file.                                                                                -->
+	<!--                                                                                      -->
+
+	<target name="init" 
+	        description="Initializes the directories and file names">
+
+		<property name="maximo.maximoui_contextroot" value="/maximo"/>
+		<property name="maximo.mbo_contextroot" value="/mbo"/>
+	        
+		<!-- This property indicates MAXIMO installation directory. -->
+		<property name="maximo.rootdir" value="."/>
+
+		<!-- This property indicates directory where the files need to be created. -->
+		<property name="maximo.builddir" value="${maximo.rootdir}/build"/>
+
+		<property name="maximo.ear" value="maximo.ear"/>
+		<property name="maximo.mbojar" value="mbo.jar"/>
+		<property name="maximo.war" value="mbo.war"/>
+		<property name="maximo.dynamicjar" value="dynamic.jar"/>
+		<property name="maximo.maximouiwar" value="maximoui.war"/>
+		<property name="maximo.inetjar" value="inet.jar"/>
+		<property name="maximo.psdiantjar" value="psdiant.jar"/>
+
+		<property name="maximo.lib.oracle" value="oraclethin.zip"/>
+		<property name="maximo.lib.verity" value="k2client.jar"/>
+		<property name="maximo.lib.client" value="client.jar"/>
+		<property name="maximo.lib.server" value="server.jar"/>
+		<property name="maximo.lib.ssce" value="ssce.jar"/>
+		<property name="maximo.lib.iserver" value="iServer.jar"/>
+		<property name="maximo.lib.ncpro" value="ncpro.jar"/> 
+
+		<property name="maximo.propertyfile" value="${maximo.rootdir}/MXServer.properties"/>
+		<property name="maximo.appxmlfile" value="${maximo.rootdir}/src/META-INF/maximo-application.xml"/>
+		<property name="maximo.mbowebxmlfile" value="${maximo.rootdir}/WebContent/WEB-INF/mbo-web.xml"/>
+		<property name="maximo.maximouiwebxmlfile" value="${maximo.rootdir}/WebContent/WEB-INF/maximoui-web.xml"/>
+                		
+		<property name="maximo.dynamicjarfile" value="${maximo.builddir}/${maximo.dynamicjar}"/>
+		<property name="maximo.inetjarfile" value="${maximo.builddir}/${maximo.inetjar}"/>
+		<property name="maximo.mbojarfile" value="${maximo.builddir}/${maximo.mbojar}"/>
+        <property name="maximo.maximouiwarfile" value="${maximo.builddir}/${maximo.maximouiwar}"/>
+        <property name="maximo.mbowarfile" value="${maximo.builddir}/${maximo.war}"/>
+		<property name="maximo.earfile" value="${maximo.builddir}/${maximo.ear}"/>
+		<property name="maximo.psdiantjarfile" value="${maximo.builddir}/${maximo.psdiantjar}"/>
+		
+		<!-- This property indicates all the common third party dependent library jar files that  -->
+		<!-- need to be included in the EAR file.                                                 -->		
+		<!-- File included are:                                                                   -->		
+		<!--     oracle jar file:  Oracle thin JDBC driver (can be removed if you use SQL Server) -->		
+		<!--     verity jar file:  Verity K2 Client jar file                                      -->		
+		<!--     B2B client jar file:  B2B Client jar file                                        -->		
+		<!--     B2B server jar file:  B2B Server jar file                                        -->		
+		<property name="maximo.commonlibs" value="${maximo.lib.oracle} ${maximo.lib.verity} ${maximo.lib.client} ${maximo.lib.server} ${maximo.lib.ssce} ${maximo.lib.iserver} ${maximo.lib.ncpro}"/>
+				
+		<!-- This property indicate a class path manifest entry value for modules that depend   -->
+		<!-- on these classes.                                                                  -->
+		<!-- File included are:                                                                 -->		
+		<!--     mbo jar file:    MAXIMO Business object classes                                -->		
+		<!--     common libraries: All the common library files                                 -->		
+		<!--     inet jar file:    SQL Server JDBC driver (can be removed if you use oracle)    -->		
+		<property name="maximo.mboclasspath" value="${maximo.commonlibs} ${maximo.inetjar}"/>
+		<property name="maximo.commonclasspath" value="${maximo.mbojar} ${maximo.commonlibs} ${maximo.inetjar} ${maximo.lib.ncpro}"/>
+		<property name="maximo.startupclasspath" value="${maximo.mbojar}"/>
+		<!-- Create the build directory, if it is not already created. -->
+		<mkdir dir="${maximo.builddir}"/>
+
+		<!-- Check to see whether we need to build the dynamic jar file or not. -->
+		<uptodate property="dynamicJARBuild.notRequired" targetfile="${maximo.dynamicjarfile}" >
+			<srcfiles dir= "${maximo.rootdir}/src" includes="jsp/applet/**/*.sav,jsp/javascript/**/*.js"/>
+		</uptodate>
+                       
+		<available file="${maximo.rootdir}/buildipc.xml" property="ipc.installed" />                        
+
+	</target>
+
+	<!--                                                                                     -->
+	<!-- This target builds a psdiant jar file, to include in eclipse IDE for compilation    -->
+	<!-- purpose.                                                                            -->
+	<!--                                                                                     -->
+
+	<target name="psdiAntJarBuild" 
+	        depends="init" 
+	        description="Builds the MAXIMO Business Object Archive File (psdiant.jar) file">
+		<jar destfile="${maximo.psdiantjarfile}" index="true">
+			<fileset dir="${maximo.rootdir}/src">
+				<include name="psdi/ant/**/*.class"/>
+			</fileset>
+		</jar>
+	</target>
+
+	<!--                                                                                     -->
+	<!-- This target builds a mbo jar file, which contains a all the MAXIMO Business Object  -->
+	<!-- related classes that are shared by all the modules of the MAXIMO application.       -->
+	<!-- Add all of your MAXIMO business objeect extended customization classes to this      -->
+	<!-- target.                                                                             -->
+	<!--                                                                                     -->
+
+	<target name="mboJarBuild" 
+	        depends="init" 
+	        description="Builds the MAXIMO Business Object Archive File (mbo.jar) file">
+	        
+		<jar destfile="${maximo.mbojarfile}" index="true">
+			<fileset dir="${maximo.rootdir}/src">
+				<include name="WFSecurityManager.class"/>
+				<include name="WorkflowLoader.class"/>
+				<include name="ConnectMXServer.class"/>
+				<include name="UserInfoLoader.class"/>
+				<include name="UserInfoSecurityManager.class"/>
+				<include name="doclink.properties"/>
+				<include name="Acme/**/*.class"/>
+				<include name="psdi/app/**/*.class"/>
+				<include name="psdi/iface/**/*.*"/>
+				<include name="psdi/ipc/*.class"/>
+				<include name="psdi/jsp/**/*.class"/>
+				<include name="psdi/mbo/**/*.class"/>
+				<include name="psdi/mnet/**/*.class"/>
+				<include name="psdi/mom/**/*.class"/>
+				<include name="psdi/search/**/*.class"/>
+				<include name="psdi/security/**/*.class"/>
+				<include name="psdi/server/**/*.class"/>
+				<include name="psdi/servlet/*.class"/>
+				<include name="psdi/txn/**/*.class"/>
+				<include name="psdi/util/**/*.class"/>
+				<include name="psdi/workflow/**/*.class"/>
+				<include name="psdi/workflow/**/*.properties"/>
+				<include name="psdi/workflow/**/*.gif"/>
+				<include name="resources/resource.map"/>
+				<include name="resources/defaults/**/*.*"/>
+				<include name="script/**/*.*"/>
+				<include name="ste/umh/**/**/*.class"/>
+				<include name="ste/emas/**/**/*.class"/>
+				<include name="ste/glide/**/**/*.class"/>
+				<include name="ste/tls/**/**/*.class"/>
+				<include name="ste/**/**/*.class"/>
+				<include name="ste/**/**/**/*.class"/>
+				<include name="*.class"/>
+				<include name="jxl/**/*.class"/>
+			</fileset>
+			<manifest>
+				<attribute name="Class-Path" value="${maximo.mboclasspath}"/>
+			</manifest>
+		</jar>
+		
+	</target>
+	
+	<!--                                                                                     -->
+	<!-- This target builds a mbo war file, which contains a servlet for loading MAXIMO      -->
+	<!-- Business Objects. This target does not need to be changed for any customization.    -->
+	<!--                                                                                     -->
+
+	<target name="mboWarBuild" 
+	        depends="init, psdiAntJarBuild, mboJarBuild" 
+	        description="Builds the MAXIMO Web Application Archive File for Business Objects (mbo.war) file">
+	        
+		<war destfile="${maximo.mbowarfile}" webxml="${maximo.mbowebxmlfile}" index="true">
+			<fileset dir="${maximo.rootdir}/WebContent">
+				<include name="resources/images/mbo16.gif"/>
+				<include name="resources/images/mbo32.gif"/>
+			</fileset>
+			<classes dir="${maximo.rootdir}/src" >
+				<include name="psdi/servlet/MAXIMOStartupServlet.class"/>
+			</classes>
+			<manifest>
+				<attribute name="Class-Path" value="${maximo.startupclasspath}"/>
+			</manifest>
+  		</war>
+		
+	</target>
+	
+	<!--                                                                                     -->
+	<!-- This target builds a dynamic jar file, which contains a small set of class files    -->
+	<!-- that are downloaded to the browser for performing dynamic setvalues and for getting -->
+	<!-- user's locale and timezone information.                                             -->
+	<!--                                                                                     -->
+
+	<target name="dynamicJARBuild"
+			depends="init"
+			description="Builds the MAXIMO Dynamic JAR file (dynamic.jar)"
+			unless="dynamicJARBuild.notRequired">
+			  		  			
+		<copy todir="${maximo.builddir}" >
+			<fileset dir="${maximo.rootdir}/WebContent" >
+				<include name="jsp/applet/**/*.sav"/>
+			</fileset>
+			<mapper type="glob" from="*.sav" to="*.class"/>
+		</copy>
+			
+		<jar destfile="${maximo.dynamicjarfile}" index="true">
+			<fileset dir="${maximo.builddir}">
+				<include name="jsp/applet/**/*.class"/>
+			</fileset>
+		</jar>
+		
+		<delete includeEmptyDirs="true" >
+			<fileset dir="${maximo.builddir}/jsp/applet"/>
+			<fileset dir="${maximo.builddir}/jsp"/>
+		</delete>
+			
+	</target>
+	
+	<!--                                                                                     -->
+	<!-- This target runs the buildipc.xml script file,                                      -->
+	<!--                                                                                     -->
+	
+	<target name="buildipc" if="ipc.installed">
+		<ant antfile="${maximo.rootdir}/buildipc.xml" inheritAll="true" />
+	</target>
+	
+	
+	<!--                                                                                     -->
+	<!-- This target builds a inet.jar file, which contains a all SQLServer JDBC driver      -->
+	<!-- classes. If you are not using SQLServer database then this target can be removed    -->
+	<!-- to reduce the EAR file size.                                                        -->
+	<!-- If you remove this target, or comment it out, make sure to remove this target       -->
+	<!-- dependency on the earBuild target.                                                  -->
+	<!--                                                                                     -->
+	
+	<target name="inetJARBuild"
+			depends="init"
+			description="Builds the SQL-Server driver archive file (inet.jar)">
+
+		<jar destfile="${maximo.inetjarfile}" index="true">
+			<fileset dir="${maximo.rootdir}/src">
+				<include name="com/inet/**/*.*"/>
+			</fileset>
+		</jar>
+
+	</target>
+
+	<!--                                                                                     -->
+	<!-- This target builds a maximo ui module, which contains all the required files to     -->
+	<!-- run MAXIMO UI. If this module needs to be cloned for someother UI, for example,     -->
+	<!-- for a different look and feel, then copy this entire task and change the            -->
+	<!-- appropriate files (most likely only the jsp/**/*.*, the resources/**/*.*,           -->
+	<!-- a different web xml file name for different configuration parameters.               -->
+	<!-- Also make sure to include the new target as a dependent target of the earBuild.     -->
+	<!--                                                                                     -->
+
+	<target name="maximoUIWarBuild" 
+	        depends="init, dynamicJARBuild, mboJarBuild, buildipc, inetJARBuild" 
+	        description="Builds the MAXIMO Web Application Archive File (maximoui.war) file">
+
+		<war destfile="${maximo.maximouiwarfile}" webxml="${maximo.maximouiwebxmlfile}" index="true">
+			<lib dir="${maximo.rootdir}/lib">
+				<include name="server.jar"/>
+				<include name="ssce.jar"/>
+				<include name="oraclethin.zip"/>
+				<include name="iServer.jar"/>
+				<include name="client.jar"/>
+				<include name="j2ee.jar"/>
+			</lib>
+			<lib dir="${maximo.builddir}">
+				<include name="dynamic.jar"/>
+				<include name="inet.jar"/>
+				<include name="mbo.jar"/>
+			</lib>
+			<fileset dir="${maximo.rootdir}/WebContent">
+				<include name="index.html"/>
+				<include name="jsp/**/*.*"/>
+				<include name="META-INF/taglib.tld"/>
+				<include name="WEB-INF/web-app_2_2.dtd"/>
+				<include name="resources/images/maximoui16.gif"/>
+				<include name="resources/images/maximoui32.gif"/>
+				<include name="jsp/**/*.txt"/>
+				<exclude name="jsp/help/**/*.*"/>
+				<exclude name="jsp/applet/**/*.*"/>
+			</fileset>
+			<fileset dir="${maximo.rootdir}">
+				<include name="${maximo.propertyfile}"/>
+			</fileset>
+			<fileset dir="${maximo.builddir}">
+				<include name="dynamic.jar"/>
+			</fileset>			
+			<classes dir="${maximo.rootdir}/src" >
+				<include name="psdi/jsp/**/*.class"/>
+				<include name="psdi/jsp/**/**/*.class"/>
+				<include name="psdi/ipc/**/*.class"/>
+				<include name="psdi/jsptags/**/*.class"/>
+				<include name="psdi/servlet/**/*.class"/>
+				<include name="resources/**/*.*"/>
+				<include name="drivemap.*"/>
+				<exclude name="psdi/ipc/*.class"/>
+				<exclude name="psdi/servlet/HttpProxyServlet.class"/>
+			</classes>
+			<!--Modified by SHN 5/10/2010 -->
+			<classes dir="${maximo.rootdir}/WebContent" >
+				<include name="resources/**/*.*"/>
+				<include name="jsp/**/*.txt"/>
+				<include name="drivemap.*"/>
+				<exclude name="resources/images/**/*.*"/>
+				<exclude name="resources/xml/**/*.*"/>
+			</classes>
+			<classes dir="${maximo.rootdir}">
+				<include name="*.properties"/>
+			</classes>
+			<manifest>
+				<attribute name="Class-Path" value="${maximo.commonclasspath}"/>
+			</manifest>
+  		</war>
+	</target>
+	
+	<!--                                                                                     -->
+	<!-- This target builds a maximo EAR file, which contains a all files needed to run      -->
+	<!-- MAXIMO Application. This target include all the required modules of MAXIMO.         -->
+	<!-- If you have added any additional modules to MAXIMO application, make sure to        -->
+	<!-- include the module jar files in this target, so that the modules get added to the   -->
+	<!-- EAR file. This target also adds any third-party dependent libraries used by MAXIMO  -->
+	<!-- like JDBC drivers, xml parsers etc. If you have extended MAXIMO and your extension  -->
+	<!-- code depends on any third party libraries, include them in this target.             -->
+	<!--                                                                                     -->
+
+	<target name="earBuild" 
+	        depends="init, maximoUIWarBuild, inetJARBuild" 
+	        description="Builds the MAXIMO Enterprise Archive File (maximo.ear) file">
+
+		<ear destfile="${maximo.earfile}" appxml="${maximo.appxmlfile}">
+
+			<!-- WEB Application Modules files -->
+			<fileset dir="${maximo.builddir}">
+				<include name="${maximo.maximouiwar}"/>
+			</fileset>
+			
+			<!-- WEB Application dependent MAXIMO Business object archive files -->
+			<!--Commented by SHN 5/10/2010 -->
+			<!--<fileset dir="${maximo.builddir}" includes="${maximo.mbojar}" />-->
+
+			<!-- Third-party library jar files -->
+			<!--Commented by SHN 5/10/2010 -->
+			<!--
+			<fileset dir="${maximo.rootdir}/lib" includes="${maximo.commonlibs}" />
+			<fileset dir="${maximo.builddir}" includes="${maximo.inetjar}" />
+			-->
+			
+			<!-- Images for the MAXIMO EAR Application -->
+			<fileset dir="${maximo.rootdir}/WebContent">
+				<include name="resources/images/maximo16.gif"/>
+				<include name="resources/images/maximo32.gif"/>
+			</fileset>
+		</ear>
+
+		<delete dir="${maximo.builddir}">
+		    <include name="*.jar"/>
+		    <exclude name="mbo.jar"/>
+			<exclude name="psdiant.jar"/>
+		</delete>
+	</target>
+</project>

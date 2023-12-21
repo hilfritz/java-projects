@@ -1,0 +1,23 @@
+//Measurement package:
+//
+//user messages
+//
+InvalidPointNum=Invalid measurement point.
+InvalidPointName=Invalid measurement point name.
+EqNumPointNameExist=A record with equipment {0} and point name {1} already exists.
+BadPMforEqNum=PM {0} does not reference the equipment {1}.
+BadPMforMeasurePoint=PM {0} must be an existing non-master PM that references equipment {1}.
+EquipmentRequired=A valid equipment number must be entered prior to entering a PM.
+NoMasterPMAllowed=Master PMs are not valid on condition monitoring records.
+UpperWarningHigherUpperAction=Upper warning should be lower than upper action.
+UpperActionLowerUpperWarning=Upper action should be higher than upper warning.
+LowerWarningLowerLowerAction=Lower warning should be higher than lower action.
+LowerWarningHigerUpperWarning=Lower warning should be lower than or equal to upper warning.
+LowerActionHigherLowerWarning=Lower action should be lower than lower warning.
+NoDeleteMeasurePoint=Cannot delete measurement point as it is referenced by a work order.
+NoDeleteMeasurePointHere=Cannot delete measurement point from {0}.  Measurement points can only be deleted in condition monitoring.
+NoDeletePointWO=Work order can only be deleted from the measurement point when the referencing measurement point is deleted first.
+CannotInsertPointWO=Error inserting point/work order record.
+CannotGenerateWO=Work order not generated! - Last measurement was not outside action limits.
+PMNeededToGenerateWO=Work order not generated! No PM associated with this record.
+addMeasurement=its owner must be MeasurePoint or task(workorder).

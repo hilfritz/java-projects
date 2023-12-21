@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataScope xmlns="http://xmlns.oracle.com/uix/ui" bindingLanguage="el"
+           expressionLanguage="el"
+           xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+           xmlns:html="http://www.w3.org/TR/REC-html40"
+           xmlns:bibeans="http://xmlns.oracle.com/bibeans"
+           xmlns:ui="http://xmlns.oracle.com/uix/ui">
+  <provider>
+    <data name="nls">
+      <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+    </data>
+    <data name="contextData">
+      <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+              method="getContextData"/>
+    </data>
+  </provider>
+  <contents>
+    <rowLayout width="100%">
+      <contents>
+        <cellFormat hAlign="left">
+          <contents>
+            <styledText styleClass="OraInstructionText"
+                        text="${uix.data.nls.gauges_edit_defaults_main_desc}"/>
+          </contents>
+        </cellFormat>
+        <cellFormat hAlign="right">
+          <contents>
+            <submitButton textAndAccessKey="${uix.data.nls.update_button_prompt}"
+                          rendered="true" 
+                          event="UpdateGauges"/>
+          </contents>
+        </cellFormat>
+      </contents>
+    </rowLayout>
+    <html:img src="${uix.data.contextData.portalShowGraphURL}" usemap="#${uix.eventResult.gaugesImageMapName}" border="0" alt="${uix.data.nls.gauge_show_image_text}"/>
+    <rawText text="${uix.eventResult.gaugesImageMap}"/>
+  </contents>
+</dataScope>

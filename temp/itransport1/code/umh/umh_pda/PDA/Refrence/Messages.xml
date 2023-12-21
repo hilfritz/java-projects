@@ -1,0 +1,126 @@
+<?xml version="1.0" standalone="yes"?>
+<Messages>
+	<Message ID="ScrnMsg">
+		<Value>Checking with backend.&#xA;Please wait.&#9;</Value>
+	</Message>
+	<Message ID="TimeoutMsg">
+		<Value>No network coverage.&#xA;Please try again later.</Value>
+	</Message>
+	<Message ID="LoginMsg01">
+		<Value>Please enter User ID.</Value>
+	</Message>
+	<Message ID="LoginMsg02">
+		<Value>Please enter Password.</Value>
+	</Message>
+	<Message ID="LogoutMsg01">
+		<Value>You have logged out successfully.</Value>
+	</Message>
+	<Message ID="LogoutMsg02">
+		<Value>Session has timed out and system has logged out.</Value>
+	</Message>
+	<Message ID="WOMsg01">
+		<Value>Please scan equipment RFID&#xA;to search for work orders.</Value>
+	</Message>
+	<Message ID="WOMsg02">
+		<Value>Equipment RFID doesn't match.&#xA;Please contact technical support.</Value>
+	</Message>
+	<Message ID="WOMsg03">
+		<Value>Click Search button or scan equipment RFID to search for work orders.</Value>
+	</Message>
+	<Message ID="WOMsg04">
+		<Value>Please fill in work order ID or Equipment ID or scan equipment RFID to search for work orders.</Value>
+	</Message>
+	<Message ID="WOMsg05">
+		<Value>Scanning is unsuccessful, please try again.</Value>
+	</Message>
+	<Message ID="WOMsg11">
+		<Value>No matching work orders.</Value>
+	</Message>
+	<Message ID="WOMsg12">
+		<Value>No work order in the User Inbox.</Value>
+	</Message>
+	<Message ID="WOMsg13">
+		<Value>Work order {0} has corrupted.&#xA;Please contact technical support.</Value>
+	</Message>
+	<Message ID="WOMsg13">
+		<Value>The User Inbox is empty.</Value>
+	</Message>
+	<Message ID="WOMsg15">
+		<Value>Are you sure want to delete all the saved work orders?&#xA;This action cannot be reverted.</Value>
+	</Message>
+	<Message ID="WOMsg16">
+		<Value>Are you sure want to delete work order {0}?&#xA;This action cannot be reverted.</Value>
+	</Message>
+	<Message ID="WOMsg17">
+		<Value>Save changes to the work order?</Value>
+	</Message>
+	<Message ID="WOMsg18">
+		<Value>Word order {0} has been saved successfully.</Value>
+	</Message>
+	<Message ID="WOMsg19">
+		<Value>Attempting to submit the work order.&#xA;Please wait.&#9;</Value>
+	</Message>
+	<Message ID="WOMsg20">
+		<Value>Work order has been sent out successfully.</Value>
+	</Message>
+	<Message ID="WOMsg21">
+		<Value>No network coverage.&#xA;The WO will be automatically sent as soon as network coverage is available.</Value>
+	</Message>
+	<Message ID="CMMsg01">
+		<Value>Please scan RFID tag to fill in the Arrival Date/Time.</Value>
+	</Message>
+	<Message ID="CMMsg02">
+		<Value>Please scan RFID tag to fill in the 2nd Arrival Date/Time.</Value>
+	</Message>
+	<Message ID="CMMsg03">
+		<Value>Please scan RFID tag to fill in the Actual Job Completion Date/Time.</Value>
+	</Message>
+	<Message ID="CMMsg04">
+		<Value>Please scan RFID tag to fill in the Final Job Completion Date/Time.</Value>
+	</Message>
+	<Message ID="CMMsg05">
+		<Value>Please select a valid field before scanning.</Value>
+	</Message>
+	<Message ID="CMMsg11">
+		<Value>Updating {0} list.&#xA;Please Wait.&#9;</Value>
+	</Message>
+	<Message ID="CMMsg12">
+		<Value>No network coverage.&#xA;Please try again later.</Value>
+	</Message>
+	<Message ID="CMMsg21">
+		<Value>Please select the Failure Class</Value>
+	</Message>
+	<Message ID="CMMsg22">
+		<Value>Please select the Problem Code.</Value>
+	</Message>
+	<Message ID="CMMsg23">
+		<Value>Please select the Cause Code.</Value>
+	</Message>
+	<Message ID="CMMsg24">
+		<Value>Please select the Remedy Code.</Value>
+	</Message>
+	<Message ID="CMMsg25">
+		<Value>Please tick one Weather Condition checkbox.</Value>
+	</Message>
+	<Message ID="CMMsg31">
+		<Value>Please fill in Contractor Name.</Value>
+	</Message>
+	<Message ID="CMMsg32">
+		<Value>Please fill in ITSC Staff Name.</Value>
+	</Message>
+	<Message ID="CMMsg33">
+		<Value>Please fill in ITSC Verification Date/Time.</Value>
+	</Message>
+	<Message ID="PMMsg01">
+		<Value>Please scan RFID tag to fill in the Actual Service Completion Date/Time.</Value>
+	</Message>
+	<Message ID="PMMsg02">
+		<Value>Please fill in the Contractor Name.</Value>
+	</Message>
+	<Message ID="PMMsg03">
+		<Value>Please select a valid field before scanning.</Value>
+	</Message>
+	<Message ID="PMMsg11">
+		<Value>Please select the Failure Class.</Value>
+	</Message>
+</Messages>

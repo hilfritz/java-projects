@@ -1,0 +1,25 @@
+module itransport
+{
+	struct KPEMCETrafficMeasure
+	{
+		long long dateTime;
+		long linkID;
+		long speed;
+		float occ;
+		float headway;
+		long vol;
+		long vol1;
+		long vol2;
+		long vol3;
+		long vol4;
+		long vol5;
+	};
+	typedef sequence<KPEMCETrafficMeasure> KPEMCETrafficMeasureSeq;
+
+	struct KPEEqtStatus
+        {
+        	string eqt_id;
+                long long detectTime;
+        };
+	typedef sequence<KPEEqtStatus> KPEEqtStatusSeq;
+};

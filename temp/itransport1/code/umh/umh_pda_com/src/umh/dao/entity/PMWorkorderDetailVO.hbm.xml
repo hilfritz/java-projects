@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.vo.PMWorkorderDetailVO">
+        <id name="wonum">
+            <generator class="assigned"/>
+        </id>
+        
+        <property name="parent" type="string"/>
+        <property name="eqnum" type="string"/>
+        <property name="eqptrfid" type="string"/>
+        <property name="eqptTyp" type="string"/>
+        <property name="location" type="string"/>
+        <property name="siteid" type="string"/>
+        <property name="actStrtPmDt" type="timestamp"/>
+        <property name="actCompPmDt" type="timestamp"/>
+        <property name="defectFound" type="string"/>
+        <property name="defectFoundRmk" type="string"/>
+        <property name="failurecode" type="string"/>
+        <property name="engineer" type="string"/>
+        <property name="rmk" type="string"/>
+        <property name="status" type="string"/>
+    </class>
+    
+    <sql-query name="woPMRequestByWonum">
+        <return alias="" class="umh.dao.vo.PMWorkorderDetailVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptrfid" column="eqptrfid"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="actStrtPmDt" column="actStrtPmDt"/>
+            <return-property name="actCompPmDt" column="actCompPmDt"/>
+            <return-property name="defectFound" column="defectFound"/>
+            <return-property name="defectFoundRmk" column="defectFoundRmk"/>
+            <return-property name="failurecode" column="failurecode"/>
+            <return-property name="engineer" column="engineer"/>
+            <return-property name="rmk" column="rmk"/>
+            <return-property name="status" column="status"/>
+        </return>
+        SELECT DISTINCT wo.WONUM as wonum, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',location.LOCATION,wo.EQNUM) as eqnum, nvl(equipment.eqptrfid,location.locrfid) as eqptrfid, 
+           DECODE(wo.SITEID,'TLS',pm.PM_TYP,wo.EQPT_TYP) as eqptTyp, 
+           location.DESCRIPTION as location, wo.SITEID as siteid, DECODE(wo.SITEID,'TLS',wo.ACT_PM_DT,wo.ACT_STRT_PM_DT) as actStrtPmDt, 
+           DECODE(wo.SITEID,'TLS',wo.ACT_COMP_DT,wo.ACT_COMP_PM_DT) as actCompPmDt,
+           wo.DEFECT_FOUND as defectFound, wo.RMK_CT as defectFoundRmk, DECODE(wo.SITEID,'TLS',wo.REPT_FAILURECODE,wo.FAILURECODE) as failurecode, wo.ENGINEER as engineer,
+           wo.RMK as rmk, wo.STATUS as status
+         FROM WORKORDER wo
+         LEFT OUTER JOIN EQUIPMENT equipment on wo.EQNUM = equipment.EQNUM
+         LEFT OUTER JOIN MAXIMO.PM pm on wo.PMNUM = pm.PMNUM         
+         INNER JOIN LOCATIONS location on wo.LOCATION = location.LOCATION
+         AND wo.LOCATION=location.LOCATION 
+         AND wo.SITEID=location.SITEID 
+         AND wo.ORGID=location.ORGID  
+         WHERE wo.WONUM = :wonum
+         AND wo.WORKTYPE = :worktype
+    </sql-query>
+    
+    <sql-query name="woPMRequestByTaskid">
+        <return alias="" class="umh.dao.vo.PMWorkorderDetailVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="parent" column="parent"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptrfid" column="eqptrfid"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="actStrtPmDt" column="actStrtPmDt"/>
+            <return-property name="actCompPmDt" column="actCompPmDt"/>
+            <return-property name="defectFound" column="defectFound"/>
+            <return-property name="defectFoundRmk" column="defectFoundRmk"/>
+            <return-property name="failurecode" column="failurecode"/>
+            <return-property name="engineer" column="engineer"/>
+            <return-property name="rmk" column="rmk"/>
+            <return-property name="status" column="status"/>
+        </return>
+        SELECT DISTINCT wo.WONUM as wonum, wo.PARENT as parent, DECODE(wo.SITEID,'TLS',location.LOCATION,wo.EQNUM) as eqnum, nvl(equipment.eqptrfid,location.locrfid) as eqptrfid, 
+           DECODE(wo.SITEID,'TLS',pm.PM_TYP,wo.EQPT_TYP) as eqptTyp, 
+           location.DESCRIPTION as location, wo.SITEID as siteid, DECODE(wo.SITEID,'TLS',wo.ACT_PM_DT,wo.ACT_STRT_PM_DT) as actStrtPmDt, 
+           DECODE(wo.SITEID,'TLS',wo.ACT_COMP_DT,wo.ACT_COMP_PM_DT) as actCompPmDt,
+           wo.DEFECT_FOUND as defectFound, wo.RMK_CT as defectFoundRmk, DECODE(wo.SITEID,'TLS',wo.REPT_FAILURECODE,wo.FAILURECODE) as failurecode, wo.ENGINEER as engineer,
+           wo.RMK as rmk, wo.STATUS as status
+         FROM WORKORDER wo
+         LEFT OUTER JOIN EQUIPMENT equipment on wo.EQNUM = equipment.EQNUM
+         LEFT OUTER JOIN MAXIMO.PM pm on wo.PMNUM = pm.PMNUM
+         INNER JOIN LOCATIONS location on wo.LOCATION = location.LOCATION
+         AND wo.LOCATION=location.LOCATION 
+         AND wo.SITEID=location.SITEID 
+         AND wo.ORGID=location.ORGID  
+         WHERE wo.WONUM = :wonum 
+         AND wo.PARENT = :parent
+         AND wo.WORKTYPE = :worktype
+    </sql-query>
+</hibernate-mapping>

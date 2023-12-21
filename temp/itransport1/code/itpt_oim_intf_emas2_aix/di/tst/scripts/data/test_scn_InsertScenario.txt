@@ -1,0 +1,33 @@
+# Test inputs for InsertScenario 
+######################################################################
+1			# tester command (1: test InsertScenario)
+1			# Fire [int]
+1			# Activation [int]
+0			# Inhibition [int]
+TEST 1			# Description [str64]
+y			# Add another command(Y/N)?
+allus_t934		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue1		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+y			# Add another command(Y/N)?
+allus_t935		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue2		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+y			# Add another command(Y/N)?
+allus_t936		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue3		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+y			# Add another command(Y/N)?
+allus_t937		# EquipmentInstance [str20]
+cdr			# AttributeCode [str3]
+AttributeValue4		# AttributeValue [str100]
+0			# Delay [int]
+0			# Confirm [int]
+n			# Add another command(Y/N)?
+0			# tester command (0: Exit)

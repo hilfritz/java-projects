@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<parent>
+		<artifactId>itpt_corba_runnable_jar</artifactId>
+		<groupId>itransport</groupId>
+		<version>RP147-SNAPSHOT</version>
+		<relativePath>../pom-corba-runnable-jar.xml</relativePath>
+	</parent>
+
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>itransport.oim</groupId>
+	<artifactId>itpt_oim_intf_glide</artifactId>
+	<version>RP147-SNAPSHOT</version>
+	
+	<dependencies>
+		<dependency>
+			<groupId>au.gov.nsw.rta</groupId>
+			<artifactId>Glide-SCATS</artifactId>
+			<version>1.0</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+	<properties>
+		<project.scriptTemplate>${basedir}/resources/templates/glideintf_start.vm</project.scriptTemplate>
+		<project.dataTemplate>${basedir}/resources/templates/glideintf.properties.vm</project.dataTemplate>
+		<project.fallbackEnabled>true</project.fallbackEnabled>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>visibroker-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>generate-java-files-from-idl-files</id>
+						<configuration>
+							<outputDirectory>target/generated</outputDirectory>
+							<sources>
+								<source>${project.idl.directory}/itransportIDL.idl</source>
+								<source>${project.idl.directory}/manaul_map_match.idl</source>
+								<source>${project.idl.directory}/oi_glide_scats.idl</source>
+								<source>${project.idl.directory}/oi_glide_interface.idl</source>
+								<source>${project.idl.directory}/oi_glide_data.idl</source>
+							</sources>
+							<includes />
+							<options />
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>1.5</version>
+				<executions>
+					<execution>
+						<id>add-source</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>add-source</goal>
+						</goals>
+						<configuration>
+							<sources>
+								<source>${basedir}/target/generated</source>
+								<source>${basedir}/src</source>
+								<source>${basedir}/scats/src</source>
+							</sources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>

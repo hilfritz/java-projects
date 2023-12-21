@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="EVMS" id="20001" name="3 lines of text and graphics">
+	<size height="64" width="144" />
+	<textlines>
+		<fontsize height="14" width="10" />
+		<linespace>6</linespace>
+		<characterspace>3</characterspace>
+		<textline id="1">
+			<position x="3" y="3" />
+			<characters>8</characters>
+		</textline>
+		<textline id="2">
+			<position x="3" y="25" />
+			<characters>8</characters>
+		</textline>
+		<textline id="3">
+			<position x="3" y="47" />
+			<characters>11</characters>
+		</textline>
+	</textlines>
+	<pictures>
+		<picture id="1" editable="false">
+			<size height="40" width="40" />
+			<position x="104" y="0" />
+		</picture>
+	</pictures>
+</template>

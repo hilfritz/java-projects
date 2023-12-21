@@ -1,0 +1,96 @@
+<?xml version="1.0" standalone="no"?>
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!--
+
+    $Name: psdi_get_ecatalogurl_001$
+
+    An example xml document of a ECatalog Url Request
+-->
+<!DOCTYPE GET_ECATALOGURL_002 SYSTEM "psdi_get_ecatalogurl_002.dtd">
+<GET_ECATALOGURL_002>
+	<CNTROLAREA>
+		<BSR>
+			<VERB>GET</VERB>
+			<NOUN>ECATALOGURL</NOUN>
+			<REVISION>002</REVISION>
+		</BSR>
+		<SENDER>
+			<LOGICALID>DR</LOGICALID>
+			<COMPONENT>DR</COMPONENT>
+			<TASK>REQUEST</TASK>
+			<!--Transaction reference Id-->
+			<REFERENCEID>1</REFERENCEID>
+			<CONFIRMATION>2</CONFIRMATION>
+			<LANGUAGE>EN</LANGUAGE>
+			<CODEPAGE>CP000111</CODEPAGE>
+			<AUTHID>MANJU</AUTHID>
+		</SENDER>
+		<!-- Time this xml txn was created. -->
+		<DATETIME qualifier="CREATION">
+			<YEAR>1998</YEAR>
+			<MONTH>10</MONTH>
+			<DAY>27</DAY>
+			<HOUR>10</HOUR>
+			<MINUTE>59</MINUTE>
+			<SECOND>59</SECOND>
+			<SUBSECOND>0000</SUBSECOND>
+			<TIMEZONE>-0500</TIMEZONE>
+		</DATETIME>
+	</CNTROLAREA>
+	<DATAAREA>
+		<GET_ECATALOGURL>
+			<!--Buyer Information-->
+			<PARTNER>
+				<NAME index="1">ATLANTIC TRADING, INC</NAME>
+				<!-- 0 - false -->
+				<ONETIME>0</ONETIME>
+				<!--MROcom companyID (customer)-->
+				<PARTNRID>MRO008</PARTNRID>
+				<PARTNRTYPE>CUSTOMER</PARTNRTYPE>
+				<DUNSNUMBER>CUSTOMER</DUNSNUMBER>
+				<!--customer account ID  or  vendor assigned customer number-->
+				<PARTNRIDX>10223</PARTNRIDX>
+				<USERAREA>
+					<PSDI.GET_ECATALOGURL_002.PARTNER.USERAREA>
+						<PSDI.DOMAIN>AnyDomain</PSDI.DOMAIN>
+					</PSDI.GET_ECATALOGURL_002.PARTNER.USERAREA>
+				</USERAREA>
+				<!--Person requesting the ecatalog url-->
+				<CONTACT>
+					<NAME index="1">John Simpson</NAME>
+					<EMAIL>name@email.com</EMAIL>
+					<USERAREA>
+						<PSDI.GET_ECATALOGURL_002.CONTACT.USERAREA>
+							<USERID>1234</USERID>
+							<PSDI.USERGROUP>ANYGROUP</PSDI.USERGROUP>
+						</PSDI.GET_ECATALOGURL_002.CONTACT.USERAREA>
+					</USERAREA>
+				</CONTACT>
+			</PARTNER>
+			<!--Vendor information-->
+			<PARTNER>
+				<NAME index="1">GRAINGER</NAME>
+				<!--0 - false -->
+				<ONETIME>0</ONETIME>
+				<!--MROcom companyID (vendor)-->
+				<PARTNRID>MRO105</PARTNRID>
+				<PARTNRTYPE>SUPPLIER</PARTNRTYPE>
+				<USERAREA>
+					<PSDI.GET_ECATALOGURL_002.PARTNER.USERAREA>
+						<PSDI.DOMAIN>AnyDomain</PSDI.DOMAIN>
+					</PSDI.GET_ECATALOGURL_002.PARTNER.USERAREA>
+				</USERAREA>
+			</PARTNER>
+			<PSDI.REPLYADDRESS>
+				<!--customer's URL address plus ID-->
+				<URL>http://www.maximo.com:8080</URL>
+			</PSDI.REPLYADDRESS>
+			<PSDI.REDIRECTADDRESS>
+				<!--url to redirect from vendors catalog after populating ecatalog cart-->
+				<!--We use one url with and identifier to indicate whether it was submit or a cancel-->
+				<!--By default it is a submit, but if the identifier cancel=true is set, then it is a cancel.-->
+				<URL>http://www.maximo.com:8080</URL>
+			</PSDI.REDIRECTADDRESS>
+		</GET_ECATALOGURL>
+	</DATAAREA>
+</GET_ECATALOGURL_002>

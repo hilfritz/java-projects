@@ -1,0 +1,31 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+   <title>Aide : Résultats de la compilation du package</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Sommaire</a></div>
+
+<h2> Résultats de la compilation du package
+</h2>
+
+Cette page contient des informations sur les résultats de la compilation. Ceux-ci sont affichés séparément pour le modèle agrégé et pour le modèle de vente croisée. Les détails suivants sont indiqués:
+
+<ul><li><b>Date/heure de la compilation:</b> la date et heure auxquelles le modèle a été compilé.
+    <li><b>Règles:</b> nombre total de règles dans le modèle.
+    <li><b>Taille moyenne des profils:</b> un profil utilisateur comprend plusieurs éléments. La taille moyenne des profils correspond au nombre moyen d'éléments contenus dans les profils utilisateur utilisés lors de la compilation du modèle.
+    <li><b>Temps moyen d'exécution:</b> temps d'exécution moyen prévu pour une demande de recommandation.
+    <li><b>Précision moyenne:</b> moyenne de la précision prévue pour les recommandations. La mesure de précision utilisée s'appelle le <i>recall</i>. Il s'agit d'une mesure couramment utilisée dans le domaine de l'extraction d'informations.
+</ul> <b>Interprétation de la valeur de précision:</b> Si la valeur de précision semble faible, sachez que la précision mesurée à l'aide du recall ne doit pas être comparée à la précision des modèles de classification, où la valeur de 80-90 % est considérée comme un bon résultat. Les meilleurs résultats recensés dans la documentation de recherche pour la mesure recall sont d'environ 10 %. Pour comprendre pourquoi une valeur de 10 % est un bon résultat, prenons l'exemple d'un profil utilisateur comportant 100 articles. A l'étape d'évaluation de la compilation du modèle, nous utilisons 80 % du profil pour prédire les autres 20 %, puis déterminons si l'une des prédictions concorde avec les articles laissés dans le profil. Par exemple, si 2 articles concordent, la précision (recall) sera de 2/20, soit 10 %. Si le catalogue contient 10 000 articles et que nous faisons des recommandations aléatoires, la probabilité d'obtenir un article juste est de 20/10 000, soit 0,2 %. Dans cet exemple, la précision (recall) des recommandations aléatoires est de 0,2 %. C'est pourquoi un recall de 10 % est véritablement un bon résultat.
+
+</ul> <b>Modèle agrégé:</b> ce type de modèle est utilisé pour toutes les API de moteur de recommandations sauf pour la vente croisée. Il accepte également tous les types de source de données comme entrées pour prévoir les niveaux d'intérêt.
+<p>
+
+<b>Modèle de vente croisée:</b> ce type de modèle est utilisé uniquement pour les opérations des API de vente croisée. Il n'accepte que les données de navigation ou d'achat comme entrées et exige que le niveau d'intérêt renvoyé soit du même type que la source des données d'entrée. Par exemple, si le type de la source de données est PURCHASING, le niveau d'intérêt ne peut être que PURCHASING.
+
+<p>
+</body>
+</html>

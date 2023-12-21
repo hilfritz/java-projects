@@ -1,0 +1,12 @@
+java -jar XmlToCsvConvertor.jar 	EXPRSWY_WRK_ALLW-20210416183702.xml					..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	KRDL_LOG-20210416185733.xml							..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	KRDL_TRNCHNG-20210416182019.xml						..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	LTA_INTERNAL-20210416182459.xml						..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	MAINTAIN_ROAD_RESTRICTION-20210416164801.xml		..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	MAINTAIN_ROAD_RESTRICTION-20210416182854.xml		..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	ROAD_DETAILS-20210416184130.xml						..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	ROAD_REAL_TIME_INCIDENT_COORD-20210419122954.xml	..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	ROAD_REAL_TIME_INCIDENT_COORD-20210419123231.xml	..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	ROAD_REAL_TIME_INCIDENT-20210419122954.xml			..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	ROAD_REAL_TIME_INCIDENT-20210419123231.xml			..\\TestData ..\\TestData\\Output
+java -jar XmlToCsvConvertor.jar 	MAINTAIN_ROAD_RESTRICTION-20210416182854_Multi.xml	..\\TestData ..\\TestData\\Output

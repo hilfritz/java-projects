@@ -1,0 +1,55 @@
+import java.util.ArrayList;
+import java.lang.System;
+import umh.motion.dao.DaoFactory;
+
+/**
+ * @Author Suharman
+ *
+ */
+
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class getCompany
+{
+    /*public static class Column implements java.io.Serializable
+    {
+        public String name;
+        public String type;
+        public String format;
+        public Column(){}
+        public Column(String name,String type,String format) {
+        this.name=name;
+        this.type=type;
+        this.format=format;
+        }
+    }*/
+    
+ 
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *     <Parameter>
+     *     <Group>{siteid}</Group>
+     *     </Parameter>
+     * ::
+     * @jws:return-xml xml-map::
+     *     <getCompanyResponse xmlns="http://umh.motion/">
+     *     <xm:use call="umh.motion.jws.motionFunctions.GetCompany(java.util.ArrayList return)"/>
+     *     </getCompanyResponse>
+     *
+     *
+     *
+     * ::
+     */
+    public ArrayList getCompany(String siteid)
+    {
+        DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("getCompany() siteid="+ siteid);
+        ArrayList list = dao.getCompanyDao().getCompany(siteid); 
+
+        return list;
+    }
+}

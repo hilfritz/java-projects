@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone='yes'?>
+<!DOCTYPE rmi-server PUBLIC "Orion RMI-server" "http://xmlns.oracle.com/ias/dtds/rmi-server-9_04.dtd">
+
+<rmi-server port="23791" >	
+	<!-- A remote server connection example -->
+	<!-- <server host="the.remote.server.com" username="adminUser" password="123abc" /> -->
+
+	<!-- path to the log-file where RMI-events/errors are stored -->
+	<log>
+		<file path="../log/rmi.log" />
+		<!-- Uncomment this if you want to use ODL logging capabilities
+		<odl path="../log/rmi/" max-file-size="1000" max-directory-size="10000"/>
+		-->
+	</log>
+</rmi-server>

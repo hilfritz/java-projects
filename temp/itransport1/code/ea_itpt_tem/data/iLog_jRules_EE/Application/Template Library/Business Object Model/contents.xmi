@@ -1,0 +1,39 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:16CBCA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Basics.BOM xmi.id="a1"  xmi.uuid="ilr:23CBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  autoUpdateElements="true"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="true"  name="Business Object Model"  historyVersion="false"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.PrimitiveType xmi.id="a2"  xmi.uuid="ilr:9DCBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="void"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a3"  xmi.uuid="ilr:9ECBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="boolean"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a4"  xmi.uuid="ilr:9FCBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="byte"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a5"  xmi.uuid="ilr:A0CBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="char"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a6"  xmi.uuid="ilr:A1CBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="float"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a7"  xmi.uuid="ilr:A2CBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="double"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a8"  xmi.uuid="ilr:A3CBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="short"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a9"  xmi.uuid="ilr:A4CBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="int"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.PrimitiveType xmi.id="a10"  xmi.uuid="ilr:A5CBCA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="false"  name="long"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+</DefaultBusinessModel.PrimitiveType>
+<DefaultBusinessModel.Package name="java"  href="ilr:A6CBCA9CFCA4400100002CDA9E019908B40A#1" />
+<Diagram.ClassDiagram xmi.id="a11"  xmi.uuid="ilr:22CBCA9CFCA4400100002CDA9E019908B40A#1"  editable="true"  name="ClassDiagram" >
+</Diagram.ClassDiagram>
+</Model.Namespace.contents>
+</Basics.BOM>
+</XMI.content>
+</XMI>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="${uix.data.nls['email.text.sendEmail']}" allowCaching="true">
+          <contents>
+            <body>
+              <contents>
+                <template:commonPageLayout helpID="disco_vw_email_details" title="${uix.data.nls['email.text.sendEmail']}" prefReturnDestination="worksheet">
+                  <location>
+                    <breadCrumbs rendered="${uix.eventResult.notPortalMode}">
+                      <contents>
+                        <link  text="${uix.data.nls['breadcrumbs.text.connect']}" shortDesc="${uix.data.nls['breadcrumbs.text.connect']}">
+                          <boundAttribute name="destination">
+                            <concat>
+                              <contextProperty select="ui:contextURI" />
+                              <dataObject select="ACTION_SERVLET" source="constants" />
+                              connection?event=displayConnections&amp;clientType=
+                              <dataObject default="${uix.eventResult.clientType}" />
+                            </concat>
+                          </boundAttribute>
+                        </link>
+                        <link  shortDesc="${uix.data.nls['breadcrumbs.text.workbooks']}" text="${uix.data.nls['breadcrumbs.text.workbooks']}" destination="javascript:discoSWP('aForm','explorer?event=showWorkbooks');" />
+                        <link destination="javascript:discoSWP('aForm','grid?event=displayData');">
+                          <boundAttribute name="text">
+                            <concat>
+                              <dataObject default="${uix.eventResult.workbookName}" /> 
+                              &nbsp;-&nbsp;
+                              <dataObject default="${uix.eventResult.worksheetName}" />
+                            </concat>
+                          </boundAttribute>
+                        <boundAttribute name="shortDesc">
+                          <concat>
+                            <dataObject default="${uix.eventResult.workbookName}" /> 
+                            &nbsp;-&nbsp;
+                            <dataObject default="${uix.eventResult.worksheetName}" />
+                          </concat>
+                        </boundAttribute>
+                        </link>
+                        <link shortDesc="${uix.data.nls['breadcrumbs.text.email']}" text="${uix.data.nls['breadcrumbs.text.email']}" />
+                      </contents>
+                    </breadCrumbs>
+                  </location>
+                  <pageButtons>
+                    <pageButtonBar>
+                      <contents>
+                        <button textAndAccessKey="${uix.data.nls['button.cancel']}" shortDesc="${uix.data.nls['text.cancel']}" onClick="discoSWP('aForm','grid?event=displayData');" />
+                        <button textAndAccessKey="${uix.data.nls['button.back']}" shortDesc="${uix.data.nls['text.back']}" onClick="discoSWP('aForm','export?event=startEmail');" />
+                        <submitButton formName="emailForm" textAndAccessKey="${uix.data.nls['button.finish']}" shortDesc="${uix.data.nls['text.finish']}"/>
+                      </contents>
+                    </pageButtonBar>
+                  </pageButtons>
+                  <userInfo>
+                    <flowLayout rendered="${uix.eventResult.connectedUserRendered}">
+                      <contents>
+                        <styledText styleClass="OraPageStampText" text="${uix.data.nls['logged.in']}" /> 
+                        <styledText styleClass="OraPageStampLabel" text="${uix.eventResult.connectedUser}" /> 
+                      </contents>
+                    </flowLayout>
+                  </userInfo>
+                  <pageStatus>
+                    <flowLayout>
+                      <contents>
+                        <styledText styleClass="OraInstructionText" text="${uix.data.nls['email.text.instructions']}" />
+                      </contents>
+                    </flowLayout>
+                  </pageStatus>
+                  <contents>
+                    <html:noscript>
+                      <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.noscript']}" />
+                    </html:noscript>
+                    <rowLayout width="100%">
+                      <contents>
+                        <cellFormat width="0" vAlign="top">
+                          <contents>
+                            <form id="aForm" name="aForm" method="POST">
+                              <contents>
+                                <rawText   text="${uix.eventResult.concatScript}" />
+                                <formValue  name="${uix.data.constants.STATE_STRING_PARAM}"   rendered="${uix.eventResult.stateExists}" value="${uix.eventResult.stateStr}"/>
+                                <formValue  name="${uix.data.constants.STATE_STORE_ID_PARAM}"   rendered="${uix.eventResult.stateIDExists}" value="${uix.eventResult.stateID}"/>
+                              </contents>
+                            </form>
+                          </contents>
+                        </cellFormat>
+                        <cellFormat width="100%" vAlign="top">
+                          <contents>
+                            <tableLayout width="100%" summary="">
+                              <contents>
+                                <rowLayout>
+                                  <contents>
+                                    <stackLayout>
+                                      <contents>
+                                        <form name="emailForm" method="POST">
+                                          <boundAttribute name="destination">
+                                            <concat>
+                                              <contextProperty select="ui:contextURI" />
+                                              <dataObject select="ACTION_SERVLET" source="constants" />
+                                              email
+                                            </concat>
+                                          </boundAttribute>
+                                          <contents>
+                                            <rowLayout>
+                                              <contents>
+                                                <spacer width="0" height="12"/>
+                                              </contents>
+                                            </rowLayout>
+                                            <rowLayout>
+                                              <contents>
+                                                <messageStyledText required="yes" text="" />
+                                                <spacer width="5" height="1" />
+                                                <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.required.field']}" />
+                                              </contents>
+                                            </rowLayout>
+                                            <rowLayout>
+                                              <contents>
+                                                <spacer width="0" height="12"/>
+                                              </contents>
+                                            </rowLayout>
+                                            <rowLayout>
+                                              <contents>
+                                                <messageComponentLayout fieldWidth="80%" promptWidth="20%" columns="1">
+                                                  <contents>
+                                                    <messageTextInput required="yes" name="sender" tip="john.doe@company.com" columns="40" prompt="${uix.data.nls['email.text.sender']}" text="${uix.eventResult.sender}"/> 
+                                                    <messageTextInput required="yes" name="recipient" tip="john.doe@company.com, jane.doe@company.com" columns="40" prompt="${uix.data.nls['email.text.recipient']}" text="${uix.eventResult.recipient}"/> 
+                                                    <messageTextInput name="cc" tip="john.doe@company.com, jane.doe@company.com" columns="40" prompt="${uix.data.nls['email.text.carbonCopy']}" text="${uix.eventResult.cc}"/> 
+                                                    <messageTextInput name="bcc" tip="john.doe@company.com, jane.doe@company.com" columns="40" prompt="${uix.data.nls['email.text.blindCarbonCopy']}" text="${uix.eventResult.bcc}"/> 
+                                                    <messageTextInput name="subject" tip="${uix.data.nls['email.text.enterAnyText']}" columns="40" prompt="${uix.data.nls['email.text.subject']}" text="${uix.eventResult.subject}"/> 
+                                                    <messageTextInput name="body" tip="${uix.data.nls['email.text.enterAnyText']}" columns="80" rows="10" prompt="${uix.data.nls['email.text.body']}" text="${uix.eventResult.body}"/> 
+                                                    <messageLayout prompt="">
+                                                      <contents>
+                                                        <spacer width="1" height="10" />
+                                                      </contents>
+                                                    </messageLayout>
+                                                    <messageLayout prompt="" rendered="${ui:cond(uix.eventResult.exportPopupWindow eq 'true', 'true', 'false')}">
+                                                        <contents>
+                                                            <rawText text="${uix.eventResult.popupScript}">
+                                                            </rawText>
+                                                            <button textAndAccessKey="${uix.data.nls['email.button.viewAttachment']}" shortDesc="${uix.data.nls['email.text.viewAttachment']}">
+                                                                <boundAttribute name="onClick">
+                                                                    <concat>
+                                                                        javascript:discoOpenWindow('<contextProperty select="ui:contextURI"/>
+                                                                        <dataObject default="${uix.eventResult.attachServlet}"/>?<dataObject default="${uix.eventResult.doubleEscapedWorksheetName}"/>
+                                                                        <dataObject default="${uix.eventResult.attachExtension}"/>');
+                                                                    </concat>
+                                                                </boundAttribute>
+                                                            </button>
+                                                        </contents>
+                                                    </messageLayout>
+                                                    <messageLayout prompt="" rendered="${ui:cond(uix.eventResult.exportPopupWindow eq 'false', 'true', 'false')}"><!--olap-->
+                                                        <contents>
+                                                            <rawText text="${uix.eventResult.popupScript}">
+                                                            </rawText>
+                                                            <button textAndAccessKey="${uix.data.nls['email.button.viewAttachment']}" shortDesc="${uix.data.nls['email.text.viewAttachment']}">
+                                                                <boundAttribute name="destination">
+                                                                    <concat>
+                                                                        <contextProperty select="ui:contextURI"/>
+                                                                        <dataObject default="${uix.eventResult.attachServlet}"/>?<dataObject default="${uix.eventResult.escapedWorksheetName}"/>
+                                                                        <dataObject default="${uix.eventResult.attachExtension}"/>
+                                                                    </concat>
+                                                                </boundAttribute>
+                                                            </button>
+                                                        </contents>
+                                                    </messageLayout>
+                                                </contents>
+                                                </messageComponentLayout>
+                                              </contents>
+                                            </rowLayout>
+                                            <rowLayout>
+                                              <contents>
+                                                <spacer width="0" height="12"/>
+                                              </contents>
+                                            </rowLayout>
+                                            <rawText text="${uix.eventResult.popupScript}">
+                                            </rawText>
+                                            <formValue name="event" value="sendEmail" />
+                                            <formValue  name="stateStr"   rendered="${uix.eventResult.stateExists}" value="${uix.eventResult.stateStr}"/>
+                                          </contents>
+                                        </form>
+                                      </contents>
+                                    </stackLayout>
+                                  </contents>
+                                </rowLayout>
+                              </contents>
+                            </tableLayout>
+                          </contents>
+                        </cellFormat>
+                      </contents>
+                    </rowLayout>
+                  </contents>
+                </template:commonPageLayout>
+              </contents>
+            </body>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.viewer.view.dataprovider.EmailProxy" method="retrieveEmailData" />
+    </event>
+  </handlers>
+</page>

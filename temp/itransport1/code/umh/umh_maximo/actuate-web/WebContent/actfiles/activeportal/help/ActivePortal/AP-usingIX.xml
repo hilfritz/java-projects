@@ -1,0 +1,1675 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+
+<WebWorksHelpIX version="3.0">
+ <i t="access permissions. See privileges">
+  <j l="title.xml#wp76187" />
+ </i>
+ <i t="access rights">
+  <j l="APAccess.html#wp77266" />
+ </i>
+ <i t="accessing">
+  <i t="data">
+   <j l="APUsing-Intro7-help.html#wp154029" />
+  </i>
+  <i t="Java objects">
+   <j l="APUsing-Intro7-help.html#wp154204" />
+  </i>
+  <i t="online documentation">
+   <j l="APUsing-Intro7-help.html#wp156243" />
+  </i>
+ </i>
+ <i t="accessing folders">
+  <j l="APAccess.html#wp77022" />
+ </i>
+ <i t="accessing reports">
+  <j l="APIntro.html#wp75139" />
+  <j l="APAccess.html#wp77090" />
+  <j l="APRun.html#wp76910" />
+ </i>
+ <i t="accounts">
+  <i t="setting up user">
+   <j l="APAccess.html#wp77090" />
+  </i>
+ </i>
+ <i t="Active Portal">
+  <j l="APUsing-Intro7-help.html#wp154135" />
+  <i t="connecting to volumes from">
+   <j l="APAccess.html#wp76896" />
+  </i>
+  <i t="overview">
+   <j l="APIntro.html#wp75139" />
+  </i>
+  <i t="paging controls in">
+   <j l="APView.html#wp76960" />
+  </i>
+ </i>
+ <i t="Active Portal pages">
+  <j l="APAccess.html#wp76963" />
+ </i>
+ <i t="ActiveX controls">
+  <j l="APUsing-Intro7-help.html#wp154108" />
+ </i>
+ <i t="Actuate Basic">
+  <j l="APUsing-Intro7-help.html#wp154101" />
+ </i>
+ <i t="Actuate Foundation Class Library">
+  <j l="APUsing-Intro7-help.html#wp154101" />
+ </i>
+ <i t="Actuate Navigator. See Navigator">
+  <j l="title.xml#wp76167" />
+ </i>
+ <i t="Actuate product suite">
+  <j l="APUsing-Intro7-help.html#wp154080" />
+ </i>
+ <i t="Actuate Query Option">
+  <j l="APQuery.html#wp99734" />
+ </i>
+ <i t="Actuate technology">
+  <j l="APUsing-Intro7-help.html#wp153954" />
+ </i>
+ <i t="Actuate Viewer. See Viewer">
+  <j l="title.xml#wp76175" />
+ </i>
+ <i t="ad hoc parameters">
+  <i t="overview">
+   <j l="APRun.html#wp77106" />
+  </i>
+  <i t="setting values for">
+   <j l="APRun.html#wp77113" />
+  </i>
+ </i>
+ <i t="ad hoc queries">
+  <j l="APUsing-Intro7-help.html#wp154177" />
+ </i>
+ <i t="Adobe Acrobat Reader">
+  <j l="APView.html#wp77047" />
+ </i>
+ <i t="analysis tools">
+  <j l="APUsing-Intro7-help.html#wp154114" />
+ </i>
+ <i t="analyzing data">
+  <j l="APUsing-Intro7-help.html#wp154161" />
+ </i>
+ <i t="application programming interfaces (APIs)">
+  <i t="developing with">
+   <j l="APUsing-Intro7-help.html#wp154143" />
+  </i>
+ </i>
+ <i t="application servers">
+  <j l="APUsing-Intro7-help.html#wp154011" />
+ </i>
+ <i t="applications">
+  <i t="See also client/server applications" c="client/server applications">
+   <j l="title.xml#wp76166" />
+  </i>
+  <i t="customizing">
+   <j l="APUsing-Intro7-help.html#wp154108" />
+  </i>
+  <i t="e.reporting solutions for">
+   <j l="APUsing-Intro7-help.html#wp153963" />
+   <j l="APUsing-Intro7-help.html#wp153981" />
+  </i>
+ </i>
+ <i t="applying filters">
+  <j l="APAccess.html#wp77309" />
+ </i>
+ <i t="archive driver">
+  <j l="APUsing-Intro7-help.html#wp154154" />
+ </i>
+ <i t="archiving">
+  <j l="APAccess.html#wp77271" />
+ </i>
+ <i t="archiving tools">
+  <j l="APUsing-Intro7-help.html#wp154154" />
+ </i>
+ <i t="arguments. See parameters">
+  <j l="title.xml#wp76168" />
+ </i>
+ <i t="ASCII characters">
+  <i t="searching on nonprinting">
+   <j l="APSearch.html#wp77241" />
+  </i>
+ </i>
+ <i t="assigning privileges">
+  <j l="APAccess.html#wp85777" />
+ </i>
+ <i t="autoarchiving">
+  <j l="APAccess.html#wp77271" />
+ </i>
+ <i t="autoversioning">
+  <j l="APAccess.html#wp77274" />
+ </i>
+ <i t="background run requests">
+  <j l="APRun.html#wp76952" />
+ </i>
+ <i t="banner">
+  <j l="APAccess.html#wp76996" />
+ </i>
+ <i t="Basic. See Actuate Basic">
+  <j l="title.xml#wp76172" />
+ </i>
+ <i t="blank characters">
+  <j l="APRun.html#wp77286" />
+ </i>
+ <i t="cancelling scheduled jobs">
+  <j l="APRun.html#wp77747" />
+ </i>
+ <i t="catalogs">
+  <j l="APUsing-Intro7-help.html#wp154007" />
+ </i>
+ <i t="changing">
+  <i t="language preferences">
+   <j l="APAccess.html#wp77477" />
+  </i>
+  <i t="passwords">
+   <j l="APAccess.html#wp77417" />
+  </i>
+  <i t="search criteria">
+   <j l="APSearch.html#wp76964" />
+  </i>
+  <i t="time zones">
+   <j l="APAccess.html#wp77477" />
+  </i>
+ </i>
+ <i t="channels">
+  <i t="defined">
+   <j l="APAccess.html#wp77068" />
+  </i>
+  <i t="displaying">
+   <j l="APAccess.html#wp77055" />
+  </i>
+  <i t="dropping subscriptions for">
+   <j l="APAccess.html#wp77540" />
+  </i>
+  <i t="filtering reports displaying in">
+   <j l="APAccess.html#wp77383" />
+  </i>
+  <i t="overview">
+   <j l="APAccess.html#wp77075" />
+  </i>
+  <i t="removing jobs from">
+   <j l="APRun.html#wp77792" />
+  </i>
+  <i t="subscribing to">
+   <j l="APAccess.html#wp77538" />
+  </i>
+ </i>
+ <i t="Channels Options page">
+  <j l="APAccess.html#wp77543" />
+ </i>
+ <i t="character strings. See strings">
+  <j l="title.xml#wp76161" />
+ </i>
+ <i t="Client Integration Technology">
+  <j l="APUsing-Intro7-help.html#wp154106" />
+ </i>
+ <i t="closing">
+  <i t="table of contents">
+   <j l="APView.html#wp77002" />
+  </i>
+ </i>
+ <i t="clusters">
+  <j l="APUsing-Intro7-help.html#wp154128" />
+ </i>
+ <i t="collapsing">
+  <i t="table of contents">
+   <j l="APView.html#wp76996" />
+  </i>
+ </i>
+ <i t="comma-delimited data">
+  <j l="APSearch.html#wp77299" />
+ </i>
+ <i t="comma-separated values">
+  <j l="APSearch.html#wp77300" />
+ </i>
+ <i t="Completed jobs page">
+  <j l="APRun.html#wp77781" />
+ </i>
+ <i t="Completed page">
+  <j l="APAccess.html#wp77046" />
+ </i>
+ <i t="completion notices">
+  <j l="APRun.html#wp77773" />
+ </i>
+ <i t="connections">
+  <i t="Encyclopedia volumes">
+   <j l="APAccess.html#wp76897" />
+  </i>
+  <i t="predefined data source">
+   <j l="APQuery.html#wp101199" />
+  </i>
+ </i>
+ <i t="content management systems">
+  <j l="APUsing-Intro7-help.html#wp154001" />
+ </i>
+ <i t="contents page">
+  <i t="as navigational tool">
+   <j l="APView.html#wp76976" />
+  </i>
+  <i t="closing">
+   <j l="APView.html#wp77002" />
+  </i>
+  <i t="displaying">
+   <j l="APView.html#wp76989" />
+  </i>
+ </i>
+ <i t="criteria. See parameters; search criteria">
+  <j l="title.xml#wp76177" />
+ </i>
+ <i t="cross-platform reporting">
+  <j l="APUsing-Intro7-help.html#wp154070" />
+ </i>
+ <i t="CSV files">
+  <j l="APSearch.html#wp77300" />
+ </i>
+ <i t="current release">
+  <j l="APUsing-Intro7-help.html#wp153947" />
+ </i>
+ <i t="customer profiles">
+  <j l="APUsing-Intro7-help.html#wp153961" />
+ </i>
+ <i t="customizing">
+  <i t="applications">
+   <j l="APUsing-Intro7-help.html#wp154108" />
+  </i>
+  <i t="queries">
+   <j l="APQuery.html#wp99734" />
+  </i>
+  <i t="reports">
+   <j l="APUsing-Intro7-help.html#wp154101" />
+  </i>
+ </i>
+ <i t="customizing Active Portal pages">
+  <j l="APAccess.html#wp76963" />
+ </i>
+ <i t="data">
+  <i t="accessing">
+   <j l="APUsing-Intro7-help.html#wp154029" />
+  </i>
+  <i t="analyzing">
+   <j l="APUsing-Intro7-help.html#wp154161" />
+  </i>
+  <i t="exporting">
+   <i t="to Excel formats">
+    <j l="APView.html#wp77069" />
+   </i>
+  </i>
+  <i t="searching for specific">
+   <j l="APSearch.html#wp79811" />
+   <j l="APSearch.html#wp77729" />
+  </i>
+ </i>
+ <i t="data filters">
+  <j l="APAccess.html#wp77303" />
+  <j l="APAccess.html#wp77400" />
+  <i t="removing">
+   <j l="APAccess.html#wp77399" />
+  </i>
+ </i>
+ <i t="data integrity">
+  <j l="APUsing-Intro7-help.html#wp154062" />
+ </i>
+ <i t="data sources">
+  <i t="predefined connections for">
+   <j l="APQuery.html#wp101199" />
+  </i>
+ </i>
+ <i t="data types">
+  <i t="queries and">
+   <j l="APRun.html#wp77217" />
+  </i>
+ </i>
+ <i t="databases">
+  <i t="e.reporting solutions for">
+   <j l="APUsing-Intro7-help.html#wp153967" />
+   <j l="APUsing-Intro7-help.html#wp153994" />
+  </i>
+ </i>
+ <i t="date format symbols">
+  <j l="APRun.html#wp77470" />
+ </i>
+ <i t="date stamps">
+  <j l="APRun.html#wp77391" />
+ </i>
+ <i t="dates">
+  <i t="entering in queries">
+   <j l="APRun.html#wp91483" />
+  </i>
+  <i t="formatting">
+   <j l="APRun.html#wp77397" />
+  </i>
+ </i>
+ <i t="delete privilege">
+  <j l="APAccess.html#wp85743" />
+ </i>
+ <i t="deleting">
+  <i t="filters">
+   <j l="APAccess.html#wp77399" />
+  </i>
+  <i t="jobs">
+   <j l="APRun.html#wp77747" />
+   <j l="APRun.html#wp77773" />
+   <j l="APRun.html#wp77792" />
+  </i>
+  <i t="report files">
+   <j l="APAccess.html#wp77286" />
+  </i>
+ </i>
+ <i t="delimiters. See export delimiters">
+  <j l="title.xml#wp76170" />
+ </i>
+ <i t="deployment">
+  <j l="APUsing-Intro7-help.html#wp154014" />
+  <j l="APUsing-Intro7-help.html#wp154204" />
+ </i>
+ <i t="design tools">
+  <j l="APUsing-Intro7-help.html#wp154091" />
+ </i>
+ <i t="designing e.Spreadsheet reports">
+  <j l="APUsing-Intro7-help.html#wp154122" />
+  <j l="APUsing-Intro7-help.html#wp154214" />
+ </i>
+ <i t="designing reports">
+  <j l="APUsing-Intro7-help.html#wp154091" />
+ </i>
+ <i t="developing reports">
+  <j l="APUsing-Intro7-help.html#wp154101" />
+ </i>
+ <i t="development languages">
+  <j l="APUsing-Intro7-help.html#wp154111" />
+ </i>
+ <i t="development tools">
+  <j l="APUsing-Intro7-help.html#wp154101" />
+  <j l="APUsing-Intro7-help.html#wp154143" />
+ </i>
+ <i t="DHTML reports">
+  <i t="displaying">
+   <j l="APUsing-Intro7-help.html#wp154036" />
+  </i>
+ </i>
+ <i t="display options">
+  <j l="APAccess.html#wp77443" />
+  <j l="APAccess.html#wp77451" />
+ </i>
+ <i t="displaying">
+  <i t="channels">
+   <j l="APAccess.html#wp77055" />
+  </i>
+  <i t="DHTML reports">
+   <j l="APUsing-Intro7-help.html#wp154036" />
+  </i>
+  <i t="jobs">
+   <j l="APAccess.html#wp77035" />
+  </i>
+  <i t="online documentation">
+   <j l="APUsing-Intro7-help.html#wp156243" />
+  </i>
+  <i t="report documents">
+   <j l="APAccess.html#wp77022" />
+   <j l="APAccess.html#wp77340" />
+  </i>
+  <i t="report executables">
+   <j l="APRun.html#wp76927" />
+  </i>
+  <i t="reports">
+   <j l="APUsing-Intro7-help.html#wp154193" />
+   <j l="APView.html#wp76893" />
+   <j l="APView.html#wp76912" />
+   <j l="APView.html#wp77036" />
+   <i t="in PDF formats">
+    <j l="APView.html#wp77047" />
+    <j l="APView.html#wp77066" />
+   </i>
+  </i>
+  <i t="table of contents">
+   <j l="APView.html#wp76989" />
+  </i>
+ </i>
+ <i t="documentation">
+  <i t="accessing">
+   <j l="APUsing-Intro7-help.html#wp156243" />
+  </i>
+  <i t="syntax conventions for">
+   <j l="APUsing-Intro7-help.html#wp156375" />
+  </i>
+  <i t="typographical conventions for">
+   <j l="APUsing-Intro7-help.html#wp156308" />
+  </i>
+ </i>
+ <i t="documents">
+  <i t="displaying">
+   <j l="APAccess.html#wp77022" />
+   <j l="APAccess.html#wp77340" />
+  </i>
+  <i t="renaming">
+   <j l="APRun.html#wp77067" />
+  </i>
+ </i>
+ <i t="Documents page">
+  <i t="displaying with Active Portal">
+   <j l="APAccess.html#wp76948" />
+  </i>
+  <i t="viewing reports from">
+   <j l="APView.html#wp76894" />
+  </i>
+ </i>
+ <i t="downloading search results">
+  <j l="APSearch.html#wp84722" />
+ </i>
+ <i t="e.Analysis">
+  <j l="APSearch.html#wp83475" />
+ </i>
+ <i t="e.Analysis Option">
+  <j l="APUsing-Intro7-help.html#wp154161" />
+ </i>
+ <i t="e.Business applications">
+  <j l="APUsing-Intro7-help.html#wp153981" />
+ </i>
+ <i t="e.Report Designer">
+  <j l="APUsing-Intro7-help.html#wp154086" />
+ </i>
+ <i t="e.Report Designer Professional">
+  <j l="APUsing-Intro7-help.html#wp154098" />
+ </i>
+ <i t="e.Report Engine">
+  <j l="APUsing-Intro7-help.html#wp154202" />
+ </i>
+ <i t="e.Report Option">
+  <j l="APUsing-Intro7-help.html#wp154167" />
+ </i>
+ <i t="e.reporting">
+  <j l="APIntro.html#wp74972" />
+ </i>
+ <i t="e.Reporting Server See iServer">
+  <j l="title.xml#wp77500" />
+ </i>
+ <i t="e.reporting solutions">
+  <j l="APUsing-Intro7-help.html#wp153954" />
+  <j l="APUsing-Intro7-help.html#wp153981" />
+ </i>
+ <i t="e.Spreadsheet Designer">
+  <j l="APUsing-Intro7-help.html#wp154119" />
+  <j l="APUsing-Intro7-help.html#wp154172" />
+ </i>
+ <i t="e.Spreadsheet Engine">
+  <j l="APUsing-Intro7-help.html#wp154211" />
+ </i>
+ <i t="e.Spreadsheet Option">
+  <j l="APUsing-Intro7-help.html#wp154172" />
+ </i>
+ <i t="e.Spreadsheet reports">
+  <i t="designing">
+   <j l="APUsing-Intro7-help.html#wp154122" />
+   <j l="APUsing-Intro7-help.html#wp154214" />
+  </i>
+  <i t="generating">
+   <j l="APUsing-Intro7-help.html#wp154172" />
+  </i>
+ </i>
+ <i t="electronic catalogs">
+  <j l="APUsing-Intro7-help.html#wp154007" />
+ </i>
+ <i t="e-mail">
+  <i t="setting notification options for">
+   <j l="APAccess.html#wp77514" />
+   <j l="APAccess.html#wp77518" />
+  </i>
+ </i>
+ <i t="Enable Filters option">
+  <j l="APAccess.html#wp77319" />
+ </i>
+ <i t="Encyclopedia volumes">
+  <i t="generating documents for">
+   <j l="APUsing-Intro7-help.html#wp154128" />
+  </i>
+ </i>
+ <i t="End User Desktop">
+  <j l="APUsing-Intro7-help.html#wp154082" />
+ </i>
+ <i t="enterprise reporting">
+  <j l="APUsing-Intro7-help.html#wp153977" />
+  <j l="APUsing-Intro7-help.html#wp154019" />
+ </i>
+ <i t="Excel files">
+  <i t="saving search results to">
+   <j l="APSearch.html#wp77300" />
+  </i>
+ </i>
+ <i t="Excel spreadsheets">
+  <i t="developing for">
+   <j l="APUsing-Intro7-help.html#wp154122" />
+   <j l="APUsing-Intro7-help.html#wp154214" />
+  </i>
+  <i t="exporting to">
+   <j l="APView.html#wp77069" />
+  </i>
+  <i t="generating">
+   <j l="APUsing-Intro7-help.html#wp154172" />
+  </i>
+ </i>
+ <i t="executable files">
+  <i t="displaying">
+   <j l="APRun.html#wp76927" />
+  </i>
+ </i>
+ <i t="execute privilege">
+  <j l="APAccess.html#wp85756" />
+ </i>
+ <i t="executing reports">
+  <i t="in background mode">
+   <j l="APRun.html#wp77018" />
+   <j l="APRun.html#wp77085" />
+  </i>
+  <i t="synchronously">
+   <j l="APRun.html#wp76963" />
+   <j l="APRun.html#wp77015" />
+  </i>
+ </i>
+ <i t="execution requests">
+  <i t="overview">
+   <j l="APRun.html#wp76937" />
+  </i>
+  <i t="submitting">
+   <j l="APRun.html#wp77080" />
+  </i>
+  <i t="types described">
+   <j l="APRun.html#wp76941" />
+  </i>
+ </i>
+ <i t="expanding">
+  <i t="table of contents">
+   <j l="APView.html#wp76992" />
+  </i>
+ </i>
+ <i t="exporting data">
+  <i t="to Excel formats">
+   <j l="APView.html#wp77069" />
+  </i>
+ </i>
+ <i t="eXtensible Markup Language. See XML">
+  <j l="title.xml#wp76188" />
+ </i>
+ <i t="external applications">
+  <j l="APUsing-Intro7-help.html#wp154057" />
+ </i>
+ <i t="files">
+  <j l="APAccess.html#wp77237" />
+  <j l="APAccess.html#wp77300" />
+  <i t="See also specific type" c="specific type">
+   <j l="title.xml#wp76165" />
+  </i>
+  <i t="accessing">
+   <j l="APAccess.html#wp77022" />
+  </i>
+  <i t="assigning privileges for">
+   <j l="APAccess.html#wp85777" />
+  </i>
+  <i t="deleting">
+   <j l="APAccess.html#wp77286" />
+  </i>
+  <i t="filtering">
+   <j l="APAccess.html#wp77340" />
+   <j l="APView.html#wp76912" />
+   <j l="APRun.html#wp76927" />
+  </i>
+  <i t="generating PDF">
+   <j l="APView.html#wp77047" />
+  </i>
+  <i t="opening report">
+   <j l="APView.html#wp76893" />
+   <j l="APView.html#wp76922" />
+  </i>
+ </i>
+ <i t="filters">
+  <j l="APAccess.html#wp77303" />
+  <j l="APAccess.html#wp77400" />
+  <i t="removing">
+   <j l="APAccess.html#wp77399" />
+  </i>
+ </i>
+ <i t="finding">
+  <i t="data">
+   <j l="APSearch.html#wp79811" />
+  </i>
+  <i t="hyperlinked fields">
+   <j l="APView.html#wp77007" />
+  </i>
+  <i t="searchable fields">
+   <j l="APSearch.html#wp76905" />
+  </i>
+ </i>
+ <i t="folders">
+  <i t="accessing">
+   <j l="APAccess.html#wp77022" />
+  </i>
+  <i t="accessing contents">
+   <j l="APAccess.html#wp77221" />
+  </i>
+  <i t="assigning privileges">
+   <j l="APAccess.html#wp85777" />
+  </i>
+  <i t="displaying contents">
+   <j l="APAccess.html#wp76954" />
+  </i>
+  <i t="filtering contents">
+   <j l="APAccess.html#wp77340" />
+  </i>
+  <i t="navigating through">
+   <j l="APView.html#wp76893" />
+  </i>
+  <i t="overview">
+   <j l="APAccess.html#wp77216" />
+   <j l="APAccess.html#wp77227" />
+  </i>
+ </i>
+ <i t="format symbols">
+  <i t="date values">
+   <j l="APRun.html#wp77470" />
+  </i>
+  <i t="time values">
+   <j l="APRun.html#wp78456" />
+  </i>
+ </i>
+ <i t="formats">
+  <j l="APRun.html#wp77397" />
+  <i t="customizing">
+   <j l="APRun.html#wp77470" />
+   <j l="APRun.html#wp78456" />
+  </i>
+  <i t="viewing PDF">
+   <j l="APView.html#wp77047" />
+  </i>
+ </i>
+ <i t="Formula One product suite">
+  <j l="APUsing-Intro7-help.html#wp154202" />
+ </i>
+ <i t="generating">
+  <i t="reports">
+   <j l="APUsing-Intro7-help.html#wp154128" />
+  </i>
+ </i>
+ <i t="generating PDF files">
+  <j l="APView.html#wp77047" />
+ </i>
+ <i t="generating report files">
+  <i t="setting parameters for">
+   <j l="APRun.html#wp77050" />
+  </i>
+ </i>
+ <i t="grant privilege">
+  <j l="APAccess.html#wp85766" />
+ </i>
+ <i t="headlines">
+  <j l="APRun.html#wp77063" />
+ </i>
+ <i t="home folder">
+  <j l="APAccess.html#wp77227" />
+  <i t="displaying contents">
+   <j l="APAccess.html#wp76954" />
+  </i>
+ </i>
+ <i t="hyperlinks">
+  <j l="APView.html#wp77005" />
+  <j l="APView.html#wp80703" />
+  <i t="locating">
+   <j l="APView.html#wp77007" />
+  </i>
+ </i>
+ <i t="index (online documentation)">
+  <j l="APUsing-Intro7-help.html#wp156251" />
+ </i>
+ <i t="Information Delivery API">
+  <j l="APUsing-Intro7-help.html#wp154143" />
+ </i>
+ <i t="information delivery solutions">
+  <j l="APUsing-Intro7-help.html#wp153947" />
+  <j l="APUsing-Intro7-help.html#wp153981" />
+ </i>
+ <i t="information objects">
+  <j l="APUsing-Intro7-help.html#wp154128" />
+  <i t="defined">
+   <j l="APQuery.html#wp101199" />
+  </i>
+ </i>
+ <i t="installing">
+  <i t="Active Portal">
+   <j l="APIntro.html#wp75139" />
+  </i>
+ </i>
+ <i t="installing online documentation">
+  <j l="APUsing-Intro7-help.html#wp156251" />
+ </i>
+ <i t="integers">
+  <i t="finding. See numeric searches">
+   <j l="title.xml#wp76161" />
+  </i>
+ </i>
+ <i t="integrated content">
+  <j l="APUsing-Intro7-help.html#wp154055" />
+ </i>
+ <i t="iServer">
+  <i t="managing multiple">
+   <j l="APUsing-Intro7-help.html#wp154139" />
+  </i>
+  <i t="overview">
+   <j l="APUsing-Intro7-help.html#wp153977" />
+   <j l="APIntro.html#wp75086" />
+  </i>
+  <i t="running multiple">
+   <j l="APUsing-Intro7-help.html#wp154128" />
+  </i>
+ </i>
+ <i t="iServer System">
+  <i t="overview">
+   <j l="APUsing-Intro7-help.html#wp154125" />
+  </i>
+ </i>
+ <i t="Java objects">
+  <j l="APUsing-Intro7-help.html#wp154204" />
+ </i>
+ <i t="Java programs">
+  <i t="developing for">
+   <j l="APUsing-Intro7-help.html#wp154204" />
+  </i>
+ </i>
+ <i t="jobs">
+  <i t="cancelling">
+   <j l="APRun.html#wp77747" />
+  </i>
+  <i t="checking status">
+   <j l="APRun.html#wp77719" />
+  </i>
+  <i t="deleting">
+   <j l="APRun.html#wp77747" />
+   <j l="APRun.html#wp77773" />
+   <j l="APRun.html#wp77792" />
+  </i>
+  <i t="displaying">
+   <j l="APAccess.html#wp77035" />
+  </i>
+  <i t="filtering">
+   <j l="APAccess.html#wp77366" />
+  </i>
+  <i t="getting information about">
+   <j l="APRun.html#wp77737" />
+  </i>
+  <i t="overview">
+   <j l="APRun.html#wp77733" />
+  </i>
+ </i>
+ <i t="language preferences">
+  <j l="APAccess.html#wp77477" />
+ </i>
+ <i t="libraries">
+  <i t="designing with">
+   <j l="APUsing-Intro7-help.html#wp154091" />
+  </i>
+ </i>
+ <i t="links">
+  <i t="See also hyperlinks" c="hyperlinks">
+   <j l="title.xml#wp76147" />
+  </i>
+ </i>
+ <i t="links (online documentation)">
+  <j l="APUsing-Intro7-help.html#wp156251" />
+ </i>
+ <i t="Live Report Extension. See LRX">
+  <j l="title.xml#wp76161" />
+ </i>
+ <i t="locales">
+  <i t="changing language preferences for">
+   <j l="APAccess.html#wp77477" />
+  </i>
+  <i t="e.reporting solutions for multiple">
+   <j l="APUsing-Intro7-help.html#wp153973" />
+  </i>
+ </i>
+ <i t="locating">
+  <i t="data">
+   <j l="APSearch.html#wp79811" />
+  </i>
+  <i t="hyperlinked fields">
+   <j l="APView.html#wp77007" />
+  </i>
+  <i t="searchable fields">
+   <j l="APSearch.html#wp76905" />
+  </i>
+ </i>
+ <i t="logging into Encyclopedia">
+  <i t="with Active Portal">
+   <j l="APAccess.html#wp76904" />
+  </i>
+ </i>
+ <i t="LRX (Live Report Extension)">
+  <j l="APUsing-Intro7-help.html#wp154193" />
+ </i>
+ <i t="mail. See e-mail">
+  <j l="title.xml#wp76148" />
+ </i>
+ <i t="main display area (Active Portal)">
+  <j l="APAccess.html#wp77019" />
+ </i>
+ <i t="Management Console">
+  <j l="APUsing-Intro7-help.html#wp154139" />
+ </i>
+ <i t="managing clusters">
+  <j l="APUsing-Intro7-help.html#wp154128" />
+ </i>
+ <i t="Manuals directory">
+  <j l="APUsing-Intro7-help.html#wp156251" />
+ </i>
+ <i t="matching exact strings">
+  <j l="APRun.html#wp77313" />
+ </i>
+ <i t="modifying. See changing">
+  <j l="title.xml#wp76181" />
+ </i>
+ <i t="moving through reports">
+  <j l="APView.html#wp76949" />
+  <j l="APView.html#wp80703" />
+ </i>
+ <i t="moving through volumes">
+  <j l="APAccess.html#wp76948" />
+  <j l="APAccess.html#wp77078" />
+ </i>
+ <i t="Multi-Application Option">
+  <j l="APUsing-Intro7-help.html#wp154180" />
+ </i>
+ <i t="multifield searches">
+  <j l="APSearch.html#wp79815" />
+ </i>
+ <i t="multilingual reporting">
+  <j l="APUsing-Intro7-help.html#wp153973" />
+ </i>
+ <i t="navigating through volumes">
+  <j l="APAccess.html#wp76948" />
+  <j l="APAccess.html#wp77078" />
+ </i>
+ <i t="nonprinting ASCII characters">
+  <j l="APSearch.html#wp77241" />
+ </i>
+ <i t="notification options">
+  <j l="APAccess.html#wp77514" />
+  <j l="APAccess.html#wp77518" />
+ </i>
+ <i t="Notification Options page">
+  <j l="APAccess.html#wp95487" />
+ </i>
+ <i t="Null keyword">
+  <j l="APRun.html#wp77355" />
+ </i>
+ <i t="null values">
+  <j l="APRun.html#wp77355" />
+ </i>
+ <i t="Object Linking and Embedding. See OLE">
+  <j l="title.xml#wp76176" />
+ </i>
+ <i t="online documentation">
+  <i t="accessing">
+   <j l="APUsing-Intro7-help.html#wp156243" />
+  </i>
+  <i t="syntax conventions for">
+   <j l="APUsing-Intro7-help.html#wp156375" />
+  </i>
+  <i t="typographical conventions for">
+   <j l="APUsing-Intro7-help.html#wp156308" />
+  </i>
+ </i>
+ <i t="open server technology">
+  <j l="APUsing-Intro7-help.html#wp154057" />
+ </i>
+ <i t="opening">
+  <i t="report files">
+   <j l="APView.html#wp76893" />
+   <j l="APView.html#wp76922" />
+  </i>
+ </i>
+ <i t="operators">
+  <i t="in search expressions">
+   <j l="APSearch.html#wp76973" />
+  </i>
+ </i>
+ <i t="optional parameters">
+  <j l="APRun.html#wp77102" />
+ </i>
+ <i t="options">
+  <i t="iServer System">
+   <j l="APUsing-Intro7-help.html#wp154158" />
+  </i>
+ </i>
+ <i t="output">
+  <i t="e.reporting solutions for">
+   <j l="APUsing-Intro7-help.html#wp154065" />
+  </i>
+  <i t="specifying settings for">
+   <j l="APRun.html#wp77056" />
+  </i>
+ </i>
+ <i t="owner">
+  <j l="APAccess.html#wp77102" />
+ </i>
+ <i t="Page Level Security Option">
+  <j l="APUsing-Intro7-help.html#wp154184" />
+ </i>
+ <i t="page-level security">
+  <j l="APUsing-Intro7-help.html#wp154184" />
+  <i t="overview">
+   <j l="APAccess.html#wp77213" />
+  </i>
+ </i>
+ <i t="paging controls">
+  <j l="APView.html#wp76960" />
+ </i>
+ <i t="parameters">
+  <j l="APRun.html#wp77089" />
+  <j l="APRun.html#wp77388" />
+  <i t="See also specific type" c="specific type">
+   <j l="title.xml#wp76164" />
+  </i>
+  <i t="setting ad hoc">
+   <j l="APRun.html#wp77113" />
+  </i>
+  <i t="setting for report generation">
+   <j l="APRun.html#wp77050" />
+  </i>
+  <i t="types described">
+   <j l="APRun.html#wp77095" />
+  </i>
+ </i>
+ <i t="passwords">
+  <i t="changing">
+   <j l="APAccess.html#wp77417" />
+  </i>
+  <i t="overview">
+   <j l="APAccess.html#wp77090" />
+  </i>
+ </i>
+ <i t="pattern matching">
+  <j l="APSearch.html#wp77064" />
+ </i>
+ <i t="patterns">
+  <j l="APSearch.html#wp77099" />
+ </i>
+ <i t="PDF files">
+  <i t="generating">
+   <j l="APView.html#wp77047" />
+  </i>
+ </i>
+ <i t="PDF formats">
+  <j l="APView.html#wp77047" />
+ </i>
+ <i t="Pending page">
+  <j l="APAccess.html#wp77044" />
+ </i>
+ <i t="personal channels">
+  <j l="APAccess.html#wp77075" />
+ </i>
+ <i t="popup menus. See context menus">
+  <j l="title.xml#wp76174" />
+ </i>
+ <i t="predefined connections">
+  <j l="APQuery.html#wp101199" />
+ </i>
+ <i t="preferences">
+  <i t="setting">
+   <j l="APAccess.html#wp77403" />
+   <j l="APAccess.html#wp77562" />
+  </i>
+ </i>
+ <i t="Print command">
+  <j l="APView.html#wp83512" />
+ </i>
+ <i t="printing reports">
+  <j l="APView.html#wp83494" />
+ </i>
+ <i t="privileges">
+  <i t="overview">
+   <j l="APAccess.html#wp77096" />
+  </i>
+  <i t="types described">
+   <j l="APAccess.html#wp85777" />
+  </i>
+ </i>
+ <i t="product suite">
+  <j l="APUsing-Intro7-help.html#wp154080" />
+ </i>
+ <i t="programming languages">
+  <j l="APUsing-Intro7-help.html#wp154111" />
+ </i>
+ <i t="programming tools">
+  <j l="APUsing-Intro7-help.html#wp154101" />
+  <j l="APUsing-Intro7-help.html#wp154143" />
+ </i>
+ <i t="Progress databases">
+  <j l="APUsing-Intro7-help.html#wp154188" />
+ </i>
+ <i t="Progress Option">
+  <j l="APUsing-Intro7-help.html#wp154188" />
+ </i>
+ <i t="push technology">
+  <j l="APAccess.html#wp77069" />
+ </i>
+ <i t="queries">
+  <i t="customizing">
+   <j l="APQuery.html#wp99734" />
+  </i>
+  <i t="data types and">
+   <j l="APRun.html#wp77217" />
+  </i>
+  <i t="matching exact strings">
+   <j l="APRun.html#wp77313" />
+  </i>
+  <i t="null values in">
+   <j l="APRun.html#wp77355" />
+  </i>
+  <i t="running ad hoc">
+   <j l="APUsing-Intro7-help.html#wp154177" />
+  </i>
+  <i t="setting ad hoc parameters for">
+   <j l="APRun.html#wp77113" />
+  </i>
+ </i>
+ <i t="Query Option">
+  <j l="APUsing-Intro7-help.html#wp154177" />
+ </i>
+ <i t="query tools">
+  <j l="APQuery.html#wp101199" />
+ </i>
+ <i t="range of values">
+  <j l="APRun.html#wp77113" />
+ </i>
+ <i t="read privilege">
+  <j l="APAccess.html#wp85698" />
+ </i>
+ <i t="relationships">
+  <j l="APUsing-Intro7-help.html#wp154161" />
+ </i>
+ <i t="renaming">
+  <i t="report documents">
+   <j l="APRun.html#wp77067" />
+  </i>
+ </i>
+ <i t="report documents. See document files">
+  <j l="title.xml#wp76179" />
+ </i>
+ <i t="Report Encyclopedia. See volumes">
+  <j l="title.xml#wp76173" />
+ </i>
+ <i t="report executables. See executable files">
+  <j l="title.xml#wp76171" />
+ </i>
+ <i t="report execution requests">
+  <j l="APRun.html#wp76941" />
+  <i t="overview">
+   <j l="APRun.html#wp76937" />
+  </i>
+  <i t="submitting">
+   <j l="APRun.html#wp77080" />
+  </i>
+ </i>
+ <i t="report execution requests. See run requests">
+  <j l="title.xml#wp76189" />
+ </i>
+ <i t="report files">
+  <j l="APAccess.html#wp77237" />
+  <j l="APAccess.html#wp77300" />
+  <i t="See also specific type" c="specific type">
+   <j l="title.xml#wp76163" />
+  </i>
+  <i t="accessing">
+   <j l="APAccess.html#wp77022" />
+  </i>
+  <i t="assigning privileges for">
+   <j l="APAccess.html#wp85777" />
+  </i>
+  <i t="deleting">
+   <j l="APAccess.html#wp77286" />
+  </i>
+  <i t="filtering">
+   <j l="APAccess.html#wp77340" />
+   <j l="APView.html#wp76912" />
+   <j l="APRun.html#wp76927" />
+  </i>
+  <i t="opening">
+   <j l="APView.html#wp76893" />
+   <j l="APView.html#wp76922" />
+  </i>
+ </i>
+ <i t="report generation requests">
+  <i t="setting parameters">
+   <j l="APRun.html#wp77050" />
+  </i>
+ </i>
+ <i t="report object searches. See search definition files; search extensions">
+  <j l="title.xml#wp76184" />
+ </i>
+ <i t="report parameters. See parameters">
+  <j l="title.xml#wp76162" />
+ </i>
+ <i t="Report Server API">
+  <j l="APUsing-Intro7-help.html#wp154156" />
+ </i>
+ <i t="Report Server Security Extension">
+  <j l="APUsing-Intro7-help.html#wp154151" />
+ </i>
+ <i t="ReportCast">
+  <j l="APUsing-Intro7-help.html#wp154135" />
+ </i>
+ <i t="Reporting Engines suite">
+  <j l="APUsing-Intro7-help.html#wp154080" />
+ </i>
+ <i t="reporting solutions">
+  <j l="APUsing-Intro7-help.html#wp153954" />
+  <j l="APUsing-Intro7-help.html#wp153981" />
+ </i>
+ <i t="ReportQuery extension">
+  <i t="See also search definition files; search extensions" c="search definition files; search extensions">
+   <j l="title.xml#wp76182" />
+  </i>
+ </i>
+ <i t="ReportQuery technology">
+  <j l="APUsing-Intro7-help.html#wp154083" />
+ </i>
+ <i t="reports">
+  <i t="accessing">
+   <j l="APIntro.html#wp75139" />
+   <j l="APAccess.html#wp77090" />
+   <j l="APRun.html#wp76910" />
+  </i>
+  <i t="customizing">
+   <j l="APUsing-Intro7-help.html#wp154101" />
+  </i>
+  <i t="designing">
+   <j l="APUsing-Intro7-help.html#wp154091" />
+  </i>
+  <i t="developing">
+   <j l="APUsing-Intro7-help.html#wp154101" />
+  </i>
+  <i t="displaying">
+   <j l="APUsing-Intro7-help.html#wp154193" />
+   <j l="APView.html#wp76893" />
+   <j l="APView.html#wp76912" />
+   <i t="in PDF formats">
+    <j l="APView.html#wp77047" />
+    <j l="APView.html#wp77066" />
+   </i>
+   <i t="specific sections">
+    <j l="APView.html#wp77036" />
+   </i>
+  </i>
+  <i t="generating">
+   <j l="APUsing-Intro7-help.html#wp154128" />
+  </i>
+  <i t="moving through">
+   <j l="APView.html#wp76949" />
+   <j l="APView.html#wp80703" />
+  </i>
+  <i t="overview">
+   <j l="APIntro.html#wp74972" />
+  </i>
+  <i t="printing">
+   <j l="APView.html#wp83494" />
+  </i>
+  <i t="resetting version numbers for">
+   <j l="APRun.html#wp77073" />
+  </i>
+  <i t="running in background mode">
+   <j l="APRun.html#wp77018" />
+   <j l="APRun.html#wp77085" />
+  </i>
+  <i t="running synchronously">
+   <j l="APRun.html#wp76963" />
+   <j l="APRun.html#wp77015" />
+  </i>
+  <i t="saving in PDF formats">
+   <j l="APView.html#wp77048" />
+   <j l="APView.html#wp77065" />
+  </i>
+ </i>
+ <i t="repository">
+  <j l="APIntro.html#wp75086" />
+ </i>
+ <i t="Requester API">
+  <j l="APUsing-Intro7-help.html#wp154111" />
+ </i>
+ <i t="requests">
+  <i t="generating report execution">
+   <j l="APRun.html#wp76937" />
+   <j l="APRun.html#wp76941" />
+  </i>
+  <i t="setting parameters for report generation">
+   <j l="APRun.html#wp77050" />
+  </i>
+  <i t="submitting report execution">
+   <j l="APRun.html#wp77080" />
+  </i>
+ </i>
+ <i t="required parameters">
+  <j l="APRun.html#wp77104" />
+ </i>
+ <i t="resetting version numbers">
+  <j l="APRun.html#wp77073" />
+ </i>
+ <i t=".roi files. See document files">
+  <j l="title.xml#wp76180" />
+ </i>
+ <i t=".ros files. See search definition files">
+  <j l="title.xml#wp76185" />
+ </i>
+ <i t=".rov files. See parameter values files">
+  <j l="title.xml#wp76170" />
+ </i>
+ <i t=".row files. See HTML document files">
+  <j l="title.xml#wp76167" />
+ </i>
+ <i t=".rox files. See executable files">
+  <j l="title.xml#wp76169" />
+ </i>
+ <i t="Run in Background page">
+  <j l="APRun.html#wp77031" />
+ </i>
+ <i t="run requests">
+  <i t="overview">
+   <j l="APRun.html#wp76937" />
+  </i>
+  <i t="submitting">
+   <j l="APRun.html#wp77080" />
+  </i>
+  <i t="types described">
+   <j l="APRun.html#wp76941" />
+  </i>
+ </i>
+ <i t="Running page">
+  <j l="APAccess.html#wp77045" />
+ </i>
+ <i t="running reports">
+  <i t="in background mode">
+   <j l="APRun.html#wp77018" />
+   <j l="APRun.html#wp77085" />
+  </i>
+  <i t="synchronously">
+   <j l="APRun.html#wp76963" />
+   <j l="APRun.html#wp77015" />
+  </i>
+ </i>
+ <i t="saving">
+  <i t="reports in PDF formats">
+   <j l="APView.html#wp77048" />
+   <j l="APView.html#wp77065" />
+  </i>
+  <i t="search results">
+   <j l="APSearch.html#wp84722" />
+   <j l="APSearch.html#wp77305" />
+  </i>
+ </i>
+ <i t="Schedules page">
+  <j l="APAccess.html#wp77043" />
+ </i>
+ <i t="scheduling information">
+  <j l="APRun.html#wp77043" />
+ </i>
+ <i t="search criteria">
+  <i t="See also search definitions; search expressions" c="search definitions; search expressions">
+   <j l="title.xml#wp76169" />
+  </i>
+  <i t="adding search expressions to">
+   <j l="APSearch.html#wp77732" />
+  </i>
+  <i t="changing">
+   <j l="APSearch.html#wp76964" />
+  </i>
+  <i t="creating">
+   <j l="APSearch.html#wp76921" />
+  </i>
+ </i>
+ <i t="search expressions">
+  <j l="APSearch.html#wp77732" />
+  <j l="APSearch.html#wp77241" />
+  <i t="operators in">
+   <j l="APSearch.html#wp76973" />
+  </i>
+ </i>
+ <i t="Search Extension API">
+  <j l="APUsing-Intro7-help.html#wp154114" />
+ </i>
+ <i t="search results">
+  <i t="analyzing">
+   <j l="APSearch.html#wp83475" />
+  </i>
+  <i t="as navigational tool">
+   <j l="APSearch.html#wp77289" />
+  </i>
+  <i t="saving">
+   <j l="APSearch.html#wp84722" />
+   <j l="APSearch.html#wp77305" />
+  </i>
+ </i>
+ <i t="searchable report fields">
+  <j l="APSearch.html#wp76901" />
+ </i>
+ <i t="searching">
+  <i t="for special characters">
+   <j l="APSearch.html#wp77159" />
+   <j l="APSearch.html#wp83757" />
+  </i>
+  <i t="for specific data">
+   <j l="APSearch.html#wp79811" />
+   <j l="APSearch.html#wp77729" />
+  </i>
+ </i>
+ <i t="searching reports">
+  <j l="APSearch.html#wp76893" />
+ </i>
+ <i t="secure read privilege">
+  <j l="APAccess.html#wp85681" />
+ </i>
+ <i t="security">
+  <j l="APAccess.html#wp77084" />
+  <j l="APAccess.html#wp77213" />
+  <i t="e.reporting solutions for">
+   <j l="APUsing-Intro7-help.html#wp154050" />
+  </i>
+  <i t="enabling page-level">
+   <j l="APUsing-Intro7-help.html#wp154184" />
+  </i>
+ </i>
+ <i t="security tools">
+  <j l="APUsing-Intro7-help.html#wp154151" />
+ </i>
+ <i t="selection criteria. See search criteria">
+  <j l="title.xml#wp76168" />
+ </i>
+ <i t="selection formulas. See parameters">
+  <j l="title.xml#wp76178" />
+ </i>
+ <i t="Server Integration Technology">
+  <j l="APUsing-Intro7-help.html#wp154141" />
+ </i>
+ <i t="server-based reporting">
+  <j l="APUsing-Intro7-help.html#wp154072" />
+ </i>
+ <i t="servers">
+  <i t="connecting to. See connections">
+   <j l="title.xml#wp76162" />
+  </i>
+  <i t="e.reporting solutions for">
+   <j l="APUsing-Intro7-help.html#wp154011" />
+  </i>
+  <i t="managing clusters for">
+   <j l="APUsing-Intro7-help.html#wp154128" />
+  </i>
+ </i>
+ <i t="services">
+  <i t="channels as">
+   <j l="APAccess.html#wp77068" />
+  </i>
+ </i>
+ <i t="setting preferences">
+  <j l="APAccess.html#wp77403" />
+  <j l="APAccess.html#wp77562" />
+ </i>
+ <i t="setting properties. See properties">
+  <j l="title.xml#wp76160" />
+ </i>
+ <i t="setting up user accounts">
+  <j l="APAccess.html#wp77090" />
+ </i>
+ <i t="side menu">
+  <j l="APAccess.html#wp77005" />
+ </i>
+ <i t="SmartSearch feature">
+  <j l="APSearch.html#wp76897" />
+ </i>
+ <i t="SOAP messaging protocol">
+  <j l="APUsing-Intro7-help.html#wp154143" />
+ </i>
+ <i t="special characters">
+  <j l="APRun.html#wp77225" />
+  <j l="APRun.html#wp77376" />
+  <i t="searching for">
+   <j l="APSearch.html#wp77159" />
+   <j l="APSearch.html#wp83757" />
+  </i>
+ </i>
+ <i t="spreadsheets">
+  <i t="designing">
+   <j l="APUsing-Intro7-help.html#wp154122" />
+   <j l="APUsing-Intro7-help.html#wp154214" />
+  </i>
+  <i t="generating">
+   <j l="APUsing-Intro7-help.html#wp154172" />
+  </i>
+ </i>
+ <i t="Standard Object Access Protocol. See SOAP">
+  <j l="title.xml#wp76186" />
+ </i>
+ <i t="status information">
+  <j l="APRun.html#wp77719" />
+ </i>
+ <i t="strings">
+  <i t="handling blank characters in">
+   <j l="APRun.html#wp77286" />
+  </i>
+  <i t="literal characters in">
+   <j l="APRun.html#wp77225" />
+  </i>
+  <i t="matching exact">
+   <j l="APRun.html#wp77313" />
+  </i>
+  <i t="special characters in">
+   <j l="APSearch.html#wp83757" />
+  </i>
+  <i t="wildcards characters in">
+   <j l="APRun.html#wp77225" />
+  </i>
+ </i>
+ <i t="structured content technology">
+  <j l="APUsing-Intro7-help.html#wp153963" />
+ </i>
+ <i t="submitting run requests">
+  <j l="APRun.html#wp77080" />
+ </i>
+ <i t="subscribers">
+  <j l="APAccess.html#wp77069" />
+ </i>
+ <i t="subscribing to channels">
+  <j l="APAccess.html#wp77538" />
+ </i>
+ <i t="synchronous run requests">
+  <j l="APRun.html#wp76945" />
+ </i>
+ <i t="syntax conventions (documentation)">
+  <j l="APUsing-Intro7-help.html#wp156375" />
+ </i>
+ <i t="tab-delimited data">
+  <j l="APSearch.html#wp77301" />
+ </i>
+ <i t="table of contents">
+  <i t="as navigational tool">
+   <j l="APView.html#wp76976" />
+  </i>
+  <i t="closing">
+   <j l="APView.html#wp77002" />
+  </i>
+  <i t="displaying">
+   <j l="APView.html#wp76989" />
+  </i>
+ </i>
+ <i t="text strings. See strings">
+  <j l="title.xml#wp76162" />
+ </i>
+ <i t="third-party productivity tools">
+  <j l="APUsing-Intro7-help.html#wp154114" />
+ </i>
+ <i t="third-party security tools">
+  <j l="APUsing-Intro7-help.html#wp154151" />
+ </i>
+ <i t="time format symbols">
+  <j l="APRun.html#wp78456" />
+ </i>
+ <i t="time formats">
+  <j l="APRun.html#wp77397" />
+ </i>
+ <i t="time stamps">
+  <j l="APRun.html#wp77391" />
+ </i>
+ <i t="time zones">
+  <i t="changing">
+   <j l="APAccess.html#wp77477" />
+  </i>
+ </i>
+ <i t="transactions">
+  <j l="APUsing-Intro7-help.html#wp154016" />
+ </i>
+ <i t="Transporter technology">
+  <i t="See also search extensions" c="search extensions">
+   <j l="title.xml#wp76183" />
+  </i>
+ </i>
+ <i t="trends">
+  <j l="APUsing-Intro7-help.html#wp154161" />
+ </i>
+ <i t="typographic conventions (documentation)">
+  <j l="APUsing-Intro7-help.html#wp156308" />
+ </i>
+ <i t="Unicode comma-delimited data">
+  <j l="APSearch.html#wp84693" />
+ </i>
+ <i t="Unicode tab-delimited data">
+  <j l="APSearch.html#wp84701" />
+ </i>
+ <i t="unstructured content">
+  <j l="APUsing-Intro7-help.html#wp154007" />
+ </i>
+ <i t="unsubscribing from channels">
+  <j l="APAccess.html#wp77540" />
+ </i>
+ <i t="Update Password option">
+  <j l="APAccess.html#wp77421" />
+ </i>
+ <i t="user accounts">
+  <j l="APAccess.html#wp77090" />
+ </i>
+ <i t="user names">
+  <j l="APAccess.html#wp77090" />
+ </i>
+ <i t="users">
+  <i t="accessing reports">
+   <j l="APAccess.html#wp77090" />
+  </i>
+  <i t="changing passwords">
+   <j l="APAccess.html#wp77417" />
+  </i>
+  <i t="setting preferences for">
+   <j l="APAccess.html#wp77403" />
+   <j l="APAccess.html#wp77562" />
+  </i>
+ </i>
+ <i t="version control">
+  <j l="APAccess.html#wp77274" />
+ </i>
+ <i t="version numbers">
+  <i t="resetting">
+   <j l="APRun.html#wp77073" />
+  </i>
+ </i>
+ <i t="Viewer">
+  <j l="APUsing-Intro7-help.html#wp154199" />
+ </i>
+ <i t="viewing">
+  <i t="channels">
+   <j l="APAccess.html#wp77055" />
+  </i>
+  <i t="DHTML reports">
+   <j l="APUsing-Intro7-help.html#wp154036" />
+  </i>
+  <i t="jobs">
+   <j l="APAccess.html#wp77035" />
+  </i>
+  <i t="online documentation">
+   <j l="APUsing-Intro7-help.html#wp156243" />
+  </i>
+  <i t="report documents">
+   <j l="APAccess.html#wp77022" />
+   <j l="APAccess.html#wp77340" />
+  </i>
+  <i t="report executables">
+   <j l="APRun.html#wp76927" />
+  </i>
+  <i t="reports">
+   <j l="APUsing-Intro7-help.html#wp154193" />
+   <j l="APView.html#wp76893" />
+   <j l="APView.html#wp76912" />
+   <j l="APView.html#wp77036" />
+   <i t="in PDF formats">
+    <j l="APView.html#wp77047" />
+    <j l="APView.html#wp77066" />
+   </i>
+  </i>
+  <i t="table of contents">
+   <j l="APView.html#wp76989" />
+  </i>
+ </i>
+ <i t="viewing options">
+  <j l="APAccess.html#wp77443" />
+  <j l="APAccess.html#wp77451" />
+ </i>
+ <i t="visible privilege">
+  <j l="APAccess.html#wp85668" />
+ </i>
+ <i t="volumes">
+  <i t="accessing items">
+   <j l="APAccess.html#wp77022" />
+   <i t="with Active Portal">
+    <j l="APIntro.html#wp75139" />
+   </i>
+  </i>
+  <i t="connecting to">
+   <j l="APAccess.html#wp76897" />
+  </i>
+  <i t="features described">
+   <j l="APIntro.html#wp75136" />
+  </i>
+  <i t="navigating through">
+   <j l="APAccess.html#wp76948" />
+   <j l="APAccess.html#wp77078" />
+  </i>
+  <i t="overview">
+   <j l="APIntro.html#wp75086" />
+  </i>
+ </i>
+ <i t="web browsers">
+  <i t="displaying online documentation in">
+   <j l="APUsing-Intro7-help.html#wp156243" />
+  </i>
+  <i t="displaying reports in">
+   <j l="APUsing-Intro7-help.html#wp154193" />
+   <j l="APView.html#wp76922" />
+  </i>
+ </i>
+ <i t="web sites">
+  <i t="e.reporting solutions for">
+   <j l="APUsing-Intro7-help.html#wp153967" />
+   <j l="APUsing-Intro7-help.html#wp154036" />
+  </i>
+  <i t="securing">
+   <j l="APUsing-Intro7-help.html#wp154135" />
+  </i>
+ </i>
+ <i t="wildcards">
+  <j l="APRun.html#wp77225" />
+  <j l="APSearch.html#wp77064" />
+ </i>
+ <i t="write privilege">
+  <j l="APAccess.html#wp85730" />
+ </i>
+ <i t="XML data sources">
+  <j l="APUsing-Intro7-help.html#wp154204" />
+ </i>
+ <i t="XML development tool">
+  <j l="APUsing-Intro7-help.html#wp154143" />
+ </i>
+ <i t="zooming">
+  <j l="APView.html#wp77036" />
+ </i>
+</WebWorksHelpIX>

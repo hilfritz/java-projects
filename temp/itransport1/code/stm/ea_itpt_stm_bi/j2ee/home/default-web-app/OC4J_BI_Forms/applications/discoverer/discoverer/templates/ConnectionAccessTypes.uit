@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui"
+          xmlns:ui="http://xmlns.oracle.com/uix/ui"
+          xmlns:data="http://xmlns.oracle.com/uix/ui"
+          xmlns:struts="http://xmlns.oracle.com/uix/struts"
+          targetNamespace="http://xmlns.oracle.com/discoverer/templates"
+          localName="connectionAccessTypes"
+          expressionLanguage="el">
+
+ <!-- define the template's type information -->
+ <type base="ui:choice">
+ </type>
+
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+      </provider>
+      <contents>
+        <choice>
+          <attributeMap><rootAttributeMap/></attributeMap>
+          
+          <childMap><rootChildMap/></childMap>
+      
+          <contents xmlns="http://xmlns.oracle.com/uix/ui">
+            <option value="RELATIONAL"   text="${uix.data.nls['text.access.type.RELATIONAL']}"/>
+            <option value="APPS"   text="${uix.data.nls['text.access.type.APPS']}"/>
+            <option value="OLAP"   text="${uix.data.nls['text.access.type.OLAP']}"/>
+            <rootChild name="contents"/>
+          </contents>
+        </choice>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

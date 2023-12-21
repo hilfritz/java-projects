@@ -1,0 +1,7 @@
+QUERYALL=All RFQ's
+QUERYALLBOOKMARKS=All Bookmarks
+QUERYFIND=Quick Key Search
+CREATEPO=PO {0} has been created.
+NOCREATEPO= A PO cannot be created.
+//for print documents action
+workpackrpt=rfqprint_act.rox

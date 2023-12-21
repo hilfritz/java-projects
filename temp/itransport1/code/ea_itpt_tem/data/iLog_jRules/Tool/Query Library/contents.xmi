@@ -1,0 +1,32 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0880A6ACD05024010000292554006708B40A#1"  xmi.name="Tool"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:078248E58DCDEF00000099337400700110AC#1"  xmi.name="Tool"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.TemplateLibrary xmi.id="a1"  xmi.uuid="ilr:FD2DBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:57 GMT"  isRoot="false"  isAbstract="false"  editable="true"  creationDate="14 Oct 2009 02:11:52 GMT"  isLeaf="false"  name="Query Library" >
+<Model.Namespace.contents>
+<Basics.BOM name="Business Object Model"  href="ilr:FB2DBC942F7E2A010000292554006708B40A#1" />
+<Rule.DefaultRule xmi.id="a2"  xmi.uuid="ilr:FC2DBC942F7E2A010000292554006708B40A#1"  lastModificationDate="17 Aug 2010 06:12:57 GMT"  active="true"  editable="true"  creationDate="14 Oct 2009 02:11:52 GMT"  historyVersion="false"  name="Rule Query" >
+ currentDefinition="a3" <Basics.BusinessElement.currentDefinition>
+<Language.BQL name="BQL"  xmi.idref="a3"  xmi.uuid="ilr:002EBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.currentDefinition>
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="Query Library"  href="ilr:FD2DBC942F7E2A010000292554006708B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.BQL xmi.id="a3"  xmi.uuid="ilr:002EBC942F7E2A010000292554006708B40A#1"  grammarFile="ilog\rules\brl\BQL.xsd"  javaClassname="ilog.rules.repository.brm.query.IlrBQLTokenModel"  editable="true"  name="BQL" >
+<Basics.TokenModelDefinition.tokenModelText>&lt;ilr-xml-object class=&quot;ilog.rules.repository.brm.query.IlrBQLTokenModel&quot;  version=&quot;1&quot; &gt;&#13;&#10; &lt;ilr-xml-property name=&quot;template&quot;  type=&quot;string&quot; &gt;true&lt;&#47;ilr-xml-property&gt;&#13;&#10; &lt;ilr-syntax-tree&gt;&#13;&#10;  &lt;rule&gt;&#10;   &lt;?brl multipleFrozen=class-condition ?&gt;&#10;   &lt;?brl optionalFrozen=else-actions ?&gt;&#10;   &lt;class-condition&gt;&#10;    &lt;class&gt;ilog.rules.repository.brm.IlrBrmDefaultRule&#10;     &lt;?brl bomClass=ilr:788793F7D9DCF200000028614700230D10AC#1 ?&gt;&#10;     &lt;?brl frozen ?&gt;&#10;    &lt;&#47;class&gt;&#13;&#10;   &lt;&#47;class-condition&gt;&#13;&#10;   &lt;actions&gt;&#10;    &lt;action&gt;&#10;     &lt;member&gt;ilog.rules.repository.brm.IlrBrmDefaultRule void insertAsQueryResult()&#10;      &lt;?brl bomMember=ilr:7B8793F7D9DCF200000028614700230D10AC#1 ?&gt;&#10;     &lt;&#47;member&gt;&#13;&#10;    &lt;&#47;action&gt;&#13;&#10;   &lt;&#47;actions&gt;&#13;&#10;  &lt;&#47;rule&gt;&#13;&#10; &lt;&#47;ilr-syntax-tree&gt;&#13;&#10;&lt;&#47;ilr-xml-object&gt;&#13;&#10;</Basics.TokenModelDefinition.tokenModelText>
+</Language.BQL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+</Model.Namespace.contents>
+</Rule.TemplateLibrary>
+</XMI.content>
+</XMI>

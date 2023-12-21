@@ -1,0 +1,182 @@
+<!-- These are the styles applied to all pages. -->
+
+<!-- Font size, margins, padding, etc. are done in pixels.  Note sizes 1 thru 14 all look the same -->
+
+<!-- Colors used in style sheet
+
+	CC6600 - orange for the star (help text)
+
+	336699 - dark blue for navbar headers, table bottoms, cart text, table title text, etc
+	829FBC - medium blue color for selected table tabs, navbar headers, main menu, menu bar,
+			 table headers, etc
+	D3D3D3 - Dark Gray for Req Summary on navbar
+
+	FFFFFF - white background color for table cells
+	CCCCCC - color of gridlines in table, tabs which are not selected in tables and forms,
+			 and button bar
+
+	EFEBEF - form tab off color 
+	
+	E8E8E8 - lighter gray for tablescroll bar and button bar
+	EFEBEF - light gray for scroll areas on tables
+	
+	191919 - grid lines on tables
+	F7F7F7 - table background for non grid tables.
+-->
+
+
+<!-- defaults for page -->
+body {margin:0px; padding:0px; background-color:white; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+<!-- headings -->
+h1 {text-align:center; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:15px}
+h2 {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:13px}
+h3 {color:#336699; font-weight:bold; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:12px}
+
+<!-- Class for titles -->
+div.tabletitle {color:#336699; font-weight:bold; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:12px; padding:0; text-align:bottom; text-indent:15}
+
+<!-- text within a paragraph -->
+p {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:11px}
+
+
+<!-- Classes for tables: -->
+
+	<!-- table defaults -->
+table {border-style:none; border-width:0px; padding:0px; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+table th {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+table td {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+table caption {font-weight:bold; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:11px}
+
+	<!-- classes for the navigation bar -->
+td.navrow1 {background-color:#336699; color:white; font-weight:bold; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:10px}
+td.navrow2 {background-color:#829FBC; text-align:bottom; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:10px}
+td.navtabon{background-color:#FFFFFF; text-align:center; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+td.navtaboff{background-color:#CCCCCC; text-align:center; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+td.navrow2space{background-color:#829FBC; font-size:7px}
+td.navborder{background-color:#FFFFFF; border-style:solid; border-width: 0px 0px 2px 0px}
+
+	<!-- Used for table title text - above the table being displayed -->
+td.title {color:#336699; font-weight:bold; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:12px}
+td.gototitle{color:black; font-weight:bold;  vertical-align:top; height:25; font-size:12px}
+
+	<!-- Used for field lables -->
+td.prompt {text-align:right; font-weight:bold; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+	<!-- Used for table section headings (separators in no grid tables -->
+td.text {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+	<!-- Used for displaying static data on grid and no grid tables -->
+td.data {text-align:left; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+	<!-- Used for column headings in gridded tables -->
+td.heading {background-color:#829FBC; text-align:center; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:11px}
+
+	<!-- classes for table tabs -->
+td.tabletabon{background-color:#829FBC; text-align:center; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+td.tabletaboff{background-color:#CCCCCC; text-align:center; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+	<!-- class for the scroll aread under the table title for scrollable tables -->
+td.scroll {background-color:#E8E8E8; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:10px}
+	<!-- spacer for above and below scroll row -->
+td.scrollspace {background-color:#E8E8E8;font-size:4px}
+
+	<!-- class for row of buttons (if any)at the bottom of tables  -->
+table.buttonrow {background-color:#E8E8E8; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:10px}
+
+	<!-- class for the line at the bottom of tables (grid and no grid) -->
+td.bottom {background-color:#336699; font-size:3px}
+
+
+	<!-- Used for gridded tables - all three classes A,B and C must be used for these types of tables -->
+table.gridA {}
+table.gridB {background-color:#191919}
+table.gridC {}
+table.gridC th {background-color:#829FBC}
+table.gridC td {background-color:white}
+table.gridC td.shaded {background-color:#E8E8E8}
+
+	<!-- Used for non gridded tables (forms) - all three classes A,B and C must be used for these types of tables -->
+table.nogridA {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+table.nogridB {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+table.nogridC {background-color:#F7F7F7; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+
+<!-- Other Classes -->
+
+	<!-- combo boxes -->
+select {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+	<!-- input fields -->
+input {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px}
+
+	<!-- link colors -->
+a:link {color:black}
+a:active {color:black}
+a:visited {color:black}
+
+	<!-- class to display links on tabs -->
+a.tab:link {font-weight:bold; color:black; text-decoration:none}
+a.tab:active {font-weight:bold; color:black; text-decoration:none}
+a.tab:visited {font-weight:bold; color:black; text-decoration:none}
+
+a.white:link {font-weight:bold; color:white}
+a.white:active {font-weight:bold; color:white}
+a.white:visited {font-weight:bold; color:white}
+
+a.blue:link {font-weight:bold; color:#336699}
+a.blue:active {font-weight:bold; color:#336699}
+a.blue:visited {font-weight:bold; color:#336699}
+
+a.scrollnum:link {font-weight:bold; color:#336699}
+a.scrollnum:active {font-weight:bold; color:#336699; text-decoration:none}
+a.scrollnum:visited {color:#829FB}
+
+	<!-- classes for on screen help text -->
+td.help {background-color:#E8E8E8; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:11px}
+td.helpspace {background-color:#E8E8E8; font-size:4px}
+
+<!-- Power App Classes -->
+
+	<!-- side menu color -->
+table.menu {background-color:#829FBC; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:11px}
+td.menutitle{color:white; font-family:Verdana,Arial,Helvetica,sans-serif;  font-weight:bold; font-size:11px}
+
+	<!-- power app menu bar - with border around 3 sides of table -->	
+table.menubar{background-color:#829FBC; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px; padding:10}
+
+	<!-- power app form class - with border around table -->
+table.formbackgrnd {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px; border-color:#336699; border-style:solid; border-width:2px 2px 2px 2px; padding:10}
+
+	<!-- power app button bar for forms and tables with buttons underneath -->	
+table.buttonbar{background-color:CCCCCC; font-family:Verdana,Arial,Helvetica,sans-serif; font-size:9px; border-style:solid; border-width:0px 2px 2px 2px; padding:3}
+
+
+	<!-- links for rollover menu on main page -->
+a.powerwhite:link {font-weight:bold; color:white; text-decoration:none}
+a.powerwhite:active {font-weight:bold; color:white; text-decoration:none}
+a.powerwhite:visited {font-weight:bold; color:white; text-decoration:none}
+
+div.mainmenu {cursor:default}
+
+td.boldtext {font-family:Verdana,Arial,Helvetica,sans-serif;  font-weight:bold; color:black; font-size:9px} 
+
+table.borderleft {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:6px; border-style:solid; border-color:#336699; border-width:0px 0px 0px 2px}
+td.bordertopright {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:6px; border-style:solid; border-color:#336699; border-width:2px 2px 0px 0px}
+table.bordertopright {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:6px; border-style:solid; border-color:#336699; border-width:2px 2px 0px 0px}
+td.bordertop {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:6px; border-style:solid; border-color:#336699; border-width:2px 0px 0px 0px}
+table.bordertop {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:6px; border-style:solid; border-color:#336699; border-width:2px 0px 0px 0px}
+table.borderright {font-family:Verdana,Arial,Helvetica,sans-serif; font-size:6px; border-style:solid; border-color:#336699; border-width:0px 2px 0px 0px}
+
+	<!-- power app required field asterisk -->
+	
+span.reqfield {font-family: Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; background-color: #FFFFFF; color: #CC3333} 
+
+
+	<!-- power app current row -->
+	
+tr.graybold {font-weight:bold; background-color:#CCCCCC; text-decoration:none}
+
+	<!-- power app disabled menu option -->
+	
+option.disabled {color:#CCCCCC}

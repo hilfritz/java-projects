@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified">
+   <xs:element name="channel">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element type="xs:string" name="title" />
+            <xs:element type="xs:string" name="source" />
+            <xs:element type="xs:string" name="description" />
+            <xs:element name="item">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element type="xs:string" name="title" />
+                     <xs:element type="xs:string" name="category" />
+                     <xs:element name="forecastIssue">
+                        <xs:complexType>
+                           <xs:simpleContent>
+                              <xs:extension base="xs:string">
+                                 <xs:attribute type="xs:string" name="date"/>
+                                 <xs:attribute type="xs:string" name="time"/>
+                              </xs:extension>
+                           </xs:simpleContent>
+                        </xs:complexType>
+                     </xs:element>
+                     <xs:element type="xs:string" name="validTime" />
+                     <xs:element name="weatherForecast">
+                        <xs:complexType>
+                           <xs:sequence>
+                              <xs:element name="area" maxOccurs="unbounded" minOccurs="0">
+                                 <xs:complexType>
+                                    <xs:simpleContent>
+                                       <xs:extension base="xs:string">
+                                          <xs:attribute type="xs:string" name="forecast" />
+                                          <xs:attribute type="xs:string" name="lat" />
+                                          <xs:attribute type="xs:string" name="lon" />
+                                          <xs:attribute type="xs:string" name="name" />
+                                       </xs:extension>
+                                    </xs:simpleContent>
+                                 </xs:complexType>
+                              </xs:element>
+                           </xs:sequence>
+                        </xs:complexType>
+                     </xs:element>
+                  </xs:sequence>
+               </xs:complexType>
+            </xs:element>
+         </xs:sequence>
+      </xs:complexType>
+   </xs:element>
+</xs:schema>

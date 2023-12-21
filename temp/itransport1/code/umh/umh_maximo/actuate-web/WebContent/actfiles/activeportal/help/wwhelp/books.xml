@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<WebWorksHelpBooks version="3.0.0" name="Actuate Documents" expandalltopentries="false" showbooks="true">
+  <Book directory="ActivePortal" encoding="ISO-8859-1" />
+  <Book directory="ViewingReports" encoding="ISO-8859-1" />
+</WebWorksHelpBooks>

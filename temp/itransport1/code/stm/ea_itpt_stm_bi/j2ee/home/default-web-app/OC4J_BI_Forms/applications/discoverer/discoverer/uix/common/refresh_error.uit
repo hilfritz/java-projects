@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui" bindingLanguage="el"
+                    expressionLanguage="el"
+                    xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+                    xmlns:html="http://www.w3.org/TR/REC-html40"
+                    xmlns:ui="http://xmlns.oracle.com/uix/ui"
+                    targetNamespace="http://www.oracle.com/discoverer/portletprovider"
+                    localName="refresh_error">
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+      </provider>
+      <contents>
+            <header text="${uix.data.nls.refresh_error_header}"
+                    messageType="warning">
+              <contents>
+                <rowLayout>
+                  <contents>
+                    <text text="${uix.eventResult.refreshErrorMessage}"/>
+                  </contents>
+                </rowLayout>
+                <rowLayout>
+                  <contents>
+                    <link text="${uix.data.nls.show_cached_content}" 
+                          shortDesc="${uix.data.nls.show_cached_content}"
+                          destination="${uix.data.contextData.portalBaseURL}"
+                          rendered="${uix.eventResult.portletHasViews}"/>
+                  </contents>
+                </rowLayout>                
+              </contents>
+            </header>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

@@ -1,0 +1,4 @@
+set classpath=%classpath%;umh\;
+
+c:\bea\weblogic700\server\bin\jwsCompile -ear motion.ear -app motion *.jws
+

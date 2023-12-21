@@ -1,0 +1,92 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html LANG="en_US">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+   <title>Help: Introduction to the OracleAS Personalization Admin User Interface
+</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF">
+
+<div align=right><a href="toc.htm">Contents</a></div>
+
+<h2>
+<a NAME="intro01"></a>Introduction to the Oracle Application Server
+ Personalization <br>Administrative User Interface</h2>
+
+<a NAME="intro02"></a>The Oracle Application Server Personalization 
+(OracleAS Personalization, OP) administrative user interface guides you in building, managing, and 
+deploying the different recommendation strategies. It is designed 
+to be used by a single administrator user.
+<p>
+
+<a NAME="intro03"></a>It is assumed that data preparation, data cleaning,
+and data management are accomplished outside of OracleAS Personalization.
+<p>
+
+<a NAME="intro04"></a>It is also assumed that the relevant tables have
+been created and populated with appropriate data and are ready for use
+by the recommendation methodologies.
+<p>
+
+<a NAME="intro05"></a>The Administrative UI has the following
+tabs/pages:
+<ul>
+<li>
+<a NAME="intro06"></a><a href="tabhome.htm">Home</a> -- entry to
+OracleAS Personalization's main features</li>
+
+<li>
+<a NAME="intro07"></a><a href="tabrefs.htm">Farms</a> -- creating
+and managing RE Farms and RE's</li>
+
+<li>
+<a NAME="intro08"></a><a href="tabpkgs.htm">Packages</a> -- creating
+and managing packages</li>
+
+<li>
+<a NAME="intro09"></a><a href="tabschd.htm">Schedules</a> -- scheduling package builds, deployments, reports</li>
+
+<li>
+<a NAME="intro10"></a><a href="tabrpts.htm">Reports</a> -- viewing
+reports</li>
+
+<li>
+<a NAME="intro11"></a><a href="tablog.htm">Log</a> -- viewing event
+logs</li>
+</ul>
+Many of the pages display tables in which certain features, columns, and
+icons appear. The meaning and function of these is as follows:
+<ul>
+<li>
+<b>Select </b>column: Click the box in this column to select the named object (package, RE Farm, etc.).</li>
+
+<li>
+<b>Edit</b> icon: Click the Edit icon to bring up a page that lets you view and edit the details of an object or change its specifications (package, RE Farm, etc.).</li>
+
+<li>
+<b>Build</b> icon: Click the Build icon to bring up a page that displays the build schedule for a particular package.</li>
+
+<li>
+<b>Deploy</b> icon: Click the Deploy icon to bring up a page that displays the deployment schedule for a particular package.</li>
+
+<li>
+<b>Log</b> icon: Click the Log icon to bring up a page that displays a list of events for the object of interest, for example, events associated with a deployment schedule item.</li>
+
+<li>
+<b>Result</b> icon: Click the Result icon to display details of the latest available result for a particular package.</li>
+
+<li><a name="filterby"></a>
+<b>Filter by:</b> The objects listed in some of the tables can be filtered to match specific states or types. For example, on a Builds Schedule page, you can filter by state. If you select Running, the only builds listed are those that are running. 
+
+<li><b>Go:</b> Click the <b>Go</b> button to apply the selected filter.
+</ul>
+<p>
+<a name="stop"><b>Stopping an Event</b></a>
+<p>
+When a user clicks <b>Stop</b> during a build or deployment, the final status of that event will be "Canceled". However, if the user clicks 
+<b>Stop</b> late in the process of building or deploying, it may be that the final status displayed is "Error" or "Success". This can happen when the process is close to completing when the <b>Stop</b> button is clicked.
+
+
+</body>
+</html>

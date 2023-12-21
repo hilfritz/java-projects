@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+
+<WebWorksHelpTOC version="3.0">
+ <i l="JSP-View.html#wp85152" t="Viewing and printing a report">
+  <i l="JSP-View.html#wp85179" t="Opening and viewing a report" />
+  <i l="JSP-View.html#wp85258" t="Navigating through a report">
+   <i l="JSP-View.html#wp85273" t="Using the paging controls" />
+   <i l="JSP-View.html#wp85291" t="Using the table of contents" />
+   <i l="JSP-View.html#wp85332" t="Using a hyperlink" />
+  </i>
+  <i l="JSP-View.html#wp85388" t="Zooming" />
+  <i l="JSP-View.html#wp85415" t="Viewing and saving a report in PDF format" />
+  <i l="JSP-View.html#wp85448" t="Exporting a report to Microsoft Excel" />
+  <i l="JSP-View.html#wp85467" t="Printing a report" />
+ </i>
+ <i l="JSP-Search.html#wp84227" t="Searching in an Actuate report">
+  <i l="JSP-Search.html#wp84254" t="About the search feature in Actuate reports">
+   <i l="JSP-Search.html#wp84265" t="About searchable report fields" />
+   <i l="JSP-Search.html#wp84271" t="Identifying a searchable report field" />
+  </i>
+  <i l="JSP-Search.html#wp84315" t="Searching for report data">
+   <i l="JSP-Search.html#wp84320" t="Understanding how a multifield search works" />
+   <i l="JSP-Search.html#wp84327" t="Creating search criteria" />
+  </i>
+  <i l="JSP-Search.html#wp84472" t="Using a search expression in the search criteria">
+   <i l="JSP-Search.html#wp84478" t="Using an operator in a search expression" />
+   <i l="JSP-Search.html#wp84581" t="Using a wildcard character in a search expression" />
+   <i l="JSP-Search.html#wp84619" t="Using a pattern in a search expression" />
+   <i l="JSP-Search.html#wp84681" t="Searching for the ?, *, #, and [ ] characters" />
+   <i l="JSP-Search.html#wp84751" t="Searching for a string that contains a special character" />
+   <i l="JSP-Search.html#wp84767" t="Using a nonprinting ASCII character in a search expression" />
+  </i>
+  <i l="JSP-Search.html#wp84818" t="Using search results to navigate through the report" />
+  <i l="JSP-Search.html#wp84850" t="Saving search results" />
+  <i l="JSP-Search.html#wp84900" t="Analyzing search results" />
+ </i>
+</WebWorksHelpTOC>

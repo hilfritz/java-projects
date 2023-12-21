@@ -1,0 +1,6 @@
+# Test inputs for GetPastAndCurrentELS 
+######################################################################
+3		    # tester command (3: test GetPastAndCurrentELS)
+01/09/2005 00:00    # StartDateTime (XEDIL_DATE)
+03/02/2006 23:59    # EndDateTime (XEDIL_DATE)
+0		    # tester command (0: Exit)

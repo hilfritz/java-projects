@@ -1,0 +1,1000 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.5.1025" />
+  <meta name="TEMPLATEBASE" content="HTML-Docs-705-1104" />
+  <meta name="LASTUPDATED" content="04/11/03 15:03:25" />
+  <title>Chapter 6 Searching in an Actuate report</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+  <link rel="StyleSheet" href="catalog.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+ <blockquote>
+<a name="wp76865"> </a><h2 class="pTitle">
+Chapter 6 Searching in an Actuate report
+</h2>
+<hr />
+<a name="wp82009"> </a><p class="pBody">
+ This chapter contains the following topics:
+</p>
+<div class="pSmartList1"><ul class="pSmartList1">
+<a name="wp76870"> </a><div class="pSmartList1"><li><a  href="APSearch.html#wp76892">About the search feature in Actuate reports</a></li></div>
+<a name="wp76874"> </a><div class="pSmartList1"><li><a  href="APSearch.html#wp76913">Searching for report data</a></li></div>
+<a name="wp76878"> </a><div class="pSmartList1"><li><a  href="APSearch.html#wp77731">Using a search expression in the search criteria</a></li></div>
+<a name="wp76882"> </a><div class="pSmartList1"><li><a  href="APSearch.html#wp77288">Using search results to navigate through the report</a></li></div>
+<a name="wp76886"> </a><div class="pSmartList1"><li><a  href="APSearch.html#wp84720">Saving search results</a></li></div>
+<a name="wp76890"> </a><div class="pSmartList1"><li><a  href="APSearch.html#wp77319">Analyzing search results</a></li></div>
+</ul></div>
+<a name="wp76892"> </a><h3 class="pHeading2">
+ About the search feature in Actuate reports
+</h3>
+<a name="wp76893"> </a><p class="pBody">
+ When viewing an Actuate report, you can search for specific data within the report. With the search feature&#8212;called <span style="font-style: normal">SmartSearch</span>&#8212;you can do the following:
+</p>
+<div class="pSmartList1"><ul class="pSmartList1">
+<a name="wp76894"> </a><div class="pSmartList1"><li>Find data that match a specified criteria</li></div>
+<a name="wp76895"> </a><div class="pSmartList1"><li>Display some or all of the search results</li></div>
+<a name="wp76896"> </a><div class="pSmartList1"><li>Save the search results to a file</li></div>
+</ul></div>
+<a name="wp76897"> </a><p class="pBody">
+ SmartSearch is available only with Actuate reports. It is not applicable to third-party reports because it relies on Actuate functionality that report developers use in the report design.
+</p>
+<a name="wp79636"> </a><p class="pBody">
+ If you run a report executable file for immediate viewing, and the resulting report document is long, pages are displayed as the iServer System generates them. Because searching requires complete data, you can search a report only when it has finished loading in the report window.
+</p>
+<a name="wp76900"> </a><h4 class="pHeading3">
+ About searchable report fields
+</h4>
+<a name="wp76901"> </a><p class="pBody">
+ Unlike searching capabilities in word processors or text editors, where searches are on a single text value, SmartSearch can look for user-specified values in one or more report fields.
+</p>
+<a name="wp76902"> </a><p class="pBody">
+ For example, you can find all customers that begin with M by searching on a customer name field. A more complex search using multiple fields would be, for example, to find all customers in a particular region with purchases over a certain amount. In this example, you would search for certain values in a customer name field, a region field, and a purchase amount field.
+</p>
+<a name="wp76903"> </a><p class="pBody">
+ The report fields you can search on depend on which fields the report developer has designated as searchable.
+</p>
+<a name="wp76904"> </a><h4 class="pHeading3">
+ Identifying a searchable report field
+</h4>
+<a name="wp76905"> </a><p class="pBody">
+ To locate searchable fields, choose Search to start SmartSearch, then move your cursor over fields on the report. If the cursor over a field turns into a hand icon and the word Searchable! appears, you can search on that field.
+</p>
+<a name="wp83589"> </a><p class="pBodyRelative">
+ </p><div align="left"><img src="images/APSearcha.gif" height="550" width="587" border="0" hspace="0" vspace="0"/>
+</div><p class="pBodyRelative">
+</p>
+<a name="wp76913"> </a><h3 class="pHeading2">
+ Searching for report data
+</h3>
+<a name="wp79811"> </a><p class="pBody">
+ To search for specific report data, you select one or more report fields to search, and specify the value to search for each selected field. Searching on one field is straightforward. When searching on multiple fields, however, it helps to understand the effect of selecting multiple fields for a search. Sometimes, it also helps to understand the structure of the report.
+</p>
+<a name="wp79813"> </a><h4 class="pHeading3">
+ Understanding how a multifield search works
+</h4>
+<a name="wp79815"> </a><p class="pBody">
+ In a multifield search, each field you add to the search criteria adds an And logical operation. For example, if you select three fields and specify values for each, the search criteria, in effect, is condition1 And condition2 And condition3. There is a match only if all conditions are true.
+</p>
+<a name="wp76917"> </a><p class="pBody">
+ The fields you select for a search must relate to each other. (This is where it helps to understand the structure of a report.) As you add each field to the search list, SmartSearch analyzes the relationships among the fields. If a field does not match a supported relationship, SmartSearch displays an error message. SmartSearch supports one-to-one and one-to-many relationships among fields.
+</p>
+<a name="wp76918"> </a><p class="pBody">
+ Here is another way to look at this relationship concept: For a successful search, you can add any fields that are contained within a selected parent field. For example, if a report lists all sales representatives by region, the parent field is the region, and the child field is the sales representative. In this scenario, you can create a search that finds the Western region (region field = Western) and sales representatives whose last names start with T (sales rep = T*). You can apply this parent-child principle when creating a search criteria no matter how many hierarchical levels the report contains.
+</p>
+<a name="wp76919"> </a><p class="pBody">
+ The best way to see the structure of a report is to view its table of contents, if one exists. To do so, choose TOC from the viewer toolbar. If the report has a hierarchical structure, you can view the table of contents with sections collapsed or expanded, depending on the level of detail you want to see.
+</p>
+<a name="wp76920"> </a><h4 class="pHeading3">
+ Creating search criteria
+</h4>
+<a name="wp76921"> </a><p class="pBody">
+ You create search criteria through the SmartSearch window. You can modify your search conditions (remove fields, change field values) or cancel a search any time before you execute the search process.
+</p>
+<a name="wp76922"> </a><h5 class="pHeading4">
+ How to create search criteria
+</h5>
+<a name="wp76923"> </a><p class="pBody">
+ The following steps assume you already have a report open for viewing.
+</p>
+<div class="pSmartList1"><ol type="1" class="pSmartList1">
+<a name="wp76924"> </a><div class="pSmartList1"><li>Choose Search from the viewer toolbar.</li></div>
+<a name="wp76925"> </a><div class="pSmartList1">The SmartSearch window appears to the left of the report window.<br />
+<img src="images/APSearch4.gif" height="408" width="584" border="0" hspace="0" vspace="0"/>
+<br />
+</div>
+<a name="wp76931"> </a><div class="pSmartList1"><li>Specify the field to search by selecting a searchable report field from the report in the right pane.</li></div>
+<a name="wp76932"> </a><div class="pSmartList1">The field name appears in the Report Field column in the search window.</div>
+<a name="wp80716"> </a><p class="pBodyRelative">
+ <br />
+<img src="images/APSearch6.gif" height="503" width="577" border="0" hspace="0" vspace="0"/>
+<br />
+
+</p>
+<a name="wp76940"> </a><div class="pSmartList1">For more information about searchable report fields, see <a  href="APSearch.html#wp76900">&#8220;About searchable report fields&#8221;</a> in the previous section.</div>
+<a name="wp76942"> </a><div class="pSmartList1"><li>Specify the value to search.</li></div>
+<a name="wp76943"> </a><div class="pSmartList1">You can specify a literal value, or a search expression that contains operators and wildcard characters. For information on constructing a search expression, see <a  href="APSearch.html#wp77731">&#8220;Using a search expression in the search criteria&#8221;</a> later in this chapter.</div>
+<a name="wp76947"> </a><div class="pSmartList1">If you leave the field value blank, SmartSearch finds and returns all values for the field.</div>
+<a name="wp76948"> </a><div class="pSmartList1"><li>Check the Display option if you want to display the field results in the search results window.</li></div>
+<a name="wp76949"> </a><div class="pSmartList1"><li>To search multiple fields, repeat steps 2 to 4.</li></div>
+<a name="wp76950"> </a><div class="pSmartList1">The following illustration shows an example of the SmartSearch window with search criteria entered.<br />
+<img src="images/APSearch7.gif" height="551" width="583" border="0" hspace="0" vspace="0"/>
+<br />
+</div>
+<a name="wp76956"> </a><div class="pSmartList1"><li>Choose Search Now to start the search process.</li></div>
+<a name="wp76957"> </a><div class="pSmartList1">The search results appear in the SmartSearch window, as shown in the following illustration. The data is listed in the order in which they appear in the report.<br />
+<img src="images/APSearch5.gif" height="551" width="581" border="0" hspace="0" vspace="0"/>
+<br />
+</div>
+</ol></div>
+<a name="wp80805"> </a><h5 class="pHeading4">
+ How to modify search criteria
+</h5>
+<a name="wp76964"> </a><p class="pBody">
+ You can change your search criteria any time before you choose Search Now, which starts the search process.
+</p>
+<div class="pSmartList1"><ol type="1" class="pSmartList1">
+<a name="wp76965"> </a><div class="pSmartList1"><li>To remove a field from the search, choose the X button next to the Display checkbox.</li></div>
+<a name="wp76966"> </a><div class="pSmartList1"><li>To remove all the fields from the search, choose New Search.</li></div>
+<a name="wp77729"> </a><div class="pSmartList1"><li>To stop searching altogether, choose the X option at the top of the search window. This closes the SmartSearch window.</li></div>
+</ol></div>
+<a name="wp77731"> </a><h3 class="pHeading2">
+ Using a search expression in the search criteria
+</h3>
+<a name="wp77732"> </a><p class="pBody">
+ When you specify a value to search in a report field, you can specify a literal value, such as Leslie Thompson, to search for one match. Typically, though, you specify a search expression to find a set of matches. For example, you can specify the expression, &quot;*Thompson&quot; to find all names that end with Thompson.
+</p>
+<a name="wp76971"> </a><p class="pBody">
+ Actuate supports many operators and wildcard characters that you can use in search expressions. You can create complex expressions that use a combination of operators and wildcard characters.
+</p>
+<a name="wp76972"> </a><h4 class="pHeading3">
+ Using an operator in a search expression
+</h4>
+<a name="wp76973"> </a><p class="pBody">
+ The following table lists and describes the operators you can use in search expressions specified in the Value column in the SmartSearch window.</p><div align="left">
+<table border="1">
+  <caption></caption>
+  <tr align="center">    <th><a name="wp76976"> </a><div class="pCellHeading">
+ Operator
+</div>
+</th>
+    <th><a name="wp76978"> </a><div class="pCellHeading">
+ Description
+</div>
+</th>
+    <th><a name="wp76980"> </a><div class="pCellHeading">
+ Examples
+</div>
+</th>
+    <th><a name="wp76982"> </a><div class="pCellHeading">
+ Matches
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp76984"> </a><div class="pCellBody">
+ =
+</div>
+</td>
+    <td><a name="wp76986"> </a><div class="pCellBody">
+ Equals. By default, the = operator is implied.
+</div>
+</td>
+    <td><a name="wp76988"> </a><div class="pCellBody">
+ =MR1500
+</div>
+<a name="wp76989"> </a><div class="pCellBody">
+ MR 1500
+</div>
+</td>
+    <td><a name="wp76991"> </a><div class="pCellBody">
+ MR1500
+</div>
+<a name="wp76992"> </a><div class="pCellBody">
+ MR1500
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp76994"> </a><div class="pCellBody">
+ &gt;
+</div>
+</td>
+    <td><a name="wp76996"> </a><div class="pCellBody">
+ Greater than or alphabetically after
+</div>
+</td>
+    <td><a name="wp76998"> </a><div class="pCellBody">
+ &gt;100
+</div>
+<a name="wp76999"> </a><div class="pCellBody">
+ &gt;Ace
+</div>
+</td>
+    <td><a name="wp77001"> </a><div class="pCellBody">
+ 101, 115, 200
+</div>
+<a name="wp77002"> </a><div class="pCellBody">
+ Acer, Adobe
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77004"> </a><div class="pCellBody">
+ &lt;
+</div>
+</td>
+    <td><a name="wp77006"> </a><div class="pCellBody">
+ Less than or alphabetically before
+</div>
+</td>
+    <td><a name="wp77008"> </a><div class="pCellBody">
+ &lt;100
+</div>
+<a name="wp77009"> </a><div class="pCellBody">
+ &lt;Ace
+</div>
+</td>
+    <td><a name="wp77011"> </a><div class="pCellBody">
+ 10, 50, 99
+</div>
+<a name="wp77012"> </a><div class="pCellBody">
+ Aamco, Abel
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77014"> </a><div class="pCellBody">
+ &gt;=
+</div>
+</td>
+    <td><a name="wp77016"> </a><div class="pCellBody">
+ Greater than or equal to
+</div>
+</td>
+    <td><a name="wp77018"> </a><div class="pCellBody">
+ &gt;=100
+</div>
+<a name="wp77019"> </a><div class="pCellBody">
+ &gt;=Ace
+</div>
+</td>
+    <td><a name="wp77021"> </a><div class="pCellBody">
+ 100, 101, 200
+</div>
+<a name="wp77022"> </a><div class="pCellBody">
+ Ace, Adobe
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77024"> </a><div class="pCellBody">
+ &lt;=
+</div>
+</td>
+    <td><a name="wp77026"> </a><div class="pCellBody">
+ Less than or equal to
+</div>
+</td>
+    <td><a name="wp77028"> </a><div class="pCellBody">
+ &lt;=100
+</div>
+<a name="wp77029"> </a><div class="pCellBody">
+ &lt;=Ace
+</div>
+</td>
+    <td><a name="wp77031"> </a><div class="pCellBody">
+ 10, 50, 100
+</div>
+<a name="wp77032"> </a><div class="pCellBody">
+ Ace, Aamco
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77034"> </a><div class="pCellBody">
+ -
+</div>
+</td>
+    <td><a name="wp77036"> </a><div style="color: #000000; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; margin-bottom: 3pt; margin-left: 14pt; margin-right: 0pt; margin-top: 0pt; text-align: left; text-decoration: none; text-indent: -14pt; text-transform: none">
+1	 Range. Hyphen separates upper and lower limits of the range.
+</div>
+<a name="wp79670"> </a><div style="color: #000000; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; margin-bottom: 3pt; margin-left: 14pt; margin-right: 0pt; margin-top: 0pt; text-align: left; text-decoration: none; text-indent: -14pt; text-transform: none">
+2	 For strings, - can mean the following:
+</div>
+<div class="pSmartList1"><ul class="pSmartList1">
+<div class="pSmartList2"><ul class="pSmartList2">
+<a name="wp79673"> </a><div class="pSmartList2"><li>b- is equivalent to &gt;=b</li></div>
+<a name="wp79677"> </a><div class="pSmartList2"><li>-b is equivalent to &lt;=b</li></div>
+<a name="wp79678"> </a><div class="pSmartList2"><li>- is equivalent to * (match all values)</li></div>
+</ul></div>
+</ul></div>
+</td>
+    <td><a name="wp77038"> </a><div class="pCellBody">
+ 10 - 20
+</div>
+<a name="wp77039"> </a><div class="pCellBody">
+ A - C
+</div>
+<a name="wp79687"> </a><div class="pCellBody">
+
+</div>
+<a name="wp79688"> </a><div class="pCellBody">
+ -Ace
+</div>
+<a name="wp79691"> </a><div class="pCellBody">
+ Ace-
+</div>
+</td>
+    <td><a name="wp77041"> </a><div class="pCellBody">
+ 10, 15, 20
+</div>
+<a name="wp77042"> </a><div class="pCellBody">
+ Ace, Bell, Core
+</div>
+<a name="wp79689"> </a><div class="pCellBody">
+
+</div>
+<a name="wp79690"> </a><div class="pCellBody">
+ Ace, Aamco
+</div>
+<a name="wp79692"> </a><div class="pCellBody">
+ Ace, Adobe
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77044"> </a><div class="pCellBody">
+ ,
+</div>
+</td>
+    <td><a name="wp77046"> </a><div class="pCellBody">
+ Or. Comma separates two values.
+</div>
+</td>
+    <td><a name="wp77048"> </a><div class="pCellBody">
+ 1,2
+</div>
+<a name="wp77049"> </a><div class="pCellBody">
+ Ace, Ford
+</div>
+</td>
+    <td><a name="wp77051"> </a><div class="pCellBody">
+ 1, 2
+</div>
+<a name="wp77052"> </a><div class="pCellBody">
+ Ace, Ford
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77054"> </a><div class="pCellBody">
+ !
+</div>
+</td>
+    <td><a name="wp77056"> </a><div class="pCellBody">
+ Not
+</div>
+</td>
+    <td><a name="wp77058"> </a><div class="pCellBody">
+ !1000
+</div>
+<a name="wp77059"> </a><div class="pCellBody">
+ !MA
+</div>
+</td>
+    <td><a name="wp77061"> </a><div class="pCellBody">
+ 998, 999, 1001
+</div>
+<a name="wp77062"> </a><div class="pCellBody">
+ CA, NJ, OH
+</div>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp77063"> </a><h4 class="pHeading3">
+ Using a wildcard character in a search expression
+</h4>
+<a name="wp77064"> </a><p class="pBody">
+ Use wildcard characters to do pattern matching on text objects. The following table lists and describes the wildcard characters you can use in search expressions specified in the Value column in the SmartSearch window.</p><div align="left">
+<table border="1">
+  <caption></caption>
+  <tr align="center">    <th><a name="wp77067"> </a><div class="pCellHeading">
+ Wildcard
+</div>
+</th>
+    <th><a name="wp77069"> </a><div class="pCellHeading">
+ Description
+</div>
+</th>
+    <th><a name="wp77071"> </a><div class="pCellHeading">
+ Example
+</div>
+</th>
+    <th><a name="wp77073"> </a><div class="pCellHeading">
+ Matches
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp77075"> </a><div class="pCellBody">
+ ?
+</div>
+</td>
+    <td><a name="wp77077"> </a><div class="pCellBody">
+ Find any one character
+</div>
+</td>
+    <td><a name="wp77079"> </a><div class="pCellBody">
+ M?1680
+</div>
+</td>
+    <td><a name="wp77081"> </a><div class="pCellBody">
+ MR1680, MS1680
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77083"> </a><div class="pCellBody">
+ *
+</div>
+</td>
+    <td><a name="wp77085"> </a><div class="pCellBody">
+ Find any number of characters
+</div>
+</td>
+    <td><a name="wp77087"> </a><div class="pCellBody">
+ 3M*
+</div>
+</td>
+    <td><a name="wp77089"> </a><div class="pCellBody">
+ 3M A1000, <br />3M B2000
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77091"> </a><div class="pCellBody">
+ #
+</div>
+</td>
+    <td><a name="wp77093"> </a><div class="pCellBody">
+ Find any one ASCII numeric character (0 - 9)
+</div>
+</td>
+    <td><a name="wp77095"> </a><div class="pCellBody">
+ MS##90
+</div>
+</td>
+    <td><a name="wp77097"> </a><div class="pCellBody">
+ MS0490, MS3290
+</div>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp77098"> </a><h4 class="pHeading3">
+ Using a pattern in a search expression
+</h4>
+<a name="wp77099"> </a><p class="pBody">
+ Use patterns in a search expression to qualify a search. Patterns let you search for characters in a range, or select only certain characters for searching. Use brackets ([&#160;]) to place a pattern inside a search expression.
+</p>
+<a name="wp77157"> </a><p class="pBody">
+ The following table shows examples of patterns you can use.</p><div align="left">
+<table border="1">
+  <caption></caption>
+  <tr align="center">    <th><a name="wp77102"> </a><div class="pCellHeading">
+ Pattern
+</div>
+</th>
+    <th><a name="wp77104"> </a><div class="pCellHeading">
+ Description
+</div>
+</th>
+    <th><a name="wp77106"> </a><div class="pCellHeading">
+ Example
+</div>
+</th>
+    <th><a name="wp77108"> </a><div class="pCellHeading">
+ Matches
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp77110"> </a><div class="pCellBody">
+ [character list]
+</div>
+</td>
+    <td><a name="wp77112"> </a><div class="pCellBody">
+ Match any one character inside the brackets
+</div>
+</td>
+    <td><a name="wp77114"> </a><div class="pCellBody">
+ M[PRS]16
+</div>
+</td>
+    <td><a name="wp77116"> </a><div class="pCellBody">
+ MP16, MR16, MS16
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77118"> </a><div class="pCellBody">
+ [a-z]
+</div>
+</td>
+    <td><a name="wp77120"> </a><div class="pCellBody">
+ Match any lowercase character
+</div>
+</td>
+    <td><a name="wp77122"> </a><div class="pCellBody">
+ m[a-f]1800
+</div>
+</td>
+    <td><a name="wp77124"> </a><div class="pCellBody">
+ ma1800, mc1800
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77126"> </a><div class="pCellBody">
+ [0-9]
+</div>
+</td>
+    <td><a name="wp77128"> </a><div class="pCellBody">
+ Match any ASCII numeric character
+</div>
+</td>
+    <td><a name="wp77130"> </a><div class="pCellBody">
+ MX150[1-5]
+</div>
+</td>
+    <td><a name="wp77132"> </a><div class="pCellBody">
+ MX1502, MX1503, MX1505
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77134"> </a><div class="pCellBody">
+ [a-z0-9]
+</div>
+</td>
+    <td><a name="wp77136"> </a><div class="pCellBody">
+ Match any lowercase character and ASCII numeric character
+</div>
+</td>
+    <td><a name="wp77138"> </a><div class="pCellBody">
+ m[a-c1-3]
+</div>
+</td>
+    <td><a name="wp77140"> </a><div class="pCellBody">
+ ma1, ma3, mb2, mc3
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77142"> </a><div class="pCellBody">
+ [a-z-]
+</div>
+</td>
+    <td><a name="wp77144"> </a><div class="pCellBody">
+ Match any character or hyphen
+</div>
+</td>
+    <td><a name="wp77146"> </a><div class="pCellBody">
+ m[a-z-]
+</div>
+</td>
+    <td><a name="wp77148"> </a><div class="pCellBody">
+ ma, mb, m-
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77150"> </a><div class="pCellBody">
+ [^]
+</div>
+</td>
+    <td><a name="wp77152"> </a><div class="pCellBody">
+ Match one caret
+</div>
+</td>
+    <td><a name="wp77154"> </a><div class="pCellBody">
+ *[^]1650
+</div>
+</td>
+    <td><a name="wp77156"> </a><div class="pCellBody">
+ a^1650, b^1650
+</div>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp77158"> </a><h4 class="pHeading3">
+ Searching for the ?, *, #, and [&#160;] characters
+</h4>
+<a name="wp77159"> </a><p class="pBody">
+ Because the characters ?, *, #, and [&#160;] have special meanings in search expressions, you must indicate when you want to search for the characters themselves. To search for a special character itself, you can do one of the following:
+</p>
+<div class="pSmartList1"><ul class="pSmartList1">
+<a name="wp77160"> </a><div class="pSmartList1"><li>Place the character inside brackets.</li></div>
+<a name="wp77161"> </a><div class="pSmartList1"><li>Use the backslash (\) before any special character, and enclose both the backslash and the character in quotation marks.</li></div>
+</ul></div>
+<a name="wp83730"> </a><p class="pBody">
+ The following table shows examples of how to search for special characters.</p><div align="left">
+<table border="1">
+  <caption></caption>
+  <tr align="center">    <th><a name="wp83669"> </a><div class="pCellHeading">
+ Special<br />characters
+</div>
+</th>
+    <th><a name="wp83671"> </a><div class="pCellHeading">
+ Description
+</div>
+</th>
+    <th><a name="wp83673"> </a><div class="pCellHeading">
+ Examples
+</div>
+</th>
+    <th><a name="wp83675"> </a><div class="pCellHeading">
+ Matches
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp83677"> </a><div class="pCellBody">
+ [?] or &quot;\?&quot;
+</div>
+</td>
+    <td><a name="wp83679"> </a><div class="pCellBody">
+ Match one question mark
+</div>
+</td>
+    <td><a name="wp83681"> </a><div class="pCellBody">
+ M[?]1600
+</div>
+<a name="wp83682"> </a><div class="pCellBody">
+ M&quot;\?&quot;1600
+</div>
+</td>
+    <td><a name="wp83684"> </a><div class="pCellBody">
+ M?1600
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp83686"> </a><div class="pCellBody">
+ [#] or &quot;\#&quot;
+</div>
+</td>
+    <td><a name="wp83688"> </a><div class="pCellBody">
+ Match one pound sigh
+</div>
+</td>
+    <td><a name="wp83690"> </a><div class="pCellBody">
+ M[#]1600
+</div>
+<a name="wp83691"> </a><div class="pCellBody">
+ M&quot;\#&quot;1600
+</div>
+</td>
+    <td><a name="wp83693"> </a><div class="pCellBody">
+ M#1600
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp83695"> </a><div class="pCellBody">
+ [*] or &quot;\*&quot;
+</div>
+</td>
+    <td><a name="wp83697"> </a><div class="pCellBody">
+ Match one asterisk
+</div>
+</td>
+    <td><a name="wp83699"> </a><div class="pCellBody">
+ M[*] 1600
+</div>
+<a name="wp83700"> </a><div class="pCellBody">
+ M&quot;\*&quot;1600
+</div>
+</td>
+    <td><a name="wp83702"> </a><div class="pCellBody">
+ M*1600
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp83704"> </a><div class="pCellBody">
+ [[] or &quot;\[&quot;
+</div>
+</td>
+    <td><a name="wp83706"> </a><div class="pCellBody">
+ Match one open bracket
+</div>
+</td>
+    <td><a name="wp83708"> </a><div class="pCellBody">
+ M[[]A[]]6
+</div>
+<a name="wp83709"> </a><div class="pCellBody">
+ M&quot;\[&quot;A&quot;\]&quot;6
+</div>
+</td>
+    <td><a name="wp83711"> </a><div class="pCellBody">
+ M[A]6
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp83713"> </a><div class="pCellBody">
+ []] or &quot;\]&quot;
+</div>
+</td>
+    <td><a name="wp83715"> </a><div class="pCellBody">
+ Match one close bracket
+</div>
+</td>
+    <td><a name="wp83717"> </a><div class="pCellBody">
+ M[[]A[]]6
+</div>
+<a name="wp83718"> </a><div class="pCellBody">
+ M&quot;\[&quot;A&quot;\]&quot;6
+</div>
+</td>
+    <td><a name="wp83720"> </a><div class="pCellBody">
+ M[A]6
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp83722"> </a><div class="pCellBody">
+ [&quot;\[&quot;-&quot;\]&quot;]
+</div>
+</td>
+    <td><a name="wp83724"> </a><div class="pCellBody">
+ Match any ASCII character between [ and ]
+</div>
+</td>
+    <td><a name="wp83726"> </a><div class="pCellBody">
+ M[&quot;\[&quot;-&quot;\]&quot;]
+</div>
+</td>
+    <td><a name="wp83728"> </a><div class="pCellBody">
+ M[A]
+</div>
+<a name="wp83729"> </a><div class="pCellBody">
+ M[b]
+</div>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp83731"> </a><h4 class="pHeading3">
+ Searching for a string that contains a special character
+</h4>
+<a name="wp83757"> </a><p class="pBody">
+ If a search text string contains one or more special characters, you must type a backslash (\) before each special character. Special characters include characters that are operators in a search expression:
+</p>
+<div class="pSmartList1"><ul class="pSmartList1">
+<a name="wp83758"> </a><div class="pSmartList1"><li>Comma (,)</li></div>
+<a name="wp83759"> </a><div class="pSmartList1"><li>Hyphen (-)</li></div>
+<a name="wp83760"> </a><div class="pSmartList1"><li>Exclamation point (!)</li></div>
+<a name="wp83761"> </a><div class="pSmartList1"><li>Less than sign (&lt;)</li></div>
+<a name="wp83762"> </a><div class="pSmartList1"><li>Greater than sign (&gt;)</li></div>
+<a name="wp83763"> </a><div class="pSmartList1"><li>Equal sign (=)</li></div>
+</ul></div>
+<a name="wp83764"> </a><p class="pBody">
+ For example, the string:
+</p>
+<div class="pPreformattedRelative"><pre class="pPreformattedRelative">
+16M x 1 Dynamic Ram, 3.3 volts<a name="wp83765"> </a>
+</pre></div>
+<a name="wp83766"> </a><p class="pBody">
+ must contain a backslash (\) before the comma:
+</p>
+<div class="pPreformattedRelative"><pre class="pPreformattedRelative">
+16M x 1 Dynamic Ram\, 3.3 volts<a name="wp83767"> </a>
+</pre></div>
+<a name="wp83768"> </a><p class="pBody">
+ If you do not type a backslash (\) before the comma, the comma is interpreted as an OR in SQL, as follows:
+</p>
+<div class="pPreformattedRelative"><pre class="pPreformattedRelative">
+WHERE items.itemcode LIKE &#39;16M x 1 Dynamic Ram%&#39;
+OR items.itemcode LIKE &#39;3.3 volts%<a name="wp83769"> </a>
+</pre></div>
+<a name="wp83746"> </a><h4 class="pHeading3">
+ Using a nonprinting ASCII character in a search expression
+</h4>
+<a name="wp77241"> </a><p class="pBody">
+ Tabs, line feeds, and carriage returns are examples of nonprinting ASCII characters. With the backslash as an escape character, use the following nonprinting ASCII codes in search expressions.</p><div align="left">
+<table border="1">
+  <caption></caption>
+  <tr align="center">    <th><a name="wp77244"> </a><div class="pCellHeading">
+ Special <br />characters
+</div>
+</th>
+    <th><a name="wp77246"> </a><div class="pCellHeading">
+ Definition
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp77248"> </a><div class="pCellBody">
+ \
+</div>
+</td>
+    <td><a name="wp77250"> </a><div class="pCellBody">
+ Escape next character (one- or two-byte character)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77252"> </a><div class="pCellBody">
+ \a
+</div>
+</td>
+    <td><a name="wp77254"> </a><div class="pCellBody">
+ Match one alarm (0x07)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77256"> </a><div class="pCellBody">
+ \b
+</div>
+</td>
+    <td><a name="wp77258"> </a><div class="pCellBody">
+ Match one backspace (0x08)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77260"> </a><div class="pCellBody">
+ \t
+</div>
+</td>
+    <td><a name="wp77262"> </a><div class="pCellBody">
+ Match one tab (0x09)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77264"> </a><div class="pCellBody">
+ \n
+</div>
+</td>
+    <td><a name="wp77266"> </a><div class="pCellBody">
+ Match one new line (0x0a)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77268"> </a><div class="pCellBody">
+ \f
+</div>
+</td>
+    <td><a name="wp77270"> </a><div class="pCellBody">
+ Match one form feed (0x0c)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77272"> </a><div class="pCellBody">
+ \r
+</div>
+</td>
+    <td><a name="wp77274"> </a><div class="pCellBody">
+ Match one carriage return (0x0d)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77276"> </a><div class="pCellBody">
+ \\
+</div>
+</td>
+    <td><a name="wp77278"> </a><div class="pCellBody">
+ Match one backslash (\)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77280"> </a><div class="pCellBody">
+ [\1-\377]
+</div>
+</td>
+    <td><a name="wp77282"> </a><div class="pCellBody">
+ Match any one-byte character excluding NUL (0x00)
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp77284"> </a><div class="pCellBody">
+ [\x100-xffff]
+</div>
+</td>
+    <td><a name="wp77286"> </a><div class="pCellBody">
+ Match any two-byte character
+</div>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp77288"> </a><h3 class="pHeading2">
+ Using search results to navigate through the report
+</h3>
+<a name="wp77289"> </a><p class="pBody">
+ The search results are linked to the report. You can select an item displayed in the search results window to go to the report page that contains the corresponding data. Items are listed in the order in which they appear in the report.
+</p>
+<a name="wp77290"> </a><p class="pBody">
+ The following illustration shows a completed search with five items found, and the report page that appears when the first item is selected.</p><div align="left"><img src="images/APSearch8.gif" height="511" width="586" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp84720"> </a><h3 class="pHeading2">
+ Saving search results
+</h3>
+<a name="wp84722"> </a><p class="pBody">
+ You can save or download the search results to a file in one of the following formats:
+</p>
+<div class="pSmartList1"><ul class="pSmartList1">
+<a name="wp77299"> </a><div class="pSmartList1"><li>Comma-delimited data</li></div>
+<a name="wp77300"> </a><div class="pSmartList1">If you save the search results as comma-delimited data, the iServer System downloads comma-delimited data to a CSV (comma separated value) file. If you have Microsoft Excel installed on your computer, the CSV file is saved as an Excel file. Otherwise, the CSV file is saved and opened with the application registered with the CSV file type, as defined in your Windows Folder Options-&gt;File Types settings.</div>
+<a name="wp84693"> </a><div class="pSmartList1"><li>Unicode comma-delimited data</li></div>
+<a name="wp84697"> </a><div class="pSmartList1">If you save the search results as a Unicode comma-delimited data,the iServer System downloads comma-delimited data to a CSV file with Unicode UCS-2 encoding.</div>
+<a name="wp77301"> </a><div class="pSmartList1"><li>Tab-delimited data</li></div>
+<a name="wp77302"> </a><div class="pSmartList1">If you save the search results as tab-delimited data, the iServer System saves it as a TXT file usually associated with a text editor such as Notepad.</div>
+<a name="wp84701"> </a><div class="pSmartList1"><li>Unicode tab-delimited data</li></div>
+<a name="wp84705"> </a><div class="pSmartList1">If you save the search results as Unicode tab-delimited data, the iServer System saves it as a TXT file with Unicode UCS-2 encoding.</div>
+<a name="wp77303"> </a><div class="pSmartList1"><li>Microsoft Excel</li></div>
+<a name="wp80410"> </a><div class="pSmartList1">If the search results exceed 255 characters, only the first 255 characters are saved to the Excel file; the 256th character is an asterisk (*) to indicate that some of the contents are missing. Search results might contain a large amount of data if, for example, it contains the contents of a dynamic text control, which can display a large and variable amount of text.</div>
+</ul></div>
+<a name="wp77304"> </a><h5 class="pHeading4">
+ How to save search results to a file
+</h5>
+<div class="pSmartList1"><ol type="1" class="pSmartList1">
+<a name="wp77305"> </a><div class="pSmartList1"><li>Select one of the options from the Download Search Results As: list box, as shown in the following illustration.<br />
+<img src="images/APSearch2.gif" height="516" width="581" border="0" hspace="0" vspace="0"/>
+<br />
+</li></div>
+<a name="wp77311"> </a><div class="pSmartList1"><li>Choose Go.</li></div>
+<a name="wp77312"> </a><div class="pSmartList1">The File Download dialog prompts for information about how to handle the file.</div>
+<a name="wp77313"> </a><div class="pSmartList1"><li>Choose Open to display the file.</li></div>
+<a name="wp77314"> </a><div class="pSmartList1">The file opens in the application associated with the selected file type.</div>
+<a name="wp77315"> </a><div class="pSmartList1"><li>Choose Save to save the file.</li></div>
+<div class="pSmartList2"><ol type="1" class="pSmartList2">
+<a name="wp77316"> </a><div class="pSmartList2"><li>In the Save As dialog that appears, specify the file name and location in which to save the file.</li></div>
+<a name="wp77317"> </a><div class="pSmartList2"><li>In the Download Complete dialog, choose Open to display the file, or Close to close the dialog.</li></div>
+</ol></div>
+</ol></div>
+<a name="wp77319"> </a><h3 class="pHeading2">
+ Analyzing search results
+</h3>
+<a name="wp83475"> </a><p class="pBody">
+ The e.Analysis application is an add-on product that works with DHTML reports. You use e.Analysis to analyze the results of a search. If e.Analysis is available, the Analyze Results button appears on the search page, as shown in the following illustration.</p><div align="left"><img src="images/APSearch3.gif" height="509" width="584" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp77638"> </a><p class="pBody">
+ For more information about e.Analysis and how to use it, see <em class="cEmphasis">Using e.Analysis</em>, distributed with the e.Analysis product.
+</p>
+ </blockquote>
+
+ <hr />
+
+ <table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+        <td align="right">
+          <span style="font-size: 10px">
+        <a href="http://www.actuate.com">
+          <img src="images/actuate_logo.gif" width="171" height="39" border="0" /></a><br />
+        Actuate Corporation<br />
+        <a href="http://www.actuate.com">http://www.actuate.com</a><br />
+        <a href="mailto:info@actuate.com">
+          info@actuate.com
+        </a><br />
+        </span>
+    </td>
+   </tr>
+  </table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

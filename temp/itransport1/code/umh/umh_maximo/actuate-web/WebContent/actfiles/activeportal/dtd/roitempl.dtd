@@ -1,0 +1,231 @@
+<!ENTITY % SPECIAL_ELEMENTS     "Graph | ImageControl">
+<!ENTITY % FRAMES               "Flow | Frame">
+<!ENTITY % DATA_CONTROLS        "TextualControl">
+<!ENTITY % GRAPHIC_CONTROLS     "EllipseControl | LineControl | RectangleControl">
+<!ENTITY % CONTROLS             "%DATA_CONTROLS; | %GRAPHIC_CONTROLS; | %SPECIAL_ELEMENTS;">
+
+<!ENTITY % BOOLEAN              "(1 | 0)">
+<!ENTITY % RGB					"CDATA">
+<!ENTITY % COLOR                "%RGB;">
+<!ENTITY % VPLACEMENT           "(Top | Middle | Bottom)">
+<!ENTITY % HPLACEMENT           "(Left | Center | Right | Justified)">
+<!ENTITY % CLIPSTYLE            "(Trailing | Leading | Overflow)">
+<!ENTITY % PENSTYLE             "(Single | Dash | Dot | DashDot |
+                                  DashDotDot | Null | InsideFrameBorder |
+                                  ShortDot | Double)">
+<!ENTITY % LINEBREAK            "(Word | Obsolete | Char | Truncate)">
+<!ENTITY % CURSOR               "(Arrow | Active | IBeam | Wait |
+                                  Cross | UpArrow | Size | Icon |
+                                  SizeNWSE | SizeNESW | SizeWE |
+                                  SizeNS | SizeAll | No |
+                                  AppStarting | Hand | Question)">
+
+<!ENTITY % FONT
+"Font.Face		CDATA		#REQUIRED
+Font.Color		%COLOR;		#REQUIRED
+Font.Bold		%BOOLEAN;	'0'
+Font.Italic		%BOOLEAN;	'0'
+Font.Strike		%BOOLEAN;	'0'
+Font.Underline	%BOOLEAN;	'0'">
+
+<!ENTITY % LINESTYLE
+"Line.Color		%COLOR;		#REQUIRED">
+
+<!ENTITY % BORDERSTYLE
+"Border.Color	%COLOR;		#REQUIRED">
+
+<!ENTITY % TEXTPLACEMENT
+"Fill		CDATA			''
+hAlign		%HPLACEMENT;	#IMPLIED
+vAlign		%VPLACEMENT;	#IMPLIED
+MultiLine	%BOOLEAN;		'0'
+Clip		%CLIPSTYLE;		#IMPLIED
+Ellipsis	%BOOLEAN;		'0'
+LineBreak	%LINEBREAK;		#IMPLIED">
+
+<!ENTITY % FILLCOLOR	"Color		%COLOR;	#REQUIRED">
+<!ENTITY % BACKCOLOR	"Color		%COLOR;	#REQUIRED">
+
+<!ENTITY % ATTR_GRAPHIC_CONTROLS
+"%FILLCOLOR;
+%LINESTYLE;">
+
+<!ENTITY % ATTR_FRAMES
+"%BORDERSTYLE;
+%BACKCOLOR;">
+
+<!ENTITY % ATTR_ALL_COMPONENTS
+"ClassId	CDATA		#REQUIRED
+Cursor		%CURSOR;	#REQUIRED">
+
+<!ENTITY % ATTR_DATA_CONTROLS
+"%BACKCOLOR;
+%BORDERSTYLE;
+%FONT;
+%TEXTPLACEMENT;">
+
+<!--
+**********************************************************************
+ASSUMTIONS: TODO: remove this
+
+* Report is a useless tag to add to a template due to few instances
+* and no display attributes
+* Margins cannot be a template property (due to DHTML limitations)
+* Rounding cannot be a template property (due to DHTML limitations)
+* Shadow cannot be a template property (due to DHTML limitations)
+* Size cannot be a template property (due to DHTML limitations)
+* Pos(ition) cannot be a template property (due to DHTML limitations)
+* EndPos(ition) cannot be a template property (due to DHTML limitations)
+* There is no value in differentiating between data controls: make one tag
+* All sizes ( font, border width ) need to be in the instance
+
+ENTITY % MARGINS		"Margins	CDATA	#IMPLIED"
+ENTITY % ROUNDING		"Round		CDATA	#IMPLIED"
+ENTITY % SHADOW			"Shadow		CDATA	#IMPLIED"
+ENTITY % POSITION		"Pos		CDATA	#REQUIRED"
+ENTITY % ENDPOSITION	"EndPos		CDATA	#REQUIRED"
+ENTITY % SIZE			"Size		CDATA	#REQUIRED"
+Line.Width		CDATA		#REQUIRED
+Border.Width	CDATA		#REQUIRED
+Font.Size		CDATA		#REQUIRED
+
+**********************************************************************
+-->
+
+
+<!--
+**********************************************************************
+ELEMENT: ClassTemplates
+COMMENT: This is the wrapper element for all Actuate class template
+		 definitions.
+**********************************************************************
+-->
+
+<!ELEMENT ClassTemplates (Page 
+          |%FRAMES;|%CONTROLS;)*  >
+<!ATTLIST ClassTemplates
+DTDVersion CDATA #FIXED "1.0"
+AFCVersion CDATA #REQUIRED >
+
+<!--
+**********************************************************************
+ELEMENT: Page
+COMMENT: This represents a page in the report
+**********************************************************************
+-->
+
+<!ELEMENT Page EMPTY >
+<!ATTLIST Page  
+%ATTR_ALL_COMPONENTS;
+%BORDERSTYLE;
+%BACKCOLOR; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: SubPage
+COMMENT: 
+**********************************************************************
+-->
+
+<!ELEMENT SubPage EMPTY >
+<!ATTLIST SubPage  
+%ATTR_ALL_COMPONENTS;
+%BORDERSTYLE;
+%BACKCOLOR; >
+
+
+<!--
+**********************************************************************
+ELEMENT: TextualControl
+COMMENT: This covers Currency, DateTime, Double, Integer, Label, Text
+**********************************************************************
+-->
+
+<!ELEMENT TextualControl EMPTY >
+<!ATTLIST TextualControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+<!--
+**********************************************************************
+ELEMENT: EllipseControl
+**********************************************************************
+-->
+
+<!ELEMENT EllipseControl EMPTY  >
+<!ATTLIST EllipseControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_GRAPHIC_CONTROLS; >
+
+
+<!--
+**********************************************************************
+ELEMENT: Flow
+COMMENT: Any flow 
+**********************************************************************
+-->
+
+<!ELEMENT Flow EMPTY >
+<!ATTLIST Flow  
+%ATTR_ALL_COMPONENTS;
+%BORDERSTYLE;
+%BACKCOLOR; >
+
+
+<!--
+**********************************************************************
+ELEMENT: Frame
+**********************************************************************
+-->
+
+<!ELEMENT Frame EMPTY >
+<!ATTLIST Frame  
+%ATTR_ALL_COMPONENTS;
+%ATTR_FRAMES; >
+
+<!--
+**********************************************************************
+ELEMENT: Graph
+**********************************************************************
+-->
+
+<!ELEMENT Graph EMPTY >
+<!ATTLIST Graph
+%ATTR_ALL_COMPONENTS; >
+
+
+<!--
+**********************************************************************
+ELEMENT: ImageControl
+**********************************************************************
+-->
+
+<!ELEMENT ImageControl EMPTY >
+<!ATTLIST ImageControl
+%ATTR_ALL_COMPONENTS; >
+
+<!--
+**********************************************************************
+ELEMENT: LineControl
+**********************************************************************
+-->
+
+<!ELEMENT LineControl EMPTY >
+<!ATTLIST LineControl  
+%ATTR_ALL_COMPONENTS;
+%LINESTYLE; >
+
+
+<!--
+**********************************************************************
+ELEMENT: RectangleControl
+**********************************************************************
+-->
+
+<!ELEMENT RectangleControl EMPTY >
+<!ATTLIST RectangleControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_GRAPHIC_CONTROLS; >

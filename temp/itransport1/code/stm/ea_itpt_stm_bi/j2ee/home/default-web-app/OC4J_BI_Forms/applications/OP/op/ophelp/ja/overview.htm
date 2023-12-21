@@ -1,0 +1,35 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<meta name="GENERATOR" content="Mozilla/4.75 [en] (WinNT; U) [Netscape]">
+<title>ヘルプ: Oracle Application Server Personalizationの概要
+</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000FF" vlink="#8000FF" alink="#0000FF"> <div align=right><a href="toc.htm">目次へ戻る</a></div>
+
+<h2><a NAME="over01"></a>Oracle Application Server Personalizationの概要
+</h2> <a NAME="over03"></a>Oracle Application Server Personalization（OP）では、Webアプリケーション用のリコメンデーションを作成するためにOracleデータベースからのデータを使用します。
+
+<p> OPは、データ・マイニング・テクノロジおよびデータ・マイニング・モデルに基づいています。OPでは、Webサイトで収集されたWebベースの行動に関するデータと人口統計データを使用して、顧客の嗜好の予測モデルが作成されます。
+
+<p> <a NAME="over04"></a> 収集される行動データには、明示的なものおよび暗示的なものを含め、顧客の過去および現在のナビゲーションと嗜好が含まれます。OPは、収集されたデータからモデルを作成し（Oracleデータベースの表に保存して）、このモデルに基づいて、パーソナライズされたリコメンデーションをリアルタイムで作成します。
+
+<p> OracleAS Personalizationは、
+<!-- uses the information in Oracle database tables to create
+recommendations for web applications. It --> 次のコンポーネントから構成されています。
+
+
+<ul><li><b>リコメンデーション・エンジン・ファーム: </b>関連するリコメンデーション・エンジンのコレクションです。ファーム内のリコメンデーション・エンジンは、現在配布されているパッケージに基づいてリコメンデーションを作成します。
+     <li><b>リコメンデーション・エンジン: </b>呼出し元のWebアプリケーションからのデータの収集と処理を行い、パーソナライズされたリコメンデーションを戻します。
+     <li><b>パッケージ: </b>OP管理UIを使用して、モデルのビルドをスケジュールするために作成されたオブジェクトです。パッケージには、データ・マイニング・モデルをビルドするために必要なビルド設定やその他の属性が定義されています。
+     <li><b>マイニング・オブジェクト・リポジトリ（MOR）: </b>OPデータ・マイニング・スキーマによる定義に従って、マイニング・メタデータとマイニング・モデルの結果を管理します。OPユーザーに対し、コアとなるマイニング・アルゴリズムと管理機能を提供します。
+     <li><b>マイニング・テーブル・リポジトリ（MTR）: </b>パッケージをビルドするために使用される固定スキーマとデータを格納しています。
+     <li><b>REA&PI: </b>Javaで記述されたWebアプリケーションに対して、OPモデルの作成に使用されるデータの収集と前処理、およびOPからのリコメンデーションの取得（つまり特定の顧客に対する製品のスコア）を可能にするJavaクラスのコレクションです。
+</ul> OP管理UIは、Oracle Application Server Personalizationの機能、つまりリコメンデーション・エンジンおよびファームの作成と管理、パッケージの作成と管理、パッケージのビルドと配布のスケジュール、およびレポートのスケジュールに使用します。Webベースの顧客データの収集およびリコメンデーションの取得にはREAPIを使用します。
+
+<p>
+</body>
+</html>

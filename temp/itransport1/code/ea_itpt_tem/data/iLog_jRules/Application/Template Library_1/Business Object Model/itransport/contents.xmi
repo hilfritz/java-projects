@@ -1,0 +1,20 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:0180A6ACD05024010000292554006708B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:6B8437EAA7D52A010000EB54AB006708B40A#1"  isRoot="false"  name="itransport"  isLeaf="false"  isAbstract="false"  creationDate="3 Sep 2010 03:34:26 GMT"  visible="true"  lastModificationDate="2 Jul 2012 09:00:25 GMT"  editable="true" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Package name="tem"  href="ilr:738EDC4AFFE833010000AB2AB601E801420A#1" />
+<DefaultBusinessModel.Package name="utils"  href="ilr:269BDC4AFFE833010000AB2AB601E801420A#1" />
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

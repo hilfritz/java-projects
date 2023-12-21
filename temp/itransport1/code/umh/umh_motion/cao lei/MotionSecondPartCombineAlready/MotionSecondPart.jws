@@ -1,0 +1,266 @@
+import java.util.ArrayList;
+import java.lang.System;
+
+/**
+ * <p>Demonstrates use of ECMAScript in XML maps.</p>
+ *
+ * <p>Maps an XML document to Java objects that have a significantly different
+ * schema than the XML.  The XML document contains multiple Employee records
+ * organized as follows:</p>
+ *
+ *
+ * <p>The internal representation is shown below in the declarations of the
+ * Employee and Contact Java classes.</p>
+ *
+ * <p>ECMAScript is used, via the XML map mechanism, to perform the mapping
+ * between the XML and Java data structures.</p>
+ *
+ */
+public class MotionSecondPart
+{
+     public static class Column implements java.io.Serializable
+    {
+        public String name;
+        public String type;
+        public String format;
+        public Column(){}
+        public Column(String name,String type,String format) {
+        this.name=name;
+        this.type=type;
+        this.format=format;
+        }
+    }
+    
+ 
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *     <Param>
+     *     <Date>{date}</Date>
+     *     </Param>
+     * ::
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetWorkOrder(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+
+     * ::
+     */
+     
+    public ArrayList getWorkOrder(String date)
+    { 
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=date;
+        for(int i=0;i<input.length;i++)
+        System.out.println(input[i]);
+        ArrayList list=dao.getTable("workorder",input); 
+
+        return list;
+    }
+
+    /**
+     * @jws:operation
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetLocation(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *     
+     *     
+     * ::
+     */
+    public ArrayList getLocation(String date)
+    {
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=date;
+        for(int i=0;i<input.length;i++)
+        System.out.println(input[i]);
+        ArrayList list=dao.getTable("locations",input); 
+
+        return list;
+        
+    }
+
+    /**
+     * @jws:operation
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetEquipment(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *     
+     *     
+     * ::
+     */
+     
+    public ArrayList getEquipment(String date)
+    {
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=date;
+        for(int i=0;i<input.length;i++)
+        System.out.println(input[i]);
+        ArrayList list=dao.getTable("equipment",input); 
+
+        return list;
+        
+    }
+
+    /**
+     * @jws:operation
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetDynaList(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *     
+     *     
+     *     
+     * ::
+     */
+    public ArrayList getDyna_List(String siteid)
+    {
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=siteid;
+        for(int i=0;i<input.length;i++)
+        System.out.println(input[i]);
+        ArrayList list=dao.getTable("dyna_list",input); 
+
+        return list;
+        
+    }
+
+    /**
+     * @jws:operation
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetLabor(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *     
+     *     
+     *     
+     * ::
+     */
+    public ArrayList getLabor(String siteid)
+    {
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=siteid;
+        for(int i=0;i<input.length;i++)
+        System.out.println(input[i]);
+        ArrayList list=dao.getTable("labor",input); 
+
+        return list;
+    }
+
+    /**
+     * @jws:operation
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetLaborGroup(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *     
+     *     
+     *     
+     *     
+     * ::
+     */
+    public ArrayList getLabor_Group(String siteid)
+    {
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=siteid;
+        ArrayList list=dao.getTable("woassignmntparty",input); 
+
+        return list;
+    }
+
+    /**
+     * @jws:operation
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetServiceContract(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *     
+     *     
+     *     
+     * ::
+     */
+    public ArrayList getService_Contract(String siteid)
+    {
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=siteid;
+        for(int i=0;i<input.length;i++)
+        System.out.println(input[i]);
+        ArrayList list=dao.getTable("servicecontract",input); 
+
+        return list;
+    }
+
+    /**
+     * @jws:operation
+     * @jws:return-xml xml-map::
+     *     <getWorkOrderResponse xmlns="http://www.openuri.org/">
+     *     <xm:use call="MotionSecondPartJs.GetCompany(java.util.ArrayList return)"/>
+     *     </getWorkOrderResponse>
+     *     
+     *     
+     *     
+     * ::
+     */
+    public ArrayList getCompany(String siteid)
+    {
+        UtilDao dao=new UtilDao();
+        String[] input=new String[1];
+        input[0]=siteid;
+        for(int i=0;i<input.length;i++)
+        System.out.println(input[i]);
+        ArrayList list=dao.getTable("companies",input); 
+
+        return list;
+    }
+
+ 
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *     <Users xm:bind="Users is Users">
+     *     <User xm:multiple="User in Users">
+     *     <Password>{User.password}</Password>
+     *     <UserName>{User.username}</UserName>
+     *     </User>
+     *     </Users>
+
+     * ::
+     * @jws:return-xml xml-map::
+     *     <Users xm:bind="return is return">
+     *     <User xm:multiple="r in return">
+     *     <UserType>{r.userType}</UserType> 
+     *     <IsValid>{r.IsValid}</IsValid>
+     *     </User>
+     *     </Users>
+
+
+     * ::
+     */
+  	public ResultUser[] VerifyUser(User[] Users) {
+		ArrayList array = new ArrayList();
+		JDBCDao dao = new JDBCDao();
+		dao.GetPropertyFile();
+		for (int i = 0; i < Users.length; i++) {
+			User user = Users[i];
+			int flag = dao.checkTheAccount(user.getUsername(), user.getPassword());
+			array.add(flag + "");
+		}
+
+		ResultUser[] result = new ResultUser[array.size()];
+		for (int i = 0; i < array.size(); i++) {
+			User user = Users[i];
+			ResultUser ruser = new ResultUser(dao.checkTheAccountType(user.getUsername()), Integer.parseInt(array.get(i)
+					+ ""));
+			result[i] = ruser;
+		}
+		return result;
+	} 
+}

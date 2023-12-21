@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!DOCTYPE web-site PUBLIC "-//Oracle//DTD OC4J Web-site 9.04//EN" "http://xmlns.oracle.com/ias/dtds/web-site-9_04.dtd">
+
+<web-site port="12502" protocol="ajp13" display-name="OracleAS Java Web Site">
+	<default-web-app application="default" name="defaultWebApp" root="/j2ee" />
+	<web-app application="default" name="dms" root="/dmsoc4j" access-log="false" />
+	<web-app application="OP" name="redemo" load-on-startup="true" root="/redemo" />
+	<web-app application="OP" name="op" load-on-startup="true" root="/OP" />
+	<web-app application="reports" name="web" load-on-startup="true" root="/reports" />
+	<web-app application="reports" name="reports_demo" load-on-startup="true" root="/repdemo" />
+	<web-app application="discoverer" name="discoverer" load-on-startup="true" root="/discoverer" />
+	<web-app application="formsapp" name="formsweb" load-on-startup="true" root="/forms" />
+	<access-log path="../log/default-web-access.log" />
+</web-site>

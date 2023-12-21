@@ -1,0 +1,426 @@
+<?xml version="1.0" standalone="no"?>
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!DOCTYPE SHOW_PO_005 SYSTEM "011_show_po_005.dtd">
+<SHOW_PO_005>
+	<CNTROLAREA>
+		<BSR>
+			<VERB>SHOW</VERB>
+			<NOUN>PO</NOUN>
+			<REVISION>005</REVISION>
+		</BSR>
+		<SENDER>
+			<LOGICALID>CPAG</LOGICALID>
+			<COMPONENT>PURCHASING</COMPONENT>
+			<TASK>POISSUE</TASK>
+			<REFERENCEID>CPAGPOBERLIN02</REFERENCEID>
+			<CONFIRMATION>0</CONFIRMATION>
+			<LANGUAGE>ENG</LANGUAGE>
+			<CODEPAGE>ISO 8859-1</CODEPAGE>
+			<AUTHID>RSCHULTE</AUTHID>
+		</SENDER>
+		<DATETIME qualifier="CREATION">
+			<YEAR>1996</YEAR>
+			<MONTH>12</MONTH>
+			<DAY>07</DAY>
+			<HOUR>18</HOUR>
+			<MINUTE>08</MINUTE>
+			<SECOND>59</SECOND>
+			<SUBSECOND>0000</SUBSECOND>
+			<TIMEZONE>+0100</TIMEZONE>
+		</DATETIME>
+	</CNTROLAREA>
+	<DATAAREA>
+		<SHOW_PO>
+			<POHEADER>
+				<!-- Datetime entered -->
+				<DATETIME qualifier="DOCUMENT">
+					<YEAR>1998</YEAR>
+					<MONTH>10</MONTH>
+					<DAY>12</DAY>
+					<HOUR>12</HOUR>
+					<MINUTE>59</MINUTE>
+					<SECOND>59</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>-0500</TIMEZONE>
+				</DATETIME>
+				<!--Total Line Cost excluding extra charges and taxes-->
+				<OPERAMT qualifier="EXTENDED" type="T">
+					<VALUE>6500000</VALUE>
+					<NUMOFDEC>2</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<CURRENCY>USD</CURRENCY>
+					<UOMVALUE>1</UOMVALUE>
+					<UOMNUMDEC>0</UOMNUMDEC>
+					<!-- Unit Code. -->
+					<UOM>EACH</UOM>
+				</OPERAMT>
+				<!-- PO Number -->
+				<POID>1018</POID>
+				<NOTES>Special Instructions</NOTES>
+				<!-- Release Num. -->
+				<PORELEASE>322332</PORELEASE>
+				<!--Order Number -->
+				<SALESORDID>PO12345</SALESORDID>
+				<USERAREA>
+					<PSDI.SHOW_PO_005.POHEADER.USERAREA>
+						<AMOUNT qualifier="DOCUMENT" type="T">
+							<VALUE>123</VALUE>
+							<NUMOFDEC>0</NUMOFDEC>
+							<SIGN>+</SIGN>
+							<CURRENCY>USD</CURRENCY>
+							<DRCR>D</DRCR>
+						</AMOUNT>
+						<DATETIME qualifier="SHIP">
+							<YEAR>1998</YEAR>
+							<MONTH>10</MONTH>
+							<DAY>12</DAY>
+							<HOUR>12</HOUR>
+							<MINUTE>59</MINUTE>
+							<SECOND>59</SECOND>
+							<SUBSECOND>0000</SUBSECOND>
+							<TIMEZONE>-0500</TIMEZONE>
+						</DATETIME>
+						<PSDI.TRNRESULTS>
+							<!--Records Available = PSDI.RECSAVAIL-->
+							<PSDI.RECSAVAIL>1</PSDI.RECSAVAIL>
+							<!--Records Returned = PSDI.RECSRETRND-->
+							<PSDI.RECSRETRND>1</PSDI.RECSRETRND>
+							<!--Return Code = PSDI.RETRNCODE-->
+							<PSDI.RETRNCODE>2</PSDI.RETRNCODE>
+						</PSDI.TRNRESULTS>
+						<PSDI.ORDTYPEID>01</PSDI.ORDTYPEID>
+						<PSDI.ORDSUFFIX>3</PSDI.ORDSUFFIX>
+						<PSDI.ORDSTAT>
+							<!--Back Order Code Description = DESCRIPTN-->
+							<DESCRIPTN>Description</DESCRIPTN>
+							<!--Back Order Code = ITEM-->
+							<PSDI.ORDSTATID>01</PSDI.ORDSTATID>
+						</PSDI.ORDSTAT>
+						<PSDI.ORDTRCKNUM>3</PSDI.ORDTRCKNUM>
+						<PSDI.POID>1234</PSDI.POID>
+					</PSDI.SHOW_PO_005.POHEADER.USERAREA>
+				</USERAREA>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>TAX</CHARGEID>
+				</CHARGE>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>OTHER CHARGES</CHARGEID>
+				</CHARGE>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>FREIGHT</CHARGEID>
+				</CHARGE>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>FREIGHT TAX</CHARGEID>
+				</CHARGE>
+				<!--Customer Information-->
+				<PARTNER>
+					<NAME index="1">ATLANTIC TRADING, INC</NAME>
+					<!-- 0 - false -->
+					<ONETIME>0</ONETIME>
+					<!-- mnet customer ID -->
+					<PARTNRID>8</PARTNRID>
+					<PARTNRTYPE>CUSTOMER</PARTNRTYPE>
+					<DUNSNUMBER>123</DUNSNUMBER>
+					<PARENTID>866770</PARENTID>
+					<!-- customer ACCT. NUM -->
+					<PARTNRIDX>999</PARTNRIDX>
+					<!-- Ordered By -->
+					<CONTACT>
+						<NAME index="1">John Doe</NAME>
+					</CONTACT>
+				</PARTNER>
+				<!--Supplier Information-->
+				<PARTNER>
+					<NAME index="1">some name</NAME>
+					<ONETIME>0</ONETIME>
+					<!-- Mnet Distributor ID-->
+					<PARTNRID>6</PARTNRID>
+					<PARTNRTYPE>SUPPLIER</PARTNRTYPE>
+					<DUNSNUMBER>123</DUNSNUMBER>
+				</PARTNER>
+				<!--Ship To Information-->
+				<PARTNER>
+					<!--Company Name-->
+					<NAME index="1">Company Name</NAME>
+					<!-- 0 - false -->
+					<ONETIME>0</ONETIME>
+					<PARTNRID>A123</PARTNRID>
+					<!-- MNet Location -->
+					<PARTNRTYPE>SHIPTO</PARTNRTYPE>
+					<USERAREA>
+						<PSDI.SHOW_PO_005.PARTNER.USERAREA>
+							<PSDI.SHIPVIA>
+								<!--Ship Via Description = DESCRIPTN-->
+								<DESCRIPTN>Federal Express Services</DESCRIPTN>
+								<!--Ship Via Code = ITEM-->
+								<PSDI.SHIPVIAID>FEDEX</PSDI.SHIPVIAID>
+							</PSDI.SHIPVIA>
+							<DELIVERTO>Location Identification</DELIVERTO>
+							<DEPARTMENT>Department Name</DEPARTMENT>
+							<PSDI.ADDRNUM>1</PSDI.ADDRNUM>
+						</PSDI.SHOW_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- location address -->
+					<ADDRESS>
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<CITY>PITTSBURGH</CITY>
+						<COUNTRY>USA</COUNTRY>
+						<POSTALCODE>16456</POSTALCODE>
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+				<!--Bill To Information-->
+				<PARTNER>
+					<NAME index="1">BABCOCK &amp; WILCOX CO. - POWER GENERATION DIVISION</NAME>
+					<ONETIME>0</ONETIME>
+					<PARTNRID>A123</PARTNRID>
+					<!-- MNet Location -->
+					<PARTNRTYPE>BILLTO</PARTNRTYPE>
+					<USERAREA>
+						<PSDI.SHOW_PO_005.PARTNER.USERAREA>
+							<DELIVERTO>Location Identification</DELIVERTO>
+							<DEPARTMENT>Department Name</DEPARTMENT>
+							<PSDI.ADDRNUM>1</PSDI.ADDRNUM>
+						</PSDI.SHOW_PO_005.PARTNER.USERAREA>
+					</USERAREA>
+					<!-- location address -->
+					<ADDRESS>
+						<ADDRLINE index="1">20 SOUTH VAN BUREN AV</ADDRLINE>
+						<ADDRLINE index="2">PO BOX 351</ADDRLINE>
+						<CITY>PITTSBURGH</CITY>
+						<COUNTRY>USA</COUNTRY>
+						<POSTALCODE>16456</POSTALCODE>
+						<STATEPROVN>PA</STATEPROVN>
+					</ADDRESS>
+					<!-- Attention -->
+					<CONTACT>
+						<NAME index="1">JOHN MOORE</NAME>
+					</CONTACT>
+				</PARTNER>
+			</POHEADER>
+			<POLINE>
+				<!-- Date Required -->
+				<DATETIME qualifier="NEEDDELV">
+					<YEAR>1996</YEAR>
+					<MONTH>07</MONTH>
+					<DAY>01</DAY>
+					<HOUR>23</HOUR>
+					<MINUTE>59</MINUTE>
+					<SECOND>59</SECOND>
+					<SUBSECOND>0000</SUBSECOND>
+					<TIMEZONE>+0100</TIMEZONE>
+				</DATETIME>
+				<!-- Price -->
+				<OPERAMT qualifier="UNIT" type="T">
+					<VALUE>6500000</VALUE>
+					<NUMOFDEC>2</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<CURRENCY>USD</CURRENCY>
+					<UOMVALUE>1</UOMVALUE>
+					<UOMNUMDEC>0</UOMNUMDEC>
+					<!-- Unit Code. -->
+					<UOM>EACH</UOM>
+				</OPERAMT>
+				<!-- Quantity Ordered -->
+				<QUANTITY qualifier="ORDERED">
+					<VALUE>1</VALUE>
+					<NUMOFDEC>0</NUMOFDEC>
+					<SIGN>+</SIGN>
+					<!-- Need to decide on this. -->
+					<UOM>TOTAL</UOM>
+				</QUANTITY>
+				<!-- customer line ID -->
+				<POLINENUM>1</POLINENUM>
+				<!-- Description -->
+				<DESCRIPTN>Tubing, Copper- 15/16 In ID X .030</DESCRIPTN>
+				<NOTES>Comments</NOTES>
+				<PACKING>3882-3</PACKING>
+				<!-- customer part num -->
+				<ITEM>ABC</ITEM>
+				<!--supplier/vendor part num -->
+				<ITEMX>123</ITEMX>
+				<USERAREA>
+					<PSDI.SHOW_PO_005.POLINE.USERAREA>
+						<DATETIME qualifier="EFFECTIVE">
+							<YEAR>1996</YEAR>
+							<MONTH>07</MONTH>
+							<DAY>01</DAY>
+							<HOUR>23</HOUR>
+							<MINUTE>59</MINUTE>
+							<SECOND>59</SECOND>
+							<SUBSECOND>0000</SUBSECOND>
+							<TIMEZONE>+0100</TIMEZONE>
+						</DATETIME>
+						<AMOUNT qualifier="DOCUMENT" type="T">
+							<VALUE>123</VALUE>
+							<NUMOFDEC>0</NUMOFDEC>
+							<SIGN>+</SIGN>
+							<CURRENCY>USD</CURRENCY>
+							<DRCR>D</DRCR>
+						</AMOUNT>
+						<BILLOLADNG>32P-13</BILLOLADNG>
+						<PSDI.DISTCENTER>
+							<!--Warehouse Code = DISTCENTER-->
+							<DESCRIPTN>123</DESCRIPTN>
+							<DISTCENTER>123</DISTCENTER>
+						</PSDI.DISTCENTER>
+						<PSDI.MANFPRTNUM>88993232-1</PSDI.MANFPRTNUM>
+						<PSDI.ORDSTAT>
+							<!--Back Order Code Description = DESCRIPTN-->
+							<DESCRIPTN>Description</DESCRIPTN>
+							<!--Back Order Code = ITEM-->
+							<PSDI.ORDSTATID>01</PSDI.ORDSTATID>
+						</PSDI.ORDSTAT>
+						<PSDI.PACKQNTY>32</PSDI.PACKQNTY>
+						<PSDI.PCKSLIPNUM index="1">3883-2A</PSDI.PCKSLIPNUM>
+						<PSDI.PCKSLIPNUM index="2">3883-2A</PSDI.PCKSLIPNUM>
+						<PSDI.POLINEID>1</PSDI.POLINEID>
+						<TAXEXEMPT>Y</TAXEXEMPT>
+					</PSDI.SHOW_PO_005.POLINE.USERAREA>
+				</USERAREA>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>OTHER CHARGES</CHARGEID>
+				</CHARGE>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>FREIGHT</CHARGEID>
+				</CHARGE>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>FREIGHT TAX</CHARGEID>
+				</CHARGE>
+				<CHARGE>
+					<!-- Price -->
+					<OPERAMT qualifier="UNIT" type="T">
+						<VALUE>1000</VALUE>
+						<NUMOFDEC>2</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<CURRENCY>USD</CURRENCY>
+						<UOMVALUE>1</UOMVALUE>
+						<UOMNUMDEC>0</UOMNUMDEC>
+						<!-- Unit Code. -->
+						<UOM>EACH</UOM>
+					</OPERAMT>
+					<CHARGEID>TAX</CHARGEID>
+				</CHARGE>
+				<POHISTORY>
+					<DATETIME qualifier="DOCUMENT">
+						<YEAR>1996</YEAR>
+						<MONTH>07</MONTH>
+						<DAY>01</DAY>
+						<HOUR>23</HOUR>
+						<MINUTE>59</MINUTE>
+						<SECOND>59</SECOND>
+						<SUBSECOND>0000</SUBSECOND>
+						<TIMEZONE>+0100</TIMEZONE>
+					</DATETIME>
+					<ORIGREF>923-13</ORIGREF>
+				</POHISTORY>
+				<SCHEDULE>
+					<DATETIME qualifier="NEEDDELV">
+						<YEAR>1996</YEAR>
+						<MONTH>07</MONTH>
+						<DAY>01</DAY>
+						<HOUR>23</HOUR>
+						<MINUTE>59</MINUTE>
+						<SECOND>59</SECOND>
+						<SUBSECOND>0000</SUBSECOND>
+						<TIMEZONE>+0100</TIMEZONE>
+					</DATETIME>
+					<QUANTITY qualifier="ORDERED">
+						<VALUE>1</VALUE>
+						<NUMOFDEC>0</NUMOFDEC>
+						<SIGN>+</SIGN>
+						<!-- Need to decide on this. -->
+						<UOM>TOTAL</UOM>
+					</QUANTITY>
+					<USERAREA>
+						<PSDI.SHOW_PO_005.SCHEDULE.USERAREA>
+							<TRACKINGID>32P-13</TRACKINGID>
+						</PSDI.SHOW_PO_005.SCHEDULE.USERAREA>
+					</USERAREA>
+				</SCHEDULE>
+			</POLINE>
+		</SHOW_PO>
+	</DATAAREA>
+</SHOW_PO_005>

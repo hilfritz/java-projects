@@ -1,0 +1,38 @@
+<html>
+<head>
+<TITLE>SetVisitorToCustomer</TITLE>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <SCRIPT SRC="manip.js">
+   </SCRIPT>
+</head>
+<body>
+<!-- Insert HTML here -->
+<form name="reapiDemoForm" method="get" action="/redemo/reapidemo" ID=Form1>
+<!-- form name="reapiDemoForm" method="get" action="&{ACT_NAME};" ID=Form1 -->
+<H2 align=center>
+<table width=600 align=left bgColor=#ffffff border=0>
+  <tr>
+    <td valign=top align=left width="100%" bgColor=#ffffff>
+      <center><b><font face=Arial><font size=+2>Set Visitor to
+      Customer</font></font></b></center></td></tr>
+  <tr>
+        <td valign=top align=left width="100%" bgColor=#ffffff>
+          <p dir=ltr>To change a visitor to customer (supposedly after s/he completes
+            the online registration) during the session, click on the button Set
+            Visitor to Customer. Will do nothing if this is in a customer session
+            already.
+          <hr width="100%" size=2>
+    </td></tr>
+  <tr>
+    <td valign=top></td></tr>
+  <tr>
+    <td valign=top>
+<input id=Hidden1 type=hidden value=true name=isSessionful>
+      <input id=Hidden2 type=hidden value=setVisitorToCustomer
+    name=pageAction></td></tr>
+  <tr>
+    <td valign=top>
+      <center>
+<input id=Submit1 type=submit value="Set Visitor to Customer" name=setVisitorToCustomer></center></td></tr></table></H2>
+</form></body>
+</html>

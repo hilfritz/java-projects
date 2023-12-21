@@ -1,0 +1,9 @@
+// Messages for 'common' classes
+
+// {0} = column title,{1} = entered value
+NotValidPriority={0} {1} is not a valid priority value between 0 and 999.
+NotValidActualDate={0} {1} does not correspond to a valid financial period.
+//
+NoOwnerFound={0} does not have an associated {1} record.
+statusdate=This status change cannot occur before the date of the last status change of {0}.
+statusChangeSave=Unable to save record after changing status

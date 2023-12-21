@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="${uix.data.nls['text.queryRedirect']}" allowCaching="false">
+          <contents>
+            <rawText   text="${uix.eventResult.refreshImmediateScript}">
+            </rawText>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.viewer.view.dataprovider.QueryRedirectProxy" method="retrieveProgressData" />
+    </event>
+  </handlers>
+</page>

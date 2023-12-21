@@ -1,0 +1,42 @@
+import java.util.ArrayList;
+import java.lang.System;
+import umh.motion.dao.DaoFactory;
+
+/**
+ * @Author Suharman
+ *
+ */
+
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class getEquipment
+{
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *     <Parameter>
+     *     <LastSyncTime>{date}</LastSyncTime>
+     *     <Group>{siteid}</Group>
+     *     </Parameter>
+     * ::
+     * @jws:return-xml xml-map::
+     *     <getEquipmentResponse xmlns="http://umh.motion/">
+     *     <xm:use call="umh.motion.jws.motionFunctions.GetEquipment(java.util.ArrayList return)"/>
+     *     </getEquipmentResponse>
+     *
+     *
+     *
+     * ::
+     */
+    public ArrayList getEquipment(String date, String siteid)
+    {
+        DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("getEquipment() date="+ date + ", siteid="+ siteid);
+        ArrayList list = dao.getEquipmentDao().getEquipment(date, siteid); 
+
+        return list;
+    }
+}

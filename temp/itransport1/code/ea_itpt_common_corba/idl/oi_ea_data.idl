@@ -1,0 +1,73 @@
+module itransportEA {
+	
+	struct EATrafficMeasure{
+            long    LinkId;
+            string equipID;
+            long long dateTime;
+			long long detTime;
+			short laneID;
+			short laneType;
+			short measureType;
+			float averageSpeed;
+			unsigned short averageOccupancy;
+			float averageHeadway;
+			unsigned long volume;
+			unsigned short classCount1;
+			unsigned short classCount2;
+			unsigned short classCount3;
+			unsigned short classCount4;
+			unsigned short classCount5;
+            };
+    typedef sequence<EATrafficMeasure> EATrafficMeasureSeq;
+        
+    struct Traffic_Alert_EA{
+    		  string alertID;
+			  long long detTime;
+			  string equipID;
+			  short laneAffected;
+			  string incidentType;
+              string userId;
+              long long detectDate;
+              octet zoneId;
+              long long ackDate;
+              string alertCode;
+              string alertDescription;
+              char qualif;
+              string roadName;
+              float km_mark;
+
+      };
+      typedef sequence<Traffic_Alert_EA> Traffic_Alert_EA_Seq;
+      
+    struct Tech_Alarm_EA{
+	
+                string alarm_id;
+              	string userId;
+              	octet zoneId;
+              	long long detectDate;
+              	long long ackDate;
+              	long long clearDate;
+             	string status;
+				string equipmentId;// the unique id identifying the equipment/component
+                string alarmCode;
+				string failure_class; // failure class of the equipment/component
+				string problem_code;  // problem code of the fault
+                string freeText;
+                string desc;
+
+				string UMH_send_flag;
+				long long  report_time;
+				octet work_order_priority;
+				string reported_failure_class;
+				string remarks;
+				string reported_by;
+				string caller_name;
+				string caller_contact_no;
+				long long caller_time;
+				string cso_name;
+				boolean dup;
+		
+		        unsigned short caller_Origin; // ver 6.26 MJR-94
+      };
+      
+      typedef sequence<Tech_Alarm_EA> Tech_Alarm_EA_Seq; };// end of module   

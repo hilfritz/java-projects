@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" xmlns="http://xmlns.oracle.com/uix/controller" xmlns:ctrl="http://xmlns.oracle.com/uix/controller" xmlns:html="http://www.w3.org/TR/REC-html40" xmlns:ui="http://xmlns.oracle.com/uix/ui">
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="" />
+          </metaContainer>
+          <contents>
+            <form name="form" destination="${uix.data.contextData.portalBaseURL}" method="POST">
+              <contents>
+                <messageBox messageType="error" message="${uix.data.nls.error4001}" />
+                <spacer width="1" height="10" />
+                <rowLayout hAlign="right">
+                  <contents>
+	    	    	      <submitButton textAndAccessKey="${uix.data.nls.cancel_button_prompt}" 
+                                  event="Cancel"/>
+                  </contents>
+                </rowLayout>
+           		</contents>
+		        </form>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <null/>
+    </event>
+  </handlers>
+</page>

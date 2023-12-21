@@ -1,0 +1,42 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:16CBCA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.RulePackage xmi.id="a1"  xmi.uuid="ilr:1CD722AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:51 GMT"  name="P8g_EMASArterialGraphic_50001_60000"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Rule.RulePackage name="event_RVMS"  href="ilr:1ED722AE09C4400100002C1BE5005608B40A#1" />
+<Rule.RulePackage name="BackUpRules"  href="ilr:30D722AE09C4400100002C1BE5005608B40A#1" />
+<Rule.RulePackage name="event_CVMS"  href="ilr:3ED722AE09C4400100002C1BE5005608B40A#1" />
+<Rule.RulePackage name="FullGraphic_MajorJunction"  href="ilr:96D722AE09C4400100002C1BE5005608B40A#1" />
+<Rule.DefaultRule xmi.id="a2"  xmi.uuid="ilr:D2D722AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  lastModificationDate="2 Apr 2013 09:23:00 GMT"  active="true"  name="R56000_NoPlan_1EACIR_1JunctionIR_Case2"  historyVersion="false"  priority="55000" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a3"  xmi.uuid="ilr:B3DD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event1: TEMEventDetail(?ref_point: getDnPointKm(); ?dir: getDir(); ?congt_end_point: getEwayCongtEndPointKm(); ?eventType: getType(); ?locDetail: getLocDetail(); ?eventTypeDetail: getTypeDetail(); ?eventNo: getMultiEventType(); getLocCode() == 3; getLocType() == 3; ?eventType &lt;= 5);&#10;  ?event2: TEMEventDetail(?ref_point2: getDnPointKm(); ?congt_end_point2: getEwayCongtEndPointKm(); ?eventType2: getType(); ?locDetail2: getLocDetail(); ?eventTypeDetail2: getTypeDetail(); ?eventNo2: getMultiEventType(); getLocCode() == 0; getLocType() == 3; ?eventType &lt;= 5);&#10;  ?vmSign: AVMSSign(?vmsRef: getKmMark(); ?vmsId: getEqtSiteID());&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P8g_EMASArterialGraphic_50001_60000.R56000_NoPlan_1EACIR_1JunctionIR_Case2 was fired.&quot;);&#10;  retract ?vmsId;&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a4"  xmi.uuid="ilr:0CDA22AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:52 GMT"  editable="true"  lastModificationDate="2 Apr 2013 09:42:00 GMT"  active="true"  name="R56000_NoPlan_1EACIR_1JunctionIR_Case1"  historyVersion="false"  priority="55000" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a5"  xmi.uuid="ilr:B4DD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event1: TEMEventDetail(?ref_point: getDnPointKm(); ?dir: getDir(); ?congt_end_point: getEwayCongtEndPointKm(); ?eventType: getType(); ?locDetail: getLocDetail(); ?eventTypeDetail: getTypeDetail(); ?eventNo: getMultiEventType(); getLocCode() == 0; getLocType() == 3; ?eventType &lt;= 5);&#10;  ?event2: TEMEventDetail(?ref_point2: getDnPointKm(); ?congt_end_point2: getEwayCongtEndPointKm(); ?eventType2: getType(); ?locDetail2: getLocDetail(); ?eventTypeDetail2: getTypeDetail(); ?eventNo2: getMultiEventType(); getLocCode() == 3; getLocType() == 3; ?eventType &lt;= 5);&#10;  ?vmSign: AVMSSign(?vmsRef: getKmMark(); ?vmsId: getEqtSiteID());&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P8g_EMASArterialGraphic_50001_60000.R56000_NoPlan_1EACIR_1JunctionIR_Case1 was fired.&quot;);&#10;  retract ?vmsId;&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+</Model.Namespace.contents>
+</Rule.RulePackage>
+</XMI.content>
+</XMI>

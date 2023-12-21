@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<page xmlns="http://xmlns.oracle.com/uix/controller" 
+      xmlns:ui="http://xmlns.oracle.com/uix/ui" 
+      xmlns:template="http://xmlns.oracle.com/discoverer/templates"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      expressionLanguage="el">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">
+    <templateImport source="/templates/CommonPage.uit"/>
+    <templateImport source="/templates/Document.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+        <data name="constants">
+          <method class="oracle.discoverer.applications.viewer.view.dataprovider.ConstantsMapping" method="getConstants" />
+        </data>
+      </provider>
+      <contents>
+        <template:documentTemplate pageTitle="${uix.data.nls['delete.text.confirm']}" allowCaching="true">
+          <contents>
+            <body>
+              <contents>
+                <form name="DeleteConnectionForm" method="POST">
+                  <boundAttribute name="destination">
+                    <concat>
+                      <contextProperty select="ui:contextURI" />
+                      <dataObject select="ACTION_SERVLET" source="constants" />
+                      existconn
+                    </concat>
+                  </boundAttribute>
+                  <contents>
+                    <template:commonPageLayout helpID="disco_vw_del_conn" messageType="warning" title="${uix.data.nls['text.warning']}" preferencesRendered="false">
+                      <pageButtons>
+                        <pageButtonBar>
+                          <contents>
+                            <button textAndAccessKey="${uix.data.nls['button.no']}" shortDesc="${uix.data.nls['text.no']}" destination="connection?event=displayConnections"/>
+                            <submitButton formName="DeleteConnectionForm" textAndAccessKey="${uix.data.nls['button.yes']}" shortDesc="${uix.data.nls['text.yes']}" name="event" value="doDeleteConnection" />
+                          </contents>
+                        </pageButtonBar>
+                      </pageButtons>
+                      <pageStatus>
+                        <flowLayout>
+                          <contents>
+                            <styledText styleClass="OraInstructionTextStrong" text="${uix.data.nls['cec.text.deleteInstructions']}" />
+                          </contents>
+                        </flowLayout>
+                      </pageStatus>
+                      <contents>
+                        <html:noscript>
+                          <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.noscript']}" />
+                        </html:noscript>
+                        <rowLayout>
+                          <contents>
+                            <cellFormat>
+                              <contents>
+                                <spacer width="1" height="10" />
+                              </contents>
+                            </cellFormat>
+                          </contents>
+                        </rowLayout>
+                        <tableLayout summary="">
+                          <contents>
+                            <rowLayout>
+                              <contents>
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['cec.text.connectionName']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.connectionName}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                            <rowLayout>
+                              <contents>
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['cec.text.connectionDescription']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.connectionDescription}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                            <rowLayout>
+                              <contents>                            
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.locale']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.data.nls[uix.eventResult.localeResource]}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                            <rowLayout>
+                              <contents>
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['cec.text.userName']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.userName}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                            <rowLayout>
+                              <contents>
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>                                
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.database']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.databaseIdentifier}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                            <rowLayout>
+                              <contents>
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.connectionType']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.connectionAccessType}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                            <rowLayout rendered="${uix.eventResult.eulNameRendered}">
+                              <contents>
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.eul']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.eulName}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                            <rowLayout rendered="${uix.eventResult.responsibilityRend}">
+                              <contents>
+                                <cellFormat vAlign="top" hAlign="right" wrappingDisabled="true">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionText" text="${uix.data.nls['text.resp']}" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat>
+                                  <contents>
+                                    <spacer width="10" height="1" />
+                                  </contents>
+                                </cellFormat>
+                                <cellFormat vAlign="top">
+                                  <contents>
+                                    <styledText styleClass="OraInstructionTextStrong" text="${uix.eventResult.responsibility}" />
+                                  </contents>
+                                </cellFormat>
+                              </contents>
+                            </rowLayout>
+                          </contents>
+                        </tableLayout>
+                        <formValue name="${uix.data.constants.CLIENT_TYPE_PARAM}" value="${uix.eventResult.clientType}" />
+                        <formValue name="${uix.data.constants.CONN_KEY}" value="${uix.eventResult.connectionKey}" />
+                      </contents>
+                    </template:commonPageLayout>
+                  </contents>
+                </form>
+              </contents>
+            </body>
+          </contents>
+        </template:documentTemplate>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.viewer.view.dataprovider.DeleteConnectionProxy" method="retrieveConfirmData" />
+    </event>
+  </handlers>
+</page>

@@ -1,0 +1,78 @@
+<!-- edited with XML Spy v2.5  - http://www.xmlspy.com -->
+<!-- License information for this file is provided in LICENSE.TXT -->
+<!-- For support, more information, or to report implementation bugs, 
+     please contact the Open Applications Group at xml@openapplications.org -->
+<!--
+    $Revision: 7.0.0 $
+    $Date: 07 Nov 2000 $
+    Open Applications Group DTD
+    Copyright 1998-2000, All Rights Reserved
+
+    $Name: 901_process_invoice_001.dtd $
+
+Kanaskie        6.1.2   09/19/2000      Initial release
+Rappaport               10/11/2000      Rough restructuring
+Rajasekar               11/07/2000       Changes per 11/6 conference call
+Kanaskie        7.0.0   11/08/2000       Replaced REF with DOCUMNTREF
+                                        Added DOCUMNTREF definition
+                                        Restructured datatypes as per OAG style,
+                                        Required Sorted, Optional Sorted
+                                        Changes INVOICEID to generic DOCUMENTID
+Rajasekar	7.0.1   11/09/2000      Changes as per 11/9 conference call
+Kanaskie	7.0.1   11/10/2000      Minor tweaks to make syntactically correct
+					Removed plurality on CHARGES and ALLOWANCES
+					because it is in the XML structure not the data type
+					Changed ALLOWANCES to ALLOWANCE
+					Changed CHARGES to INVCHARGE because CHARGE is already defined
+					Changed TAXLINE to INVTAX because TAXLINE is an existing field.
+					Added ( ) around INVOICELINE INVCHAGE and ALLOWANCE.
+Kanaskie	7.0.1   11/14/2000      Changes from the Florida meeting
+					CHARGE on CHARGE, e.g. loading charges on freight
+					CHARGE on TAX, e.g. collection fees for taxes
+					TAX on ALLOWANCE, e.g. payment terms
+					Added TAXJRSDCTN to INVTAX
+					Allow INVLINE in INVLINE for Carrier level invoices
+Kanaskie	7.0.1   11/22/2000      Added AMOUNT.ITEM to INVHEADER for item summary amount
+Kanaskie	7.0.1   11/27/2000      Added REASONCODE to INVHEADER as per Suni's request.
+					Added AMOUNT.BACKORDERD to INVLINE as per Hanna's suggestion.
+Kanaskie	7.0.1   11/28/2000      Added AMOUNT.ORDERED to INVLINE as per Hanna's suggestion.
+					Added OPERAMT.TOTAL.T to indicate the total of item cost.
+					AMOUNT.EXTENDED is just the total cost of the quantity of items.
+Kanaskie	7.0.1   11/29/2000      Made AMOUNT.EXTENDED optional since AMOUNT.TOTAL is required.
+					This was an oversight.
+Kanaskie	7.0.1   12/08/2000      Changed ALLOWANCE_TYPE to ALLOWANCETYPE
+					Changed ALLOWANCE to INVALLOWANCE
+					Changed the structure from
+        PROCESS_INVOICE (INVHEADER, (INVLINE+ | INVCHARGE+ | INVALLOWANCE+ | INVTAX+))
+					to
+        PROCESS_INVOICE (INVHEADER, (INVLINE | INVCHARGE | INVALLOWANCE | INVTAX)+)
+					This was a bug in XmlSpy
+
+        Structure Overview
+
+        PROCESS_INVOICE (INVHEADER, (INVLINE | INVCHARGE | INVALLOWANCE | INVTAX)+)
+                INVHEADER (PARTNER+, INVALLOWANCE*, DOCUMNTREF*, INVCHARGE*, INVTAX*, PYMTTERM*)
+                        INVCHARGE( INVCHARGE*, INVTAX* )
+			INVALLOWANCE ( INVCHARGE*, INVTAX* )
+                        DOCUMNTREF()
+                        PYMTTERM ()
+                        INVTAX ( INVCHARGE*, INVTAX* )
+                INVLINE (INVCHARGE*, INVALLOWANCE*, DOCUMNTREF*, INVTAX*)
+-->
+<!-- ==================================================== -->
+<!ENTITY % RESOURCES SYSTEM "oagis_resources.dtd">
+%RESOURCES;
+<!-- ==================================================== -->
+<!ELEMENT PROCESS_INVOICE_001 (CNTROLAREA, DATAAREA+)>
+<!ATTLIST VERB value CDATA #FIXED "PROCESS">
+<!ATTLIST NOUN value CDATA #FIXED "INVOICE">
+<!ATTLIST REVISION value CDATA #FIXED "001">
+<!ELEMENT DATAAREA (PROCESS_INVOICE)>
+<!ELEMENT PROCESS_INVOICE (INVHEADER, (INVALLOWANCE | INVCHARGE | INVLINE | INVTAX)+)>
+<!ELEMENT INVHEADER ((%AMOUNT.DOCUMENT.T;), (%DATETIME.DOCUMENT;), (%AMOUNT.ITEM.T;)?, DOCUMENTID, DESCRIPTN?, DOCTYPE?, PAYMETHOD?, REASONCODE?, USERAREA?, PARTNER+, INVALLOWANCE*, DOCUMNTREF*, INVCHARGE*, INVTAX*, PYMTTERM*)>
+<!ELEMENT DOCUMNTREF ( DOCTYPE, DOCUMENTID, PARTNRID, PARTNRTYPE, DESCRIPTN?, DOCUMENTRV?, LINENUM?, NOTES?, SCHLINENUM?, SUBLINENUM?, USERAREA?)>
+<!ELEMENT INVALLOWANCE ((%AMOUNT.EXTENDED.T;), (%QUANTITY.PERCENT;)?, ALLOWANCETYPE?, DESCRIPTN?, LINENUM?, USERAREA?, INVCHARGE*, INVTAX*)>
+<!ELEMENT INVCHARGE ((%AMOUNT.EXTENDED.T;), (%QUANTITY.PERCENT;)?, CHARGETYPE, DESCRIPTN?, LINENUM?, USERAREA?, PARTNER*, INVCHARGE*, INVTAX*)>
+<!ELEMENT INVLINE ((%AMOUNT.TOTAL.T;), (%AMOUNT.EXTENDED.T;)?, (%OPERAMT.UNIT.T;)?, (%QUANTITY.BACKORDERD;)?, (%QUANTITY.ITEM;)?, (%QUANTITY.ORDERED;)?, LINENUM, DESCRIPTN?, ITEM?, ITEMTYPE?, ITEMX?, OPENITEM?, PROJACTVTY?, PROJRESEL*, UNIT?, UPC?, USERAREA?, INVALLOWANCE*, DOCUMNTREF*, INVCHARGE*, INVLINE*, INVTAX*)>
+<!ELEMENT INVTAX ((%AMOUNT.TAX.T;), (%AMOUNT.TAXBASE.T;)?, (%AMOUNT.TAX.TAX;)?, (%QUANTITY.PERCENT;)?, DESCRIPTN?, LINENUM?, TAXCODE?, TAXJRSDCTN?, USERAREA?, INVCHARGE*, INVTAX*)>
+<!ELEMENT PYMTTERM ((%AMOUNT.DISCNT.T;)*, (%DATETIME.DISCNT;)*, (%DATETIME.DUE;)?, (%DATETIME.PYMTTERM;)?, DESCRIPTN?, TERMID?, USERAREA?)>

@@ -1,0 +1,4 @@
+c EMME/2 Module:  3.14(v9.03)  Date: 04-09-16 11:51   User: EB96/CET-Tech...wl
+c Project:        Simulation Module (i-transport)
+t matrices
+a matrix=  amCaTa     0 amCar plus amTaxi 

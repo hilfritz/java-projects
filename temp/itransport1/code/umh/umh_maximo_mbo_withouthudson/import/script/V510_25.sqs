@@ -1,0 +1,44 @@
+/*
+	Project Name: V510
+	Script Name:  V510_25.sqs
+	Description : Add currencycode column to reorderpad table.
+	Specification Name/Bug Number(Issue Number) : 027636
+*/
+
+/************** Add Column to REORDERPAD Table **************/
+
+/* This script sets colno = 990 and the java class adjusts it for the proper value */
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values ( 
+'REORDERPAD','CURRENCYCODE','CURRENCYCODE',990,'UPPER',8,0,'Y',NULL,NULL,'N','N','CURRENCY','CURRENCYCODE','N','N','N','Currency code of the unitcost of this order','N',NULL,'currency code',999,NULL
+)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values ( 
+'REORDERPAD','CURRENCYCODE','CURRENCYCODE',990,'UPPER',8,0,'Y',NULL,NULL,'N','N','CURRENCY','CURRENCYCODE','N','N','N','Currency code of the unitcost of this order','N',NULL,'currency code',999,NULL,'Y','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent, 
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('REORDERPAD','CURRENCYCODE',NULL,NULL,'Y',NULL,'N','N','N','N','N')
+go
+
+
+/*  This is a "sameas" column, so the Java class will determine the native type/length
+alter table  reorderpad add currencycode varchar(8)
+go
+*/

@@ -1,0 +1,112 @@
+//This file contains setting for the Spell checking engine for MAXIMO
+//Removing settings from this file, will default them to 0
+
+//If set to 1, capital letters containing accents (e.g., Être) are considered acceptable. 
+//If set to 0, words containing accented capitals are considered misspelled. 
+//Should be set to 0 when checking French Canadian text using the French lexicon, and set to 1 in all other cases. 
+//Setting this option to 0 will degrade performance.
+
+ALLOW_ACCENTED_CAPS_OPT=1
+
+//Set to 1 if words should be ignored (skipped) if they begin with an upper-case letter. 
+//Set to 0 if the words should be checked for spelling errors. 
+//Example: If set to 1, ignore Clarkson; if set to false, check Clarkson.
+
+IGNORE_CAPPED_WORD_OPT=0
+
+
+//Set to 1 if words consisting entirely of upper-case letters should be ignored (skipped). 
+//Set to 0 if the words should be checked for spelling errors. 
+//Example: If set to 1, ignore ASAP; if set to 0, check ASAP.
+
+IGNORE_ALL_CAPS_WORD_OPT=0
+
+//Set to 1 if words that appear to be Internet domain names should be ignored (skipped). 
+//Set to 0 if the words should be checked for spelling errors. 
+//Words are considered to be Internet domain names if they end in a dot (.) followed by two to four alpha-numerics. 
+//Example: If set to 1, ignore mro.com; if set to 0, check mro.com.
+
+IGNORE_DOMAIN_NAMES_OPT=0
+
+//Set to 1 if words containing an unusual mixture of upper- and lower-case letters should be ignored (skipped). 
+//Set to 0 if such words should be checked for spelling errors. 
+//Example: If Set to 1, ignore SystemOut; if set to 0, check SystemOut.
+
+IGNORE_MIXED_CASE_OPT=0
+
+//Set to 1 if words containing a mixture of letters and digits should be ignored (skipped). 
+//Set to 0 if such words should be checked for spelling errors. 
+//Example: If set to 1, ignore Win95; if set to 0, check Win95.
+
+IGNORE_MIXED_DIGITS_OPT=0
+
+//Set to 1 if words that contain no alphabetic characters should be ignored (skipped). 
+//Set to 0 if the words should be checked for spelling errors. 
+//Example: If set to 1, ignore 12345; if set to 0, check 12345.
+
+IGNORE_NON_ALPHA_WORD_OPT=1
+
+//Set to 1 if uncapitalized words which exist in the lexicons in capitalized form only should be reported (via UNCAPPED_WORD_RSLT). 
+//Set to 0 if uncapitalized words should not be reported. 
+//Example: If set to 1, report america; if set to 0, do not report america.
+
+REPORT_UNCAPPED_OPT=1
+
+//Set to 1 if words containing an unusual combination of upper- and lower-case letters should be reported (via MIXED_CASE_WORD_RSLT). 
+//Set to 0 if such words should not be reported. 
+//Example: If set to 1, report TUesday; if set to 0, do not report TUesday.
+
+REPORT_MIXED_CASE_OPT=0
+
+//Set to 1 if words containing a combination of letters and digits should be reported (via MIXED_DIGITS_WORD_RSLT). 
+//Set to 0 if such words should not be reported. 
+//Example: If set to 1, report June5; if set to 0, do not report June5.
+
+REPORT_MIXED_DIGITS_OPT=0
+
+//Set to 1 if two occurrences of the same word in a row should be reported (via DOUBLED_WORD_RSLT). 
+//Set to 0 if doubled words should not be reported. 
+//Example: If set to 1, report the the; if set to 0, do not report the the.
+
+REPORT_DOUBLED_WORD_OPT=0
+
+//Set to 1 if words with different letter-case patterns should be treated as different words. 
+//Set to 0 if words containing different case patterns should be treated as identical. 
+//Setting this option to 0 will degrade performance. 
+//Example: If set to 1, treat America and america as two different words; if set to 0, treat America and america as the same word. 
+
+CASE_SENSITIVE_OPT=1
+
+//Set to 1 if hyphens ("-") should if necessary be treated as word separators, and each sub-word checked individually. 
+//This word splitting is done only if the hyphenated form of the word does not exist in any open lexicon. 
+//The word is considered correctly spelled if all sub-words are correctly spelled. 
+//Set to 0 if hyphenated words should be checked in their entirety. 
+//Example: If set to 1, and bright-blue was not found in the open lexicons, check both bright and blue and treat bright-blue as correctly spelled if both words are found; if set to 0, report bright-blue as misspelled if not found in the open lexicons.
+
+SPLIT_HYPHENATED_WORDS_OPT=1
+
+//Set to 1 if apostrophes should if necessary be as word separators, and each sub-word checked individually. This word splitting is done only if the contracted form of the word does not exist in any open lexicon. The word is correctly spelled if all sub-words are correctly spelled. 
+//This option is intended for use with languages which allow ad hoc contractions (e.g., French and Italian). 
+//Set to 0 if contracted words should be checked in their entirety. 
+//Example: If set to 1, and quell'anno was not found in the open lexicons, check both quell and anno, and treat quell'anno as correctly spelled if both words are found; if set to 0, report quell'anno if not found in the open lexicons.
+
+SPLIT_CONTRACTED_WORDS_OPT=0
+
+//Set to 1 if words should if necessary be treated as a series of concatenated sub-words, and each sub-word checked individually. This word splitting is done only if the original word is not found in any open lexicon. The word is correctly spelled if all sub-words containing two or more characters are correctly spelled. 
+//This option is intended for use with languages which allow ad hoc concatenation of words (e.g., German and Finnish). 
+//Set to 0 if words should be checked in their entirety. 
+//Example: If set to 1, and dumptruckdriver was not found in the open lexicons, attempt to locate valid sub-words (in this case dump, truck, and driver), and treat dumptruckdriver as correctly spelled if all sub-words are found; if set to 0, report dumptruckdriver if it is not found in the open lexicons.
+
+SPLIT_WORDS_OPT=0
+
+//Set to 1 if possessives of the form 's and s' should be removed from words before checking their spelling. 
+//The main lexicons included with the MAXIMO contain no possessive word forms, so this option should be enabled when using these lexicons. 
+//Set to false if words should be checked with their possessives intact.
+
+STRIP_POSSESSIVES_OPT=1
+
+//Set to 1 if the suggest method should attempt to split words into two valid sub-words. 
+//Set to 0 if split words should not be suggested. 
+//Example: If set to 1, suggest the boy as a replacement for theboy; if set to 0, do not suggest the boy.
+
+SUGGEST_SPLIT_WORDS_OPT=0

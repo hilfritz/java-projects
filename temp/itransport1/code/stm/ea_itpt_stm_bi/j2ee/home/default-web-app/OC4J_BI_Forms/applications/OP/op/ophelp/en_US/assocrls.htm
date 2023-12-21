@@ -1,0 +1,53 @@
+<html LANG="en_US">
+<HEAD>
+<TITLE>Help: Predictive Association Rules
+</TITLE>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+<BODY BGColor=#ffffff Text=#000000 Link=#0000ff VLink=#8000ff ALink=#0000ff>
+
+<p align="right"><a href="toc.htm">Contents</a>
+
+<a name="prdass01"></a>
+<H2>Predictive Association Rules</H2>
+
+<a name="prdass02"></a>
+The most familiar use of association rules is what we know as "market basket 
+analysis," i.e., rules about what goes with what in a shopping cart, such as "eighty percent of people who buy beer also buy potato chips."  
+<p>
+<a name="prdass03"></a>
+The association rules algorithm finds combinations of items that appear
+frequently in transactions and describes them as rules of the following "if-then" form: <br>
+
+<a name="prdass04"></a>
+&nbsp;&nbsp;&nbsp;&nbsp;"If A, then B." <br>
+where A is the antecedent and B is the consequent.
+<a name="prdass05"></a>
+(Note that the two sides of the proposition can be more than one item each; for example, "If A, B, and C, then D and E." For Predictive Association Rules, there is only one item in the consequent.)
+<p>
+<a name="prdass06"></a>
+It turns out that many such rules can be found -- the challenge is to find those that are meaningful or interesting and that also lead to actionable business decisions. An example is "eighty percent of people who buy beer and pretzels also buy chocolate." This combination is not obvious, and it can lead to a change in display layout, e.g., moving the chocolate display closer to where beer is on sale.
+<p>
+<a name="prdass07"></a>
+On the other hand, a rule like "eighty percent of people who buy paint also buy paint brushes" is not very useful, given that it's obvious and doesn't lead you to change the arrangement of these items in your store -- they're probably already displayed near each other. 
+<p>
+<a name="prdass08"></a>
+Similarly, "eighty percent of people who buy toothpaste and tissues also buy tomatoes" is not obvious, and is probably not  useful as it may not lead to any actionable business decision. 
+<p>
+<a name="prdass09"></a>
+To identify rules that are useful or interesting, three measures are introduced: support, confidence, and lift.
+<p>
+<a name="prdass10"></a>
+Support: First, determine which rules have strong support, i.e., rules that are based on many examples in the database. Support is the percentage of records that obey the rule, i.e., baskets that contain both A and B.  
+<p>
+<a name="prdass11"></a>
+Confidence: Next, determine which rules have high confidence, i.e., instances that obey the rule (contain both A and B) as a percentage of all instances of A. For example, assume you have 10 instances of A, 8 of which also have B; the other 2 do not have B. Confidence is 8 out of 10, or 80 percent.
+<p>
+<a name="prdass12"></a>
+Lift: Lift compares the chances of having B, given A, to the chances of having B in any random basket. Of the three, lift is the most useful because it improves predictability.
+<p>
+
+
+
+</body>
+</html>

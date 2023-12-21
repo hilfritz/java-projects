@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="RVMS" id="250" name="RVMS-Full Text (14X10)">
+	<size height="64" width="128" />
+	<background id="0" />
+	<textlines>
+		<fontsize height="14" width="10" />
+		<linespace>8</linespace>
+		<characterspace>4</characterspace>
+		<textline id="1">
+			<position x="3" y="3" />
+			<characters>9</characters>
+		</textline>
+		<textline id="2">
+			<position x="3" y="25" />
+			<characters>9</characters>
+		</textline>
+		<textline id="3">
+			<position x="3" y="47" />
+			<characters>9</characters>
+		</textline>
+	</textlines>
+	<pictures>
+	</pictures>
+</template>

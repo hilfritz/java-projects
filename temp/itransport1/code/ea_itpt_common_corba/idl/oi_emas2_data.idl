@@ -1,0 +1,398 @@
+module itransport{
+      //typedef unsigned short Word;
+      //typedef unsigned long DWord;
+      struct Tech_Alarm_EMAS{
+              string alarm_id;
+              string userId;
+              octet zoneId;
+
+              long long detectDate;
+              long long ackDate;
+              long long clearDate;
+
+              string status;
+              string equipmentId;
+              string alarmCode  ;
+              string freeText;
+
+              string desc;
+              //added by Wang Dongyun on 20050120 for UMH
+              string UMH_send_flag;
+              long long  report_time;
+              octet work_order_priority;
+
+              string reported_failure_class;
+              string remarks;
+              string reported_by;
+
+              string caller_name;
+              string caller_contact_no;
+              long long caller_time;
+              string cso_name;
+
+              boolean dup;
+
+              unsigned short caller_Origin; // ver 6.26 MJR-94
+      };
+      typedef sequence<Tech_Alarm_EMAS> Tech_Alarm_EMAS_Seq;
+
+      struct Traffic_Alert_EMAS{
+              string alert_id;
+              string userId;
+              long long detectDate;
+              octet zoneId;
+              long long ackDate;
+              string equipmentId;
+              string alertCode;
+              string alertDescription;
+              char qualif;
+              string roadname;
+              float km_mark;
+      };
+      typedef sequence<Traffic_Alert_EMAS> Traffic_Alert_EMAS_Seq;
+
+      struct EMASTrafficMeasure{
+             long    LinkId;
+             long long dateTime;
+             string countingStation;
+
+             unsigned short  FlowForAllVehicles;
+             float  AverageOccupancyRate;
+
+             unsigned short AverageSpeed;
+             unsigned short AverageHeadway;
+
+             unsigned short AverageDelay;
+             unsigned short AverageVehicleLength ;
+
+             unsigned short FlowOfClass1Vehicle;
+             unsigned short FlowOfClass2Vehicle;
+             unsigned short FlowOfClass3Vehicle;
+             unsigned short FlowOfClass4Vehicle;
+             unsigned short FlowOfClass5Vehicle;
+                   };
+      typedef sequence<EMASTrafficMeasure> EMASTrafficMeasureSeq;
+
+       struct PMCS{
+            string equipmentId;
+            long long PMCSDT;
+            unsigned short PMCSType;
+            float PMCSValue;
+        };
+        typedef sequence<PMCS> PMCSSeq;
+
+      struct SatusChange{
+           string equipmentId;
+           string Attr;
+           long long ChangeDT;
+           string Description;
+      };
+      typedef sequence<SatusChange> SatusChangeSeq;
+
+      typedef sequence<any> ANYSeq;
+
+      struct T_ELS_Partner{
+             long ELSID;
+             long Type;
+             string Vehicle;
+             string Name;
+
+             long long NotifyDT;
+             long long ArriveDT;
+             long long DepartDT;
+      };
+      typedef sequence<T_ELS_Partner> T_ELS_Partner_Seq;
+
+      struct T_ELS_VehInfo{
+            long ELSID;
+            long long VehNotifyDT;
+            long long VehArriveDT;
+            long long VehDepartureDT;
+            string VehOfficerName;
+            string VehIDTowed;
+            string VehIDTowing;
+            long VehCatTowed;
+            long VehCatTowing;
+            string VehTowingCom;
+            string VehEMASTCReport;
+            string VehCPBLLOT;
+            long VehTowingType;
+      };
+      typedef sequence<T_ELS_VehInfo> T_ELS_VehInfo_Seq;
+
+      struct T_ELS {
+             long ELSID;
+             long Detector;
+             string OtherDetector;
+             long Direction;
+
+             long long StartDT;
+             long long EndDT;
+
+             float UpstreamRP;
+             float DownstreamRP;
+
+             float KBUpstreamRP;//added for EMAS KB, Nov. 26, 2004, Chen Gang
+             float KBDownstreamRP;//added for EMAS KB, Nov. 26, 2004, Chen Gang
+
+             string Comment;
+
+             long SHDir1;
+             long Lane1Dir1;
+             long Lane2Dir1;
+             long Lane3Dir1;
+             long Lane4Dir1;
+             long Lane5Dir1;
+
+             long SHDir2;
+             long Lane1Dir2;
+             long Lane2Dir2;
+             long Lane3Dir2;
+             long Lane4Dir2;
+             long Lane5Dir2;
+
+             long EventType;
+             long EventQualif;
+             long long ExCode;
+             long long CauseELS;
+             long LocType;
+             string LocEquip;
+             string LocCode;
+
+             long Simulated;
+             string CaptureImage;
+             string PTZ;
+
+             //added to save GIS info to EMAS DB, Nov. 26, 2004, Chen Gang
+             long Zone_ID;
+             long IR_ID;
+             float St_Pt_X;
+             float St_Pt_Y;
+             float End_Pt_X;
+             float End_Pt_Y;
+             //end
+
+             T_ELS_Partner_Seq Partners;
+             T_ELS_VehInfo_Seq Vehicles;
+             any  els_type;
+      };
+      typedef sequence<T_ELS> T_ELS_Seq;
+
+      struct T_ELS_Accident {
+             long ELSID;
+             long RoadState;
+             long AccType;
+             string AccTypeOther;
+
+             long NumKilled;
+             long NumSeriousInjury;
+             long  NumSlightInjury;
+
+             string DamageGov;
+             long AccDangerType;
+             string AccDangerOTher;
+             long long DTRemShd;
+      };
+
+      struct T_ELS_Roadwork{
+             long ELSID;
+             string Permit;
+             string Contractor;
+             string Supervisor;
+             string Handphone;
+
+             long RoadworkType;
+             string MaintComment;
+             string RepairComment;
+             string TypeOther;
+      };
+
+      struct T_ELS_VehicleBreakdown{
+             long ELSID;
+             long BreakType;
+             string BreakTypeOther;
+
+             long DangerType;
+             string DangerTypeOther;
+             string DamageVeh;
+             long long DTRemShd;
+      };
+
+      struct T_ELS_UnattendedVehicle{
+             long ELSID;
+             string Valuables;
+             long Clearance;
+             string TPID;
+             long DangerType;
+             string DangerTypeOther;
+             string Others;
+             string DamGov;
+             long long DTRemShd;
+      };
+
+      struct T_ELS_Weather{
+             long ELSID;
+             long Condition;
+             long Event;
+             long Opinion;
+             long Visibility;
+      };
+
+      struct T_ELS_Obstacle {
+             long ELSID;
+             long ObjectType;
+             long long RemovalDT;
+             string Other;
+      };
+
+      struct T_ELS_SlowTraffic{
+             long ELSID;
+             long TrafficState;
+             long CongestionLength;
+      };
+
+      struct T_ELS_Roadblock{
+             long ELSID;
+      };
+
+      struct T_ELS_Misc{
+             long ELSID;
+      };
+
+      struct T_ELS_Diversion{
+             long ELSID;
+      };
+
+//      struct T_ELS_Demonstration {
+//             long ELSID;
+//             long DemoType;
+//             long State;
+//      };
+
+//      struct T_ELS_Convoy {
+//             long ELSID;
+//             long ConvoyType;
+//             long TrafficState;
+//      };
+
+//      struct T_ELS_StrayAnimal{
+//             long ELSID;
+//             long long CaptureDT;
+//             string Description;
+//             long Comment;
+//             string AnimalType;
+//             string AnimalColor;
+//             unsigned short AnimalHeight;
+//      };
+
+      struct T_TID {
+             long expway_code;
+             long category_label;
+             long Inhibition;
+             long seq_No;
+             string Line1;
+             string Line2;
+             string Line1A;
+             string Line2A;
+             unsigned short GraphicCode;
+             unsigned short Flashing;
+      };
+      typedef sequence<T_TID> T_TID_Seq;
+
+      struct T_TMD {
+             long expway_code;
+             long category_label;
+             long Inhibition;
+             long seq_No;
+             string Line1;
+             string Line2;
+             string Line1A;
+             string Line2A;
+             unsigned short GraphicCode;
+             unsigned short Flashing;
+      };
+      typedef sequence<T_TMD> T_TMD_Seq;
+
+      struct T_TED {
+             long expway_code;
+             long category_label;
+             long Inhibition;
+             long seq_No;
+             string Line1;
+             string Line2;
+             string Line3;
+             string Line1A;
+             string Line2A;
+             string Line3A;
+      };
+      typedef sequence<T_TED> T_TED_Seq;
+
+      struct T_TTD {
+             long expway_code;
+             long  category_label;
+             long Inhibition;
+             long seq_No;
+             string Line1;
+             string Line1A;
+             string Line1B;
+      };
+      typedef sequence<T_TTD> T_TTD_Seq;
+
+      struct T_CMD {
+             long SCNID;
+             string equipmentid;
+             string AttrCode;
+             string AttrValue;
+             short Delay;
+             short Confirm;
+      };
+      typedef sequence<T_CMD> T_CMD_Seq;
+
+      struct T_SCN{
+            long SCNID;
+            string Description;
+            long	Inhibition;
+            long	Fire;
+            long Deactivation;
+            T_CMD_Seq CmdList;
+      };
+      typedef sequence<T_SCN> T_SCN_Seq;
+
+      struct T_SCN_PROG{
+             unsigned short PROGID;
+             unsigned short SCNID;
+             long long ScheduleDT;
+             unsigned short FreqType;
+             unsigned short Freq;
+      };
+      typedef sequence<T_SCN_PROG> T_SCN_PROG_Seq;
+
+
+      //next structure
+      struct IR_Label_Struct{
+             short label_id;
+             short label_pos;
+             string label_desc;
+      };
+      typedef sequence<IR_Label_Struct> IR_Label_Struct_Seq;
+
+      struct Recipient_Struct{
+             long mr;
+             string name;
+             string fname;
+             string nbfax;
+             string nbpager;
+             string nbtel1;
+             string nbtel2;
+             string nbtel3;
+             string grplabel;
+             string diflabel;
+      };
+      typedef sequence<Recipient_Struct> Recipient_Struct_Seq;
+
+      struct TestData{
+        string name;
+        float salary;
+      };
+      typedef sequence<TestData> TestData_Seq;
+};

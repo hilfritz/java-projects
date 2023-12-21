@@ -1,0 +1,18 @@
+#include "oi_tcs_data.idl"
+
+module itransport{
+	module oim{
+		module oie{
+			module corba{
+				interface TCS_OI_Interface {
+					long TCO_Ping();
+					long TCO_TCS_Link_Down();
+					long TCO_TCS_Link_Up();
+					long TCO_Tech_Alarm(in itransport::Tech_Alarm_TCSSeq alarms);
+					long TCO_Traffic_Measure(in itransport::TCSTrafficMeasureSeq trafficMeasures);
+					long TCO_Hist_Traffic_Measure(in itransport::TCSTrafficMeasureSeq trafficMeasures);
+				};
+			};
+		};
+	};
+};

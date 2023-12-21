@@ -1,0 +1,48 @@
+<?xml version = '1.0'?>
+<styleSheetDocument xmlns="http://xmlns.oracle.com/uix/style" documentVersion="1078850669968">
+
+
+<laf name="dc_blaf"/>
+
+    <styleSheet>
+      <style name="DarkBackground">
+        <property name="background-color">#336699</property>
+      </style>
+  
+      <style name="DarkAccentBackground">
+        <property name="background-color">#cccc99</property>
+      </style>
+  
+      <style name="TextBackground">
+        <property name="background-color">#ffffff</property>
+      </style>
+  
+      <style name="TextForeground">
+        <property name="color">#000000</property>
+      </style>
+  
+      <style name="DefaultFont">
+         <property name="font-family">Arial</property>
+         <property name="font-size">8pt</property>
+       </style>
+  
+      <style name="LinkForeground">
+        <property name="color">#663300</property>
+      </style>
+
+  
+    </styleSheet>
+  
+    <styleSheet platforms="windows" browsers="ie" versions="5">
+      <style name="DefaultFont">
+        <property name="font-size">8pt</property>
+      </style>
+     </styleSheet>
+  
+    <styleSheet platforms="windows" browsers="ie" versions="6">
+      <style name="DefaultFont">
+        <property name="font-size">8pt</property>
+      </style>
+     </styleSheet>
+  
+</styleSheetDocument>

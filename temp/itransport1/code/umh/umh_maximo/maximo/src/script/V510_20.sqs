@@ -1,0 +1,19 @@
+/*
+	Project Name: Release 5.1
+	Script Name:  V510_20.sqs
+	Description : Need to add the customclass to the safetyplanid field.
+	Specification Name/Bug Number(Issue Number) : 025907cr
+	Create Index : No
+*/
+
+/************** Modify Column on WOSAFETYPLAN Table **************/
+
+
+update maxsyscolscfg set customclassname = 'psdi.app.workorder.FldWoSafetyPlanSafetyPlanId' where tbname = 'WOSAFETYPLAN' and name = 'SAFETYPLANID'
+go
+
+
+update maxsyscolumns2 set customclassname = 'psdi.app.workorder.FldWoSafetyPlanSafetyPlanId' where tbname = 'WOSAFETYPLAN' and name = 'SAFETYPLANID'
+go
+
+

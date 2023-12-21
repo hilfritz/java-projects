@@ -1,0 +1,498 @@
+<!ENTITY % SPECIAL_ELEMENTS     "Graph | ImageControl | HTMLAppletControl | HTMLImageControl | HTMLPlugInControl">
+<!ENTITY % FRAMES               "Flow | Frame">
+<!ENTITY % DATA_CONTROLS        "CurrencyControl | DateTimeControl | DoubleControl |
+                                 IntegerControl | LabelControl | TextControl | 
+								 PageNumberControl | TextualControl">
+<!ENTITY % GRAPHIC_CONTROLS     "EllipseControl | LineControl | RectangleControl">
+<!ENTITY % CONTROLS             "%DATA_CONTROLS; | %GRAPHIC_CONTROLS; | BrowserScriptingControl">
+
+<!ENTITY % BOOLEAN              "(True | False)">
+<!ENTITY % RGB					"CDATA">
+<!ENTITY % COLOR                "%RGB;">
+<!ENTITY % VPLACEMENT           "(AlignTop | AlignMiddle | AlignBottom)">
+<!ENTITY % HPLACEMENT           "(AlignLeft | AlignCenter | AlignRight | Justified)">
+<!ENTITY % CLIPSTYLE            "(ClipTrailing | ClipLeading | ShowOverflowChar)">
+<!ENTITY % PENSTYLE             "(SingleLine | DashLine | DotLine | DashDotLine |
+                                  DashDotDotLine | NullLine | InsideFrameBorder |
+                                  ShortDotLine | DoubleLine)">
+<!ENTITY % LINEBREAK            "(WordWrap | ObsoleteTruncation | CharacterWrap |
+                                  TruncateLines)">
+<!ENTITY % CURSOR               "(ArrowCursor | ActiveCursor | IBeamCursor | WaitCursor |
+                                  CrossCursor | UpArrowCursor | SizeCursor | IconCursor |
+                                  SizeNWSECursor | SizeNESWCursor | SizeWECursor |
+                                  SizeNSCursor | SizeAllCursor | NoCursor |
+                                  AppStartingCursor | HandCursor | QuestionCursor)">
+
+<!ENTITY % FONT
+"Font.FaceName  CDATA  #REQUIRED
+Font.Size  CDATA  #REQUIRED 
+Font.Color  %COLOR; #REQUIRED
+Font.Bold  %BOOLEAN;  #REQUIRED
+Font.Italic  %BOOLEAN;  #REQUIRED
+Font.StrikeThrough  %BOOLEAN;  #REQUIRED
+Font.Underline  %BOOLEAN;  #REQUIRED">
+
+<!ENTITY % LINESTYLE
+"LineStyle.Width CDATA  #REQUIRED 
+LineStyle.Pen  %PENSTYLE; #REQUIRED 
+LineStyle.Color %COLOR; #REQUIRED">
+
+<!ENTITY % BORDERSTYLE
+"Border.Width CDATA  #REQUIRED 
+Border.Pen  %PENSTYLE; #REQUIRED 
+Border.Color %COLOR; #REQUIRED">
+
+<!ENTITY % TEXTPLACEMENT
+"TextPlacement.FillPattern CDATA #REQUIRED
+TextPlacement.Horizontal %HPLACEMENT; #REQUIRED
+TextPlacement.Vertical %VPLACEMENT; #REQUIRED
+TextPlacement.MultiLine %BOOLEAN; #REQUIRED
+TextPlacement.Clip %CLIPSTYLE; #REQUIRED
+TextPlacement.Ellipsis %BOOLEAN; #REQUIRED
+TextPlacement.WordWrap %LINEBREAK; #REQUIRED">
+
+<!ENTITY % BROWSERCLIPPINGSTYLE    "(NoClipping | AutoScrollbar | Scrollbar |
+									ClipToControlSize) #REQUIRED">
+
+<!ENTITY % MARGINS
+"Margins.Left CDATA #REQUIRED
+Margins.Top CDATA #REQUIRED
+Margins.Right CDATA #REQUIRED
+Margins.Bottom CDATA #REQUIRED">
+
+<!ENTITY % ROUNDING
+"Rounding.X CDATA #REQUIRED
+Rounding.Y CDATA #REQUIRED">
+
+<!ENTITY % SHADOW
+"Shadow.Width CDATA #REQUIRED
+Shadow.Height CDATA #REQUIRED
+Shadow.Color %COLOR; #REQUIRED">
+
+<!ENTITY % POSITION
+"Position.X CDATA #REQUIRED
+Position.Y CDATA #REQUIRED
+AbsPosition.X CDATA #REQUIRED
+AbsPosition.Y CDATA #REQUIRED">
+
+<!ENTITY % ENDPOSITION
+"EndPosition.X CDATA #REQUIRED
+EndPosition.Y CDATA #REQUIRED
+AbsEndPosition.X CDATA #REQUIRED
+AbsEndPosition.Y CDATA #REQUIRED">
+
+<!ENTITY % SIZE
+"Size.Width CDATA #REQUIRED
+Size.Height CDATA #REQUIRED">
+
+<!ENTITY % ATTR_RECTS
+"%POSITION;
+%SIZE;">
+
+<!ENTITY % ATTR_GRAPHIC_CONTROLS
+"FillColor %COLOR; #REQUIRED
+%LINESTYLE;
+%ATTR_RECTS;">
+
+<!ENTITY % ATTR_FRAMES
+"%MARGINS;
+%ROUNDING;
+%BORDERSTYLE;
+%ATTR_RECTS;
+BackgroundColor %COLOR; #REQUIRED">
+
+<!ENTITY % ATTR_STATIC_TEXT_CONTROL
+"AFCClass CDATA #REQUIRED
+ClassName CDATA #REQUIRED
+ClassId CDATA #REQUIRED
+CursorShape %CURSOR; #REQUIRED
+HelpURL CDATA #REQUIRED
+BalloonHelp CDATA ''
+ObjectId CDATA #REQUIRED
+SearchAlias CDATA #REQUIRED
+SearchTag CDATA ''
+Searchable %BOOLEAN; #REQUIRED
+Selectable %BOOLEAN; #REQUIRED
+ShowWhenViewing %BOOLEAN; #REQUIRED
+ShowWhenPrinting %BOOLEAN; #REQUIRED
+ShowInDHTML %BOOLEAN; ''
+ShowInPDF %BOOLEAN; ''">
+
+<!ENTITY % ATTR_ALL_COMPONENTS
+"%ATTR_STATIC_TEXT_CONTROL;
+LinkTo CDATA ''
+LinkType CDATA 'Unrecognized'
+LinkTarget CDATA ''">
+
+<!ENTITY % ATTR_DATA_CONTROLS
+"BackgroundColor %COLOR; #REQUIRED
+%BORDERSTYLE;
+%FONT;
+%ATTR_RECTS;
+Format CDATA #REQUIRED
+Unformatted CDATA #REQUIRED
+%TEXTPLACEMENT;">
+
+<!ENTITY % HTML_MARGINSPACE
+"HSPACE CDATA #REQUIRED
+VSPACE CDATA #REQUIRED" >
+
+<!ENTITY % HTML_ALIGNMENT
+"Align (None | Top | Middle | Bottom | TextTop | AbsMiddle | AbsBottom | Left | Right) #REQUIRED" >
+
+<!ENTITY % HTML_PARAMS
+"ParamList CDATA #REQUIRED" >
+
+<!ENTITY % HTML_MAPTYPE
+"IsMap (None | Client | Server) #REQUIRED" >
+
+<!--
+**********************************************************************
+ELEMENT: ReportFragment
+COMMENT: This is the wrapper element for all Actuate report 
+		 fragments, starting from a report, a page, a frame or a control. 
+**********************************************************************
+-->
+
+<!ELEMENT GlobalDHTML (#PCDATA)>
+
+<!ELEMENT ReportFragment ((Report| Page | SubPage
+          |%FRAMES;|%CONTROLS;|%SPECIAL_ELEMENTS;)* | GlobalDHTML) >
+<!ATTLIST ReportFragment
+DTDVersion CDATA #FIXED "1.0"
+AFCVersion CDATA #REQUIRED >
+
+<!--
+**********************************************************************
+ELEMENT: Page
+COMMENT: This be a page in the report 
+**********************************************************************
+-->
+
+<!ELEMENT Page ( %FRAMES; | %CONTROLS; | %SPECIAL_ELEMENTS; )*  >
+<!ATTLIST Page  
+%ATTR_ALL_COMPONENTS;
+%BORDERSTYLE;
+%ATTR_RECTS;
+PageNum CDATA #REQUIRED
+BackgroundColor %COLOR; #REQUIRED >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: SubPage
+COMMENT: A sub-page can be contained by a flow. A page cannot. 
+**********************************************************************
+-->
+
+<!ELEMENT SubPage (%FRAMES; | %CONTROLS; | %SPECIAL_ELEMENTS; )*  >
+<!ATTLIST SubPage  
+%ATTR_ALL_COMPONENTS;
+%BORDERSTYLE;
+%ATTR_RECTS;
+BackgroundColor %COLOR; #REQUIRED
+%MARGINS;
+%ROUNDING; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: Report
+COMMENT: This represents an entire Actuate Report 
+**********************************************************************
+-->
+
+<!ELEMENT Report (Page)*>
+<!ATTLIST Report  
+AFCClass CDATA #REQUIRED
+ClassName CDATA #REQUIRED
+ObjectId CDATA #REQUIRED >
+
+
+
+
+<!--
+**********************************************************************
+ELEMENT: CurrencyControl
+**********************************************************************
+-->
+
+<!ELEMENT CurrencyControl (#PCDATA)   >
+<!ATTLIST CurrencyControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: DateTimeControl
+**********************************************************************
+-->
+
+<!ELEMENT DateTimeControl (#PCDATA)   >
+<!ATTLIST DateTimeControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: DoubleControl
+**********************************************************************
+-->
+
+<!ELEMENT DoubleControl (#PCDATA)   >
+<!ATTLIST DoubleControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: EllipseControl
+**********************************************************************
+-->
+
+<!ELEMENT EllipseControl EMPTY  >
+<!ATTLIST EllipseControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_GRAPHIC_CONTROLS; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: Flow
+COMMENT: Any flow 
+**********************************************************************
+-->
+
+<!ELEMENT Flow (SubPage | %FRAMES; | %CONTROLS; | %SPECIAL_ELEMENTS;)*  >
+<!ATTLIST Flow  
+%ATTR_ALL_COMPONENTS;
+%ROUNDING;
+%BORDERSTYLE;
+%ATTR_RECTS;
+BackgroundColor %COLOR; #REQUIRED
+Margins.Left CDATA "0"
+Margins.Top CDATA "0"
+Margins.Right CDATA "0"
+Margins.Bottom CDATA "0" >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: Frame
+**********************************************************************
+-->
+
+<!ELEMENT FrameHeaderDHTML	(#PCDATA)>
+<!ELEMENT FrameFooterDHTML	(#PCDATA)>
+
+<!ELEMENT Frame ((%FRAMES; | %CONTROLS; | %SPECIAL_ELEMENTS;)* |
+				FrameHeaderDHTML | FrameFooterDHTML)>
+<!ATTLIST Frame  
+%ATTR_ALL_COMPONENTS;
+%ATTR_FRAMES;
+%SHADOW; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: Graph
+**********************************************************************
+-->
+
+<!ELEMENT Graph EMPTY  >
+<!ATTLIST Graph  
+%ATTR_ALL_COMPONENTS;
+%ATTR_RECTS;
+IsHotChart %BOOLEAN; "False"
+GraphURL CDATA #REQUIRED >
+
+<!--
+**********************************************************************
+ELEMENT: ImageControl
+**********************************************************************
+-->
+
+<!ELEMENT ImageControl EMPTY  >
+<!ATTLIST ImageControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_RECTS;
+ImageURL CDATA #REQUIRED >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: IntegerControl
+**********************************************************************
+-->
+
+<!ELEMENT IntegerControl (#PCDATA) >
+<!ATTLIST IntegerControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: LabelControl
+**********************************************************************
+-->
+
+<!ELEMENT LabelControl ANY >
+<!ATTLIST LabelControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: BrowserScriptingControl
+**********************************************************************
+-->
+
+<!ELEMENT BrowserScriptingControl ANY >
+<!ATTLIST BrowserScriptingControl  
+%ATTR_STATIC_TEXT_CONTROL;
+BackgroundColor %COLOR; #REQUIRED
+%BORDERSTYLE;
+%FONT;
+%ATTR_RECTS;
+%TEXTPLACEMENT;
+AlternateText CDATA ''
+DebugOption %BOOLEAN; #REQUIRED
+BrowserClipping %BROWSERCLIPPINGSTYLE;>
+
+
+
+
+<!--
+**********************************************************************
+ELEMENT: LineControl
+**********************************************************************
+-->
+
+<!ELEMENT LineControl EMPTY >
+<!ATTLIST LineControl  
+%ATTR_ALL_COMPONENTS;
+%LINESTYLE;
+%POSITION;
+%ENDPOSITION; >
+
+
+<!--
+**********************************************************************
+ELEMENT: PageNumberControl
+**********************************************************************
+-->
+
+<!ELEMENT PageNumberControl (#PCDATA) >
+<!ATTLIST PageNumberControl
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+<!--
+**********************************************************************
+ELEMENT: RectangleControl
+**********************************************************************
+-->
+
+<!ELEMENT RectangleControl EMPTY >
+<!ATTLIST RectangleControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_GRAPHIC_CONTROLS;
+%ROUNDING; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: TextControl
+**********************************************************************
+-->
+
+<!ELEMENT TextControl ANY >
+<!ATTLIST TextControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+
+<!--
+**********************************************************************
+ELEMENT: TextualControl
+**********************************************************************
+-->
+
+<!ELEMENT TextualControl ANY >
+<!ATTLIST TextualControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_DATA_CONTROLS; >
+
+
+<!--
+**********************************************************************
+ELEMENT: HTMLAppletControl
+**********************************************************************
+-->
+
+<!ELEMENT HTMLAppletControl EMPTY >
+<!ATTLIST HTMLAppletControl
+%ATTR_ALL_COMPONENTS;
+%ATTR_RECTS; 
+%HTML_MARGINSPACE;
+%HTML_ALIGNMENT;
+%HTML_PARAMS;
+CodeName CDATA #REQUIRED
+CodeBase CDATA #REQUIRED 
+Alt CDATA #REQUIRED >
+
+
+<!--
+**********************************************************************
+ELEMENT: HTMLImageControl
+**********************************************************************
+-->
+
+<!ELEMENT HTMLImageControl EMPTY  >
+<!ATTLIST HTMLImageControl  
+%ATTR_ALL_COMPONENTS;
+%ATTR_RECTS;
+%HTML_MARGINSPACE;
+%HTML_ALIGNMENT;
+LowSrc CDATA #REQUIRED
+ImageURL CDATA #REQUIRED 
+Alt CDATA #REQUIRED
+%HTML_MAPTYPE; >
+
+
+<!--
+**********************************************************************
+ELEMENT: HTMLPlugInControl
+**********************************************************************
+-->
+
+<!ELEMENT HTMLPlugInControl EMPTY >
+<!ATTLIST HTMLPlugInControl
+%ATTR_ALL_COMPONENTS;
+%ATTR_RECTS; 
+%HTML_MARGINSPACE;
+%HTML_ALIGNMENT;
+%HTML_PARAMS;
+SourceURL CDATA #IMPLIED
+MimeType CDATA #IMPLIED
+PlugInPage CDATA #IMPLIED 
+Hidden %BOOLEAN; "False" >

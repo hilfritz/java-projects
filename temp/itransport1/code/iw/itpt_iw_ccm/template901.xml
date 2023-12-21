@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template type="tsp" id="901" name="TSP (1 picto)">
+<size height="48" width="48" />
+<background id="0" />
+<textlines>
+</textlines>
+<pictures>
+<picture id="1">
+<size height="48" width="48" />
+<position x="0" y="0" />
+</picture>
+</pictures>
+</template>

@@ -1,0 +1,10 @@
+module itransport {
+struct ERPTrafficMeasure{
+               long long dateTime;
+               long LinkID;
+               long AverageSpeed;
+               long Volume;
+               float Occupancy;
+          };
+         typedef sequence<ERPTrafficMeasure> ERPTrafficMeasureSeq   ;
+};

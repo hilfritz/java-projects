@@ -1,0 +1,143 @@
+module UMH{
+
+	// Common sequence types
+	typedef sequence<string>	Seq_String;
+
+	// Generic structure for alarm open
+	struct	GenericAlarmOpen{
+		long long	RptTime;
+		long long	AlarmStartTime;
+		string	AssetCode;
+		string	RptFailureClass;
+		string	RptProblemCode;
+		string	AlarmID;
+		string	WODesc;
+		string	Remarks;
+		string	RptBy;
+		short	Origin;
+		string	CallerName;
+		string  	CallerContactNo;
+		long long	CallerTime;
+		string	CSOName;
+		boolean	ConfirmFlag;
+		short	WOPriority;
+	};
+
+	// Generic structure for alarm close
+	struct GenericAlarmClose{
+		Seq_String	WOIDs;
+		long long		AlarmCloseTime;
+	};
+
+	struct FTPDone{
+		long long		MsgSentDateTime;
+		Seq_String	Filenames;
+	};
+
+	struct SMSRecv{
+		long long	RecvDateTime;
+		string	Msg;
+	};
+
+	struct ShutdownSignal{
+		long long	ShutdownDateTime;
+		short	Status;
+	};
+
+	struct EqptStatus{
+		long long	DetDateTime;
+		string	EqptCode;
+		boolean	Status;
+	};
+
+	typedef GenericAlarmOpen	dupListOrgAlarm;
+
+	struct DupAlarmWOList{
+
+		dupListOrgAlarm	AlarmObj;
+		Seq_String	WOIDs;
+	};
+
+	struct WO{
+		string	WOID;
+		string	ParentWOID;
+		short	WOHierarchy;
+		string	Status;
+		long long	StatusTime;
+		string	EqptCode;
+		string	LocCode;
+		string	RptFailureClass;
+		string	RptProblemCode;
+		string	FailureClass;
+		string	ProblemCode;
+		string	WODesc;
+		string	AlarmID;
+		string	Remarks;
+		long long	ProblemOccurredTime;
+		string	ContractorID;
+		short	WOPriority;
+		long	FaultOnsiteIndicator;
+                string  CallerName;
+                string  CallerContactNo;
+                long long CallerTime;
+                string  CSOName;
+                long long AlarmCloseTime;
+	};
+
+	struct FTPRetry{
+		Seq_String	Filenames;
+	};
+
+	struct SMSSend{
+		string		Msg;
+		Seq_String	PhoneNos;
+	};
+
+	// Specific alarm types
+	typedef GenericAlarmOpen	EMASAlarmOpen;
+	typedef GenericAlarmOpen	GLIDEAlarmOpen;
+        typedef GenericAlarmOpen	AlarmOpen;
+	typedef GenericAlarmClose	GLIDEAlarmClose;
+        typedef GenericAlarmClose	AlarmClose;
+
+	// UMH interface sequence types
+	typedef sequence<EMASAlarmOpen> 	Seq_EMASAlarmOpen;
+	typedef sequence<GLIDEAlarmOpen> 	Seq_GLIDEAlarmOpen;
+	typedef sequence<GLIDEAlarmClose> 	Seq_GLIDEAlarmClose;
+	typedef sequence<FTPDone> 			Seq_FTPDone;
+	typedef sequence<SMSRecv> 			Seq_SMSRecv;
+	typedef sequence<ShutdownSignal> 	Seq_ShutdownSignal;
+	typedef sequence<EqptStatus> 		Seq_EqptStatus;
+        typedef sequence<AlarmOpen>		Seq_AlarmOpen;
+	typedef sequence<AlarmClose>		Seq_AlarmClose;
+
+
+	// i-transport interface sequence types
+	typedef sequence<DupAlarmWOList> 	Seq_DupAlarmWOList;
+	typedef sequence<WO> 			Seq_WO;
+	typedef sequence<FTPRetry> 			Seq_FTPRetry;
+	typedef sequence<SMSSend>			Seq_SMSSend;
+
+	interface ITPT_UMH{
+		boolean	ITPT_UMH_EMALARMOPEN(in Seq_EMASAlarmOpen EMAlarmOpenArray);
+		boolean	ITPT_UMH_GLALARMOPEN(in Seq_GLIDEAlarmOpen GLAlarmOpenArray);
+		boolean	ITPT_UMH_GLALARMCLOSE(in Seq_GLIDEAlarmClose GLAlarmCloseArray);
+		boolean	ITPT_UMH_FTPDONE(in Seq_FTPDone FTPDoneArray);
+		boolean	ITPT_UMH_SMS(in Seq_SMSRecv SMSRecvArray);
+		boolean	ITPT_UMH_SHUTDOWN(in Seq_ShutdownSignal ShutdownSignalArray);
+		boolean	ITPT_UMH_PING();
+		boolean	ITPT_UMH_EQPSTATUS(in Seq_EqptStatus EqptStatusArray);
+		boolean	ITPT_UMH_LOGIN(in string UserID, in string EncPwd );
+		boolean	ITPT_UMH_ALARMOPEN(in Seq_AlarmOpen AlarmOpenArray);
+		boolean	ITPT_UMH_ALARMCLOSE(in Seq_AlarmClose AlarmCloseArray);
+	};
+
+	interface UMH_ITPT{
+		boolean	UMH_ITPT_DUP_ALARM_LIST(in Seq_DupAlarmWOList DupAlarmWOListArray);
+		boolean	UMH_ITPT_WO(in Seq_WO WOArray);
+		boolean	UMH_ITPT_FTPRETRY(in Seq_FTPRetry FTPRetryArray);
+		boolean	UMH_ITPT_SMS(in Seq_SMSSend SMSSendArray);
+		boolean	UMH_ITPT_PING();
+		boolean	UMH_ITPT_LOGIN(in string UserID, in string EncPwd);
+	};
+};

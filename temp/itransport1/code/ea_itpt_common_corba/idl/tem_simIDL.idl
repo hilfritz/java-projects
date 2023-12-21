@@ -1,0 +1,61 @@
+#include "itransportIDL.idl"
+
+module itransport {
+
+module sim {
+
+typedef sequence<structSIMIR> SIMIRList;
+
+struct structSIMIRIP
+{
+long ir_id;
+IPCmdList tem_ip;
+};
+typedef sequence<structSIMIRIP> SIMIRIPList;
+
+module corba {
+
+interface TEM_SIM {
+
+boolean IS_SIMRequest (
+	in long req_id, 
+	in string req_type,
+	in long long start_time,
+	in long duration,
+	in long Range_length,
+	in string linkid_list,
+	in string irlength_list,
+	in string disttoupnode_list,
+	in string zoneid_list,
+	in structSIMIR inc,
+	in IPCmdList tem_ip
+);
+
+
+boolean IS_MSIMRequest (
+	in long req_id, 
+	in string req_type, 
+	in long long start_time, 
+	in long duration, 
+	in long Range_length,
+	in string linkid_list,
+	in string irlength_list,
+	in string disttoupnode_list,
+	in string zoneid_list,
+	in SIMIRList inc_list, 
+	in SIMIRIPList tem_ip_list
+);
+
+
+boolean IS_IP (
+	in long ir_id, 
+	in long ip_id, 
+	in long long gen_date, 
+	in itransport::IPCmdList cmd_list, 
+	in long glideRelatedIPFlag
+);
+
+};
+};
+};
+};

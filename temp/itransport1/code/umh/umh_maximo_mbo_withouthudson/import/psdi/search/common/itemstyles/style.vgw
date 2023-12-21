@@ -1,0 +1,15 @@
+# $Id: style.vgw,v 1.1.2.2 1999/12/02 04:16:54 bmiller Exp $
+# Copyright (C) 1987-1999 Verity, Inc.
+#
+# Verity gateways definition file
+#
+
+$control:1
+
+gateway:
+{
+  $include vgwfsys.vgw
+
+}
+
+$$

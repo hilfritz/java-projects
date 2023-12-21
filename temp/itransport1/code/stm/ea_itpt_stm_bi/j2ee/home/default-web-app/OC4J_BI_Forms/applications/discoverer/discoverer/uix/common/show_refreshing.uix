@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui">
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui"
+               xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+      </provider>
+      <contents>
+        <document>
+          <metaContainer>
+            <head title="${uix.data.nls.portlet_refreshing}"/>
+          </metaContainer>
+          <contents>
+            <script>
+              <contents>var interval = "";                
+                var timerTime = 30;
+
+                function startInterval(time)
+                {                  
+                  timerTime = time;
+                  interval = window.setInterval("tTimer()",1000);
+                  document.getElementById('refreshTime').style.visibility = 'visible';
+                  document.getElementById('refreshingText').style.visibility = 'visible';                  
+                  doucment.getElementById('refreshPageLinkText').style.visibility = 'hidden';
+                  document.getElementById('refreshPageLink').style.visibility = 'hidden';
+                }
+                
+                function stopInterval()
+                {
+                  window.clearInterval (interval);
+                  interval="";
+                }
+                
+                function tTimer()
+                {                  
+                  timerTime--;                  
+                    
+                  document.getElementById('refreshTime').innerHTML = getFormattedTimeString(timerTime);
+                                    
+                  if (timerTime == -1)
+                  {
+                    stopInterval();
+                    document.getElementById('refreshTime').style.visibility = 'hidden';
+                    document.getElementById('refreshingText').style.visibility = 'hidden';                    
+                    doucment.getElementById('refreshPageLinkText').style.visibility = 'visible';
+                    document.getElementById('refreshPageLink').style.visibility = 'visible';
+                  }
+                }                                
+                
+                function getFormattedTimeString(timeToFormat)
+                {
+                  var currentMinutes = Math.floor(timeToFormat/60);
+		              var currentMinutesText = currentMinutes;
+		              if(currentMinutes &lt; 10)
+		              {
+		                currentMinutesText = '0' + currentMinutes;  
+		              }
+		                    
+		              var currentSeconds = Math.floor(timeToFormat%60);
+		              var currentSecondsText = currentSeconds;
+		              if(currentSeconds &lt; 10)
+		              {
+		                currentSecondsText = '0' + currentSeconds;
+		              }
+		                    		                    
+                  var currentTimeText = currentMinutesText + ':' + currentSecondsText;
+                  return currentTimeText;
+                }</contents>
+            </script>
+            <body>
+              <contents>
+                <header text="${uix.data.nls.portlet_refreshing}"
+                        messageType="warning">
+                  <contents>
+                    <rowLayout width="100%">
+                      <contents>
+                        <styledText id="refreshingText" name="refreshingText"
+                                    styleClass="OraInstructionText"
+                                    text="${uix.data.nls.portlet_refreshing_with_query_estimate}"
+                                    rendered="${uix.eventResult.hasQueryEstimate}"/>
+                        <styledText id="refreshTime" name="refreshTime"
+                                    styleClass="OraDataText"
+                                    rendered="${uix.eventResult.hasQueryEstimate}">
+                          <contents>
+                            <script generatesContent="true">
+                              <contents>
+                                <rawText text="${uix.eventResult.initialTimeJScript}"/>
+                              </contents>
+                            </script>
+                          </contents>
+                        </styledText>
+                      </contents>
+                    </rowLayout>
+                    <rowLayout width="100%">
+                      <contents>
+                        <styledText id="refreshPageLinkText"
+                                    name="refreshPageLinkText"
+                                    styleClass="OraInstructionText"
+                                    text="${uix.eventResult.portletRefreshLinkText}"/>
+                      </contents>
+                    </rowLayout>
+                    <rowLayout width="100%">
+                      <contents>
+                        <link id="refreshPageLink" 
+                              name="refreshPageLink"
+                              destination="${uix.data.contextData.portalBaseURL}"
+                              text="${uix.eventResult.portletRefreshLink}"
+                              shortDesc="${uix.eventResult.portletRefreshLink}"/>
+                      </contents>
+                    </rowLayout>
+                    <script>
+                      <contents>
+                        <rawText text="${uix.eventResult.startIntervalJScript}"
+                                 rendered="${uix.eventResult.hasQueryEstimate}"/>
+                      </contents>
+                    </script>
+                  </contents>
+                </header>
+              </contents>
+            </body>
+          </contents>
+        </document>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.CacheRefreshingData"
+              method="loadCacheRefreshingPage"/>
+    </event>
+  </handlers>
+</page>

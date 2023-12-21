@@ -1,0 +1,569 @@
+<!-- These are the styles applied to all pages. -->
+
+<!-- Font size, margins, padding, etc. are done in pixels.  Note sizes 1 thru 14 all look the same -->
+
+<!-- Colors used in style sheet
+	#CC6600 - (orange) for the star (help text)
+	#336699 - (dark blue) for off tabs, navbar menu, navbar headers,  cart text, table title text
+	#84A3C1 - (slate blue) color for table tab header and menu highlight
+	#999999 - (mid gray) for Menu/Action Bar, table scroll bar, table buttonrow
+	#CCCCCC - (gray) for gridlines in table, borders in forms, current row for table, disabled option color
+	# - () for form background, selected table tab, header background
+	#000000 - (black)
+	#FFFFFF - (white) background color for table cells, tab off color, navbar
+	#FFF5C5 - (pale yellow) table row focus
+
+-->
+
+	<!-- classes for login screen  -->
+table.login {font-size:12px; color:#FFFFFF;}
+a.loginlinks:link {color: #FF9900; text-decoration: none}
+a.loginlinks:active {color: #FF9900; text-decoration: none}
+a.loginlinks:visited {color: #FF9900; text-decoration: none}
+a.loginlinks:hover {color: #FF9900; text-decoration: none}
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- defaults for PAGE -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+body {margin:0px; padding:0px; background-color:white; font-family:Arial,Helvetica,sans-serif; font-size:11px;}
+body.startcenter {margin:0px; padding:0px; background-color:white; font-family:Arial,Helvetica,sans-serif; font-size:11px;  }
+
+<!-- Link found on self service apps -->
+.viewreport:link {color: #CC6600; font-size: 11px; text-decoration: underline;}
+.viewreport:visited {color: #CC6600; font-size: 11px; text-decoration: none;}
+
+<!-- headings -->
+h1 {text-align:center; font-family:Arial,Helvetica,sans-serif; font-size:16px}
+h2 {font-family:Arial,Helvetica,sans-serif; font-size:14px}
+h3 {color:#336699; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:13px}
+h4 {  font-family: Arial, Helvetica, sans-serif; font-size: 18px; letter-spacing: 5px; position: absolute; left: 247px; top: 325px; color: #336699}
+
+<!-- text within a form -->
+p {font-family:Arial,Helvetica,sans-serif; font-size:11px; padding-left:1px}
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for the NAVIGATION BAR -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+table.bgnavbar {background-color: #305F90; color: #C9E3F2; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold; background-image: url(../images/bg_navbar.gif); background-repeat: no-repeat; background-position: right top; line-height: 27px}
+td.bgnavbar {background-color: #305F90; color: #C9E3F2; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold; background-image: url(../images/bg_navbar.gif); background-repeat: no-repeat; background-position: right top; line-height: 27px}
+td.txtbreadcrumbs {color: #C9E3F2; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal}
+td.txtappname {color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold}
+a.txtbreadcrumbs:link {color: #C9E3F2; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal;}
+a.txtbreadcrumbs:active {color: #C9E3F2; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal;}
+a.txtbreadcrumbs:visited {color: #C9E3F2; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal;}
+span.txtbreadcrumbs {color: #C9E3F2; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal;}
+
+td.menubardivider {padding-top: 0px; padding-right: 8px; padding-bottom: 0px; padding-left: 8px}
+td.menubarlinkbtn {color:#FFFFFF; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:11px; padding-top: 0px; padding-right: 3px; padding-bottom: 0px; padding-left: 6px}
+input.navmenu {color:white; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:10px; border:1px solid #000000 }
+
+td.navrowmessage {color:#FFCC00; font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:bold; text-align: center; vertical-align: middle}
+span.navrowmessage {color:#FFCC00; font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:bold; text-align: center; vertical-align: middle}
+
+<!-- Classes for the app toolbar row -->
+td.bgtoolbar { line-height: 10px; border-top:1px solid #FFFFFF; border-bottom:1px solid #7F878F;  filter: progid:DXImageTransform.Microsoft.Gradient(gradientType=0,startColorStr='#B7BFC6',endColorStr='#E5E8EB');}
+td.hdrtoolbar {font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal; color: #333333; vertical-align:middle}
+
+<!-- Classes for the app tabs -->
+td.navtabrow {background-color:#E8E3D9; text-align:bottom; font-family:Arial,Helvetica,sans-serif; font-size:10px; background-image: url(../images/bg_navtabrow.gif); background-repeat: repeat-x; line-height: 19px}
+td.navtabon{background-color:#FFFFFF; text-align:center; font-family:Arial,Helvetica,sans-serif; color:#CC6600; font-size:12px; font-style: normal; line-height: 19px; font-weight: bold; background-image: url(../images/img_formtab_bgon.gif); }
+td.navtaboff{background-color:#E8E3D9; text-align:center; font-family:Arial,Helvetica,sans-serif; color:#333333; font-size:12px; font-style: normal; font-weight: normal; line-height: 19px; background-image: url(../images/img_formtab_bgoff.gif); background-repeat: repeat-x; }
+td.navtabspace{background-color:#E8E3D9; background-image: url(../images/bg_navtabspace.gif); background-repeat: repeat; line-height: 1px}
+
+.tabspan { cursor:hand;width:100%;overflow:hidden }
+.tabspanon {  padding-left:15; padding-right:15  } 
+.tabspanoff {  padding-left:15; padding-right:15  } 
+
+td.navborder{background-color:#FFFFFF; border-style:solid; border-width: 0px 0px 2px 0px}
+
+<!-- Class for the space between app tabs and search page -->
+td.mainspace {font-size:6px}
+
+<!-- links for  go to , help and exit text -->
+a.powerwhite:link {font-weight:bold; color:white; text-decoration:none}
+a.powerwhite:active {font-weight:bold; color:white; text-decoration:none}
+a.powerwhite:visited {font-weight:bold; color:white; text-decoration:none}
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for the WIZARD BAR -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+table.wizardbar{font:bold Arial,Helvetica,sans-serif; text-align:center}
+
+td.stepcomplete{font-size:12px; background-color:#84A3C1; padding:5; text_align:center; }
+td.stepcurrent{font-size:12px; color:#336699; background-color:#EDEDED;  padding:5; text_align:center; }
+td.stepincomplete{font-size:12px; color:white; background-color:#84A3C1; padding:5; text_align:center; }
+
+.wizard_bar {background-color: #EDEDED; border:1 solid #999999; padding: 0}
+
+a.stepcomplete:link {font-size:12px; color:white; text-decoration:none}
+a.stepcomplete:active {font-size:12px; color:white; text-decoration:none}
+a.stepcomplete:visited {font-size:12px; color:white; text-decoration:none}
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for FORMS -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<!-- Used for field lables -->
+p.prompt {text-align:right; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:11px; cursor:default}
+
+p.checkprompt {text-align:right; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:11px; cursor:default }
+
+span.prompt {text-align:right; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:11px; cursor:default}
+p.promptleft {text-align:left; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:11px; cursor:default}
+p.bold {font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:11px; cursor:default}
+img.appimage {border:false }
+
+	<!-- Used for table section headings separators WE CAN PROBABLY GET RID OF THIS AFTER FORMS ARE CONVERTED -->
+td.text {font-family:Arial,Helvetica,sans-serif; font-size:11px}
+
+	<!-- Used for title text - titles within the section on the form being displayed -->
+p.title {color:#336699; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:13px}
+td.title {color:#336699; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:13px}
+
+	<!-- input fields -->
+input {font-family:Arial,Helvetica,sans-serif; font-size:11px; border:1px solid #7B91A5; padding-left:2px; }
+.readonlyFALSE {font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#000000; readonly:false; border:1px solid #7B91A5; background-color: #FFFFFF }
+.readonlyTRUE {font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#333333; readonly:true;  border:1px solid #7B91A5; background-color: #F4F4F4 }
+input.readonlycbFALSE { border:0px; readonly:false; width:13; height:13; position:absolute; top:3; left:4 }
+input.readonlycbTRUE { border:0px; readonly:true; width:13; height:13; position:absolute; top:3; left:4 }
+input.unboundcheckbox { border:0px; readonly:false; width:13; height:13;  position:relative; top: 3; left:4 }
+
+.readonlyrbFALSE {font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#000000; readonly:false; cursor:hand; border:0px solid #7B91A5 }
+.readonlyrbTRUE {font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#336699; readonly:true; cursor:default;  border:0px solid #7B91A5}
+.hasfocus { background-color: #F5F0D5 }
+
+
+.checkboximage { position:absolute; top:3; left:4; height:13; width: 13; }
+.ubcheckboximage { position:absolute; left:4; top:8; height:13; width: 13; }
+.tbcheckboximage { position:absolute; left:4; top:6; height:13; width: 13; }
+.tbrowcheckboximage { position:absolute; left:4; top:3; height:13; width: 13; }
+.selectrowcheckcolumn { position:relative; overflow:hidden; width:20; height:16; }
+.selectrowcheckheaderInput { border:0px; width:13; height:13; position:absolute; top:2; left:4 }
+.selectrowcheckheader { position:relative; overflow:hidden; width:13; height:13; top:2; left:2}
+
+
+		<!-- input images -->
+input.detailimageLD {cursor:hand; border: 0}
+input.detailimageLDreadonlyTRUE {cursor:hand; border: 0}
+input.detailimageLU {cursor:hand; border: 0}
+input.detailimageLUreadonlyTRUE {cursor:hand; border: 0}
+input.detailimageDM {cursor:hand; border: 0}
+input.detailimageDMreadonlyTRUE {cursor:hand; border: 0}
+input.toolbarbutton {cursor:hand; border: 0}
+
+	<!-- combo boxes on forms -->
+select {font-family:Arial,Helvetica,sans-serif; font-size:11px}
+
+	<!-- on screen help text -->
+td.help {font-family:Arial,Helvetica,sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #666666;}
+td.helpspace {font-size:4px}
+.helpgrid {background-color: white; border:1 solid #9C9C98; position:relative; left:14; width:980px; padding: 1}
+
+	<!-- required fields -->
+p.reqfield {font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; color: #CC6600; cursor: default}
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for Buttons -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+.button {color: #336699 ; font-family:Arial,Helvetica,sans-serif; font-size:12px; text-decoration: none; padding-top:2}
+.buttondiv {border: 0 ; top: 2 }
+.buttonrow {border: 0 ; height: 22; background-color: #CCCCCC }
+.buttonimage {top: 2}
+.defaultbuttondiv {border: 0; margin-bottom: 0 ;top: 2}
+.defaultbutton {color: #336699 ; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:12px; text-decoration: none; padding-top:2 }
+.defaultbuttonimage {top: 2}
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for grids -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+.grid_border {background-color: #EDEEED; border:1 solid #9C9C98; padding: 1}
+.grid {background-color: #EDEEED}
+.gridtitle {color:#336699; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:13px; cursor: default }
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for TABLES -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<!-- table defaults -->
+table {border-width:0px 0px 1px 1px ; CELLPADDING:0; font-family:Arial,Helvetica,sans-serif; font-size:12px}
+table th {font-family:Arial,Helvetica,sans-serif; font-size:12px}
+table td {font-family:Arial,Helvetica,sans-serif; font-size:12px; border-width:1px 1px 0px 0px; cursor: default}
+table caption {font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:12px}
+
+	<!-- classes for user registration -->
+p.userhelptext {text-align:left; color:#336699; font-family:Arial,Helvetica,sans-serif; font-size:11px; cursor:default}
+span.reqfield {font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; color: #CC6600}
+td.txtbody1 {font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #000000}
+
+
+	<!-- classes for table tabs -->
+td.tabletabon{background-image: url(../images/img_tabletab_on_bg.gif);text-align:center; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:bold}
+td.tabletaboff{background-image: url(../images/img_tabletab_off_bg.gif);text-align:center; font-family:Arial,Helvetica,sans-serif; font-size:12px}
+td.subtabspace{visibility:hidden;font-size:1px}
+td.tabletabtitle { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight:bold; color:#336699; align:left} 
+
+	<!-- class for row of buttons (if any)at the bottom of tables  -->
+table.buttonrow {background-color:#CCCCCC; font-family:Arial,Helvetica,sans-serif; font-size:12px}
+
+	<!-- power app form class - with border around table -->
+table.formbackgrnd {font-family:Arial,Helvetica,sans-serif; font-size:11px; border-color:#CCCCCC; border-style:solid; border-width:2px 2px 2px 2px; padding:10}
+div.formbackgrnd {font-family:Arial,Helvetica,sans-serif; font-size:11px; background-color:#EDEDED; border-color:#CCCCCC; border-style:solid; border-width:1px 1px 1px 1px; padding:10; margin:16px; width:975px}
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for LINKS -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<!-- link colors -->
+a:link {color:black}
+a:active {color:black}
+a:visited {color:black}
+
+	<!-- class to display links on unselected (off) form tabs -->
+a.offtab:link {font-weight: normal; color: #333333; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal}
+a.offtab:active {font-weight: normal; color: #333333; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal }
+a.offtab:visited {font-weight: normal; color: #333333; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal}
+a.offtab:hover {font-weight: normal; color: #CC6600; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal }
+
+<!-- class to display links on unselected subtabs(off) form tabs -->
+a.offsubtab:link {font-weight: normal; color: white; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal}
+a.offsubtab:active {font-weight: normal; color: white; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal}
+a.offsubtab:visited {font-weight: normal; color: white; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal}
+a.offsubtab:hover {font-weight: normal; color: #CC6600; text-decoration:none; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal}
+
+	<!-- class to display text on selected (on) form tabs -->
+p.navtabon {font-weight:bold; color:#CC6600; text-decoration:none}
+p.tabletabon {font-weight:bold; color: #CC6600; text-decoration:none}
+
+a.white:link {font-weight:bold; color:white}
+a.white:active {font-weight:bold; color:white}
+a.white:visited {font-weight:bold; color:white}
+
+a.blue:link {font-weight:bold; color:#336699}
+a.blue:active {font-weight:bold; color:#336699}
+a.blue:visited {font-weight:bold; color:#336699}
+
+a.scrollnum:link {font-weight:bold; color:#336699}
+a.scrollnum:active {font-weight:bold; color:#336699; text-decoration:none}
+a.scrollnum:visited {color:#829FB}
+
+a.applink:link {font-weight:normal; font-size:11;color: #C9E3F2;}
+a.applink:active {font-weight:normal; font-size:11;color: #C9E3F2;}
+a.applink:visited {font-weight:normal; font-size:11;color: #C9E3F2;}
+span.applink {font-weight:normal; font-size:11; color: #C9E3F2;}
+
+
+a.assetletter:link {font-weight:bold; font-size:11 ; color:black; text-decoration:underline; font-family:Arial,Helvetica,sans-serif}
+a.assetletter:active {font-weight:bold; font-size:11 ; color:336699; text-decoration:underline; font-family:Arial,Helvetica,sans-serif}
+a.assetletter:visited {font-weight:bold; font-size:11 ; color:black; text-decoration:underline; font-family:Arial,Helvetica,sans-serif}
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for LinkDocs Tree -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+img.linkdocs { height:20 ; border:0; verticalAlign:middle }
+div.linkdocs { position:block; cursor:default; font-size:12 }
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+
+	<!-- Classes for Drilldown -->
+.drilldownLine 		{ border:1px transparent; font-size:12;text-decoration:none; font-weight:normal; padding-left:2; padding-right:2; }
+.drilldownOverFlowLine { color:#CC6600 }
+.drilldownLineSel	{ border:1px solid #999999; background-color: #D4DCE9; position:relative; top:1; padding-left:4; padding-right:4; }
+.drilldownLineover	{ border:1px solid #999999; background-color: #FFFFFF; position:relative; left:-1; padding-left:2; padding-right:2;}
+.drilldownLineSelover { border:1px solid #999999; background-color: #E7E7E7; position:relative; top:1; padding-left:4; padding-right:4; }
+
+.drillimg { height:20 ; border:0; verticalAlign:middle }
+.drilldiv { position:block; cursor:default; font-size:12 }
+.drillimglevel { cursor:default; filter:progid:DXImageTransform.Microsoft.Glow(Color=#FFFFFF,Strength=2); }
+.drillimglevelover { cursor:default; filter:progid:DXImageTransform.Microsoft.Glow(Color=#84A3C1,Strength=2); }
+
+.drillimgselect { cursor:hand }
+.drillimgselectover { cursor:hand }
+
+.drillSep { cursor: hand }
+.drillkey { cursor:hand; color:#000000 }
+.drilleqloc { cursor:hand; color:#262B96 }
+.drilldesc { cursor:hand; color:#020880 }
+
+
+.DrillLegend { border:0px solid #7B91A5; font-size:11; width:230; font-weight:normal; text-align:left }
+.drillStatus { background-color:#E7E7E7; color:#000000; border:1px solid #999999;border-top:1px solid #999999; padding-left:4; position:absolute; height:16; left:230; width:740; top:485; filter: progid:DXImageTransform.Microsoft.Gradient(gradientType=0,startColorStr='#EDEDED',endColorStr='#C0C0C0'); }
+
+.drilldownTreeFrame 	{ position:absolute; height:425; left:230; width:738; top:59; border:1px solid #7B91A5 }
+.drilldownTreebody		{
+	background-color:#F8F8F8;
+	background-repeat:no-repeat;
+	background-attachment: fixed;
+	scrollbar-track-color:#DEDEDE;
+	scrollbar-3dlight-color:#909090;
+	scrollbar-darkshadow-color:#909090;
+	scrollbar-highlight-color:#E7E7E7;
+	scrollbar-shadow-color:#E7E7E7;
+	scrollbar-arrow-color:#3F59B8;
+	scrollbar-face-color:#E7E7E7;
+	background-position:center center;
+	margin-top:12;
+    filter: progid:DXImageTransform.Microsoft.Gradient(gradientType=1,startColorStr='#FFFFFF',endColorStr='#E7E7E7')
+    progid:DXImageTransform.Microsoft.Gradient(gradientType=0,startColorStr='#FFFFFF',endColorStr='#E7E7E7');;
+	 }
+
+	<!-- Classes for menus -->
+div.DetailMenu {position:absolute; background:#EDEDED; z-index:11; padding:1; border:1px solid #999999 color:black; filter:alpha(opacity=50,enabled=1); }
+div.DetailMenu_inner {position:relative; left:1; padding:1;  border-top:1px dotted #C0C0C0 ; padding-left:5px; cursor:hand; color:black }
+div.DetailMenu_inner_on {position:relative; left:1; background:#FFFFFF; padding:1; border-top:1px dotted #C0C0C0; padding-left:5px; cursor:hand; color:#CC6600 }
+img.DetailMenu {position:relative; top: 3; cursor:hand}
+span.DetailMenu {position:relative; font-family:Arial,Helvetica,sans-serif; font-size:12px; left:8; cursor:hand }
+
+div.gotoMenu {position:absolute; background:#EDEDED; z-index:11; padding:1; color:black; border:1px solid #999999; cursor:hand; }
+div.gotoMenu_inner {position:relative; left:1; border-top:1px dotted #C0C0C0; padding:1; padding-left:5px; cursor:hand; color:black; HIDEFOCUS }
+div.gotoMenu_inner_on {position:relative; left:1; background:#FFFFFF;  border-top:1px dotted #C0C0C0; padding:1; padding-left:5px; cursor:hand; color:#CC6600; HIDEFOCUS }
+img.gotoMenu {position:relative; top: 3; cursor:hand}
+span.gotoMenu {position:relative; font-family:Arial,Helvetica,sans-serif; font-size:13px; left:8; cursor:hand }
+
+
+div.StartMenu {position:absolute; background:#EDEDED; z-index:12;  border:1px solid #999999; cursor:hand; filter:alpha(opacity=50,enabled=1);  }
+div.StartMenu_inner {position:absolute; left:1; border-top:1px dotted #C0C0C0; padding-left:5px; cursor:hand; color:black }
+div.StartMenu_inner_on {position:absolute; left:1; background:#FFFFFF;  border-top:1px dotted #C0C0C0; padding-left:5px; cursor:hand; color:#CC6600 }
+img.StartMenu {position:relative; top: 3; cursor:hand}
+span.StartMenu {position:relative; font-family:Arial,Helvetica,sans-serif; font-size:12px; left:8; cursor:hand }
+
+
+.listbox	{
+	cursor: default;
+	position: absolute;
+	display:block;
+	top: 0;
+	left: 0;
+	background-color: #FFFFFF;
+	border: 1px solid #7B91A5;
+	font-size: 8pt;
+	font-family: Arial;
+	scrollbar-track-color:#DEDEDE;
+	scrollbar-3dlight-color:#909090;
+	scrollbar-darkshadow-color:#909090;
+	scrollbar-highlight-color:#E7E7E7;
+	scrollbar-shadow-color:#E7E7E7;
+	scrollbar-arrow-color:#3F59B8;
+	scrollbar-face-color:#E7E7E7;
+	width:140px;
+	height:0px;
+	overflow: auto;
+	overflowX: visible;
+	z-Index:15;
+		}
+
+.listboxItem { cursor:hand; width:100%; background-Color:#FFFFFF; color:#000000;padding-left: 2; border:0px solid #EDEDED; border-bottom:0px dotted #C0C0C0; padding-left:2 }
+.listboxItemOver { cursor:hand; width:100%; background-Color:#FFFFFF; color:#000000;padding-left: 2; border:0px solid #EDEDED; border-bottom:0px dotted #C0C0C0; padding-left:2 }
+.listboxItemSel { cursor:default; width:100%; background-Color:#336699; color:#FFFFFF;padding-left: 2; border-top:1px solid #000000; border-bottom:1px solid #000000; padding-left:2; filter: progid:DXImageTransform.Microsoft.Gradient(gradientType=0,startColorStr='#25496B',endColorStr='#6A9ECE'); }
+.listboxItemSelOver { cursor:default; width:100%; background-Color:#336699; color:#FFFFFF;padding-left: 2; border-top:1px solid #000000; border-top:1px solid #000000; padding-left:2; filter: progid:DXImageTransform.Microsoft.Gradient(gradientType=0,startColorStr='#25496B',endColorStr='#6A9ECE'); }
+
+
+.dropmenu	{
+	cursor: default;
+	display:none;
+	cursor: hand;
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-top: "1px solid #909090";
+	border-left: "1px solid #595959";
+	border-right: "1px solid #000000";
+	border-bottom: "1px solid #000000";
+	font-size: 8pt;
+	font-family: Arial;
+	scrollbar-track-color:#DEDEDE;
+	scrollbar-3dlight-color:#909090;
+	scrollbar-darkshadow-color:#909090;
+	scrollbar-highlight-color:#E7E7E7;
+	scrollbar-shadow-color:#E7E7E7;
+	scrollbar-arrow-color:#000000;
+	scrollbar-face-color:#E7E7E7;
+	width:100px;
+	height:100px;
+	overflow:auto;
+	overflowX:visible;
+	z-Index:20;
+		}
+
+.dropmenuField { cursor:default; position:relative; }
+.dropmenuImage { position:relative;left:-20;top:3;border:0px;cursor:default; hidefocus:true }
+
+.dropmenuItem { cursor:default; width:100%; background-Color: #EDEDED; color:#000000;  font-weight:normal;height:20; padding: 1;}
+.dropmenuItemOver { cursor:default; width:100%; background-Color:#FFFFFF; color:#CC6600; font-weight:normal;height:20; border:1px solid black; border-left: 0px; border-right: 0px; padding-right: 1; padding-left: 1;}
+
+.dropitemdiv { cursor:default; position:relative;background-Color:#FFFFFF; }
+.dropitemdivsep { cursor:default; position:relative;background-Color:#FFFFFF; border-top:1px solid #C0C0C0}
+
+
+<!-- Classes for StartCenters -->
+.startcentertitle {color:#336699; font-weight:bold; font-family:Arial; font-size:36px; position:absolute; cursor:default; top:80; left:500; }
+.startcenterMAXIMOLarge {position:absolute; top:70; left:160 ; cursor:default }
+.startcentermodule { color:#336699; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:12px; position:absolute; cursor:hand; width:120}
+.startcentercircle {position:absolute; top:131; left:53 ; cursor:default}
+.startcentermodulehover { color:#84A3C1; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:12px; position:absolute; cursor:hand; width:120}
+.startcenterwelcome { color:#336699; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:12px }
+
+<!-- Classes for the MENU BAR (top right links) on Start Center Homepage -->
+
+table.navmenuschome {  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold; color: #336699; align: right; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px}
+a.menubarschome:link {font-weight: bold; color: #336699; text-decoration: none}
+a.menubarschome:active {font-weight: bold; color: #336699; text-decoration: none}
+a.menubarschome:visited {font-weight: bold; color: #336699; text-decoration: none}
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for KPI StartCenter Page -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+a.kpihdr1:link { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; color: #000000; text-decoration: none}
+a.kpihdr1:active { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; color: #000000; text-decoration: none}
+a.kpihdr1:visited { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; color: #000000; text-decoration: none}
+a.kpihdr1:hover { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; color: #000000; text-decoration: none}
+
+a.kpihdr2:link { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #666666; text-decoration: none}
+a.kpihdr2:active { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #666666; text-decoration: none}
+a.kpihdr2:visited { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #666666; text-decoration: none}
+a.kpihdr2:hover { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #666666; text-decoration: none}
+
+.kpibggridline1 {  background-color: #CCCCCC; height:1}
+.kpitxthdr1 { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; color: #000000}
+.kpihdr1 {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; color: #000000}
+.kpihdr2 {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #666666}
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for Item Assembly Structure Page -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+.bggridline1 {  background-color: #999999}
+.txtmsg1 { font-size: 10pt; color: #000000; font-family: Arial, Helvetica, sans-serif ; font-weight: normal; background-color: #FFFFFF}
+.txtmsg7 { font-size: 12px; color: #336699; font-family: Arial, Helvetica, sans-serif ; font-weight: bold}
+
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for Spell Checker Dialog -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+.spellingError {color:#FF9900 }
+.spellingContext {border:1px solid #000000; background:#FFFFFF; width:450; height:40; font-size:11; text-align:center; display:block; overflow:auto; padding-left:10; padding-right:10 }
+span.contextInner { position:relative; top:8 }
+.problem { border:1px solid; width:200 }
+.changeto { width:200 }
+.suggestions { position:relative; width:200; top:4; border:1px solid }
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for popup Dialogs -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+body.dialog { background-color:#FFFFFF; scrollbar-track-color:#EDEDED; scrollbar-3dlight-color:#EDEDED; scrollbar-darkshadow-color:#EDEDED; scrollbar-highlight-color:#D4D4D4; scrollbar-shadow-color:#C0C0C0; scrollbar-arrow-color:#000000; scrollbar-face-color:#E7E7E7 }
+.dialog_grid_border {background-color: #FFFFFF; border:1 solid #C0C0C0; padding: 1}
+.dialog_grid {background-color: #FFFFFF }
+.dialog_gridtitle {color:#336699; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:13px; cursor: default }
+.dialog_button {color: #336699 ; font-family:Arial,Helvetica,sans-serif; font-size:12px; text-decoration: none; padding-top:2}
+.dialog_buttondiv {border: 0 ; top: 2 }
+.dialog_buttonrow {border: 0 ; height: 22; background-color: #EDEDED; border-top:1px solid #C0C0C0 }
+.dialog_buttonimage {top: 2}
+.dialog_defaultbuttondiv {border: 0; margin-bottom: 0 ;top: 2}
+.dialog_defaultbutton {color: #336699 ; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:12px; text-decoration: none; padding-top:2 }
+.dialog_defaultbuttonimage {top: 2}
+
+
+.dialogTitleBar { background-color: #80A0C0 }
+.dialogTitleText { background-color: #80A0C0; color: #FFFFFF }
+
+.dialogButtonBar { background-color: #C0C0C0 }
+.dialogButtonText { color: #FFFFFF; text-decoration: none }
+
+.bar{background:#336699; width:100%; height:25px; border-top:1px solid #99CCFF; border-bottom:1px solid #000000; }
+.desbar{background:#FFFFFF; width:100%; padding: 10px; border-top:1px solid #CCCCCC; border-bottom:1px solid #000000; color:black; font-size:8pt;}
+.title{font-size:13pt; color:white; padding-left:10px; }
+
+
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Classes for datelookup / valuelist Lookups -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+
+.textbutton {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; line-height: normal; font-weight: normal; color: #000000; text-decoration: none}
+a.textbutton:link {color: #000000; text-decoration: none}
+a.textbutton:active {color: #000000; text-decoration: none}
+a.textbutton:visited {color: #000000; text-decoration: none}
+a.textbutton:hover {color: #000000; text-decoration: none}
+
+.textbutton_bold {font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; line-height: normal; font-weight: bold; color: #000000; text-decoration: none}
+a.textbutton_bold:link {color: #000000; text-decoration: none}
+a.textbutton_bold:active {color: #000000; text-decoration: none}
+a.textbutton_bold:visited {color: #000000; text-decoration: none}
+a.textbutton_bold:hover {color: #000000; text-decoration: none}
+
+
+.textlink1 {  font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-style: normal; font-weight: normal; color: #FFFFFF}
+a.textlink1:link {color: #FFFFFF}
+a.textlink1:active {color: #FFFFFF}
+a.textlink1:visited {color: #FFFFFF}
+a.textlink1:hover {color: #FFFFFF}
+
+.textdate {  font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-style: normal; font-weight: normal; color: #000000; background-color: #FFFFFF}
+a.textdate:link {color: #000000; text-decoration: none}
+a.textdate:active {color: #FF9900; text-decoration: none}
+a.textdate:visited {color: #000000; text-decoration: none}
+a.textdate:hover {color: #FF9900; text-decoration: none}
+
+.textdate_current {  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold; color: #FF9900; background-color: #FFFFFF}
+a.textdate_current:link {color: #FF9900; text-decoration: none}
+a.textdate_current:active {color: #FF9900; text-decoration: none}
+a.textdate_current:visited {color: #FF9900; text-decoration: none}
+a.textdate_current:hover {color: #FF9900; text-decoration: none}
+
+
+.bggridline1 {  background-color: #999999}
+.bggridline2 {  background-color: #000000}
+.bggridlinedotted { line-height: 1px; background-image: url(../images/dottedline.gif); background-repeat: repeat-x; background-color: #FFFFFF}
+.bgcalendar { background-image: url(../images/bgtile_calendar.gif)}
+.bgtable2 {  background-color: #80A0C0}
+.bgtable1 {  background-color: #EDEDED}
+.textdatalabel_right {  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold; color: #000000; text-align: right}
+.textday {  font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-style: normal; font-weight: normal; color: #000000; background-color: #80A0C0}
+.textmessage1_centered {  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold; color: #336699; text-align: center}
+.textmessage2 {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #000000}
+.textmessage3_centered {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: normal; color: #336699; text-align: center}
+.textrequiredfield {  font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; color: #CC6600}
+.texttablecolumnlabel {  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: bold; color: #333333; background-color: #CCCCCC}
+.texttabledata {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #000000}
+.texttablenav {  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal; color: #000000}
+.texttitle1 {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; color: #FFFFFF}
+.texttitle1_bold {  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-weight: bold; color: #FFFFFF}
+
+
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+<!-- Temporary Classes WE CAN PROBABLY GET RID OF THIS AFTER FORMS ARE CONVERTED -->
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+	<!-- side menu color WE CAN PROBABLY GET RID OF THIS AFTER FORMS ARE CONVERTED -->
+table.menu {background-color:#84A3C1; font-family:Arial,Helvetica,sans-serif; font-size:12px}
+td.menutitle{color:white; font-family:Arial,Helvetica,sans-serif;  font-weight:bold; font-size:12px}
+
+
+div.mainmenu {cursor:default}
+
+td.boldtext {font-family:Arial,Helvetica,sans-serif;  font-weight:bold; color:black; font-size:11px}
+
+td.prompt {text-align:right; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:11px; cursor: default}
+img.actionDropDownMenuitem{width:16; height:16; vertical-align:middle;}
+
+div.workflowmap {overflow:scroll; margin-left:5px; height:370; width:960; border-top:#999999 1px solid; border-left:#999999 1px solid; scrollbar-track-color:#DEDEDE; scrollbar-3dlight-color:#909090; scrollbar-darkshadow-color:#909090; scrollbar-highlight-color:#E7E7E7; scrollbar-shadow-color:#E7E7E7; scrollbar-arrow-color:#3F59B8; scrollbar-face-color:#E7E7E7;}
+img.workflowimg {zoom:100%;}
+TEXTAREA.longdesc{top:80;width:930; font-size:11px;}
+TEXTAREA.default {font-size:11px;}
+.textdatalabel_left {  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: normal; font-weight: normal; color: #666666; text-align: left}
+div.wfhelptext_inbox{position:absolute; top:380; left:310; width:655;}
+div.wfhelptext_kpi{position:absolute; top:370; left:480; width:518;}
+@import "tablewindow.css";

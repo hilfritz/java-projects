@@ -1,0 +1,59 @@
+<% if (sessionUtil != null && sessionUtil.checkIsAdministrator()) { %>
+
+<%   
+	 /* Normal Admin User*/
+	 if (!sessionUtil.checkIsSpecialUser()) 
+	 { 
+	    List userMgmtList = sessionUtil.getAdminFunctionType(AdminFunctionTypeCode.USER_MANAGEMENT.getKey());
+		if (userMgmtList != null && userMgmtList.size() > 0) 
+		{ 
+  %>
+	<li><a class="expanded"><b><font size="2" color="#FFFF00" face="Arial">User Management</font></b></a>
+	<ul>
+    <%
+	       for (Iterator itr = userMgmtList.iterator(); itr.hasNext(); )
+	       {
+              StatAdminFunc statAdminFunc = (StatAdminFunc) itr.next();
+			  if ("Y".equalsIgnoreCase(statAdminFunc.getIsMenuDisplayable()))
+			  {
+    %>
+        <li class="normal"><a href="<%=request.getContextPath()%>/<%= statAdminFunc.getFuncPath() %>" target="main"><b><%= statAdminFunc.getFuncName() %></b></a></li>
+    <%        
+		      }
+	       }
+	    }
+    %>
+    </ul>
+	</li>
+<%  
+	} else { 
+    /* STATADMIN */
+%>
+    <li><a class="expanded"><b><font size="2" color="#FFFF00" face="Arial">User Management</font></b></a>
+	<ul>
+		<li class="normal"><a href="<%=request.getContextPath()%>/resetpass" target="main"><b>Reset Password</b></a></li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/newuser" target="main"><b>Create User</b></a></li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/viewusers" target="main"><b>View Users</b></a></li>
+	</ul>
+	</li>
+	<li><a class="expanded"><b><font size="2" color="#FFFF00" face="Arial">Group Management</font></b></a>
+	<ul>
+		<li class="normal"><a href="<%=request.getContextPath()%>/newgroup" target="main"><b>Create Group</b></a></li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/viewgroups" target="main"><b>View Groups</b></a></li>
+		<li class="normal">&nbsp;</li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/newfunction" target="main"><b>Create Function</b></a></li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/viewfunctions" target="main"><b>View Functions</b></a></li>
+		<li class="normal">&nbsp;</li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/newadminfunction" target="main"><b>Create Admin Function</b></a></li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/viewadminfunctions" target="main"><b>View Admin Functions</b></a></li>
+	</ul>
+	</li>
+	<li><a class="expanded"><b><font size="2" color="#FFFF00" face="Arial">Report Management</font></b></a>
+	<ul>
+		<li class="normal"><a href="<%=request.getContextPath()%>/newreporttype" target="main"><b>Create Report Type</b></a></li>
+		<li class="normal"><a href="<%=request.getContextPath()%>/viewreporttypes" target="main"><b>View Report Types</b></a></li>
+	</ul>
+	</li>
+<%   } 
+  }
+%>

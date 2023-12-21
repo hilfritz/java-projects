@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<parent>
+		<artifactId>itpt_corba_runnable_jar</artifactId>
+		<groupId>itransport</groupId>
+		<version>RP147-SNAPSHOT</version>
+		<relativePath>../pom-corba-runnable-jar.xml</relativePath>
+	</parent>
+
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>itransport.oim.intf_kpe</groupId>
+	<artifactId>itpt_oim_intf_kpe</artifactId>
+	<version>RP147-SNAPSHOT</version>
+
+	<properties>
+		<project.scriptTemplate>${basedir}/resources/templates/kpeintf_start.vm</project.scriptTemplate>
+		<project.dataTemplate>${basedir}/resources/templates/kpeintf.properties.vm</project.dataTemplate>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>visibroker-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>generate-java-files-from-idl-files</id>
+						<configuration>
+							<outputDirectory>target/generated</outputDirectory>
+							<sources>
+								<source>${project.idl.directory}/oi_emas_data.idl</source>
+								<source>${project.idl.directory}/oi_kpe_data.idl</source>
+								<source>${project.idl.directory}/oi_kpe_interface.idl</source>
+								<source>${project.idl.directory}/oi_kpe_itpms.idl</source>
+							</sources>
+							<includes />
+							<options />
+						</configuration>
+					</execution>
+				</executions>
+				<dependencies>
+					<dependency>
+						<groupId>com.borland.visibroker</groupId>
+						<artifactId>vbcdev</artifactId>
+						<version>5.2</version>
+					</dependency>
+					<dependency>
+						<groupId>com.borland.visibroker</groupId>
+						<artifactId>vbdev</artifactId>
+						<version>5.2</version>
+					</dependency>
+					<dependency>
+						<groupId>com.borland.visibroker</groupId>
+						<artifactId>vbjdev</artifactId>
+						<version>5.2</version>
+					</dependency>
+					<dependency>
+						<groupId>com.borland.visibroker</groupId>
+						<artifactId>vbjorb</artifactId>
+						<version>5.2</version>
+					</dependency>
+					<dependency>
+						<groupId>com.borland.visibroker</groupId>
+						<artifactId>vbsec</artifactId>
+						<version>5.2</version>
+					</dependency>
+					<dependency>
+						<groupId>com.borland.visibroker</groupId>
+						<artifactId>lm</artifactId>
+						<version>5.2</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+		</plugins>
+	</build>
+	<dependencies>
+		<!-- ESRI -->
+		<dependency>
+			<groupId>com.esri</groupId>
+			<artifactId>jsde_sdk</artifactId>
+			<version>8.3</version>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- Oracle (override existing because of problems under solaris with the 
+			ojdbc14 libraries) -->
+		<dependency>
+			<groupId>com.oracle</groupId>
+			<artifactId>ojdbc</artifactId>
+			<version>6-11.2.0.3.0</version>
+			<scope>compile</scope>
+		</dependency>
+
+
+		<!-- Visibroker -->
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbcdev</artifactId>
+			<version>5.2</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbdev</artifactId>
+			<version>5.2</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbjdev</artifactId>
+			<version>5.2</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbjorb</artifactId>
+			<version>5.2</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>jce1_2_1</artifactId>
+			<version>5.2</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.borland.visibroker</groupId>
+			<artifactId>vbsec</artifactId>
+			<version>5.2</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+</project>

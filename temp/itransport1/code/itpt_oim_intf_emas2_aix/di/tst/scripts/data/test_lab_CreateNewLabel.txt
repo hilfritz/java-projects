@@ -1,0 +1,8 @@
+# Test inputs for CreateNewLabel 
+######################################################################
+1			# tester command (1: test CreateNewLabel)
+1			# LabelTypeCode [int]
+1			# LabelID [int]
+HELLO			# Label [str64]
+1			# Position [int]
+0			# tester command (0: Exit)

@@ -1,0 +1,117 @@
+#include "oi_ea_data.idl"
+#include "ea_itpt.idl"
+#include "oi_emas2_data.idl"
+#include "oi_iw_data.idl"
+
+module itransport{
+module oim{
+module oie{
+module corba{
+interface EA_OI_Interface{
+	long EA_OI_Ping ();
+	long EA_OI_Tech_Alarm (in itransportEA::Tech_Alarm_EA_Seq alarmList);
+	long EA_OI_TechAlarm_Pending (in itransportEA::Tech_Alarm_EA_Seq alarmList);
+	long EA_OI_Traffic_Alert (in itransportEA::Traffic_Alert_EA alert);
+	long EA_OI_TrafficAlert_Pending (in itransportEA::TrafficAlertDataSeq alertlist);	
+	long EA_OI_Traffic_Measure (in itransportEA::EATrafficMeasureSeq tmList);
+	
+	long EA_OI_Equip_Status (in string classID, in itransportEA::EquipStatusDataSeq statusList);
+	long EA_OI_Equip_Status_InitialAll (in string systemID, in itransportEA::EquipStatusDataSeq statusList);
+	
+	long EA_OI_End_Of_InitialSending ();
+	long EA_OI_RemoteCtrl_Resp (in string execID, in string cmdID, in long execStatus) ;
+	long EA_OI_TravelTime_Update (in itransportEA::TravelTimeDataSeq ttList);
+	
+	long EA_OI_VMSMessage_Update (in string equipType, in string equipmentID, in itransportEA::VMSMsgData msg); 
+    
+	long EA_OI_PGSCarparkData_Set(in itransportEA::CMSInfoDataSeq carparkInfoList);
+	long EA_OI_LOS_Set(in itransportEA::LOSDataSeq losDataList);
+	long EA_OI_GLIDESiteArm_Set(in itransportEA::GLIDESiteArmDataSeq glideSiteArmDataList);
+	long EA_OI_AdjustedSpeed_Set ( in itransportEA::AdjustedSpeedDataSeq adjustedSpeedDataList);
+	long EA_OI_PGSPastCarparkData_Start( in long numOfCarparks);
+	long EA_OI_PGSPastCarparkData_End();
+	
+	long EA_OI_VMSMessage_InitialAll(in string systemID, in itransportEA::VMSMsgDataSeq vmsMsgDataList);
+	
+	long EA_OI_PGSPastCarparkData_Set(in itransportEA::CMSInfoDataSeq carparkInfoList);
+	long EA_OI_AlertSnapshot ( in string alertID, in itransportEA::AlertSnapshotData snapshot);
+	long EA_OI_PastTrafficMeasure_Start(in long numOfDetectors);
+	long EA_OI_PastTrafficMeasure_End();
+	long EA_OI_PastTrafficMeasure_Set(in itransportEA::EATrafficMeasureSeq tmList);
+	long EA_OI_LinkUp ();
+	long EA_OI_LinkDown ();
+}; //end of EA_OI_Interface
+}; // end of corba
+}; // end of oie
+
+
+
+module eaintf{
+module corba{
+interface OI_EA_Interface{
+	long OI_EA_Ping ();
+	long OI_EA_IR (inout itransportEA::IncidentData incidentData);
+	long OI_EA_IR_Finished (in long eaIncidentID);
+	long OI_EA_IR_SetList (in itransportEA::IncidentDataSeq  incidentData_Seq);
+	// for fallback mode
+	long OI_EA_IR_GetList (out itransportEA::IncidentDataSeq  incidentData_Seq);
+
+	long OI_EA_Equip_StatusAll_Poll ( in string systemID,  out itransportEA::EquipStatusDataSeq statusList);
+	long OI_EA_RemoteControl ( in string systemID, in string execID, in string cmdID, in itransportEA::RemoteCtrlData ctrlDetail);
+	long OI_EA_PP_Insert ( in itransportEA::PredefPlanData pp, out long eaPlanID);
+	long OI_EA_PP_Update (in itransportEA::PredefPlanData pp);
+	long OI_EA_PP_Delete (in long eaPlanID);
+	long OI_EA_PP_GetList ( out itransportEA::PredefPlanDataSeq ppList);
+	long OI_EA_VMSCate_Insert ( in short categoryID, in string categoryName);
+	long OI_EA_VMSCate_Update ( in short categoryID, in string categoryName);
+	long OI_EA_VMSCate_Delete ( in short categoryID);
+	
+	long OI_EA_VMSLibrary_Get (in short categoryID, in string equipType, in string corridorCode, out itransportEA::VMSMsgDataSeq msgList); 
+    
+    long OI_EA_VMSLibrary_Set (in short categoryID, in string equipType, in string corridorCode, in itransportEA::VMSMsgDataSeq msgList);
+    
+    long OI_EA_GetLibraryUpdate(in string equipType, in long long startTime, in long long endTime, out itransportEA::VMSMsgDataSeq msgList) ; 
+	
+	long OI_EA_Tech_Alarm_Ack (in string systemID, in string alarmID);
+	long OI_EA_Traffic_Alert_Ack ( in string alertID, in short status);
+	
+	long OI_EA_AlertSnapshot_Get (in string alertID);
+	// get the EA TT
+	long OI_EA_TravelTime_Get (in itransportEA::TravelTimeDataSeq ttList);
+	// get the EMAS TT
+	long OI_EA_TravelTime_Update (in itransportEA::TravelTimeDataSeq ttList);
+	long OI_EA_IR_Label_Update (in short labelCategory, in itransportEA::LabelDataSeq labelDataList);
+	
+	
+	long OI_EA_Tagging ( in string equipmentID, in short mode);
+	long OI_EA_FusedLinkSpeed_Set ( in itransportEA::FusedLinkSpeedDataSeq fusedLinkSpeedDataList);
+	
+	
+	long OI_EA_VMSMessage_Get ( in string equipType, in string equipmentID, out itransportEA::VMSMsgData msg);
+	
+	long OI_EA_PastTrafficMeasure_Get ( in long long startTime, in long long endTime);
+	
+	long OI_EA_PastTravelTime_Get ( in long long startTime, in long long endTime, out itransportEA::TravelTimeDataSeq ttList);
+	
+	long OI_EA_SystemSettings_Set ( in string configParamName, in string configParamValue);
+	long OI_EA_SystemSettings_Get ( in string configParamName, out string configParamValue);
+	
+	long OI_EA_PGSCarparkData_Get ( in string carparkID, out itransportEA::CMSInfoData carparkInfo);
+	long OI_EA_PGSPastCarparkData_Get ( in long long startTime, in long long endTime);
+	
+	long OI_EA_SitePlan_Set ( in itransportEA::SplitPlanStructSeq splitPlanStructList);
+	long OI_EA_SitePlan_Change ( in itransportEA::SitePlanStatusStructSeq sitePlanStatusStructList);
+	long OI_EA_PhaseTime_Changes ( in itransportEA::SitePhaseStatusStructSeq sitePhaseStatusStructList);
+	long OI_EA_CycleTime_Set ( in itransportEA::SMStructSeq smStructList);
+	long OI_EA_GLIDEArm_Volume_Set ( in itransportEA::GLIDEArmVolumeDataSeq glideArmVolumeDataList);
+
+	long OI_EA_PastTechAlarm_Get ( in string systemID, in long long startTime, in long long endTime, out itransportEA::TechAlarmDataSeq alarmList);
+	long OI_EA_PastTrafficAlert_Get ( in long long startTime, in long long endTime, out itransportEA::TrafficAlertDataSeq alertList);
+	long OI_EA_DefaultVMSMessage ( in string equipmentID, in itransportEA::VMSMsgData msg);
+	long OI_EA_Shutdown_Signal ( in long long shutdowndateTime, in short status);
+	long OI_EA_VMSDisplayAll_Poll ( in string systemID, out itransportEA::VMSMsgDataSeq msgList);
+};
+};
+};
+};
+};

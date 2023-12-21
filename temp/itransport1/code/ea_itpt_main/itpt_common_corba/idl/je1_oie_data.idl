@@ -1,0 +1,13 @@
+module itransport {
+struct JE1TrafficMeasure{
+        long long dateTime;
+        long LinkID;
+        float  averageSpeed;
+        long   Volume;
+        float Occupancy;
+
+          };
+         typedef sequence<JE1TrafficMeasure> JE1TrafficMeasureSeq   ;
+};
+
+

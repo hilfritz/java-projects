@@ -1,0 +1,30 @@
+// Decompiled by DJ v3.6.6.79 Copyright 2004 Atanas Neshkov  Date: 3/30/2005 5:52:53 PM
+// Home Page : http://members.fortunecity.com/neshkov/dj.html  - Check often for new version!
+// Decompiler options: packimports(3) 
+// Source File Name:   LoggerName.java
+
+package common.log;
+
+
+public class LoggerName
+{
+
+    public LoggerName()
+    {
+    }
+
+    static Class _mthclass$(String x0)
+    {
+        return Class.forName(x0);
+        ClassNotFoundException x1;
+        x1;
+        throw new NoClassDefFoundError(x1.getMessage());
+    }
+
+    public static final String NAME;
+
+    static 
+    {
+        NAME = (common.log.SimpleLogger.class).getName();
+    }
+}

@@ -1,0 +1,52 @@
+<!--
+    $Revision:   1.0  $
+    $Date:   Jun 16 2000 14:29:52  $
+    Open Applications Group DTD
+    Copyright 1998, All Rights Reserved
+
+    $Name: show_prodsearch_001.dtd $
+
+cmk	6.1.0	12/27/98	Initial Relase
+
+	Structure Overview
+
+	SHOW_PRODSEARCH (PRODSEARCH)
+		PRODSEARCH ()
+
+	Notes
+
+-->
+
+<!-- ==================================================== -->
+<!ENTITY % DOMAINS SYSTEM "oagis_domains.dtd">
+%DOMAINS;
+
+<!ENTITY % FIELDS SYSTEM "oagis_fields.dtd">
+%FIELDS;
+
+<!ENTITY % FIELDS2 SYSTEM "psdi_fields.dtd">
+%FIELDS2;
+
+<!ENTITY % SEGMENTS SYSTEM "oagis_segments.dtd">
+%SEGMENTS;
+
+<!-- ==================================================== -->
+
+<!ELEMENT SHOW_PRODSEARCH_001 (CNTROLAREA, DATAAREA+)>
+
+    <!ATTLIST VERB value CDATA #FIXED "SHOW">
+    <!ATTLIST NOUN value CDATA #FIXED "PRODSEARCH">
+    <!ATTLIST REVISION value CDATA #FIXED "001">
+
+    <!ELEMENT DATAAREA (SHOW_PRODSEARCH)>
+
+        <!ELEMENT SHOW_PRODSEARCH (PRODSEARCHHDR, PRODSEARCHLIN*)>
+
+	    <!ELEMENT PRODSEARCHHDR (SENDER, DATETIME, PSDI.RECS_RETURND, PSDI.RECS_AVAIL, PSDI.LAST_REC_KEY)>
+            <!ELEMENT PRODSEARCHLIN (ITEM, ITEMDESC?,ITEMTYPE?,
+	                  PSDI.CATALOGNUM, PSDI.MODELNUM, PSDI.MANUFACTURER,
+			  OPERAMT, QUANTITY, PSDI.INTERCHANGE, PSDI.OPTIONALS,
+			  USERAREA?)>
+
+
+

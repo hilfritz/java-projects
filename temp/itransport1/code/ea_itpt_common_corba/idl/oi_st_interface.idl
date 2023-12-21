@@ -1,0 +1,73 @@
+#include "oi_st_data.idl"
+#include "oi_emas_data.idl"
+#include "oi_st_itpms.idl"
+#include "oi_emas2_data.idl"
+
+module itransport{
+ module oim{
+  module oie{
+   module corba{
+     interface ST_OI_Interface {
+
+long SO_Ping();
+long SO_LinkDown();
+long SO_LinkUp();
+long SO_Equipment_Refresh(in string equipmentID);
+long SO_Data_Ready();
+long SO_Traffic_Measure(in STTrafficMeasureSeq tmList);
+long SO_Traffic_Alert(in Traffic_Alert_ST alert);
+long SO_Tech_Alarm(in Tech_Alarm_ST alarm);
+long SO_Reading_Alarm(in Reading_Alarm_ST alarm);
+long SO_VMS_Message(in string equipmentID, in string textDisplay);
+long SO_RemoteCtrl_Resp (in string execID,in long stepNum, in long retValue);
+long SO_TechAlarm_Pending (in Tech_Alarm_ST_Seq alarmList) ;
+long SO_ReadingAlarm_Pending (in Reading_Alarm_ST_Seq alarmList) ;
+long SO_TrafficAlert_Pending(in Traffic_Alert_ST_Seq alertList);
+ };
+ };
+};
+
+
+module stintf{
+module corba {
+  interface OI_ST_Interface {
+
+long OS_Ping();
+oneway void OS_ShutDown();
+long OS_IR(in T_ELS ELS);
+long OS_AP_Request(in long stincidentID, out ActionPlan_ST ap);
+long OS_IR_Finished(in long stIncidentID);
+long OS_IR_GetList(out T_ELS_Seq  T_ELS_Sequence);
+
+long OS_Remote_Control (in string execID, in itransportFCT::stringSeq equipIDList, in itransportFCT::stringSeq cmdCodeList, in itransportFCT::stringSeq ctrlValueList, out itransportFCT::longSeq retList);
+
+long OS_LoadSVMSBitMap(in short slotID, in itransportFCT::byteSeq bitMap);
+long OS_LoadBVMSBitMap(in short slotID, in itransportFCT::byteSeq bitMap);
+
+long OS_PP_Insert(in long FireMode,in long DeactivationFlag,in long InhibitionState,in string ppName,in T_CMD_Seq cmdseq, out long stPPID);
+long OS_PP_Update(in long ppID,in long FireMode,in long DeactivationFlag,in long InhibitionState,in string  ppName,in T_CMD_Seq cmdseq );
+long OS_PP_Delete(in long ppID);
+long OS_PP_GetList(out T_SCN_Seq ppList);
+
+long OS_VMSCate_Insert(in short categoryID, in string categoryName);
+long OS_VMSCate_Update(in short categoryID, in string categoryName);
+long OS_VMSCate_Delete(in short categoryID);
+long OS_VMSLibrary_Update_SVMS(in short categoryID, in short ewayCode, in T_SVMS_Seq  vmsSeq);
+long OS_VMSLibrary_Update_BVMS(in short categoryID, in short ewayCode, in T_BVMS_Seq  vmsSeq);
+long OS_VMSLibrary_Get_SVMS(in short categoryID,  in short ewayCode, out T_SVMS_Seq  vmsSeq);
+long OS_VMSLibrary_Get_BVMS(in short categoryID,  in short ewayCode, out T_BVMS_Seq  vmsSeq);
+long OS_VMSlibrary_GetUpdate_F2P();
+
+long OS_Tagging(in string equipmentID, in string mode);
+long OS_Traffic_Alert_Ack(in string alertID);
+long OS_Tech_Alarm_Ack(in string equipmentID, in string failureClass, in string alarmCode);
+long OS_Reading_Alarm_Ack(in string equipmentID, in string failureClass, in string alarmCode);
+long OS_IR_Label_Update(in short labelCategory, in itransportFCT::LabelDataSeq labelData);
+
+};
+};
+};
+
+
+};
+};

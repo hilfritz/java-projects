@@ -1,0 +1,1184 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:ns="http://logic.diss.itransport" xmlns:ax21="http://data.diss.itransport/xsd" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:ax23="http://ws.itransport/xsd" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:ns1="http://org.apache.axis2/xsd" targetNamespace="http://logic.diss.itransport">
+    <wsdl:documentation>DissemWs</wsdl:documentation>
+    <wsdl:types>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://ws.itransport/xsd">
+            <xs:complexType name="FileWrapper">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="file" nillable="true" type="xs:base64Binary"/>
+                    <xs:element minOccurs="0" name="filename" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://data.diss.itransport/xsd">
+            <xs:complexType name="VMSMsg">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="attribute" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="date" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="equipID" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="linkId" type="xs:int"/>
+                    <xs:element minOccurs="0" name="msg" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="EwayTravelTime">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="dir" type="xs:int"/>
+                    <xs:element minOccurs="0" name="ewayName" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="farEndPoint" nillable="true" type="xs:string"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="segTravelTimeList" nillable="true" type="ax21:EwaySegTravelTime"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="EwaySegTravelTime">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="endPoint" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="startPoint" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="travelTime" type="xs:int"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="TrafficDataTime">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="date" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Incident">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="downLinkId" type="xs:int"/>
+                    <xs:element minOccurs="0" name="endXCoor" type="xs:double"/>
+                    <xs:element minOccurs="0" name="endYCoor" type="xs:double"/>
+                    <xs:element minOccurs="0" name="msg" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="roadName" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="startXCoor" type="xs:double"/>
+                    <xs:element minOccurs="0" name="startYCoor" type="xs:double"/>
+                    <xs:element minOccurs="0" name="type" type="xs:int"/>
+                    <xs:element minOccurs="0" name="upLinkId" type="xs:int"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="TechnicalAlarm">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="alarmID" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="endDate" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="junctionName" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="msg" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="nodeID" type="xs:int"/>
+                    <xs:element minOccurs="0" name="startDate" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="type" type="xs:int"/>
+                    <xs:element minOccurs="0" name="xCoor" type="xs:double"/>
+                    <xs:element minOccurs="0" name="yCoor" type="xs:double"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="RoadOpening">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="PRTelNbr" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="endDate" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="laneClosure" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="other" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="roTelNbr" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="roadname" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="startDate" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="svcDeptName" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="type" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="ERPRate">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="dayType" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="effectiveDate" nillable="true" type="xs:string"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="erpTimeRanges" nillable="true" type="ax21:ERPTimeRange"/>
+                    <xs:element minOccurs="0" name="vccType" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="ERPTimeRange">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="endTime" nillable="true" type="xs:string"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="erpZones" nillable="true" type="ax21:ERPZone"/>
+                    <xs:element minOccurs="0" name="startTime" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="ERPZone">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="chargeAmt" type="xs:float"/>
+                    <xs:element minOccurs="0" name="zoneID" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Pgs">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="areaId" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="cmsId" type="xs:int"/>
+                    <xs:element minOccurs="0" name="development" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="lots" type="xs:int"/>
+                    <xs:element minOccurs="0" name="timestamp" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="EaTravelTime">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="destination" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="origin" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="travelTime" type="xs:int"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+        <xs:schema xmlns:ax22="http://data.diss.itransport/xsd" xmlns:ax24="http://ws.itransport/xsd" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://logic.diss.itransport">
+            <xs:import namespace="http://data.diss.itransport/xsd"/>
+            <xs:import namespace="http://ws.itransport/xsd"/>
+            <xs:element name="verifyLogin">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="verifyLoginResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="triggerStaticFileUpdate">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="filename" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="triggerPush">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="trafficData" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="keepAlive">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getVMSMsgs">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getVMSMsgsResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:VMSMsg"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTravelTimes">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTravelTimesResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:EwayTravelTime"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataVol">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataVolResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax24:FileWrapper"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataTime">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataTimeResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax22:TrafficDataTime"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataSpd">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataSpdResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax24:FileWrapper"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficData">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax24:FileWrapper"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getIncident">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getIncidentResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:Incident"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getStaticImages">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="imagename" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getStaticImagesResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax24:FileWrapper"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getStaticFiles">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="filename" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getStaticFilesResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax24:FileWrapper"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getFullGraphicVMSMsgs">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="eqtid" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getFullGraphicVMSMsgsResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax24:FileWrapper"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataSpdBand">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTrafficDataSpdBandResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax24:FileWrapper"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTechnicalAlarms">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getTechnicalAlarmsResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:TechnicalAlarm"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getRoadOpenings">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getRoadOpeningsResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:RoadOpening"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getPlannedRoadOpenings">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getPlannedRoadOpeningsResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:RoadOpening"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getErpRates">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getErpRatesResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:ERPRate"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getPgs">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getPgsResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:Pgs"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getEaTravelTimes">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string"/>
+                        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getEaTravelTimesResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="return" nillable="true" type="ax22:EaTravelTime"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="getStaticImagesRequest">
+        <wsdl:part name="parameters" element="ns:getStaticImages"/>
+    </wsdl:message>
+    <wsdl:message name="getStaticImagesResponse">
+        <wsdl:part name="parameters" element="ns:getStaticImagesResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getVMSMsgsRequest">
+        <wsdl:part name="parameters" element="ns:getVMSMsgs"/>
+    </wsdl:message>
+    <wsdl:message name="getVMSMsgsResponse">
+        <wsdl:part name="parameters" element="ns:getVMSMsgsResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getIncidentRequest">
+        <wsdl:part name="parameters" element="ns:getIncident"/>
+    </wsdl:message>
+    <wsdl:message name="getIncidentResponse">
+        <wsdl:part name="parameters" element="ns:getIncidentResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getTravelTimesRequest">
+        <wsdl:part name="parameters" element="ns:getTravelTimes"/>
+    </wsdl:message>
+    <wsdl:message name="getTravelTimesResponse">
+        <wsdl:part name="parameters" element="ns:getTravelTimesResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getTechnicalAlarmsRequest">
+        <wsdl:part name="parameters" element="ns:getTechnicalAlarms"/>
+    </wsdl:message>
+    <wsdl:message name="getTechnicalAlarmsResponse">
+        <wsdl:part name="parameters" element="ns:getTechnicalAlarmsResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getRoadOpeningsRequest">
+        <wsdl:part name="parameters" element="ns:getRoadOpenings"/>
+    </wsdl:message>
+    <wsdl:message name="getRoadOpeningsResponse">
+        <wsdl:part name="parameters" element="ns:getRoadOpeningsResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getStaticFilesRequest">
+        <wsdl:part name="parameters" element="ns:getStaticFiles"/>
+    </wsdl:message>
+    <wsdl:message name="getStaticFilesResponse">
+        <wsdl:part name="parameters" element="ns:getStaticFilesResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getEaTravelTimesRequest">
+        <wsdl:part name="parameters" element="ns:getEaTravelTimes"/>
+    </wsdl:message>
+    <wsdl:message name="getEaTravelTimesResponse">
+        <wsdl:part name="parameters" element="ns:getEaTravelTimesResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getPgsRequest">
+        <wsdl:part name="parameters" element="ns:getPgs"/>
+    </wsdl:message>
+    <wsdl:message name="getPgsResponse">
+        <wsdl:part name="parameters" element="ns:getPgsResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataRequest">
+        <wsdl:part name="parameters" element="ns:getTrafficData"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataResponse">
+        <wsdl:part name="parameters" element="ns:getTrafficDataResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataSpdRequest">
+        <wsdl:part name="parameters" element="ns:getTrafficDataSpd"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataSpdResponse">
+        <wsdl:part name="parameters" element="ns:getTrafficDataSpdResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataVolRequest">
+        <wsdl:part name="parameters" element="ns:getTrafficDataVol"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataVolResponse">
+        <wsdl:part name="parameters" element="ns:getTrafficDataVolResponse"/>
+    </wsdl:message>
+    <wsdl:message name="triggerStaticFileUpdateRequest">
+        <wsdl:part name="parameters" element="ns:triggerStaticFileUpdate"/>
+    </wsdl:message>
+    <wsdl:message name="getFullGraphicVMSMsgsRequest">
+        <wsdl:part name="parameters" element="ns:getFullGraphicVMSMsgs"/>
+    </wsdl:message>
+    <wsdl:message name="getFullGraphicVMSMsgsResponse">
+        <wsdl:part name="parameters" element="ns:getFullGraphicVMSMsgsResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getErpRatesRequest">
+        <wsdl:part name="parameters" element="ns:getErpRates"/>
+    </wsdl:message>
+    <wsdl:message name="getErpRatesResponse">
+        <wsdl:part name="parameters" element="ns:getErpRatesResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getPlannedRoadOpeningsRequest">
+        <wsdl:part name="parameters" element="ns:getPlannedRoadOpenings"/>
+    </wsdl:message>
+    <wsdl:message name="getPlannedRoadOpeningsResponse">
+        <wsdl:part name="parameters" element="ns:getPlannedRoadOpeningsResponse"/>
+    </wsdl:message>
+    <wsdl:message name="verifyLoginRequest">
+        <wsdl:part name="parameters" element="ns:verifyLogin"/>
+    </wsdl:message>
+    <wsdl:message name="verifyLoginResponse">
+        <wsdl:part name="parameters" element="ns:verifyLoginResponse"/>
+    </wsdl:message>
+    <wsdl:message name="triggerPushRequest">
+        <wsdl:part name="parameters" element="ns:triggerPush"/>
+    </wsdl:message>
+    <wsdl:message name="keepAliveRequest">
+        <wsdl:part name="parameters" element="ns:keepAlive"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataTimeRequest">
+        <wsdl:part name="parameters" element="ns:getTrafficDataTime"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataTimeResponse">
+        <wsdl:part name="parameters" element="ns:getTrafficDataTimeResponse"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataSpdBandRequest">
+        <wsdl:part name="parameters" element="ns:getTrafficDataSpdBand"/>
+    </wsdl:message>
+    <wsdl:message name="getTrafficDataSpdBandResponse">
+        <wsdl:part name="parameters" element="ns:getTrafficDataSpdBandResponse"/>
+    </wsdl:message>
+    <wsdl:portType name="DissemWsPortType">
+        <wsdl:operation name="getStaticImages">
+            <wsdl:input message="ns:getStaticImagesRequest" wsaw:Action="urn:getStaticImages"/>
+            <wsdl:output message="ns:getStaticImagesResponse" wsaw:Action="urn:getStaticImagesResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getVMSMsgs">
+            <wsdl:input message="ns:getVMSMsgsRequest" wsaw:Action="urn:getVMSMsgs"/>
+            <wsdl:output message="ns:getVMSMsgsResponse" wsaw:Action="urn:getVMSMsgsResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getIncident">
+            <wsdl:input message="ns:getIncidentRequest" wsaw:Action="urn:getIncident"/>
+            <wsdl:output message="ns:getIncidentResponse" wsaw:Action="urn:getIncidentResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getTravelTimes">
+            <wsdl:input message="ns:getTravelTimesRequest" wsaw:Action="urn:getTravelTimes"/>
+            <wsdl:output message="ns:getTravelTimesResponse" wsaw:Action="urn:getTravelTimesResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getTechnicalAlarms">
+            <wsdl:input message="ns:getTechnicalAlarmsRequest" wsaw:Action="urn:getTechnicalAlarms"/>
+            <wsdl:output message="ns:getTechnicalAlarmsResponse" wsaw:Action="urn:getTechnicalAlarmsResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getRoadOpenings">
+            <wsdl:input message="ns:getRoadOpeningsRequest" wsaw:Action="urn:getRoadOpenings"/>
+            <wsdl:output message="ns:getRoadOpeningsResponse" wsaw:Action="urn:getRoadOpeningsResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getStaticFiles">
+            <wsdl:input message="ns:getStaticFilesRequest" wsaw:Action="urn:getStaticFiles"/>
+            <wsdl:output message="ns:getStaticFilesResponse" wsaw:Action="urn:getStaticFilesResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getEaTravelTimes">
+            <wsdl:input message="ns:getEaTravelTimesRequest" wsaw:Action="urn:getEaTravelTimes"/>
+            <wsdl:output message="ns:getEaTravelTimesResponse" wsaw:Action="urn:getEaTravelTimesResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getPgs">
+            <wsdl:input message="ns:getPgsRequest" wsaw:Action="urn:getPgs"/>
+            <wsdl:output message="ns:getPgsResponse" wsaw:Action="urn:getPgsResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficData">
+            <wsdl:input message="ns:getTrafficDataRequest" wsaw:Action="urn:getTrafficData"/>
+            <wsdl:output message="ns:getTrafficDataResponse" wsaw:Action="urn:getTrafficDataResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpd">
+            <wsdl:input message="ns:getTrafficDataSpdRequest" wsaw:Action="urn:getTrafficDataSpd"/>
+            <wsdl:output message="ns:getTrafficDataSpdResponse" wsaw:Action="urn:getTrafficDataSpdResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataVol">
+            <wsdl:input message="ns:getTrafficDataVolRequest" wsaw:Action="urn:getTrafficDataVol"/>
+            <wsdl:output message="ns:getTrafficDataVolResponse" wsaw:Action="urn:getTrafficDataVolResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="triggerStaticFileUpdate">
+            <wsdl:input message="ns:triggerStaticFileUpdateRequest" wsaw:Action="urn:triggerStaticFileUpdate"/>
+        </wsdl:operation>
+        <wsdl:operation name="getFullGraphicVMSMsgs">
+            <wsdl:input message="ns:getFullGraphicVMSMsgsRequest" wsaw:Action="urn:getFullGraphicVMSMsgs"/>
+            <wsdl:output message="ns:getFullGraphicVMSMsgsResponse" wsaw:Action="urn:getFullGraphicVMSMsgsResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getErpRates">
+            <wsdl:input message="ns:getErpRatesRequest" wsaw:Action="urn:getErpRates"/>
+            <wsdl:output message="ns:getErpRatesResponse" wsaw:Action="urn:getErpRatesResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getPlannedRoadOpenings">
+            <wsdl:input message="ns:getPlannedRoadOpeningsRequest" wsaw:Action="urn:getPlannedRoadOpenings"/>
+            <wsdl:output message="ns:getPlannedRoadOpeningsResponse" wsaw:Action="urn:getPlannedRoadOpeningsResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="verifyLogin">
+            <wsdl:input message="ns:verifyLoginRequest" wsaw:Action="urn:verifyLogin"/>
+            <wsdl:output message="ns:verifyLoginResponse" wsaw:Action="urn:verifyLoginResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="triggerPush">
+            <wsdl:input message="ns:triggerPushRequest" wsaw:Action="urn:triggerPush"/>
+        </wsdl:operation>
+        <wsdl:operation name="keepAlive">
+            <wsdl:input message="ns:keepAliveRequest" wsaw:Action="urn:keepAlive"/>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataTime">
+            <wsdl:input message="ns:getTrafficDataTimeRequest" wsaw:Action="urn:getTrafficDataTime"/>
+            <wsdl:output message="ns:getTrafficDataTimeResponse" wsaw:Action="urn:getTrafficDataTimeResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpdBand">
+            <wsdl:input message="ns:getTrafficDataSpdBandRequest" wsaw:Action="urn:getTrafficDataSpdBand"/>
+            <wsdl:output message="ns:getTrafficDataSpdBandResponse" wsaw:Action="urn:getTrafficDataSpdBandResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="DissemWsSoap11Binding" type="ns:DissemWsPortType">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <wsdl:operation name="getVMSMsgs">
+            <soap:operation soapAction="urn:getVMSMsgs" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getStaticImages">
+            <soap:operation soapAction="urn:getStaticImages" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getIncident">
+            <soap:operation soapAction="urn:getIncident" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTravelTimes">
+            <soap:operation soapAction="urn:getTravelTimes" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTechnicalAlarms">
+            <soap:operation soapAction="urn:getTechnicalAlarms" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getRoadOpenings">
+            <soap:operation soapAction="urn:getRoadOpenings" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getStaticFiles">
+            <soap:operation soapAction="urn:getStaticFiles" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficData">
+            <soap:operation soapAction="urn:getTrafficData" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getPgs">
+            <soap:operation soapAction="urn:getPgs" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getEaTravelTimes">
+            <soap:operation soapAction="urn:getEaTravelTimes" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpd">
+            <soap:operation soapAction="urn:getTrafficDataSpd" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataVol">
+            <soap:operation soapAction="urn:getTrafficDataVol" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="triggerStaticFileUpdate">
+            <soap:operation soapAction="urn:triggerStaticFileUpdate" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getFullGraphicVMSMsgs">
+            <soap:operation soapAction="urn:getFullGraphicVMSMsgs" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getErpRates">
+            <soap:operation soapAction="urn:getErpRates" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="verifyLogin">
+            <soap:operation soapAction="urn:verifyLogin" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getPlannedRoadOpenings">
+            <soap:operation soapAction="urn:getPlannedRoadOpenings" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="triggerPush">
+            <soap:operation soapAction="urn:triggerPush" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataTime">
+            <soap:operation soapAction="urn:getTrafficDataTime" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="keepAlive">
+            <soap:operation soapAction="urn:keepAlive" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpdBand">
+            <soap:operation soapAction="urn:getTrafficDataSpdBand" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="DissemWsSoap12Binding" type="ns:DissemWsPortType">
+        <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <wsdl:operation name="getVMSMsgs">
+            <soap12:operation soapAction="urn:getVMSMsgs" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getStaticImages">
+            <soap12:operation soapAction="urn:getStaticImages" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getIncident">
+            <soap12:operation soapAction="urn:getIncident" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTravelTimes">
+            <soap12:operation soapAction="urn:getTravelTimes" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTechnicalAlarms">
+            <soap12:operation soapAction="urn:getTechnicalAlarms" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getRoadOpenings">
+            <soap12:operation soapAction="urn:getRoadOpenings" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getStaticFiles">
+            <soap12:operation soapAction="urn:getStaticFiles" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficData">
+            <soap12:operation soapAction="urn:getTrafficData" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getPgs">
+            <soap12:operation soapAction="urn:getPgs" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getEaTravelTimes">
+            <soap12:operation soapAction="urn:getEaTravelTimes" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpd">
+            <soap12:operation soapAction="urn:getTrafficDataSpd" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataVol">
+            <soap12:operation soapAction="urn:getTrafficDataVol" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="triggerStaticFileUpdate">
+            <soap12:operation soapAction="urn:triggerStaticFileUpdate" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getFullGraphicVMSMsgs">
+            <soap12:operation soapAction="urn:getFullGraphicVMSMsgs" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getErpRates">
+            <soap12:operation soapAction="urn:getErpRates" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="verifyLogin">
+            <soap12:operation soapAction="urn:verifyLogin" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getPlannedRoadOpenings">
+            <soap12:operation soapAction="urn:getPlannedRoadOpenings" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="triggerPush">
+            <soap12:operation soapAction="urn:triggerPush" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataTime">
+            <soap12:operation soapAction="urn:getTrafficDataTime" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="keepAlive">
+            <soap12:operation soapAction="urn:keepAlive" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpdBand">
+            <soap12:operation soapAction="urn:getTrafficDataSpdBand" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="DissemWsHttpBinding" type="ns:DissemWsPortType">
+        <http:binding verb="POST"/>
+        <wsdl:operation name="getVMSMsgs">
+            <http:operation location="DissemWs/getVMSMsgs"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getVMSMsgs"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getVMSMsgs"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getStaticImages">
+            <http:operation location="DissemWs/getStaticImages"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getStaticImages"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getStaticImages"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getIncident">
+            <http:operation location="DissemWs/getIncident"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getIncident"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getIncident"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTravelTimes">
+            <http:operation location="DissemWs/getTravelTimes"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getTravelTimes"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getTravelTimes"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTechnicalAlarms">
+            <http:operation location="DissemWs/getTechnicalAlarms"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getTechnicalAlarms"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getTechnicalAlarms"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getRoadOpenings">
+            <http:operation location="DissemWs/getRoadOpenings"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getRoadOpenings"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getRoadOpenings"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getStaticFiles">
+            <http:operation location="DissemWs/getStaticFiles"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getStaticFiles"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getStaticFiles"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficData">
+            <http:operation location="DissemWs/getTrafficData"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getTrafficData"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getTrafficData"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getPgs">
+            <http:operation location="DissemWs/getPgs"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getPgs"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getPgs"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getEaTravelTimes">
+            <http:operation location="DissemWs/getEaTravelTimes"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getEaTravelTimes"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getEaTravelTimes"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpd">
+            <http:operation location="DissemWs/getTrafficDataSpd"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getTrafficDataSpd"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getTrafficDataSpd"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataVol">
+            <http:operation location="DissemWs/getTrafficDataVol"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getTrafficDataVol"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getTrafficDataVol"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="triggerStaticFileUpdate">
+            <http:operation location="DissemWs/triggerStaticFileUpdate"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="triggerStaticFileUpdate"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getFullGraphicVMSMsgs">
+            <http:operation location="DissemWs/getFullGraphicVMSMsgs"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getFullGraphicVMSMsgs"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getFullGraphicVMSMsgs"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getErpRates">
+            <http:operation location="DissemWs/getErpRates"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getErpRates"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getErpRates"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="verifyLogin">
+            <http:operation location="DissemWs/verifyLogin"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="verifyLogin"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="verifyLogin"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getPlannedRoadOpenings">
+            <http:operation location="DissemWs/getPlannedRoadOpenings"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getPlannedRoadOpenings"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getPlannedRoadOpenings"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="triggerPush">
+            <http:operation location="DissemWs/triggerPush"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="triggerPush"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataTime">
+            <http:operation location="DissemWs/getTrafficDataTime"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getTrafficDataTime"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getTrafficDataTime"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="keepAlive">
+            <http:operation location="DissemWs/keepAlive"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="keepAlive"/>
+            </wsdl:input>
+        </wsdl:operation>
+        <wsdl:operation name="getTrafficDataSpdBand">
+            <http:operation location="DissemWs/getTrafficDataSpdBand"/>
+            <wsdl:input>
+                <mime:content type="text/xml" part="getTrafficDataSpdBand"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="text/xml" part="getTrafficDataSpdBand"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="DissemWs">
+        <wsdl:port name="DissemWsHttpSoap11Endpoint" binding="ns:DissemWsSoap11Binding">
+            <soap:address location="http://10.180.8.48:8080/axis2/services/DissemWs.DissemWsHttpSoap11Endpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="DissemWsHttpSoap12Endpoint" binding="ns:DissemWsSoap12Binding">
+            <soap12:address location="http://10.180.8.48:8080/axis2/services/DissemWs.DissemWsHttpSoap12Endpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="DissemWsHttpEndpoint" binding="ns:DissemWsHttpBinding">
+            <http:address location="http://10.180.8.48:8080/axis2/services/DissemWs.DissemWsHttpEndpoint/"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

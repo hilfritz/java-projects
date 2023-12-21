@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="umh.dao.vo.CMWorkorderDetailVO">
+        <id name="wonum">
+            <generator class="assigned"/>
+        </id>
+        <property name="eqnum" type="string"/>
+        <property name="eqptrfid" type="string"/>
+        <property name="eqptTyp" type="string"/>
+        <property name="location" type="string"/>
+        <property name="siteid" type="string"/>
+        <property name="reptFailurecode" type="string"/>
+        <property name="reptProblemcode" type="string"/>
+        <property name="wopriority" type="integer"/>
+        <property name="status" type="string"/>
+        <property name="manInprgTm" type="timestamp"/>
+        <property name="manFinalTm" type="timestamp"/>
+        <property name="failurecode" type="string"/>
+        <property name="problemcode" type="string"/>
+        <property name="tskCausecode" type="string"/>
+        <property name="tskRemedycode" type="string"/>
+        <property name="weatherCondSunny" type="string"/>
+        <property name="weatherCondDrizz" type="string"/>
+        <property name="weatherCondRain" type="string"/>
+        <property name="weatherCondHrain" type="string"/>
+        <property name="weatherCondLight" type="string"/>
+        <property name="weatherCondThund" type="string"/>
+        <property name="envCond" type="string"/>        
+        <property name="rmkCt" type="string"/>
+        <property name="rmk" type="string"/>
+        <property name="rmkRemedy" type="string"/>
+        <property name="manJobdoneTm" type="timestamp"/>
+        <property name="engineer" type="string"/>
+        <property name="pdaInprgSimnum" type="string"/>
+        <property name="pdaInprgscdSimnum" type="string"/>
+        <property name="pdaJobdoneSimnum" type="string"/>
+        <property name="pdaJobdonescdSimnum" type="string"/>
+        <property name="manJobdoneFnlTm" type="timestamp"/>
+        <property name="mtVerifyName" type="string"/>
+        <property name="verDt" type="timestamp"/>
+    </class>
+    
+    <sql-query name="woCMRequestByWonum">
+        <return alias="" class="umh.dao.vo.CMWorkorderDetailVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptrfid" column="eqptrfid"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="reptFailurecode" column="reptFailurecode"/>
+            <return-property name="reptProblemcode" column="reptProblemcode"/>
+            <return-property name="wopriority" column="wopriority"/>
+            <return-property name="status" column="status"/>
+            <return-property name="manInprgTm" column="manInprgTm"/>
+            <return-property name="manFinalTm" column="manFinalTm"/>
+            <return-property name="failurecode" column="failurecode"/>
+            <return-property name="problemcode" column="problemcode"/>
+            <return-property name="tskCausecode" column="tskCausecode"/>
+            <return-property name="tskRemedycode" column="tskRemedycode"/>
+            <return-property name="weatherCondSunny" column="weatherCondSunny"/>
+            <return-property name="weatherCondDrizz" column="weatherCondDrizz"/>
+            <return-property name="weatherCondRain" column="weatherCondRain"/>
+            <return-property name="weatherCondHrain" column="weatherCondHrain"/>
+            <return-property name="weatherCondLight" column="weatherCondLight"/>
+            <return-property name="weatherCondThund" column="weatherCondThund"/>
+            <return-property name="envCond" column="envCond"/>
+            <return-property name="rmkCt" column="rmkCt"/>
+            <return-property name="rmk" column="rmk"/>
+            <return-property name="rmkRemedy" column="rmkRemedy"/>
+            <return-property name="manJobdoneTm" column="manJobdoneTm"/>
+            <return-property name="engineer" column="engineer"/>
+            <return-property name="pdaInprgSimnum" column="pdaInprgSimnum"/>
+            <return-property name="pdaInprgscdSimnum" column="pdaInprgscdSimnum"/>
+            <return-property name="pdaJobdoneSimnum" column="pdaJobdoneSimnum"/>
+            <return-property name="pdaJobdonescdSimnum" column="pdaJobdonescdSimnum"/>
+            <return-property name="manJobdoneFnlTm" column="manJobdoneFnlTm"/>
+            <return-property name="mtVerifyName" column="mtVerifyName"/>
+            <return-property name="verDt" column="verDt"/>
+         </return>
+         SELECT DISTINCT wo.WONUM as wonum, DECODE(wo.SITEID,'TLS',location.LOCATION,wo.EQNUM) as eqnum, nvl(equipment.eqptrfid,location.locrfid) as eqptrfid, wo.EQPT_TYP as eqptTyp, 
+           location.DESCRIPTION as location, wo.SITEID as siteid, wo.REPT_FAILURECODE as reptFailurecode, wo.REPT_PROBLEMCODE as reptProblemcode, 
+           wo.WOPRIORITY as wopriority, wo.STATUS as status, nvl(wo.PDA_INPRG_TM, to_date(null)) as manInprgTm, 
+           wo.PDA_INPRGSCD_TM as manFinalTm, wo.FAILURECODE as failurecode, wo.PROBLEMCODE as problemcode, 
+           wo1.TSK_CAUSECODE as tskCausecode, wo1.TSK_REMEDYCODE as tskRemedycode, wo.WEATHER_COND_SUNNY as weatherCondSunny, 
+           wo.WEATHER_COND_DRIZZ as weatherCondDrizz, wo.WEATHER_COND_RAIN as weatherCondRain, wo.WEATHER_COND_HRAIN as weatherCondHrain, 
+           wo.WEATHER_COND_LIGHT as weatherCondLight, wo.WEATHER_COND_THUND as weatherCondThund, wo.ENV_COND as envCond, wo.RMK_CT as rmkCt, wo.RMK as rmk, 
+           wo.RMK_REMEDY as rmkRemedy, wo.PDA_JOBDONE_TM as manJobdoneTm, wo.ENGINEER as engineer, wo.PDA_INPRG_SIMNUM as pdaInprgSimnum,  
+           wo.PDA_INPSCD_SIMNUM as pdaInprgscdSimnum, wo.PDA_JOBDONE_SIMNUM as pdaJobdoneSimnum, wo.PDA_JOBDONESCD_SIM as pdaJobdonescdSimnum, 
+           wo.PDA_JOBDONESCD_TM as manJobdoneFnlTm, wo.MT_VERIFY_NAME as mtVerifyName, wo.VER_DT as verDt
+         FROM WORKORDER wo
+         LEFT OUTER JOIN EQUIPMENT equipment on wo.EQNUM = equipment.EQNUM
+         INNER JOIN LOCATIONS location on wo.LOCATION = location.LOCATION
+         AND wo.LOCATION=location.LOCATION 
+         AND wo.SITEID=location.SITEID 
+         AND wo.ORGID=location.ORGID  
+         INNER JOIN WORKORDER wo1 ON wo1.PARENT = wo.WONUM 
+         AND wo1.WORKTYPE = wo.WORKTYPE
+         WHERE wo.WONUM = :wonum
+         AND wo.WORKTYPE = :worktype
+         AND wo.PARENT IS NULL
+    </sql-query>
+    
+    <sql-query name="woCMRequestByTaskId">
+        <return alias="" class="umh.dao.vo.CMWorkorderDetailVO">
+            <return-property name="wonum" column="wonum"/>
+            <return-property name="eqnum" column="eqnum"/>
+            <return-property name="eqptrfid" column="eqptrfid"/>
+            <return-property name="eqptTyp" column="eqptTyp"/>
+            <return-property name="location" column="location"/>
+            <return-property name="siteid" column="siteid"/>
+            <return-property name="reptFailurecode" column="reptFailurecode"/>
+            <return-property name="reptProblemcode" column="reptProblemcode"/>
+            <return-property name="wopriority" column="wopriority"/>
+            <return-property name="status" column="status"/>
+            <return-property name="manInprgTm" column="manInprgTm"/>
+            <return-property name="manFinalTm" column="manFinalTm"/>
+            <return-property name="failurecode" column="failurecode"/>
+            <return-property name="problemcode" column="problemcode"/>
+            <return-property name="tskCausecode" column="tskCausecode"/>
+            <return-property name="tskRemedycode" column="tskRemedycode"/>
+            <return-property name="weatherCondSunny" column="weatherCondSunny"/>
+            <return-property name="weatherCondDrizz" column="weatherCondDrizz"/>
+            <return-property name="weatherCondRain" column="weatherCondRain"/>
+            <return-property name="weatherCondHrain" column="weatherCondHrain"/>
+            <return-property name="weatherCondLight" column="weatherCondLight"/>
+            <return-property name="weatherCondThund" column="weatherCondThund"/>
+            <return-property name="envCond" column="envCond"/>
+            <return-property name="rmkCt" column="rmkCt"/>
+            <return-property name="rmk" column="rmk"/>
+            <return-property name="rmkRemedy" column="rmkRemedy"/>
+            <return-property name="manJobdoneTm" column="manJobdoneTm"/>
+            <return-property name="engineer" column="engineer"/>
+            <return-property name="pdaInprgSimnum" column="pdaInprgSimnum"/>
+            <return-property name="pdaInprgscdSimnum" column="pdaInprgscdSimnum"/>
+            <return-property name="pdaJobdoneSimnum" column="pdaJobdoneSimnum"/>
+            <return-property name="pdaJobdonescdSimnum" column="pdaJobdonescdSimnum"/>
+            <return-property name="manJobdoneFnlTm" column="manJobdoneFnlTm"/>
+            <return-property name="mtVerifyName" column="mtVerifyName"/>
+            <return-property name="verDt" column="verDt"/>
+         </return>
+         SELECT DISTINCT wo.WONUM as wonum, DECODE(wo.SITEID,'TLS',location.LOCATION,wo.EQNUM) as eqnum, nvl(equipment.eqptrfid,location.locrfid) as eqptrfid, wo.EQPT_TYP as eqptTyp, 
+           location.DESCRIPTION as location, wo.SITEID as siteid, wo.REPT_FAILURECODE as reptFailurecode, wo.REPT_PROBLEMCODE as reptProblemcode, 
+           wo.WOPRIORITY as wopriority, wo.STATUS as status, coalesce(wo.PDA_INPRG_TM, sysdate) as manInprgTm, 
+           wo.PDA_INPRGSCD_TM as manFinalTm, wo.FAILURECODE as failurecode, wo.PROBLEMCODE as problemcode, 
+           wo.TSK_CAUSECODE as tskCausecode, wo.TSK_REMEDYCODE as tskRemedycode, wo.WEATHER_COND_SUNNY as weatherCondSunny, 
+           wo.WEATHER_COND_DRIZZ as weatherCondDrizz, wo.WEATHER_COND_RAIN as weatherCondRain, wo.WEATHER_COND_HRAIN as weatherCondHrain, 
+           wo.WEATHER_COND_LIGHT as weatherCondLight, wo.WEATHER_COND_THUND as weatherCondThund, wo.ENV_COND as envCond, wo.RMK_CT as rmkCt, wo.RMK as rmk, 
+           wo.RMK_REMEDY as rmkRemedy, wo.PDA_JOBDONE_TM as manJobdoneTm, wo.ENGINEER as engineer, wo.PDA_INPRG_SIMNUM as pdaInprgSimnum,  
+           wo.PDA_INPSCD_SIMNUM as pdaInprgscdSimnum, wo.PDA_JOBDONE_SIMNUM as pdaJobdoneSimnum, wo.PDA_JOBDONESCD_SIM as pdaJobdonescdSimnum, 
+           wo.PDA_JOBDONESCD_TM as manJobdoneFnlTm, wo.MT_VERIFY_NAME as mtVerifyName, wo.VER_DT as verDt
+         FROM WORKORDER wo
+         LEFT OUTER JOIN EQUIPMENT equipment on wo.EQNUM = equipment.EQNUM
+         INNER JOIN LOCATIONS location on wo.LOCATION = location.LOCATION
+         AND wo.LOCATION=location.LOCATION 
+         AND wo.SITEID=location.SITEID 
+         AND wo.ORGID=location.ORGID
+         WHERE wo.TASKID = :taskid
+         AND wo.WORKTYPE = :worktype
+         AND wo.PARENT IS NOT NULL
+    </sql-query>
+</hibernate-mapping> 

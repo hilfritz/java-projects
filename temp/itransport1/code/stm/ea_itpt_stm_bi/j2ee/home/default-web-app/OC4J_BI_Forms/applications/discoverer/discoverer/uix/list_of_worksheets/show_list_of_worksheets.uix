@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page bindingLanguage="el" expressionLanguage="el"
+      xmlns="http://xmlns.oracle.com/uix/controller"
+      xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+      xmlns:html="http://www.w3.org/TR/REC-html40"
+      xmlns:ui="http://xmlns.oracle.com/uix/ui"
+      xmlns:data="http://xmlns.oracle.com/uix/ui"
+      xmlns:templates="http://www.oracle.com/discoverer/portletprovider">
+  <templates xmlns="http://xmlns.oracle.com/uix/ui">    
+    <templateImport source="../common/message_box_template.uit"/>
+    <templateImport source="../common/show_refresh_dates_template.uit"/>
+  </templates>
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="contextData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ContextData"
+                  method="getContextData"/>
+        </data>
+      </provider>
+      <contents>
+        <form name="${uix.eventResult.hGridFormName}"
+              id="${uix.eventResult.hGridFormName}"
+              destination="${uix.data.contextData.portalShowBeanEventURL}"
+              method="POST">
+          <contents>
+            <tableLayout width="100%" cellPadding="5">
+              <contents>                
+                <rowLayout>
+                  <contents>                  
+                    <templates:message_box_template/>              
+                  </contents>
+                </rowLayout>
+                <rowLayout>
+                  <contents>
+                    <hGrid id="${uix.eventResult.hGridName}"
+                           name="${uix.eventResult.hGridName}" 
+                           formSubmitted="true"
+                           treeData="${uix.eventResult.showLOWHgrid}"                           
+                           proxy="${uix.eventResult.hGridProxy}"
+                           rendered="true">
+                      <nodeStamp>
+                        <column>                          
+                          <columnFormat cellNoWrapFormat="true"/>
+                          <columnHeader>
+                            <text text="${uix.data.nls.name_prompt}"/>
+                          </columnHeader>
+                          <contents> 
+                            <switcher childName="${uix.eventResult.launchInSameWindow}" defaultCase="SAME_WINDOW">
+                              <case name="SAME_WINDOW">
+                                <link text="${uix.current.text}" 
+                                      shortDesc="${uix.current.text}"
+                                      rendered="${uix.current.destination != null}">                                                            
+                                  <boundAttribute name="destination">
+                                    <concat>                                  
+                                      <dataObject select="destination"/>
+                                      &amp;vw_return_url=
+                                      <dataObject select="portalBackURL" source="contextData"/>                                  
+                                    </concat>
+                                  </boundAttribute>
+                                </link>
+                              </case>
+                              <case name="NEW_WINDOW">
+                                <link text="${uix.current.text}"
+                                      shortDesc="${uix.current.text}"
+                                      rendered="${uix.current.destination != null}" targetFrame="_blank">
+                                  <boundAttribute name="destination">
+                                    <concat>
+                                      <dataObject select="destination"/>
+                                      &amp;vw_return_url=
+                                      <dataObject select="portalBackURL" source="contextData"/>
+                                    </concat>
+                                  </boundAttribute>
+                                </link>
+                              </case>
+                            </switcher>                                                                                        
+                            <text text="${uix.current.text}" rendered="${uix.current.destination == null}"/>
+                          </contents>
+                        </column>
+                      </nodeStamp>
+                      <columnHeaderStamp>
+                        <text text="${uix.current.text}"/>
+                      </columnHeaderStamp>
+                      <columnHeaderData>
+                        <col text="${uix.data.nls.type_prompt}"/>
+                        <col text="${uix.data.nls.description_prompt}" rendered="${uix.eventResult.displayColumnDescription}"/>
+                        <col text="${uix.data.nls.low_owner_prompt}" rendered="${uix.eventResult.displayColumnOwner}"/>
+                        <col text="${uix.data.nls.low_modification_date_column_name}" rendered="${uix.eventResult.displayColumnModifiedDate}"/>
+                        <col text="${uix.data.nls.low_creation_date_column_name}" rendered="${uix.eventResult.displayColumnCreationDate}"/>
+                      </columnHeaderData>
+                      <columnFormats>
+                        <columnFormat cellNoWrapFormat="true"/>
+                        <columnFormat/>
+                        <columnFormat cellNoWrapFormat="true"/>
+                        <columnFormat cellNoWrapFormat="true"/>
+                        <columnFormat cellNoWrapFormat="true"/>
+                      </columnFormats>
+                      <contents>
+                        <text text="${uix.current.type}"/>
+                        <text text="${uix.current.description}" rendered="${uix.eventResult.displayColumnDescription}"/>
+                        <text text="${uix.current.owner}" rendered="${uix.eventResult.displayColumnOwner}"/>
+                        <text text="${uix.current.lastModifiedDate}" rendered="${uix.eventResult.displayColumnModifiedDate}"/>
+                        <text text="${uix.current.creationDate}" rendered="${uix.eventResult.displayColumnCreationDate}"/>
+                      </contents>
+                    </hGrid>
+                  </contents>
+                </rowLayout>
+                <rowLayout>
+                  <contents>
+                    <separator/>
+                  </contents>
+                </rowLayout>
+                <!-- Add the refresh contents -->
+                <rowLayout width="100%">
+                  <contents>
+                    <cellFormat hAlign="right">
+                      <contents>
+			                  <templates:show_refresh_dates_template lastRefreshDate="${uix.data.contextData.lastRefreshDate}"
+			                                                         nextRefreshDate="${uix.data.contextData.nextRefreshDate}"
+			                                                         refreshError="${uix.eventResult.refreshError}"
+			                                                         refreshErrorURL="${uix.data.contextData.refreshErrorDetailsURL}"/>
+                      </contents>
+                    </cellFormat>
+                  </contents>
+                </rowLayout>
+              </contents>
+            </tableLayout>            
+          </contents>
+        </form>
+      </contents>
+    </dataScope>
+  </content>
+  <handlers>    
+    <event name="*">
+      <method class="oracle.discoverer.applications.portletprovider.view.ListOfWorksheetsData"
+              method="loadShowListOfWorksheetsPage"/>
+    </event>
+  </handlers>
+</page>

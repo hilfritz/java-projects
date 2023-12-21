@@ -1,0 +1,107 @@
+<?xml version="1.0" standalone="yes"?>
+<Sites>
+	<Site ID="FCT">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="CTE">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="EMAS">
+		<Sunny>TRUE</Sunny>
+		<Raining>TRUE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>TRUE</HeavyRain>
+		<ThunderLighting>TRUE</ThunderLighting>
+		<Cloudy>TRUE</Cloudy>
+	</Site>
+	<Site ID="GLIDE">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="JEYES">
+		<Sunny>TRUE</Sunny>
+		<Raining>TRUE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>TRUE</HeavyRain>
+		<ThunderLighting>TRUE</ThunderLighting>
+		<Cloudy>TRUE</Cloudy>
+	</Site>
+	<Site ID="TLS">
+		<Sunny>TRUE</Sunny>
+		<Raining>TRUE</Raining>
+		<Drizzling>TRUE</Drizzling>
+		<HeavyRain>TRUE</HeavyRain>
+		<ThunderLighting>TRUE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="RCS">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="TSCAN">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="EMAS-Arterial">
+		<Sunny>TRUE</Sunny>
+		<Raining>TRUE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>TRUE</HeavyRain>
+		<ThunderLighting>TRUE</ThunderLighting>
+		<Cloudy>TRUE</Cloudy>
+	</Site>
+	<Site ID="PGS">
+		<Sunny>TRUE</Sunny>
+		<Raining>TRUE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>TRUE</HeavyRain>
+		<ThunderLighting>TRUE</ThunderLighting>
+		<Cloudy>TRUE</Cloudy>
+	</Site>
+	<Site ID="DAS">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="UMH">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+	<Site ID="i-transport">
+		<Sunny>FALSE</Sunny>
+		<Raining>FALSE</Raining>
+		<Drizzling>FALSE</Drizzling>
+		<HeavyRain>FALSE</HeavyRain>
+		<ThunderLighting>FALSE</ThunderLighting>
+		<Cloudy>FALSE</Cloudy>
+	</Site>
+</Sites>

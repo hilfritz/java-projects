@@ -1,0 +1,7 @@
+ConnectionReliability=Reliable
+OrderPolicy=FifoOrder
+DiscardPolicy=LifoOrder
+MaxEventsPerConsumer=4160
+VBQueueLowWaterMark=32
+VBQueueHighWaterMark=4128
+VBQueueOverflowBlockTimeout=1

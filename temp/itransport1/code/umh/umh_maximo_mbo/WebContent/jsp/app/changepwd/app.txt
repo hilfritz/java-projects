@@ -1,0 +1,3 @@
+badVerify=The password is not the same used to log on.
+longpass=Password is not a valid length. The password entered has exceeded it's maximum length.
+passwordmiss=Please enter a password.

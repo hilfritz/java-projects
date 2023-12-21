@@ -1,0 +1,23 @@
+// All the messages for Company
+// User Messages
+
+deletecompany=This company cannot be deleted. It is being used in other applications.
+CannotDeleteParentCompany=This company cannot be deleted. It is being used as the parent of another company.
+type=Company type is not valid.
+taxcode=Tax code is not valid.
+contact=Company contact is not valid.
+missingcompany=This company does not exist.
+location=Location is not valid.
+disabled=The value for the disabled field is not valid.
+currency=Currency code is not valid.
+InvalidCompany=Company is not valid.
+CompCodeNotFound=A company was not found for company code {0}.
+MNetIDNotFound=A company was not found for e-commerce supplier ID {0}.
+DunsNumNotFound=A company was not found for DUNS number {0}.
+CatalogNameRequired=A catalog name is required for this vendor.
+InvalidCompanyBranch=The company branch {0} is an invalid company.
+companyDisabled=You must enter a valid company that is not disabled.
+CannotBeParent={0} is a child company. It cannot become a parent of another company.
+catalognameexist=Catalog Name {0} already exists.
+
+// Development Messages

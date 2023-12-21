@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<configurations xmlns="http://xmlns.oracle.com/uix/config">
+  
+  <!-- A series of properties global to Viewer -->
+  <application-configuration debug="false">
+    <ui-extensions>
+      <extension-class>oracle.discoverer.applications.viewer.view.DiscoThinUIExtension</extension-class>
+      <extension-class>oracle.cabo.servlet.struts.StrutsUIExtension</extension-class>
+      <extension-class>oracle.dss.thin.beans.ThinUIExtension</extension-class>
+      <extension-class>oracle.cabo.data.jbo.ui.JboUIExtension</extension-class>
+    </ui-extensions>
+    <default-expression-language>el</default-expression-language>
+    <lenient-date-formats>false</lenient-date-formats>
+    <debug-indent-output>false</debug-indent-output>
+    <debug-log-to-console>false</debug-log-to-console>
+    <debug-log-request-parameters>false</debug-log-request-parameters>
+    <debug-partial-responses>false</debug-partial-responses>
+    <debug-log-request-timing>false</debug-log-request-timing>
+    <display-parse-errors>false</display-parse-errors>
+    <check-images-modified>false</check-images-modified>
+    <check-styles-modified>true</check-styles-modified>
+    <check-modified>false</check-modified>
+    <disable-uix-cookie>false</disable-uix-cookie>
+    <look-and-feels>
+      <look-and-feel-config>WEB-INF/custom-laf.xml</look-and-feel-config>
+    </look-and-feels>
+  </application-configuration>
+  
+  <!-- A set of default properties -->
+  <default-configuration>
+    <look-and-feel>blaf</look-and-feel>
+    <style-sheet>dc-blaf.xss</style-sheet>
+    <accessibility-mode>default</accessibility-mode>
+  </default-configuration>
+
+  <configuration name="dc_blaf">
+    <look-and-feel>blaf</look-and-feel>
+    <style-sheet>dc-blaf.xss</style-sheet>
+    <accessibility-mode>default</accessibility-mode>    
+  </configuration>
+  
+  <configuration name="dc_minimal">
+    <look-and-feel>minimal</look-and-feel>
+    <style-sheet>dc-blaf.xss</style-sheet>
+    <accessibility-mode>default</accessibility-mode>    
+  </configuration>
+</configurations>

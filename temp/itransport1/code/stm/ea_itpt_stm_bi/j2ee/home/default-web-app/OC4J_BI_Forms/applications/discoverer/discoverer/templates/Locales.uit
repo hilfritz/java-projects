@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui"
+          xmlns:ui="http://xmlns.oracle.com/uix/ui"
+          xmlns:data="http://xmlns.oracle.com/uix/ui"
+          xmlns:struts="http://xmlns.oracle.com/uix/struts"
+          targetNamespace="http://xmlns.oracle.com/discoverer/templates"
+          localName="locales"
+          expressionLanguage="el">
+
+ <!-- define the template's type information -->
+ <type base="ui:choice">
+ </type>
+
+  <content>
+    <dataScope xmlns="http://xmlns.oracle.com/uix/ui" xmlns:data="http://xmlns.oracle.com/uix/ui">
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.viewer.resources.ApplicationResources" />
+        </data>
+      </provider>
+      <contents>
+        <choice>
+          <attributeMap><rootAttributeMap/></attributeMap>
+          
+          <childMap><rootChildMap/></childMap>
+      
+          <contents xmlns="http://xmlns.oracle.com/uix/ui">
+            <option text="${uix.data.nls['locales.browser_selected']}" value="browser_selected" />
+            <option text="${uix.data.nls['locales.ar']}" value="ar" />
+            <option text="${uix.data.nls['locales.ar_dz']}" value="ar_dz" />
+            <option text="${uix.data.nls['locales.ar_bh']}" value="ar_bh" />
+            <option text="${uix.data.nls['locales.ar_eg']}" value="ar_eg" />
+            <option text="${uix.data.nls['locales.ar_iq']}" value="ar_iq" />
+            <option text="${uix.data.nls['locales.ar_jo']}" value="ar_jo" />
+            <option text="${uix.data.nls['locales.ar_kw']}" value="ar_kw" />
+            <option text="${uix.data.nls['locales.ar_lb']}" value="ar_lb" />
+            <option text="${uix.data.nls['locales.ar_ly']}" value="ar_ly" />
+            <option text="${uix.data.nls['locales.ar_ma']}" value="ar_ma" />
+            <option text="${uix.data.nls['locales.ar_om']}" value="ar_om" />
+            <option text="${uix.data.nls['locales.ar_qa']}" value="ar_qa" />
+            <option text="${uix.data.nls['locales.ar_sa']}" value="ar_sa" />
+            <option text="${uix.data.nls['locales.ar_sy']}" value="ar_sy" />
+            <option text="${uix.data.nls['locales.ar_tn']}" value="ar_tn" />
+            <option text="${uix.data.nls['locales.ar_ae']}" value="ar_ae" />
+            <option text="${uix.data.nls['locales.ar_ye']}" value="ar_ye" />
+            <option text="${uix.data.nls['locales.bg']}" value="bg" />
+            <option text="${uix.data.nls['locales.bg_bg']}" value="bg_bg" />
+            <option text="${uix.data.nls['locales.ca']}" value="ca" />
+            <option text="${uix.data.nls['locales.ca_es']}" value="ca_es" />
+            <option text="${uix.data.nls['locales.zh_cn']}" value="zh_cn" />
+            <option text="${uix.data.nls['locales.zh_hk']}" value="zh_hk" />
+            <option text="${uix.data.nls['locales.zh_tw']}" value="zh_tw" />
+            <option text="${uix.data.nls['locales.hr']}" value="hr" />
+            <option text="${uix.data.nls['locales.hr_hr']}" value="hr_hr" />
+            <option text="${uix.data.nls['locales.cs']}" value="cs" />
+            <option text="${uix.data.nls['locales.cs_cz']}" value="cs_cz" />
+            <option text="${uix.data.nls['locales.da']}" value="da" />
+            <option text="${uix.data.nls['locales.da_dk']}" value="da_dk" />
+            <option text="${uix.data.nls['locales.nl']}" value="nl" />
+            <option text="${uix.data.nls['locales.nl_nl']}" value="nl_nl" />
+            <option text="${uix.data.nls['locales.en']}" value="en" />
+            <option text="${uix.data.nls['locales.en_ca']}" value="en_ca" />
+            <option text="${uix.data.nls['locales.en_gb']}" value="en_gb" />
+            <option text="${uix.data.nls['locales.en_us']}" value="en_us" />
+            <option text="${uix.data.nls['locales.et']}" value="et" />
+            <option text="${uix.data.nls['locales.et_ee']}" value="et_ee" />
+            <option text="${uix.data.nls['locales.fi']}" value="fi" />
+            <option text="${uix.data.nls['locales.fi_fi']}" value="fi_fi" />
+            <option text="${uix.data.nls['locales.fr']}" value="fr" />
+            <option text="${uix.data.nls['locales.fr_ca']}" value="fr_ca" />
+            <option text="${uix.data.nls['locales.fr_fr']}" value="fr_fr" />
+            <option text="${uix.data.nls['locales.fr_ch']}" value="fr_ch" />
+            <option text="${uix.data.nls['locales.de']}" value="de" />
+            <option text="${uix.data.nls['locales.de_at']}" value="de_at" />
+            <option text="${uix.data.nls['locales.de_ch']}" value="de_ch" />
+            <option text="${uix.data.nls['locales.de_de']}" value="de_de" />
+            <option text="${uix.data.nls['locales.el']}" value="el" />
+            <option text="${uix.data.nls['locales.el_gr']}" value="el_gr" />
+            <option text="${uix.data.nls['locales.he']}" value="he" />
+            <option text="${uix.data.nls['locales.iw']}" value="iw" />
+            <option text="${uix.data.nls['locales.he_il']}" value="he_il" />
+            <option text="${uix.data.nls['locales.iw_il']}" value="iw_il" />
+            <option text="${uix.data.nls['locales.hu']}" value="hu" />
+            <option text="${uix.data.nls['locales.hu_hu']}" value="hu_hu" />
+            <option text="${uix.data.nls['locales.is']}" value="is" />
+            <option text="${uix.data.nls['locales.is_is']}" value="is_is" />
+            <option text="${uix.data.nls['locales.it']}" value="it" />
+            <option text="${uix.data.nls['locales.it_it']}" value="it_it" />
+            <option text="${uix.data.nls['locales.it_ch']}" value="it_ch" />
+            <option text="${uix.data.nls['locales.ja']}" value="ja" />
+            <option text="${uix.data.nls['locales.ja_jp']}" value="ja_jp" />
+            <option text="${uix.data.nls['locales.ko']}" value="ko" />
+            <option text="${uix.data.nls['locales.ko_kr']}" value="ko_kr" />
+            <option text="${uix.data.nls['locales.lv']}" value="lv" />
+            <option text="${uix.data.nls['locales.lv_lv']}" value="lv_lv" />
+            <option text="${uix.data.nls['locales.lt']}" value="lt" />
+            <option text="${uix.data.nls['locales.lt_lt']}" value="lt_lt" />
+            <option text="${uix.data.nls['locales.my']}" value="ms" />
+            <option text="${uix.data.nls['locales.my_my']}" value="ms_my" />
+            <option text="${uix.data.nls['locales.no']}" value="no" />
+            <option text="${uix.data.nls['locales.no_no']}" value="no_no" />
+            <option text="${uix.data.nls['locales.pl']}" value="pl" />
+            <option text="${uix.data.nls['locales.pl_pl']}" value="pl_pl" />
+            <option text="${uix.data.nls['locales.pt_br']}" value="pt_br" />
+            <option text="${uix.data.nls['locales.pt_pt']}" value="pt_pt" />
+            <option text="${uix.data.nls['locales.ro']}" value="ro" />
+            <option text="${uix.data.nls['locales.ro_ro']}" value="ro_ro" />
+            <option text="${uix.data.nls['locales.ru']}" value="ru" />
+            <option text="${uix.data.nls['locales.ru_ru']}" value="ru_ru" />
+            <option text="${uix.data.nls['locales.sk']}" value="sk" />
+            <option text="${uix.data.nls['locales.sk_sk']}" value="sk_sk" />
+            <option text="${uix.data.nls['locales.sl']}" value="sl" />
+            <option text="${uix.data.nls['locales.sl_si']}" value="sl_si" />
+            <option text="${uix.data.nls['locales.es']}" value="es" />
+            <option text="${uix.data.nls['locales.es_es']}" value="es_es" />
+            <option text="${uix.data.nls['locales.es_mx']}" value="es_mx" />
+            <option text="${uix.data.nls['locales.sv']}" value="sv" />
+            <option text="${uix.data.nls['locales.sv_fi']}" value="sv_fi" />
+            <option text="${uix.data.nls['locales.sv_se']}" value="sv_se" />
+            <option text="${uix.data.nls['locales.th']}" value="th" />
+            <option text="${uix.data.nls['locales.th_th']}" value="th_th" />
+            <option text="${uix.data.nls['locales.tr']}" value="tr" />
+            <option text="${uix.data.nls['locales.tr_tr']}" value="tr_tr" />
+            <option text="${uix.data.nls['locales.uk']}" value="uk" />
+            <option text="${uix.data.nls['locales.uk_ua']}" value="uk_ua" />
+            <option text="${uix.data.nls['locales.vn']}" value="vi" />
+            <option text="${uix.data.nls['locales.vn_vn']}" value="vi_vn" />
+            <rootChild name="contents"/>
+          </contents>
+        </choice>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

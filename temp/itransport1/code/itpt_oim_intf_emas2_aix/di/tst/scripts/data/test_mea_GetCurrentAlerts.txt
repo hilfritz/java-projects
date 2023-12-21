@@ -1,0 +1,4 @@
+# Test inputs for GetCurrentAlerts
+######################################################################
+5			# tester command (5: test GetCurrentAlerts)
+0			# tester command (0: Exit)

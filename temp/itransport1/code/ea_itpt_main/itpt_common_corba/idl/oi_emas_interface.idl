@@ -1,0 +1,222 @@
+#include "oi_emas_data.idl"
+#include "oi_emas2_data.idl"
+#include "itransportIDL.idl"
+
+module itransport{
+module oim{
+module oie{
+module corba{
+interface EMAS_OI_Interface {
+//      long EO_RT_Attribute(
+//                    in string  EquipmentId,
+//                    in string  AttributeType,
+//                    in string AttributeValue,
+//                    in long long DetectDate
+//                    );
+
+      long EO_RT_Attribute(
+                    in StringList  EquipmentId,
+                    in StringList  AttributeType,
+                    in StringList AttributeValue,
+                    in LongList DetectDate
+                    );
+
+      long EO_Ping();
+      long EO_EMASLinkDown();
+      long EO_EMASLinkUp(in long duration);
+      long EO_RT_Attribute_End();
+
+      long EO_Traffic_Alert (
+                    in long long  DetectDate,
+                    in string EquipmentId,
+                    in string TrafficAlertCode,
+                    in string Description
+                    );
+
+      long EO_Technical_Alarm(
+                    in long long  DetectDate,
+                    in string EquipmentId,
+                    in string AlarmCode,
+                    in string FreeText
+                    );
+
+
+      long EO_Remote_Control_FELS_ACK(
+                    in string CommandIdentifier,
+                    in long  AckCode
+                     );
+
+      long EO_Remote_Control_CCS_ACK(
+                    in string CommandIdentifier,
+                    in long  AckCode
+                     );
+
+      long EO_Traffic_Measure(
+                    in string FELSCode ,
+                    in  EMASTrafficMeasureSeq   TrafficMeasureSequence
+                    );
+
+//      long EO_PMCS_Measure(
+//                    in long long DetectDate,
+//                    in string EquipmentId,
+//                    in long MeasureTypeCode,
+//                    in string  Measure );
+
+      long EO_PMCS_Measure(
+                    in LongList DetectDate,
+                    in StringList EquipmentId,
+                    in LongList MeasureTypeCode,
+                    in FloatList Measure,
+                    in boolean saveToHisDB);
+
+      long EO_Avalanche_Filtering_ACK(
+                    in string  CommandIdentifier,
+                    in long AcknowledgementCode);
+
+      long EO_CLAID_Control_ACK(
+                    in string  CommandIdentifier,
+                    in long AcknowledgementCode);
+
+      long EO_AP_Start(
+      	 in long elsID,
+      	 in long apID,
+         in short numControl,
+    	  in short numFax,
+          in short numPaging,
+          in short numPhone);
+
+      long EO_AP_Ctrl_Msg(
+         in long elsID,
+      	 in long apID,
+         in string requestID,
+         in string equipInst,
+         in string attr,
+         in string value);
+
+      long EO_AP_Fax_Msg(
+         in long elsID,
+      	 in long apID,
+         in string requestID,
+         in string firstName,
+         in string lastName,
+         in string groupName,
+         in string faxNumber);
+
+      long EO_AP_Pager_Msg(
+         in long elsID,
+      	 in long apID,
+         in string requestID,
+         in string firstName,
+         in string lastName,
+         in string pagerNumber,
+         in string pagerMsg);
+
+      long EO_AP_Phone_Msg(
+         in long elsID,
+      	 in long apID,
+         in string requestID,
+         in string firstName,
+         in string lastName,
+         in string phoneNumber,
+         in string groupName);
+
+      long EO_AP_End(
+      	 in long elsID,
+      	 in long apID);
+      	 
+      long EO_TravelTime_Update 
+         (in TravelTimeDataSeq ttList);
+
+		long EO_Vms_Update(
+			in LongList DetectDates,
+			in StringList  EquipmentIds,
+            in StringList  AttributeTypes,
+			in EMAS_VMS_Msg_Seq vmsMsgs
+		);  
+};
+};
+};
+
+
+module emasintf{
+module corba{
+interface OI_EMAS_Interface {
+      long OE_Ping();
+      long OE_SelfPing();
+
+      oneway void OE_ShutDown();
+
+      long OE_Traffic_Alert_ACK(
+                    in long long  DetectDate,
+                    in string EquipmentId,
+                    in string TrafficAlertCode,
+                    in short TrafficAlertStatus
+                    );
+
+      long OE_Technical_Alarm_ACK(
+                    in long long  DetectDate,
+                    in string EquipmentId,
+                    in string AlarmCode
+                    );
+
+      long OE_Remote_Control(
+                    in string CommandId,
+                    in string EquipmentId,
+                    in string RemoteControlType,
+                    in string  Value
+                    );
+
+      long OE_Default_Remote_Control(
+                    in string CommandId,
+                    in string EquipmentId,
+                    in string RemoteControlType
+                     );
+
+      long OE_Strategy_Activation(
+                    in string StrategyId,
+                    in string StrategyActivationCode,
+                    in string Value
+                    );
+
+      long OE_Avalanche_Filtering(
+                    in string cmd_id,
+                    in short ventilation,
+                    in short doorAndStair,
+                    in short airCon,
+                    in short light,
+                    in short drainage,
+                    in short powerControl,
+                    in short communication,
+                    in short fire
+      );
+
+      long OE_CLAID_Control(
+                    in string  CommandIdentifier,
+                    in string CountingStationId,
+                    in string ControlValue);
+
+
+      long OE_Launch_Scenario(
+                    in long reference_id,
+                    in string scenario_name);
+
+      long OE_APRequest(in long els_id);
+
+      long OE_APAck(
+                    in long ap_id,
+                    in long els_id,
+                    in string req_id,
+                    in string status);
+
+      long OE_EA_TravelTime(in TravelTimeDataSeq ttList);
+
+      long OE_ELS_ID_Update(in long els_id);
+
+      long OE_Full_Graphic_Remote_Control(in string CommandId, in RemoteControl data);
+      
+      long OE_KPE_TravelTime(in KpeTravelTimeDataSeq ttList);
+};
+};
+};
+};
+};

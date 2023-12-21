@@ -1,0 +1,330 @@
+/*
+	Date Submitted: Wed Sep 11 15:28:58 EDT 2002
+	Project Name: V510
+	Script Name:  V510_18.ora
+	Description : This script will insert the Print Documents menu action directly after the Run Reports menu action, and it will move the remaining actions into their own section on the menu
+	Specification Name/Bug Number(Issue Number) : 025452CR
+	Create Index : No
+*/
+
+/************** Freeform Txn -- 1 **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition, accessokwhenappro,esigenabled)
+Values ('ASSIGNQU','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'ASSIGNQU','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='ASSIGNQU' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '2' where app='ASSIGNQU' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='ASSIGNQU' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('COMPANY','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'COMPANY','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='ASSIGNQU' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '2' where app='COMPANY' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='COMPANY' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('COND','PRINTDOCS','MENUALL','Print Documents',2,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'COND','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '3', menuposition = '1' where app='COND' and optionname='DELETE'
+;
+update sigoption set menugroup = '3', menuposition = '2' where app='COND' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('CRAFT','PRINTDOCS','MENUALL','Print Documents',2,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'CRAFT','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '3', menuposition = '1' where app='CRAFT' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '3', menuposition = '2' where app='CRAFT' and optionname='DELETE'
+;
+update sigoption set menugroup = '3', menuposition = '3' where app='CRAFT' and optionname='BOOKMARK'
+;
+
+
+
+/************** Freeform Txn -- 2 **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('EQUIPMNT','PRINTDOCS','MENUALL','Print Documents',6,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'EQUIPMNT','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '7', menuposition = '1' where app='EQUIPMNT' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '7', menuposition = '2' where app='EQUIPMNT' and optionname='DELETE'
+;
+update sigoption set menugroup = '7', menuposition = '3' where app='EQUIPMNT' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('FAILURE','PRINTDOCS','MENUALL','Print Documents',2,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'FAILURE','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '3', menuposition = '1' where app='FAILURE' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '3', menuposition = '2' where app='FAILURE' and optionname='DELETE'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('HAZARDS','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'HAZARDS','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='HAZARDS' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='HAZARDS' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='HAZARDS' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('INVENTOR','PRINTDOCS','MENUALL','Print Documents',6,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'INVENTOR','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '6', menuposition = '1' where app='INVENTOR' and optionname='RUNREPORTS'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('INVOICE','PRINTDOCS','MENUALL','Print Documents',10,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'INVOICE','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '11', menuposition = '1' where app='INVOICE' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '11', menuposition = '2' where app='INVOICE' and optionname='DELETE'
+;
+update sigoption set menugroup = '11', menuposition = '3' where app='INVOICE' and optionname='BOOKMARK'
+;
+
+
+
+/************** Freeform Txn -- 3 **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition, accessokwhenappro,esigenabled)
+Values ('ITEM','PRINTDOCS','MENUALL','Print Documents',2,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'ITEM','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '3', menuposition = '1' where app='ITEM' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '3', menuposition = '2' where app='ITEM' and optionname='DELETE'
+;
+update sigoption set menugroup = '3', menuposition = '3' where app='ITEM' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('JOBPLAN','PRINTDOCS','MENUALL','Print Documents',2,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'JOBPLAN','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '3', menuposition = '1' where app='JOBPLAN' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '3', menuposition = '2' where app='JOBPLAN' and optionname='DELETE'
+;
+update sigoption set menugroup = '3', menuposition = '3' where app='JOBPLAN' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('LABOR','PRINTDOCS','MENUALL','Print Documents',2,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'LABOR','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '3', menuposition = '1' where app='LABOR' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '3', menuposition = '2' where app='LABOR' and optionname='DELETE'
+;
+update sigoption set menugroup = '3', menuposition = '3' where app='LABOR' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('LOCATION','PRINTDOCS','MENUALL','Print Documents',5,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'LOCATION','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '6', menuposition = '1' where app='LOCATION' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '6', menuposition = '2' where app='LOCATION' and optionname='DELETE'
+;
+update sigoption set menugroup = '6', menuposition = '3' where app='LOCATION' and optionname='BOOKMARK'
+;
+
+
+
+/************** Freeform Txn -- 4 **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('PM','PRINTDOCS','MENUALL','Print Documents',4,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'PM','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '5', menuposition = '1' where app='PM' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '5', menuposition = '2' where app='PM' and optionname='DELETE'
+;
+update sigoption set menugroup = '5', menuposition = '3' where app='PM' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition, accessokwhenappro,esigenabled)
+Values ('PO','PRINTDOCS','MENUALL','Print Documents',9,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'PO','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '10', menuposition = '1' where app='PO' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '10', menuposition = '2' where app='PO' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('PRECAUTN','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'PRECAUTN','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='PRECAUTN' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '2' where app='PRECAUTN' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='PRECAUTN' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('PR','PRINTDOCS','MENUALL','Print Documents',8,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'PR','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '9', menuposition = '1' where app='PR' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '9', menuposition = '2' where app='PR' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('QUICKREP','PRINTDOCS','MENUALL','Print Documents',6,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'QUICKREP','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '7', menuposition = '1' where app='QUICKREP' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '7', menuposition = '2' where app='QUICKREP' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('RECEIPTS','PRINTDOCS','MENUALL','Print Documents',3,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'RECEIPTS','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '4', menuposition = '1' where app='RECEIPTS' and optionname='BOOKMARK'
+;
+
+
+
+/************** Freeform Txn -- 5 **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('RFQ','PRINTDOCS','MENUALL','Print Documents',10,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'RFQ','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '11', menuposition = '1' where app='RFQ' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '11', menuposition = '2' where app='RFQ' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('ROUTES','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'ROUTES','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='ROUTES' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '2' where app='ROUTES' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='ROUTES' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('SAFEPLAN','PRINTDOCS','MENUALL','Print Documents',2,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'SAFEPLAN','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '3', menuposition = '1' where app='SAFEPLAN' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '3', menuposition = '2' where app='SAFEPLAN' and optionname='DELETE'
+;
+update sigoption set menugroup = '3', menuposition = '3' where app='SAFEPLAN' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('SERV','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'SERV','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='SERV' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '2' where app='SERV' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='SERV' and optionname='BOOKMARK'
+;
+
+
+
+/************** Freeform Txn -- 6 **************/
+
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('TAGLOCKS','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'TAGLOCKS','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='TAGLOCKS' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '2' where app='TAGLOCKS' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='TAGLOCKS' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('TOOL','PRINTDOCS','MENUALL','Print Documents',1,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'TOOL','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '2', menuposition = '1' where app='TOOL' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '2', menuposition = '2' where app='TOOL' and optionname='DELETE'
+;
+update sigoption set menugroup = '2', menuposition = '3' where app='TOOL' and optionname='BOOKMARK'
+;
+insert into sigoption (app, optionname, optiontype, description, menugroup, menuposition,accessokwhenappro,esigenabled)
+Values ('WOTRACK','PRINTDOCS','MENUALL','Print Documents',7,2,'Y','N')
+;
+insert into maxuserauth (app, optionname, optionvalue, name)
+select  'WOTRACK','PRINTDOCS',1,GRPNAME FROM MAXGROUPS
+;
+update sigoption set menugroup = '8', menuposition = '1' where app='WOTRACK' and optionname='DUPLICATE'
+;
+update sigoption set menugroup = '8', menuposition = '2' where app='WOTRACK' and optionname='BOOKMARK'
+;
+Commit
+;
+
+

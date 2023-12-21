@@ -1,0 +1,81 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:16CBCA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Application"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:09804659F3E0EA00000084662F000100007F#1"  xmi.name="Application"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<Rule.RulePackage xmi.id="a1"  xmi.uuid="ilr:0BD722AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  lastModificationDate="28 Aug 2013 08:35:51 GMT"  name="R29825_specialAdjEway"  isLeaf="false"  isRoot="false"  isAbstract="false" >
+<Model.Namespace.contents>
+<Rule.DefaultRule xmi.id="a2"  xmi.uuid="ilr:0AD722AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  packet="EXPRESSWAY"  lastModificationDate="17 Aug 2010 06:12:00 GMT"  active="true"  name="R29825_KJE_PIE"  historyVersion="false"  priority="29825" >
+<Model.ModelElement.annotation>when&#10;{&#10;  ?event: IFMEventDetail();&#10;  not TIDSignDetail(?id: getEqtSiteID(); ?zoneType: getZoneTypeCode(); ?zoneType == 4 ; ?id.equals(&quot;amvms_v114&quot;) || ?id.equals(&quot;amvms_v112&quot;));&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;SLE&quot;) ; ?event.getDir() == 1 ; ?event.getDnPointKm() &lt; 1.5);&#10;}&#10;then&#10;{&#10; ilogger(&quot;P4_Complex_part2_10001_20000.TwoIR_DiffType_SameEway.R15000_setTTDMsg_2x12_GZ_hasQ_Tun was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v114&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v112&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;}</Model.ModelElement.annotation>
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a3"  xmi.uuid="ilr:0DDD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event: TEMEventDetail();&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;KJE&quot;); ?event.getDir() == 1; ?event.getDnPointKm() &lt; 0.19);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.R29825_specialAdjEway.R29825_KJE_PIE was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v2107&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v2109&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a4"  xmi.uuid="ilr:2DD722AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  packet="EXPRESSWAY"  lastModificationDate="17 Aug 2010 06:12:00 GMT"  active="true"  name="R29825_CTE_AYE"  historyVersion="false"  priority="29825" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a5"  xmi.uuid="ilr:0EDD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event: TEMEventDetail();&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;CTE&quot;); ?event.getDir() == 2; ?event.getDnPointKm() &gt; 15.07);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.R29825_specialAdjEway.R29825_CTE_AYE was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v7198&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v7196&quot;);&#10;  bind ?tid3 = new TIDSignDetail(&quot;amvms_v9101&quot;);&#10;  bind ?tid4 = new TIDSignDetail(&quot;amvms_v9103&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid3&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid4&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;  ?context.assert(?tid3);&#10;  ?context.assert(?tid4);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a6"  xmi.uuid="ilr:14D822AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  packet="EXPRESSWAY"  lastModificationDate="17 Aug 2010 06:12:00 GMT"  active="true"  name="R29825_KJE_BKE"  historyVersion="false"  priority="29825" >
+<Model.ModelElement.annotation>when&#10;{&#10;  ?event: IFMEventDetail();&#10;  not TIDSignDetail(?id: getEqtSiteID(); ?zoneType: getZoneTypeCode(); ?zoneType == 4 ; ?id.equals(&quot;amvms_v114&quot;) || ?id.equals(&quot;amvms_v112&quot;));&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;SLE&quot;) ; ?event.getDir() == 1 ; ?event.getDnPointKm() &lt; 1.5);&#10;}&#10;then&#10;{&#10; ilogger(&quot;P3_Expressway_24001_30000.ExitMessages.KJE.R29835_setAtAftExit_KJE_PIE_ was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v114&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v112&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;}</Model.ModelElement.annotation>
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a7"  xmi.uuid="ilr:0FDD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event: TEMEventDetail();&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;KJE&quot;); ?event.getDir() == 2; ?event.getDnPointKm() &gt; 7.81);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.R29825_specialAdjEway.R29825_KJE_BKE was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v6123&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v6125&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a8"  xmi.uuid="ilr:0CD922AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  packet="EXPRESSWAY"  lastModificationDate="17 Aug 2010 06:12:00 GMT"  active="true"  name="R29825_SLE_BKE"  historyVersion="false"  priority="29825" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a9"  xmi.uuid="ilr:10DD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event: TEMEventDetail();&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;SLE&quot;); ?event.getDir() == 1; ?event.getDnPointKm() &lt; 1.5);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.R29825_specialAdjEway.R29825_SLE_BKE was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v112&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v114&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a10"  xmi.uuid="ilr:82D922AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:51 GMT"  editable="true"  packet="EXPRESSWAY"  lastModificationDate="17 Aug 2010 06:12:00 GMT"  active="true"  name="R29825_PIE_TUAS"  historyVersion="false"  priority="29825" >
+<Model.ModelElement.annotation>when&#10;{&#10;  ?event: IFMEventDetail();&#10;  not TIDSignDetail(?id: getEqtSiteID(); ?zoneType: getZoneTypeCode(); ?zoneType == 4 ; ?id.equals(&quot;amvms_v114&quot;) || ?id.equals(&quot;amvms_v112&quot;));&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;SLE&quot;) ; ?event.getDir() == 1 ; ?event.getDnPointKm() &lt; 1.5);&#10;}&#10;then&#10;{&#10; ilogger(&quot;P3_Expressway_24001_30000.R25000_setTIDMsg_ST_1G was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v114&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v112&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;}</Model.ModelElement.annotation>
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a11"  xmi.uuid="ilr:11DD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event: TEMEventDetail();&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;PIE&quot;); ?event.getDir() == 1; ?event.getDnPointKm() &lt; 2.27);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.R29825_specialAdjEway.R29825_PIE_TUAS was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v3180&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v3183&quot;);&#10;  bind ?tid3 = new TIDSignDetail(&quot;amvms_v3185&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  modify ?tid3&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;  ?context.assert(?tid3);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+<Rule.DefaultRule xmi.id="a12"  xmi.uuid="ilr:FAD922AE09C4400100002C1BE5005608B40A#1"  creationDate="28 Aug 2013 08:35:52 GMT"  editable="true"  packet="EXPRESSWAY"  lastModificationDate="17 Aug 2010 06:12:00 GMT"  active="true"  name="R29825_BKE_WLANDS"  historyVersion="false"  priority="29825" >
+<Basics.BusinessElement.library>
+<Rule.TemplateLibrary name="TEMRules Library"  href="ilr:03CC22AE09C4400100002C1BE5005608B40A#1" />
+</Basics.BusinessElement.library>
+<Model.Namespace.contents>
+<Language.RuleIRL xmi.id="a13"  xmi.uuid="ilr:12DD22AE09C4400100002C1BE5005608B40A#1"  editable="true"  name="RuleIRL" >
+<Basics.TextDefinition.text>when&#10;{&#10;  ?event: TEMEventDetail();&#10;  evaluate (?event.getRoadName().equalsIgnoreCase(&quot;BKE&quot;); ?event.getDir() == 1; ?event.getDnPointKm() &lt; 0.23);&#10;}&#10;then&#10;{&#10;  ilogger(&quot;P3_Expressway_24001_30000.R29825_specialAdjEway.R29825_BKE_WLANDS was fired.&quot;);&#10;  bind ?tid1 = new TIDSignDetail(&quot;amvms_v6108&quot;);&#10;  bind ?tid2 = new TIDSignDetail(&quot;amvms_v6106&quot;);&#10;  modify ?tid1&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setZoneTypeCode(4);&#10;    setEvtCloseToJointPointFlag(1);&#10;  }&#10;  modify ?tid2&#10;  {&#10;    setZoneType(&quot;ADJ_GUIDE_ZONE&quot;);&#10;    setEvtCloseToJointPointFlag(1);&#10;    setZoneTypeCode(4);&#10;  }&#10;  ?context.assert(?tid1);&#10;  ?context.assert(?tid2);&#10;}&#10;</Basics.TextDefinition.text>
+</Language.RuleIRL>
+</Model.Namespace.contents>
+</Rule.DefaultRule>
+</Model.Namespace.contents>
+</Rule.RulePackage>
+</XMI.content>
+</XMI>

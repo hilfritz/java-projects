@@ -1,0 +1,4 @@
+# Test inputs for ReadRecipients 
+######################################################################
+5			# tester command (5: test ReadRecipients)
+0			# tester command (0: Exit)

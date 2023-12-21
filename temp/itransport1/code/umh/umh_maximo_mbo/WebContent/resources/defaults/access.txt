@@ -1,0 +1,19 @@
+// User messages
+field=Field {0} is read only.
+objectreadonly=Object {0} is read only.
+noservice=The Security Service is currently not available.
+invaliduser=User name and password are not valid.  Please try again.
+notauthorized=Your security privileges do not allow access to the selected option.  If you require access to this option, please contact your system administrator.
+samestatus=Cannot change the status to the same status.
+UnrecogStatus=Status {0} is unknown.
+invalidusersite=User name and site are not valid.  Please try again.
+method={0} is not allowed on {1}.
+sitedisabled=Site {0} has been disabled.  Please contact your system administrator.
+nullcode=A Failure Class is required in order to report a failure.
+completereport=Report is complete.
+// Development messages
+NoGenAutoKey=Generating an autokeyed identifier is not supported on a {0} Mbo.
+CantGenAutoKey=Unable to generate autokey for this {0} Mbo.
+
+// general canAdd message
+addWrongOwner=Not valid owner of this {0} MboSet to add a new Mbo.

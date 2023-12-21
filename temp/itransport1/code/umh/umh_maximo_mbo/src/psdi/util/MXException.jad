@@ -1,0 +1,139 @@
+// Decompiled by DJ v3.0.0.63 Copyright 2002 Atanas Neshkov  Date: 4/19/2011 6:15:03 PM
+// Home Page : http://members.fortunecity.com/neshkov/dj.html  - Check often for new version!
+// Decompiler options: packimports(3) 
+// Source File Name:   MXException.java
+
+package psdi.util;
+
+import psdi.server.MXServer;
+import psdi.server.MonitorStream;
+
+// Referenced classes of package psdi.util:
+//            Resolver, Message
+
+public abstract class MXException extends Exception
+{
+
+    private MXException(String s, String s1, String s2)
+    {
+        super(s2);
+        detail = null;
+        params = null;
+        errorgroup = s.toLowerCase();
+        errorkey = s1;
+        log(this);
+    }
+
+    public MXException(String s, String s1)
+    {
+        this(s, s1, null, null);
+    }
+
+    public MXException(String s, String s1, Throwable throwable)
+    {
+        this(s, s1, null, throwable);
+    }
+
+    public MXException(String s, String s1, Object aobj[])
+    {
+        this(s, s1, aobj, null);
+    }
+
+    public MXException(String s, String s1, Object aobj[], Throwable throwable)
+    {
+        super(s.toLowerCase() + ": " + s1);
+        detail = null;
+        params = null;
+        errorgroup = s.toLowerCase();
+        errorkey = s1;
+        params = aobj;
+        detail = throwable;
+        log(this);
+    }
+
+    public static void setServerSide(boolean flag)
+    {
+        serverSide = flag;
+    }
+
+    public static boolean isServerSide()
+    {
+        return serverSide;
+    }
+
+    protected static void log(Throwable throwable)
+    {
+        if(serverSide)
+            MXServer.out.println("exceptions", throwable);
+    }
+
+    public boolean hasParameters()
+    {
+        return params != null;
+    }
+
+    public Object[] getParameters()
+    {
+        return params;
+    }
+
+    public String getErrorGroup()
+    {
+        return errorgroup;
+    }
+
+    public String getErrorKey()
+    {
+        return errorkey;
+    }
+
+    public boolean equals(String s, String s1)
+    {
+        return s.equalsIgnoreCase(errorgroup) && s1.equalsIgnoreCase(errorkey);
+    }
+
+    public String getMessage()
+    {
+        String s;
+        try
+        {
+            if(params == null)
+                s = Resolver.getResolver().getMessage(errorgroup, errorkey).getMessage();
+            else
+                s = Resolver.getResolver().getMessage(errorgroup, errorkey).getMessage(params);
+            if(detail != null)
+                s = s + "; nested exception is: \n\t" + detail.toString();
+        }
+        catch(Throwable throwable)
+        {
+            s = errorgroup + "#" + errorkey;
+        }
+        return s;
+    }
+
+    public String getDisplayMessage()
+    {
+        String s;
+        try
+        {
+            if(params == null)
+                s = Resolver.getResolver().getMessage(errorgroup, errorkey).getMessage();
+            else
+                s = Resolver.getResolver().getMessage(errorgroup, errorkey).getMessage(params);
+            if(detail != null)
+                s = s + "\n\n" + detail.getMessage();
+        }
+        catch(Throwable throwable)
+        {
+            s = errorgroup + "#" + errorkey;
+        }
+        return s;
+    }
+
+    private String errorgroup;
+    private String errorkey;
+    private static boolean serverSide = false;
+    public Throwable detail;
+    public Object params[];
+
+}

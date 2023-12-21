@@ -1,0 +1,43 @@
+import weblogic.jws.control.JwsContext;
+import java.util.ArrayList;
+import umh.motion.dao.DaoFactory;
+
+/*
+ * @Author Suharman
+ *
+ */
+ 
+/**
+ * @jws:target-namespace namespace="http://umh.motion/"
+ * @jws:protocol form-get="false" form-post="false"
+ */
+public class login
+{ 
+    /**
+     * @jws:operation
+     * @jws:parameter-xml xml-map::
+     *
+     *     <User>
+     *     <UserName>{username}</UserName>
+     *     <Password>{password}</Password>
+     *     </User>
+     *
+     * ::
+     * @jws:return-xml xml-map::
+     *     <verifyUserResponse>
+     *     <xm:use call="umh.motion.jws.motionFunctions.GetUser(java.util.ArrayList return)"/>
+     *     </verifyUserResponse>
+     * ::
+     */
+  
+     public ArrayList verifyUser(final String username, final String password) {
+	DaoFactory dao = DaoFactory.getInstance();
+
+	System.out.println("verifyUser() username="+ username + ", password="+ password);
+	String result = dao.getLoginDao().verifyUser(username, password);
+
+        ArrayList list = dao.getLoginDao().getUserType(username, result);
+
+	return list;
+     }
+}

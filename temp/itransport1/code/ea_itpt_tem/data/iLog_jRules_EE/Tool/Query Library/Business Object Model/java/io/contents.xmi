@@ -1,0 +1,27 @@
+<?xml version="1.0"  encoding="ISO-8859-1"  ?>
+<!DOCTYPE XMI>
+<XMI xmi.version="1.2" >
+<XMI.header>
+<XMI.documentation>
+<XMI.exporter>Ilog Rule Kit</XMI.exporter>
+<XMI.exporterVersion>4.1</XMI.exporterVersion>
+</XMI.documentation>
+<XMI.model href="ilr:F7CACA9CFCA4400100002CDA9E019908B40A#1"  xmi.name="Tool"  xmi.version="1.2" />
+<XMI.metamodel href="ilr:078248E58DCDEF00000099337400700110AC#1"  xmi.name="Tool"  xmi.version="1.2" />
+</XMI.header>
+<XMI.content>
+<DefaultBusinessModel.Package xmi.id="a1"  xmi.uuid="ilr:45EECA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  creationDate="22 Aug 2013 07:52:54 GMT"  isRoot="false"  editable="true"  name="io"  visible="true"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Class xmi.id="a2"  xmi.uuid="ilr:46EECA9CFCA4400100002CDA9E019908B40A#1"  isLeaf="false"  name="Serializable"  isSingleton="false"  bindingMode="single"  visibility="public_vis"  isRoot="false"  creationDate="22 Aug 2013 07:52:54 GMT"  implicit="true"  editable="true"  visible="false"  isAbstract="false"  lastModificationDate="22 Aug 2013 07:52:54 GMT" >
+<Model.Namespace.contents>
+<DefaultBusinessModel.Properties xmi.id="a3"  xmi.uuid="ilr:47EECA9CFCA4400100002CDA9E019908B40A#1"  tagId="ilog.rules.bom.modifiers"  editable="true"  values="interface"  name="Properties"  visible="true" >
+<Model.Tag.elements>
+<DefaultBusinessModel.Class name="Serializable"  xmi.idref="a2"  xmi.uuid="ilr:46EECA9CFCA4400100002CDA9E019908B40A#1" />
+</Model.Tag.elements>
+</DefaultBusinessModel.Properties>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Class>
+</Model.Namespace.contents>
+</DefaultBusinessModel.Package>
+</XMI.content>
+</XMI>

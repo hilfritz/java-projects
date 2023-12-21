@@ -1,0 +1,110 @@
+/*
+	Project Name: Release 5.1
+	Script Name:  V510_21.sqs
+	Description : Add a new non-persistent MboSet so that the "filtering" functionality can be implemented in "Select ordered items".
+	Specification Name/Bug Number(Issue Number) : 026163CR
+*/
+
+/************** Add RECEIPTINPUTFIND Table **************/
+
+insert into maxtables
+(app, tbname, description, tbalias, curtbalias, changed,
+restoredata)
+Values ('PO','RECEIPTINPUTFIND','Non-persistent table used as a filter by field','V_RECEIPTINPUTFIND','V_RECEIPTINPUTFIND','N','N')
+go
+
+insert into maxtables2
+ (tbname,servicename,classname,siteorgtype, persistent,userdefined, addrowstamp, inherited, eauditenabled)
+Values (
+'RECEIPTINPUTFIND','PO','psdi.app.po.virtual.ReceiptInputFindSet','SITE','N','N','N','N','N')
+go
+
+insert into maxtablescfg
+(app, tbname, description, tbalias, curtbalias, changed,
+restoredata,
+ servicename,classname,siteorgtype, persistent,userdefined, addrowstamp, inherited, eauditenabled)
+Values (
+'PO','RECEIPTINPUTFIND','Non-persistent table used as a filter by field','V_RECEIPTINPUTFIND','V_RECEIPTINPUTFIND','N','N','PO','psdi.app.po.virtual.ReceiptInputFindSet','SITE','N','N','N','N','N')
+go
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values (
+'RECEIPTINPUTFIND','STORELOC','STORELOC',1,'UPPER',8,0,'Y',NULL,NULL,'N','N','LOCATIONS','LOCATION','N','N','N','Storeroom location','N',NULL,'Storeloc',999,NULL
+)
+go
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values (
+'RECEIPTINPUTFIND','ORGID','ORGID',2,'UPPER',8,0,'N',NULL,NULL,'N','N','ORGANIZATION','ORGID','N','N','N','Organization identifier','N',NULL,'OrgID',999,NULL
+)
+go
+
+insert into maxsyscolumns
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq )
+Values (
+'RECEIPTINPUTFIND','SITEID','SITEID',3,'UPPER',8,0,'N',NULL,NULL,'N','N','SITE','SITEID','N','N','N','Site Identifier','N',NULL,'SiteID',999,NULL
+)
+go
+
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values (
+'RECEIPTINPUTFIND','STORELOC','STORELOC',1,'UPPER',8,0,'Y',NULL,NULL,'N','N','LOCATIONS','LOCATION','N','N','N','Storeroom location','N',NULL,'Storeloc',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values (
+'RECEIPTINPUTFIND','ORGID','ORGID',2,'UPPER',8,0,'N',NULL,NULL,'N','N','ORGANIZATION','ORGID','N','N','N','Organization identifier','N',NULL,'OrgID',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+insert into maxsyscolscfg
+ (tbname,name,colalias,colno,maxtype,length,scale,nulls,maxvlname,maxvltype,
+  isldkey,isldowner,sameastable,sameascolumn,mustbe,changed,
+	ispositive,remarks,nullwithdefault,defaultvalue,columntitle,dlfilterlistorder,
+	primarykeycolseq , persistent, userdefined, domainid, objectdefaultvalue, translatable, customclassname, canautonum, esigenabled, eauditenabled)
+Values (
+'RECEIPTINPUTFIND','SITEID','SITEID',3,'UPPER',8,0,'N',NULL,NULL,'N','N','SITE','SITEID','N','N','N','Site Identifier','N',NULL,'SiteID',999,NULL,'N','N',NULL,NULL,'N',NULL,'N','N','N'
+)
+go
+
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent,
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('RECEIPTINPUTFIND','STORELOC',NULL,NULL,'N','psdi.app.po.virtual.FldReceiptInputFindStoreloc','N','N','N','N','N')
+go
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent,
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('RECEIPTINPUTFIND','ORGID',NULL,NULL,'N',NULL,'N','N','N','N','N')
+go
+
+insert into maxsyscolumns2
+ (tbname, name, objectdefaultvalue, domainid, persistent,
+	customclassname, translatable, userdefined, canautonum, esigenabled, eauditenabled)
+Values ('RECEIPTINPUTFIND','SITEID',NULL,NULL,'N',NULL,'N','N','N','N','N')
+go
+
+

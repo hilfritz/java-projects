@@ -1,0 +1,314 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+<TITLE>RecommendTopItems_sl</TITLE>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <SCRIPT SRC="manip.js">
+   </SCRIPT>
+</head>
+<body>
+<!-- Insert HTML here -->
+<form name="reapiDemoForm" method="post" action="/redemo/reapidemo" ID=Form1>
+<!-- form name="reapiDemoForm" method="post" action="&{ACT_NAME};" ID=Form1 -->
+<table ALIGN=left BORDER=0 WIDTH="600" BGCOLOR="#ffffff" >
+<tr>
+<td ALIGN=left VALIGN=top WIDTH="100%" BGCOLOR="#ffffff">
+<center><b><font face="Arial"><font size=+2>Recommend Top N Items</font></font></b></center>
+</td>
+</tr>
+  <tr>
+    <td valign=top align=left width="100%" bgColor=#ffffff>
+      <p dir=ltr>
+      To recommend top n items for this user, select all&nbsp;options. When finished, click Recommend
+      Top N.
+      <hr width="100%" size=2>
+    </td></tr>
+
+<tr>
+<td VALIGN=top WIDTH="100%">
+<table ALIGN=left BORDER=0 WIDTH="100%" BGCOLOR="#ffffff" >
+<tr>
+            <td ALIGN=right width=300>Number of Recommended Items</td>
+
+<td ALIGN=left width=300>
+              <input id=Text1 type=text name="numRec" size="4" value="5">
+</td>
+</tr>
+</table>
+</td>
+</tr>
+  <tr>
+    <td valign=top width="100%">
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><font face=Arial><strong>User Details
+            <hr align=left width="100%" SIZE=1>
+            </strong></font></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td align=right width=300>User Type</td>
+          <td align=left width=300><select id=SELECT16 name=userType>
+              <option value=CUSTOMER selected>Customer</option> <option
+              value=VISITOR>Visitor</option></select></td></tr>
+        <tr>
+          <td align=right width=300>User ID</td>
+          <td align=left width=300>
+<input id=Text5 type=text size=10
+            name=userID></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><font face=Arial><strong>Tuning Settings
+            <hr align=left width="100%" SIZE=1>
+            </strong></font></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td align=right width=300>Data Source Type</td>
+          <td align=left width=300><select id=SELECT6 name=dsType> <option
+              value=ALL selected>ALL</option> <option
+              value=DEMOGRAPHIC>DEMOGRAPHIC</option> <option
+              value=PURCHASING>PURCHASING</option> <option
+              value=RATING>RATING</option> <option
+              value=NAVIGATION>NAVIGATION</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Interest Dimension</td>
+          <td align=left width=300><select id=SELECT7 name=interestDimension>
+              <option value=PURCHASING selected>PURCHASING</option> <option
+              value=RATING>RATING</option> <option
+              value=NAVIGATION>NAVIGATION</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Personalization Index Type</td>
+          <td align=left width=300><select id=SELECT8 name=serenDipity>
+              <option value=LOW selected>LOW</option> <option
+              value=MEDIUM>MEDIUM</option> <option
+            value=HIGH>HIGH</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Profile Data Balance</td>
+          <td align=left width=300><select id=SELECT9 name=pdBalance>
+              <option value=HISTORY selected>HISTORY</option> <option
+              value=CURRENT>CURRENT</option> <option
+              value=BALANCED>BALANCED</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Profile Usage</td>
+          <td align=left width=300><select id=SELECT10 name=profileUsage>
+              <option value=INCLUDE selected>INCLUDE</option> <option
+              value=EXCLUDE>EXCLUDE</option></select></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><strong><font face=Arial>Filtering
+            Settings</font></strong>
+            <hr align=left width="100%" SIZE=1></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td align=right width=300>Filtering Type</td>
+          <td align=left width=300>
+		    <select id=SELECT4 name=fltType>
+		      <option value=AllCategories>All Categories</option>
+			  <option value=IncludeCategories>Include Categories</option>
+			  <option value=ExcludeCategories>Exclude Categories</option>
+			  <option value=SubTreeCategories>SubTree Categories</option>
+			  <option value=level>Level</option>
+			  <option value=AllItems selected>All Items</option>
+			  <option value=IncludeItems>Include Items</option>
+			  <option value=ExcludeItems>Exclude Items</option>
+			  <option value=SubTreeItems>SubTree Items</option>
+			</select>
+		  </td>
+		</tr>
+        <tr>
+          <td align=right width=300>Taxonomy ID</td>
+          <td align=left width=300><select id=SELECT5 name=taxonomy> <option
+              value=1 selected>1</option></select></td></tr>
+        <tr>
+          <td valign=top align=right width=300>
+            <p align=right>Select Categories</p></td>
+          <td align=left width=300>
+<select id=SELECT11 multiple size=3 name=categories>
+<option value=1>Action & Adventure</option>
+<option value=2>African American</option>
+<option value=3>Animated</option>
+<option value=4>Ballet</option>
+<option value=5>Bios</option>
+<option value=6>Blues</option>
+<option value=7>Children & Family</option>
+<option value=8>Christmas</option>
+<option value=9>Classical</option>
+<option value=10>Classics</option>
+<option value=11>Comedy</option>
+<option value=12>Computer Animated</option>
+<option value=13>Concert</option>
+<option value=14>Country</option>
+<option value=15>Courtroom</option>
+<option value=16>Crime</option>
+<option value=17>Dance</option>
+<option value=18>Documentary</option>
+<option value=19>Drama</option>
+<option value=20>Drugs</option>
+<option value=21>Eastwood</option>
+<option value=22>Educational</option>
+<option value=23>Epic</option>
+<option value=24>Erotic</option>
+<option value=25>Exercise</option>
+<option value=26>Family</option>
+<option value=27>Fantasy</option>
+<option value=28>Film Noir</option>
+<option value=29>Folk</option>
+<option value=30>Foreign</option>
+<option value=31>French</option>
+<option value=32>Funk</option>
+<option value=33>Gable</option>
+<option value=34>Gay & Lesbian</option>
+<option value=35>German</option>
+<option value=36>Gospel</option>
+<option value=37>Historical</option>
+<option value=38>History</option>
+<option value=39>Hitchcock</option>
+<option value=40>Hollywood</option>
+<option value=41>Hong Kong</option>
+<option value=42>Horror</option>
+<option value=43>Hungarian</option>
+<option value=44>IMAX</option>
+<option value=45>Imax</option>
+<option value=46>Indian</option>
+<option value=47>Indie</option>
+<option value=48>Interactive</option>
+<option value=49>Irish</option>
+<option value=50>Italian</option>
+<option value=51>Jamaican</option>
+<option value=52>Jazz</option>
+<option value=53>John Wayne</option>
+<option value=54>John Woo</option>
+<option value=55>Karaoke</option>
+<option value=56>Mature</option>
+<option value=57>Mexican</option>
+<option value=58>Monty Python</option>
+<option value=59>Music & Concert</option>
+<option value=60>Musical</option>
+<option value=61>Mystery</option>
+<option value=62>Mystery & Suspense</option>
+<option value=63>Nature</option>
+<option value=64>New Age</option>
+<option value=65>Noir</option>
+<option value=66>Opera</option>
+<option value=67>Penthouse</option>
+<option value=68>Playboy</option>
+<option value=69>Political</option>
+<option value=70>Pop</option>
+<option value=71>R&B</option>
+<option value=72>Rap</option>
+<option value=73>Reggae</option>
+<option value=74>Rock</option>
+<option value=75>Romance</option>
+<option value=76>Rpco</option>
+<option value=77>Sci-Fi</option>
+<option value=78>Science</option>
+<option value=79>Shakespeare</option>
+<option value=80>Software</option>
+<option value=81>Spaghetti</option>
+<option value=82>Spain</option>
+<option value=83>Special Interest</option>
+<option value=84>Sports</option>
+<option value=85>Stand-Up</option>
+<option value=86>Standards</option>
+<option value=87>TV Faves</option>
+<option value=88>Techno</option>
+<option value=89>Teen</option>
+<option value=90>Television</option>
+<option value=91>Thriller</option>
+<option value=92>Travel</option>
+<option value=93>War</option>
+<option value=94>Western</option>
+<option value=95>Woody Allen</option>
+<option value=96>World Music</option>
+<option value=97>Action & Adventure</option>
+<option value=98>Animated</option>
+<option value=99>Children & Family</option>
+<option value=100>Classics</option>
+<option value=101>Comedy</option>
+<option value=102>Documentary</option>
+<option value=103>Drama</option>
+<option value=104>Fantasy</option>
+<option value=105>Foreign</option>
+<option value=106>Horror</option>
+<option value=107>Indie</option>
+<option value=108>Karaoke</option>
+<option value=109>Mature</option>
+<option value=110>Music & Concert</option>
+<option value=111>Musicals</option>
+<option value=112>Mystery & Suspense</option>
+<option value=113>Romance</option>
+<option value=114>Sci-Fi</option>
+<option value=115>Special Interest</option>
+<option value=116>Thriller</option>
+<option value=117>TV Faves</option>
+<option value=118>Western</option>
+<option value=119>RUSH</option>
+<option value=120>BASIC</option>
+<option value=121>BRAINY</option>
+<option value=122>VINTAGE</option>
+<option value=123>THRILLS</option>
+<option value=124>WHOLESOME</option>
+<option value=125>ARTS</option>
+<option value=126>GET REAL</option>
+<option value=127>ACTION</option>
+<option value=128>UNREAL</option>
+</select>
+  <p align=left>&nbsp;</p></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+      <table width="100%" align=left bgColor=#ffffff border=0>
+        <tr>
+          <td align=right width=300>
+            <p align=left><strong><font face=Arial>Recommendation
+            Content</font></strong>
+            <hr align=left width="100%" SIZE=1></td>
+          <td align=left width=300></td></tr>
+        <tr>
+          <td align=right width=300>Sorting order for Prediction</td>
+          <td align=left width=300><select id=SELECT13
+            name=sortOrderPrediction> <option value=NONE>NONE</option> <option
+              value=ASCENDING>ASCEND</option> <option value=DESCENDING
+              selected>DESCEND</option></select></td></tr>
+        <tr>
+          <td align=right width=300>Sorting order for Type</td>
+          <td align=left width=300><select id=SELECT14 name=sortOrderType>
+              <option value=NONE selected>NONE</option> <option
+              value=ASCENDING>ASCEND</option> <option
+              value=DESCENDING>DESCEND</option></select></td></tr>
+        <tr>
+          <td style="WIDTH: 294px" valign=top align=right width=300>
+            <p align=right>Sorting order for&nbsp; ID</p></td>
+          <td align=left width=300><select id=SELECT15 name=sortOrderID>
+              <option value=NONE selected>NONE</option> <option
+              value=ASCENDING>ASCEND</option> <option
+              value=DESCENDING>DESCEND</option></select></td></tr></table></td></tr>
+  <tr>
+    <td valign=top>
+<input id=Hidden1 type=hidden value=false
+      name=isSessionful>
+<input id=Hidden3
+      type=hidden value=recommendTopN name=pageAction></td></tr>
+
+<tr>
+<td VALIGN=top>
+<center>
+      <hr width="100%" size=2>
+      &nbsp;
+<input id=Submit1 type=submit value="Recommend Top N" name=recommendTopN></center>
+</td>
+</tr>
+</table>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</form>
+</body>
+</html>

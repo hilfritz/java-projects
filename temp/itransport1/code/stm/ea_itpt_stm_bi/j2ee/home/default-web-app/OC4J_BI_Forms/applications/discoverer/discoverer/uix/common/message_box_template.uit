@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateDefinition xmlns="http://xmlns.oracle.com/uix/ui" bindingLanguage="el"
+                    expressionLanguage="el"
+                    xmlns:ctrl="http://xmlns.oracle.com/uix/controller"
+                    xmlns:html="http://www.w3.org/TR/REC-html40"
+                    xmlns:ui="http://xmlns.oracle.com/uix/ui"
+                    targetNamespace="http://www.oracle.com/discoverer/portletprovider"
+                    localName="message_box_template">
+  <content>
+    <dataScope>
+      <provider>
+        <data name="nls">
+          <bundle class="oracle.discoverer.applications.portletprovider.resource.DiscovererPortletBundle"/>
+        </data>
+        <data name="messageData">
+          <method class="oracle.discoverer.applications.portletprovider.view.ErrorData"
+                  method="getMessageData"/>
+        </data>
+      </provider>
+      <contents>      
+        <messageBox rendered="${uix.data.messageData.hasError}"
+                    messageType="error">
+          <contents>
+            <tableLayout summary="">
+              <contents childData="${uix.data.messageData.exceptionList}">
+                <rowLayout>
+                  <contents>
+                    <cellFormat>
+                      <contents>
+                        <spacer width="${uix.current.errorDepth}" height="1"/>
+                        <styledText styleClass="oraErrorText">                                                     
+                          <boundAttribute name="text">
+                            <concat>
+                              -
+                              <dataObject select="errorMessage"/>
+                            </concat>
+                          </boundAttribute>
+                        </styledText>
+                      </contents>
+                    </cellFormat>
+                  </contents>
+                </rowLayout>
+              </contents>
+            </tableLayout>
+          </contents>                  
+        </messageBox>
+        <messageBox rendered="${uix.data.messageData.hasWarning}"
+                messageType="warning">
+          <contents childData="${uix.data.messageData.warningList}">
+            <text text="${uix.current.warningMessage}"/>
+          </contents>
+        </messageBox>
+        <messageBox rendered="${uix.data.messageData.hasInfo}"
+                messageType="info">
+          <contents childData="${uix.data.messageData.infoList}">
+            <text text="${uix.current.infoMessage}"/>
+          </contents>
+        </messageBox>
+      </contents>
+    </dataScope>
+  </content>
+</templateDefinition>

@@ -66,5 +66,31 @@ public class BitmapUtils {
             return null;
         }
     }
+    public static File saveBitmapAsJpeg(Context context, Bitmap bitmap, String fileName, int quality) {
+        // Get the directory for storing images
+        File directory = new File(context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), context.getString(R.string.app_name));
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
+
+        // Create a file to save the JPEG
+        File file = new File(directory, fileName);
+
+        try {
+            // Create a file output stream
+            FileOutputStream fos = new FileOutputStream(file);
+
+            // Compress the bitmap to JPEG format with the specified quality and write it to the file
+            bitmap.compress(Bitmap.CompressFormat.JPEG, quality, fos);
+
+            // Close the file output stream
+            fos.close();
+
+            return file;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
 }

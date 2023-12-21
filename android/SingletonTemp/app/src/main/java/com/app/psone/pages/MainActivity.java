@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity{
         mhCamera.initOnStart(MainActivity.this, new MhCamera.MhCameraCaptureResult() {
             @Override
             public void onCapture(Bitmap bitmap) {
-                File out = BitmapUtils.saveBitmapToFile(MainActivity.this, bitmap, DateUtil.dateToFilenameString(new Date())+".png");
+                File out = BitmapUtils.saveBitmapAsJpeg(MainActivity.this, bitmap, DateUtil.dateToFilenameString(new Date())+".jpeg", 100);
 
                 if (out!=null && out.exists()){
                     PhotoDao photoDao = appDatabase.getPhotoDao();

@@ -2,6 +2,8 @@ package com.app.psone.archi;
 import com.app.psone.data.database.AppDatabase;
 import com.app.psone.data.database.AppDatabaseImpl;
 import com.app.psone.pages.MhActivityAnimation;
+import com.app.psone.pages.camera.MhCamera;
+import com.app.psone.pages.camera.MhCameraImpl;
 import com.app.psone.util.MhPreferences;
 import com.app.psone.util.MhViewUtil;
 
@@ -35,6 +37,12 @@ public class AppModule {
     @Singleton
     AppDatabase providesAppDb(){
         return new AppDatabaseImpl();
+    }
+
+    @Provides
+    @Singleton
+    MhCamera provideMhCamera() {
+        return new MhCameraImpl();
     }
 }
 

@@ -3,17 +3,14 @@ package com.app.psone.pages;
 import android.app.Activity;
 import android.util.Log;
 
-import com.app.psone.R;
-import com.app.psone.util.MhViewUtil;
-
-public class MxActivityAnimation {
-    private static final String TAG = "MxActivityAnimation";
+public class MhActivityAnimation {
+    private static final String TAG = "MhActivityAnimation";
     //final int startAnim = R.anim.fadein_fast;
     //final int endAnim = R.anim.fadeout_fast;
     int startAnim ;
     int endAnim ;
 
-    public MxActivityAnimation(){
+    public MhActivityAnimation(){
 
     }
     public void init(int startAnim, int endAnim){

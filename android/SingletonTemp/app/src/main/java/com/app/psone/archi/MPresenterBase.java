@@ -1,4 +1,4 @@
-package com.app.psone.pages.archi;
+package com.app.psone.archi;
 
 import com.app.psone.archi.MTag;
 

@@ -3,12 +3,11 @@ package com.app.psone.pages.dialogs;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.LinearLayout;
 
 import com.app.psone.R;
 import com.app.psone.pages.MhDialog;
-import com.app.psone.pages.MxActivityAnimation;
+import com.app.psone.pages.MhActivityAnimation;
 
 import javax.inject.Inject;
 
@@ -17,7 +16,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class DialogsActivity extends AppCompatActivity {
     @Inject
-    MxActivityAnimation activityAnimation ;
+    MhActivityAnimation activityAnimation ;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

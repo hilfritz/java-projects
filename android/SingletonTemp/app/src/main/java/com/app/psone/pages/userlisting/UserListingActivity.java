@@ -12,8 +12,10 @@ import android.widget.SeekBar;
 
 import com.app.psone.R;
 import com.app.psone.archi.MhRxUtil;
-import com.app.psone.pages.MxActivityAnimation;
-import com.app.psone.util.MhViewUtil;
+import com.app.psone.data.database.AppDatabase;
+import com.app.psone.data.database.photo.Photo;
+import com.app.psone.pages.MhActivityAnimation;
+import com.app.psone.pages.MhDialog;
 import com.app.psone.util.MhPreferences;
 
 import java.util.ArrayList;
@@ -37,8 +39,12 @@ public class UserListingActivity extends AppCompatActivity {
     List<Person> personList = new ArrayList<>();
     //SingletonManager singletonManager ;
     @Inject MhPreferences mhPreferences ;
-    @Inject MxActivityAnimation activityAnimation ;
+    @Inject
+    MhActivityAnimation activityAnimation ;
     GridLayoutManager gridLayoutManager;
+
+    @Inject
+    AppDatabase appDatabase;
 
     Disposable subscribe;
     private static final String KEY_COLUMN_COUNT = "COLUMN_COUNT";
@@ -49,9 +55,10 @@ public class UserListingActivity extends AppCompatActivity {
         setContentView(R.layout.activity_user_listing);
 
         activityAnimation.overrideOnCreate(this);
-        for (int x = 0; x < 1000; x++){
-            personList.add(new Person("【"+x+"】", "https://picsum.photos/id/"+x+"/200/200", "《description for "+x+" 》"));
-        }
+
+        List<Photo> allPhotos = appDatabase.getPhotoDao().getAll();
+        allPhotos.forEach(photo -> personList.add(new Person(photo.getId()+"", photo.getUrl(), "-")));
+
 
         String columnCountStr = mhPreferences.retrieve(KEY_COLUMN_COUNT);
         if (!columnCountStr.isEmpty()){
@@ -66,10 +73,11 @@ public class UserListingActivity extends AppCompatActivity {
         adapter = new MyAdapter(personList, this, new MyAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(int position, View v) {
-                //Toast.makeText(UserListingActivity.this, String.valueOf(position), Toast.LENGTH_SHORT).show();
-                //MhToast.showToast(UserListingActivity.this, String.valueOf(position));
-                //showFullScreenDialog(v);
-                showFullScreendialog2();
+                //showFullScreendialog2();
+                Person person = personList.get(position);
+                Log.i(TAG, "onItemClick: "+person.toString());
+                //MhDialog.showFullscreenImageDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.SLIDE_HORIZONTAL);
+                MhDialog.showFsDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.SLIDE_VERTICAL);
                 //Snackbar customSnackbar = MhSnackbar.makeCustomSnackbar(rootView, "selected index :"+String.valueOf(position), Snackbar.LENGTH_SHORT);
                 //customSnackbar.show();
                 //MhImageViewUtil.forceReloadImage(UserListingActivity.this, personList.get(position).getImageUrl(),v.findViewById(R.id.imageView));

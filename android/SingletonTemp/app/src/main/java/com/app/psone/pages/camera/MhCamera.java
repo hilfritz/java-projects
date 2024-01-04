@@ -9,9 +9,11 @@ import java.io.File;
 
 
 public interface MhCamera {
+    public static final String FILE_PROVIDER = "com.app.psone.myfileprovider";
     public interface MhCameraCaptureResult{
         //public File onCapture();
         public void onCapture(Bitmap bitmap);
+        public void onCapture(File file);
         public void onError(String str);
     }
     public boolean isPermissionGranted();
@@ -19,4 +21,8 @@ public interface MhCamera {
     public void openCamera();
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
                                 @NonNull int[] grantResults);
+
+    public File getOutputFile();
+    public boolean isSafeToOpen();
+
 }

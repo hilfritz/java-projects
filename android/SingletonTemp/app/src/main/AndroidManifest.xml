@@ -24,6 +24,18 @@
         android:theme="@style/Theme.Singleton"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
+
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.app.psone.myfileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+        <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/file_paths" /> <!-- Reference to the file_paths.xml file -->
+    </provider>
+
         <activity
             android:name=".pages.dialogs.DialogsActivity"
             android:exported="false" />

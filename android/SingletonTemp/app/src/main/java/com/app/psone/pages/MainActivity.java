@@ -43,7 +43,6 @@ public class MainActivity extends AppCompatActivity{
     @Inject
     MhCamera mhCamera;
 
-    private ActivityResultLauncher<Intent> cameraLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,7 +67,10 @@ public class MainActivity extends AppCompatActivity{
         });
         linearlayout.getChildAt(3).setOnClickListener(v -> {
             if (mhCamera.isPermissionGranted()){
-                mhCamera.openCamera();
+                if (mhCamera.isSafeToOpen())
+                    mhCamera.openCamera();
+                else
+                    Log.w(TAG, "onCreate: camera click. camera still saving, not safe to open");
             }else{
                 ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA},
                         MhCameraImpl.CAMERA_PERMISSION_REQUEST_CODE);
@@ -106,12 +108,31 @@ public class MainActivity extends AppCompatActivity{
             }
 
             @Override
+            public void onCapture(File file) {
+                if (file!=null && file.exists()){
+                    PhotoDao photoDao = appDatabase.getPhotoDao();
+                    photoDao.add(file.getAbsolutePath());
+                    List<Photo> allNotes = photoDao.getAll();
+                    Log.i(TAG, "onStart: initOnStart: onCapture(File): all.size:"+allNotes.size());
+                    Log.i(TAG, "onStart: initOnStart: onCapture: image saved: "+file.getAbsolutePath());
+                    Log.i(TAG, "onStart: initOnStart: onCapture: image size (mb): "+ FileUtil.getFileSizeInMB(file));
+
+                    Log.i(TAG, "onStart: initOnStart: onCapture: all.size:"+allNotes.size());
+
+                }else{
+                    Log.e(TAG, "onCapture: unable to save file");
+                }
+
+            }
+
+            @Override
             public void onError(String str) {
 
             }
         });
 
     }
+
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,

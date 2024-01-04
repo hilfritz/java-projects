@@ -5,6 +5,7 @@ import android.util.Log;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 public class DateUtil {
     private static final String TAG = DateUtil.class.getName();
@@ -29,6 +30,17 @@ public class DateUtil {
     public static String dateToFilenameString(Date date) {
         try {
             return FILE_DATE_FORMATTER.format(date);
+        }catch (Exception e){
+            e.printStackTrace();
+            Log.w(TAG, "dateToString: Date date is null", e);
+            return null;
+        }
+    }
+    public static String dateDefaultLocaleToFilenameString(Date date) {
+        try {
+            return new SimpleDateFormat(DATE_FORMAT_FILE_PATTERN, Locale.getDefault()).format(date);
+            //new SimpleDateFormat(DATE_FORMAT_FILE_PATTERN, Locale.getDefault(), new Date());
+            //return FILE_DATE_FORMATTER.format(date);
         }catch (Exception e){
             e.printStackTrace();
             Log.w(TAG, "dateToString: Date date is null", e);

@@ -2,12 +2,15 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingTop="5dp"
+    android:paddingBottom="0dp"
+    android:paddingStart="3dp"
+    android:paddingEnd="3dp">
 
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="200dp"
         android:scaleType="centerCrop"
         android:src="@color/black"
         />

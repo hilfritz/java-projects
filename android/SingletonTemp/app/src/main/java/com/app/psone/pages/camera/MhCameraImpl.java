@@ -138,7 +138,7 @@ public class MhCameraImpl implements MhCamera{
             return true;
         if (!outputImage.exists())
             return true;
-        long DELAY_MS = 3000;
+        long DELAY_MS = 1500;
         long lastModified = outputImage.lastModified();
         long currentTime = System.currentTimeMillis();
         long millisAgo = currentTime - DELAY_MS;

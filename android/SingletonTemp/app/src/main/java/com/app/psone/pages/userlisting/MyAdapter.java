@@ -18,6 +18,7 @@ import java.util.List;
 public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
 
     private List<Person> personList;
+    private int rowHeight = 50;
     private Context context;
     private OnItemClickListener onItemClickListener;
     MhDelayEventChecker mhDelayEventChecker = new MhDelayEventChecker(1000);
@@ -41,6 +42,10 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
         holder.txtName.setText(person.getName());
         holder.txtDescription.setText(person.getDescription());
         MhImageViewUtil.loadImage(context,person.getImageUrl(), holder.imageView);
+
+        ViewGroup.LayoutParams layoutParams = holder.itemView.getLayoutParams();
+        layoutParams.height = rowHeight;
+        holder.itemView.setLayoutParams(layoutParams);
     }
 
 
@@ -72,6 +77,15 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
                 onItemClickListener.onItemClick(getAdapterPosition(), v);
             }
         }
+    }
+
+    public int getRowHeight() {
+        return rowHeight;
+    }
+
+    public void updateRowHeight(int height) {
+        rowHeight = height;
+        notifyDataSetChanged(); // Notify the adapter to redraw views with the new height
     }
 
     // Interface for handling item clicks

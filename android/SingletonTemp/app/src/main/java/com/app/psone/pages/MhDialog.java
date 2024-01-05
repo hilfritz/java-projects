@@ -30,7 +30,7 @@ import java.io.File;
 
 public class MhDialog {
     public static final String TAG = "MhDialog";
-    public static final int FADE = R.style.MhDialogFadeFastAnimation;
+    public static final int FADE = R.style.MhActivityFadeInOut;
     public static final int SLIDE_HORIZONTAL = R.style.SlidingDialogAnimationLeftRight;
     public static final int SLIDE_VERTICAL = R.style.SlidingDialogAnimationVertical;
 
@@ -90,10 +90,18 @@ public class MhDialog {
     }
 
     public static void showFsDialog(Context context, String url, int animType){
+
         final Dialog dialog = new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        if (dialog.getWindow()!=null) {
+            Log.d(TAG, "showFsDialog: window ok");
+            //dialog.getWindow().getAttributes().windowAnimations = animType;
+            dialog.getWindow().setWindowAnimations(R.style.MhDialogFadeAnimation);
 
-        dialog.getWindow().getAttributes().windowAnimations = animType;
+        }else{
+            Log.d(TAG, "showFsDialog: window null");
+
+        }
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         //dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.RED));
         dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -135,6 +143,7 @@ public class MhDialog {
                     }
                 })
                 .into(imageView);
+
         dialog.show();
     }
 

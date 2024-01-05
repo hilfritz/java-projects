@@ -21,6 +21,10 @@
         <item name="android:windowEnterAnimation">@anim/fadein_scale_from_bottom</item>
         <item name="android:windowExitAnimation">@anim/fadeout_fast</item>
     </style>
+    <style name="MhDialogFadeAnimation">
+        <item name="android:windowEnterAnimation">@anim/fadein</item>
+        <item name="android:windowExitAnimation">@anim/fadeout</item>
+    </style>
 
     <style name="MhActivityFadeInOut">
         <item name="android:activityOpenEnterAnimation">@anim/fadein</item>

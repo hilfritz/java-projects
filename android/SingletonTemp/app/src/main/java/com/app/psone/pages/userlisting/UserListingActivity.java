@@ -17,9 +17,11 @@ import com.app.psone.data.database.photo.Photo;
 import com.app.psone.pages.MhActivityAnimation;
 import com.app.psone.pages.MhDialog;
 import com.app.psone.util.MhPreferences;
+import com.app.psone.util.MhThreadUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
 
 import android.app.Dialog;
 
@@ -36,6 +38,7 @@ public class UserListingActivity extends AppCompatActivity {
     private boolean isListView = true;
     private int columnCount = 2; // Initial column count
 
+    private int rowHeight = 10;
     List<Person> personList = new ArrayList<>();
     //SingletonManager singletonManager ;
     @Inject MhPreferences mhPreferences ;
@@ -43,11 +46,13 @@ public class UserListingActivity extends AppCompatActivity {
     MhActivityAnimation activityAnimation ;
     GridLayoutManager gridLayoutManager;
 
+    MhThreadUtil mhThreadUtil = new MhThreadUtil();
     @Inject
     AppDatabase appDatabase;
 
     Disposable subscribe;
     private static final String KEY_COLUMN_COUNT = "COLUMN_COUNT";
+    private static final String KEY_ROW_HEIGHT = "ROW_HEIGHT";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +73,17 @@ public class UserListingActivity extends AppCompatActivity {
             Log.d(TAG, "onCreate: columncount: get: empty "+columnCountStr);
         }
 
+        String rowHeightStr = mhPreferences.retrieve(KEY_ROW_HEIGHT);
+        if (!rowHeightStr.isEmpty()){
+            rowHeight = Integer.parseInt(rowHeightStr);
+            Log.d(TAG, "onCreate: rowHeight: get:"+rowHeightStr);
+        }else {
+            Log.d(TAG, "onCreate: rowHeight: get: empty "+rowHeightStr);
+        }
+
+
+
+
         gridLayoutManager = new GridLayoutManager(this, columnCount);
         recyclerView = findViewById(R.id.recyclerView);
         adapter = new MyAdapter(personList, this, new MyAdapter.OnItemClickListener() {
@@ -77,7 +93,11 @@ public class UserListingActivity extends AppCompatActivity {
                 Person person = personList.get(position);
                 Log.i(TAG, "onItemClick: "+person.toString());
                 //MhDialog.showFullscreenImageDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.SLIDE_HORIZONTAL);
-                MhDialog.showFsDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.SLIDE_VERTICAL);
+
+
+                mhThreadUtil.executeDelayedTask(200, () -> MhDialog.showFsDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.FADE));
+
+
                 //Snackbar customSnackbar = MhSnackbar.makeCustomSnackbar(rootView, "selected index :"+String.valueOf(position), Snackbar.LENGTH_SHORT);
                 //customSnackbar.show();
                 //MhImageViewUtil.forceReloadImage(UserListingActivity.this, personList.get(position).getImageUrl(),v.findViewById(R.id.imageView));
@@ -86,6 +106,15 @@ public class UserListingActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(gridLayoutManager);
 
+        setupColumnCountSlider();
+        setupRowHeightSlider(adapter);
+
+
+
+    }
+
+
+    public void setupColumnCountSlider(){
         SeekBar slider = findViewById(R.id.slider);
         slider.setMax(10); // Set the maximum value of the slider
         slider.setProgress(columnCount - 1); // Initial progress based on columnCount
@@ -94,7 +123,12 @@ public class UserListingActivity extends AppCompatActivity {
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 // Update column count based on the slider progress
                 columnCount = progress + 1;
-                mhPreferences.save(KEY_COLUMN_COUNT, String.valueOf(columnCount));
+                //mhThreadUtil.executeBackgroundTask(() -> mhPreferences.save(KEY_COLUMN_COUNT, String.valueOf(columnCount)));
+                mhThreadUtil.executeBackgroundTask(() -> {
+                    mhPreferences.save(KEY_COLUMN_COUNT, String.valueOf(columnCount));
+                    return true;
+                }, null);
+                //mhPreferences.save(KEY_COLUMN_COUNT, String.valueOf(columnCount));
                 Log.d(TAG, "onCreate: columncount: save: empty "+columnCount);
                 Log.d(TAG, "onCreate: columncount: save: retrieve: "+mhPreferences.retrieve(KEY_COLUMN_COUNT));
                 updateRecyclerViewLayout();
@@ -108,11 +142,41 @@ public class UserListingActivity extends AppCompatActivity {
             public void onStopTrackingTouch(SeekBar seekBar) {
             }
         });
-
-
-
-
     }
+
+    public void setupRowHeightSlider(MyAdapter adapter){
+        adapter.updateRowHeight(rowHeight);
+        int MULTIPLIER_HEIGHT = 80;
+        SeekBar slider = findViewById(R.id.slider2);
+        slider.setMax(15); // Set the maximum value of the slider
+        slider.setProgress(rowHeight / MULTIPLIER_HEIGHT); // Initial progress based on columnCount
+        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                rowHeight = progress*MULTIPLIER_HEIGHT;
+                Log.d(TAG, "onProgressChanged: rowHeight: progress:"+progress);
+                Log.d(TAG, "onProgressChanged: rowHeight: newHeight:"+rowHeight);
+                mhThreadUtil.executeBackgroundTask(new Callable<Boolean>() {
+                    @Override
+                    public Boolean call() throws Exception {
+                        mhPreferences.save(KEY_ROW_HEIGHT, String.valueOf(rowHeight));
+                        return true;
+                    }
+                }, null);
+
+                adapter.updateRowHeight(rowHeight);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+    }
+
     private void toggleLayout() {
         isListView = !isListView;
         updateRecyclerViewLayout();
@@ -189,8 +253,8 @@ public class UserListingActivity extends AppCompatActivity {
     public Dialog prepareDialog(String x){
         final Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        if (dialog.getWindow() != null)
-            dialog.getWindow().getAttributes().windowAnimations = R.style.SlidingDialogAnimationUpDown;
+        //if (dialog.getWindow() != null)
+        dialog.getWindow().getAttributes().windowAnimations = R.style.SlidingDialogAnimationUpDown;
         dialog.setContentView(R.layout.dialog_fullscreen);
 
         // Get a reference to the dialog content
@@ -202,6 +266,7 @@ public class UserListingActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         MhRxUtil.dispose(subscribe);
+        mhThreadUtil.destroy();
     }
 
     @Override

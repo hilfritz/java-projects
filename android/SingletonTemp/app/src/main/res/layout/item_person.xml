@@ -1,6 +1,7 @@
-<com.app.psone.pages.MhLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.app.psone.pages.MhRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="200dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:paddingTop="5dp"
     android:paddingBottom="0dp"
@@ -9,26 +10,42 @@
 
     <ImageView
         android:id="@+id/imageView"
+        android:layout_alignParentTop="true"
+        android:layout_above="@id/linearl"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
+        android:layout_height="100dp"
         android:scaleType="centerCrop"
         android:src="@color/black"
         />
 
-    <TextView
-        android:id="@+id/txtName"
+    <LinearLayout
+        android:id="@+id/linearl"
+        android:background="@android:color/white"
+        android:layout_alignParentBottom="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:maxLines="2"
-        android:layout_marginTop="8dp"/>
+        android:orientation="vertical">
+        <com.app.psone.pages.MhTextViewWithBlackBorder
+            android:id="@+id/txtName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingEnd="5dp"
+            android:paddingStart="5dp"
+            android:textSize="18sp"
+            android:maxLines="2"
+            android:layout_marginTop="8dp"
+            android:textColor="@android:color/white"
+            app:strokeWidth="1dp"
+            app:strokeColor="@android:color/black"
+            app:letterSpacing="0.04"
+            />
+        <TextView
+            android:id="@+id/txtDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:textSize="10sp"
+            android:layout_marginTop="4dp"/>
+    </LinearLayout>
 
-    <TextView
-        android:id="@+id/txtDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:maxLines="2"
-        android:textSize="10sp"
-        android:layout_marginTop="4dp"/>
-</com.app.psone.pages.MhLinearLayout>
+</com.app.psone.pages.MhRelativeLayout>

@@ -18,7 +18,8 @@ public interface MhCamera {
     }
     public boolean isPermissionGranted();
     public void initOnStart(ComponentActivity activity, MhCameraCaptureResult mhCameraCaptureResult);
-    public void openCamera();
+    void openCamera();
+    public boolean openCameraSafely();
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
                                 @NonNull int[] grantResults);
 

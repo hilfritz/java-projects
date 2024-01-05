@@ -150,4 +150,13 @@ public class MhCameraImpl implements MhCamera{
             return true;
         }
     }
+
+    @Override
+    public boolean openCameraSafely() {
+        if (isSafeToOpen()) {
+            openCamera();
+            return true;
+        }
+        return false;
+    }
 }

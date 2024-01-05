@@ -38,6 +38,17 @@ public class MhThreadUtil {
                     });
                 });
     }
+    public void executeDelayedTaskThenDestroy(long delayMillis, DelayedTaskCallback callback) {
+        disposable = Observable.timer(delayMillis, TimeUnit.MILLISECONDS)
+                .subscribeOn(MhRxUtil.ioThread)
+                .observeOn(MhRxUtil.uiThread)
+                .subscribe(result -> {
+                    handler.post(() -> {
+                        callback.onTaskCompleted();
+                        destroy();
+                    });
+                });
+    }
 
     // Make sure to dispose of the subscription when it's no longer needed
     public void cancelDelayedTask() {

@@ -95,7 +95,7 @@ public class UserListingActivity extends AppCompatActivity {
                 //MhDialog.showFullscreenImageDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.SLIDE_HORIZONTAL);
 
 
-                mhThreadUtil.executeDelayedTask(200, () -> MhDialog.showFsDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.FADE));
+                mhThreadUtil.executeDelayedTask(300, () -> MhDialog.showFsDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.FADE));
 
 
                 //Snackbar customSnackbar = MhSnackbar.makeCustomSnackbar(rootView, "selected index :"+String.valueOf(position), Snackbar.LENGTH_SHORT);

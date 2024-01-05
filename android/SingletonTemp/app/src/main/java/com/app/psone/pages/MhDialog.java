@@ -12,6 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
@@ -20,6 +21,7 @@ import androidx.annotation.Nullable;
 import com.app.psone.R;
 import com.app.psone.util.MhDisplayUtils;
 import com.app.psone.util.MhImageViewUtil;
+import com.app.psone.util.MhThreadUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
@@ -116,6 +118,9 @@ public class MhDialog {
         //RelativeLayout rl = (RelativeLayout)dialog.findViewById(R.id.relative_layout);
         //View inflatedView = inflateView(context, R.layout.item_photo, rl);
         ImageView imageView = (ImageView)dialog.findViewById(R.id.image);
+
+        new MhThreadUtil().executeDelayedTaskThenDestroy(400, () -> imageView.startAnimation(AnimationUtils.loadAnimation(context, R.anim.pulse)));
+
         //MhImageViewUtil.loadImage(context,url, imageView);
         /*Glide.with(context)
                 .load(url)

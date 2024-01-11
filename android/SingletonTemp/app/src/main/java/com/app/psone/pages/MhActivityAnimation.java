@@ -29,7 +29,6 @@ public class MhActivityAnimation {
         }
     }
 
-
     public void overrideOnCreate(Activity activity, int startAnim, int endAnim){
         Log.d(TAG, "overrideOnCreate: threadId: ");
         activity.overridePendingTransition(startAnim, endAnim);

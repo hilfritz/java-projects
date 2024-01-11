@@ -5,11 +5,16 @@ import android.os.Handler;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.app.psone.R;
+import com.app.psone.util.MhAnimationUtil;
 import com.bumptech.glide.Glide;
 
 public class MhLayoutLoadingView extends RelativeLayout {
@@ -23,6 +28,7 @@ public class MhLayoutLoadingView extends RelativeLayout {
 
     public MhLayoutLoadingView(Context context) {
         super(context);
+
         init(context);
 
     }
@@ -41,15 +47,17 @@ public class MhLayoutLoadingView extends RelativeLayout {
 
 
     private void showLoading(){
-        findViewById(R.id.relative_layout).setVisibility(View.VISIBLE);
+        MhAnimationUtil.fadeInAndScaleUpViewVisible(relativeLayout);
+
+
     }
     private void hideLoading(){
-        findViewById(R.id.relative_layout).setVisibility(View.GONE);
+        MhAnimationUtil.fadeViewToGone(relativeLayout);
 
     }
 
     public void toggle(){
-        if (findViewById(R.id.relative_layout).getVisibility()== View.VISIBLE){
+        if (relativeLayout.getVisibility()== View.VISIBLE){
             showDataView();
         }else{
             showLoadingView();
@@ -57,16 +65,18 @@ public class MhLayoutLoadingView extends RelativeLayout {
     }
     public void showDataView(){
         hideLoading();
-        updateNonDefaultViewsVisibility((ViewGroup) relativeLayout.getParent(), View.VISIBLE);
+        //updateNonDefaultViewsVisibility((ViewGroup) relativeLayout.getParent(), View.VISIBLE);
+        updateNonDefaultViewsVisibilityAnimated((ViewGroup) relativeLayout.getParent(), View.VISIBLE);
     }
     public void showLoadingView(){
         showLoading();
-        updateNonDefaultViewsVisibility((ViewGroup) relativeLayout.getParent(), View.GONE);
+        //updateNonDefaultViewsVisibility((ViewGroup) relativeLayout.getParent(), View.GONE);
+        updateNonDefaultViewsVisibilityAnimated((ViewGroup) relativeLayout.getParent(), View.GONE);
     }
 
 
     public void toggleShowData(){
-        if (findViewById(R.id.relative_layout).getVisibility()== View.VISIBLE){
+        if (relativeLayout.getVisibility()== View.VISIBLE){
             hideLoading();
         }else{
             showLoading();
@@ -82,6 +92,24 @@ public class MhLayoutLoadingView extends RelativeLayout {
             } else {
                 if (!isIdDefault(child)){
                     child.setVisibility(visibility);
+                }
+            }
+        }
+    }
+
+    private void updateNonDefaultViewsVisibilityAnimated(ViewGroup viewGroup, int visibility) {
+        for (int i = 0; i < viewGroup.getChildCount(); i++) {
+            View child = viewGroup.getChildAt(i);
+            if (child instanceof ViewGroup) {
+                updateNonDefaultViewsVisibilityAnimated((ViewGroup) child, visibility);
+            } else {
+                if (!isIdDefault(child)){
+                    //child.setVisibility(visibility);
+                    if(visibility==View.VISIBLE){
+                        MhAnimationUtil.fadeInAndScaleUpViewVisible(child);
+                    }else{
+                        MhAnimationUtil.fadeViewToGone(child);
+                    }
                 }
             }
         }
@@ -111,7 +139,6 @@ public class MhLayoutLoadingView extends RelativeLayout {
         loadingGif = findViewById(R.id.loading_gif);
         loadingText1 = findViewById(R.id.loading_text_1);
         loadingText2 = findViewById(R.id.loading_text_2);
-
         //SHOW LOADING
         Glide.with(this)
                 .asGif()

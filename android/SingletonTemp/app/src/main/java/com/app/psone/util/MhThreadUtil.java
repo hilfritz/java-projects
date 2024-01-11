@@ -32,10 +32,8 @@ public class MhThreadUtil {
                 .subscribeOn(MhRxUtil.ioThread)
                 .observeOn(MhRxUtil.uiThread)
                 .subscribe(result -> {
-                    handler.post(() -> {
-                        callback.onTaskCompleted();
-                        //destroy();
-                    });
+                    //destroy();
+                    handler.post(callback::onTaskCompleted);
                 });
     }
     public void executeDelayedTaskThenDestroy(long delayMillis, DelayedTaskCallback callback) {
@@ -59,13 +57,25 @@ public class MhThreadUtil {
     }
     public void destroy(){
         cancelDelayedTask();
-        handler = null;
+        //handler = null;
     }
 
     public void executeBackgroundTask(Callable<Boolean> backgroundTask, BackgroundTaskCallback callback) {
         disposable = Observable.fromCallable(backgroundTask)
                 .subscribeOn(MhRxUtil.ioThread)
                 .observeOn(MhRxUtil.ioThread)
+                .subscribe(result -> {
+                    if (callback==null){
+                        Log.d(TAG, "executeBackgroundTask: ");
+                        return;
+                    }
+                    handler.post(() -> callback.onBackgroundTaskCompleted());
+                });
+    }
+    public void executeBackgroundTaskThenUpdateUi(Callable<Boolean> backgroundTask, BackgroundTaskCallback callback) {
+        disposable = Observable.fromCallable(backgroundTask)
+                .subscribeOn(MhRxUtil.ioThread)
+                .observeOn(MhRxUtil.uiThread)
                 .subscribe(result -> {
                     if (callback==null){
                         Log.d(TAG, "executeBackgroundTask: ");

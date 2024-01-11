@@ -16,10 +16,15 @@ import com.app.psone.data.database.AppDatabase;
 import com.app.psone.data.database.photo.Photo;
 import com.app.psone.pages.MhActivityAnimation;
 import com.app.psone.pages.MhDialog;
+import com.app.psone.pages.MhFDialog;
+import com.app.psone.util.MhAnimationUtil;
+import com.app.psone.util.MhFDialogUtil;
 import com.app.psone.util.MhPreferences;
 import com.app.psone.util.MhThreadUtil;
+import com.app.psone.util.ProcessMeasurement;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Callable;
 
@@ -46,9 +51,10 @@ public class UserListingActivity extends AppCompatActivity {
     MhActivityAnimation activityAnimation ;
     GridLayoutManager gridLayoutManager;
 
-    MhThreadUtil mhThreadUtil = new MhThreadUtil();
+    //MhThreadUtil mhThreadUtil = new MhThreadUtil();
     @Inject
     AppDatabase appDatabase;
+    @Inject MhThreadUtil mhThreadUtil;
 
     Disposable subscribe;
     private static final String KEY_COLUMN_COUNT = "COLUMN_COUNT";
@@ -61,8 +67,8 @@ public class UserListingActivity extends AppCompatActivity {
 
         activityAnimation.overrideOnCreate(this);
 
-        List<Photo> allPhotos = appDatabase.getPhotoDao().getAll();
-        allPhotos.forEach(photo -> personList.add(new Person(photo.getId()+"", photo.getUrl(), "-")));
+
+
 
 
         String columnCountStr = mhPreferences.retrieve(KEY_COLUMN_COUNT);
@@ -95,7 +101,12 @@ public class UserListingActivity extends AppCompatActivity {
                 //MhDialog.showFullscreenImageDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.SLIDE_HORIZONTAL);
 
 
-                mhThreadUtil.executeDelayedTask(300, () -> MhDialog.showFsDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.FADE));
+                //mhThreadUtil.executeDelayedTask(300, () -> MhDialog.showFsDialog(UserListingActivity.this, person.getImageUrl(), MhDialog.FADE));
+                MhFDialog mhFDialog = new MhFDialog();
+                mhFDialog.addRunnableToQueue(mhFDialog.getShowImageRunnable(person.getImageUrl()));
+                //mhFDialog.addRunnableToQueue(person::getImageUrl);
+                MhFDialogUtil.showCustomDialogWithAnimation(UserListingActivity.this, mhFDialog, "CustomDialogFragment");
+
 
 
                 //Snackbar customSnackbar = MhSnackbar.makeCustomSnackbar(rootView, "selected index :"+String.valueOf(position), Snackbar.LENGTH_SHORT);
@@ -109,6 +120,48 @@ public class UserListingActivity extends AppCompatActivity {
         setupColumnCountSlider();
         setupRowHeightSlider(adapter);
 
+
+
+        List<Person> tempList = new ArrayList<Person>();
+        long start = System.currentTimeMillis();
+        //recyclerView.setVisibility(View.GONE);
+        mhThreadUtil.executeBackgroundTaskThenUpdateUi(new Callable<Boolean>() {
+                                                           @Override
+                                                           public Boolean call() throws Exception {
+                                                               List<Photo> allPhotos = appDatabase.getPhotoDao().getAll();
+                                                               allPhotos.forEach(photo -> tempList.add(new Person(photo.getId()+"", photo.getUrl(), "-")));
+                                                               //allPhotos.forEach(photo -> personList.add(new Person(photo.getId()+"", photo.getUrl(), "-")));
+
+                                                               personList.clear();
+                                                               personList.addAll(tempList);
+                                                               String s = ProcessMeasurement.processTook(start).toString();
+                                                               Log.d(TAG, "call: "+s);
+                                                               return true;
+                                                           }
+                                                       }, () ->
+
+                {
+                    //adapter.notifyDataSetChanged();
+                    recyclerView.setVisibility(View.GONE);
+                    //MhAnimationUtil.startFadeInAnimation(recyclerView,500);
+
+                    mhThreadUtil.executeDelayedTask(500, () -> {
+                        adapter.notifyDataSetChanged();
+                        MhAnimationUtil.startFadeInAnimation(recyclerView, 500);
+                    });
+
+                }
+
+
+                        /*
+                        mhThreadUtil.executeDelayedTask(500, () -> {
+                            adapter.notifyDataSetChanged();
+                            recyclerView.setVisibility(View.GONE);
+                            MhAnimationUtil.startFadeInAnimation(recyclerView, 1000);
+                        })*/
+
+
+        );
 
 
     }

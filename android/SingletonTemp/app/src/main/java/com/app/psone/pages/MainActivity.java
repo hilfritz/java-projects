@@ -49,12 +49,10 @@ public class MainActivity extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         LinearLayout linearlayout = (LinearLayout)findViewById(R.id.linearlayout);
-        linearlayout.getChildAt(0).setOnClickListener(v -> {
-           //MhToast.showToast(MainActivity.this, "0");
+        linearlayout.getChildAt(0).setOnClickListener(new MhOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, LoadingLayuotActivity.class);
             startActivity(intent);
-            //overridePendingTransition(R.anim.fadein, R.anim.fadeout);
-        });
+        }));
         linearlayout.getChildAt(1).setOnClickListener(v -> {
             //MhToast.showToast(MainActivity.this, "1");
             Intent intent = new Intent(MainActivity.this, UserListingActivity.class);

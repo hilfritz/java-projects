@@ -5,6 +5,7 @@ import com.app.psone.pages.MhActivityAnimation;
 import com.app.psone.pages.camera.MhCamera;
 import com.app.psone.pages.camera.MhCameraImpl;
 import com.app.psone.util.MhPreferences;
+import com.app.psone.util.MhThreadUtil;
 import com.app.psone.util.MhViewUtil;
 
 import javax.inject.Singleton;
@@ -44,5 +45,12 @@ public class AppModule {
     MhCamera provideMhCamera() {
         return new MhCameraImpl();
     }
+
+    @Provides
+    @Singleton
+    MhThreadUtil providesMhThreadUtil(){
+        return new MhThreadUtil();
+    }
+
 }
 

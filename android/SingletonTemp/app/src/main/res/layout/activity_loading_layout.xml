@@ -5,13 +5,15 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/black_overlay"
     tools:context=".pages.loading.LoadingLayuotActivity">
     <com.app.psone.pages.MhLayoutLoadingView
         android:layout_centerInParent="true"
         android:id="@+id/custom_layoutloading_view"
         android:layout_width="match_parent"
         android:layout_height="500dp"
-        android:background="@color/teal_200"
+
+        android:background="@android:color/darker_gray"
         >
         <TextView
             android:text="SAMPLE"

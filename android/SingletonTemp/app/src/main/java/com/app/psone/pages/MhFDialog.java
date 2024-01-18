@@ -147,7 +147,7 @@ public class MhFDialog extends DialogFragment {
     public void showImage(String url){
         ImageView imageView = (ImageView)view.findViewById(R.id.image);
 
-        new MhThreadUtil().executeDelayedTaskThenDestroy(400, () -> imageView.startAnimation(AnimationUtils.loadAnimation(getActivity(), R.anim.pulse)));
+        //new MhThreadUtil().executeDelayedTaskThenDestroy(400, () -> imageView.startAnimation(AnimationUtils.loadAnimation(getActivity(), R.anim.pulse)));
 
         //MhImageViewUtil.loadImage(context,url, imageView);
         /*Glide.with(context)

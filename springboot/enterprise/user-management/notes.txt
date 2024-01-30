@@ -1,0 +1,15 @@
+created from start.spring.io
+dependencies
+- spring jpa
+- spring web
+- java mail sender
+- spring security
+
+
+<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+localhost:8080
+default username: user
+default password: password

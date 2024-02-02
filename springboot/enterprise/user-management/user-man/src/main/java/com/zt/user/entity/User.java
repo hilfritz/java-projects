@@ -6,6 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "User_Table")
 public class User {
@@ -34,6 +36,23 @@ public class User {
     @Size(min = 8, max = 255)
     private String password;
 
+    @Column(name = "is_active")
+    private int isActive;
+
+    @Column(name = "create_date")
+    private LocalDateTime createDate;
+
+    @Column(name = "update_date")
+    private LocalDateTime updateDate;
+
+    @Column(name = "inactive_date")
+    private LocalDateTime inactiveDate;
+
+    // Default constructor
+    public User() {
+        this.isActive = Record_Status.ACTIVE; // Set default value for isActive
+        this.createDate = LocalDateTime.now(); // Set create_date to current timestamp
+    }
     // getters and setters
 
     public Long getId() {
@@ -82,5 +101,37 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public int getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(int isActive) {
+        this.isActive = isActive;
+    }
+
+    public LocalDateTime getCreateDate() {
+        return createDate;
+    }
+
+    public void setCreateDate(LocalDateTime createDate) {
+        this.createDate = createDate;
+    }
+
+    public LocalDateTime getUpdateDate() {
+        return updateDate;
+    }
+
+    public void setUpdateDate(LocalDateTime updateDate) {
+        this.updateDate = updateDate;
+    }
+
+    public LocalDateTime getInactiveDate() {
+        return inactiveDate;
+    }
+
+    public void setInactiveDate(LocalDateTime inactiveDate) {
+        this.inactiveDate = inactiveDate;
     }
 }

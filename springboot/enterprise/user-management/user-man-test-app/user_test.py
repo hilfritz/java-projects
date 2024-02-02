@@ -91,6 +91,21 @@ def get_user_by_id(id):
 def delete_user(id):
     url = f"http://localhost:8080/api/users/{id}"
     headers = {"Content-Type": "application/json"}
+    from time import sleep
+    sleep(0.05)
+    response = requests.delete(url, headers=headers)
+    if response.status_code == 200:
+        print("User deleted successfully - id:"+str(id))
+        return True
+    else:
+        print("Error deleting user:", response.text)
+        return None
+
+def cout(id):
+    url = f"http://localhost:8080/api/users/{id}"
+    headers = {"Content-Type": "application/json"}
+    #from time import sleep
+    #sleep(0.05)
     response = requests.delete(url, headers=headers)
     if response.status_code == 200:
         print("User deleted successfully - id:"+str(id))
@@ -100,7 +115,7 @@ def delete_user(id):
         return None
 
 if __name__ == '__main__':
-    #test_register()
+    test_register()
     #test_getall_users()
 
     #user = test_get_user_by_username("HYBmB")

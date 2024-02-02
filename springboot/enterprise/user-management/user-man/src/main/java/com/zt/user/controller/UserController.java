@@ -21,6 +21,16 @@ public class UserController {
     @Autowired
     SecurityConfig securityConfig;
 
+    @GetMapping("/")
+    public String indx() {
+        return "error 404";
+    }
+
+    @GetMapping("/index")
+    public String index() {
+        return "error 404";
+    }
+
     @GetMapping("/all")
     public List<User> getAllUsers() {
         return userRepository.findAll();
@@ -67,6 +77,12 @@ public class UserController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(userOptional.get());
+    }
+
+    @GetMapping("/count")
+    public ResponseEntity<Long> getUserCount() {
+        long count = userRepository.count();
+        return ResponseEntity.ok(count);
     }
 
 }

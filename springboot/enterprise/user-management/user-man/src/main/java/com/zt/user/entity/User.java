@@ -9,8 +9,14 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "User_Table")
+@Table(name = User.TABLE_NAME)
+@NamedQuery(name = "User.findByEmail", query = "SELECT u FROM User u WHERE u.email = :email")
+@NamedQuery(name = "User.findByUsername", query = "SELECT u FROM User u WHERE u.username = :username")
+@NamedQuery(name = "User.findByEmail.count", query = "SELECT COUNT(u) FROM User u WHERE u.email = :email")
+
 public class User {
+
+    public static final String TABLE_NAME = "User";
     @Id
     //@GeneratedValue(strategy = GenerationType.IDENTITY)
     @GeneratedValue(strategy = GenerationType.AUTO)

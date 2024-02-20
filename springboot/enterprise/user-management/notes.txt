@@ -13,3 +13,13 @@ dependencies
 localhost:8080
 default username: user
 default password: password
+
+
+docker mysql
+1. Create a DockerFile
+2. Build the Docker Image
+	docker build -t my-mysql-image .
+	docker build -t enterprise_database .
+3. Run the Docker Container
+	docker run --name my-mysql-container -e MYSQL_ROOT_PASSWORD=my-secret-pw -d my-mysql-image
+	docker run --name enterprise_database_container -e MYSQL_ROOT_PASSWORD=P@55w0rd123!@# -d enterprise_database

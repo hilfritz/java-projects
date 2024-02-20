@@ -1,0 +1,15 @@
+phpmyadmin
+username: 
+	- see MYSQL_USER
+	- what ever username used in docker-compose.yml
+pw: 
+	- see MYSQL_PASSWORD
+	- what ever password used in docker-compose.yml
+
+HOW to access:
+http://localhost:8080/
+
+	
+
+HOW TO RUN:
+docker-compose up -d 

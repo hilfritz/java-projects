@@ -1,0 +1,9 @@
+Java Version,Spring Boot Version,Maven Version,Spring Boot Starter Parent Version
+6,Not supported,Not supported,Not supported
+7,Not supported,Not supported,Not supported
+8,2.0.8.RELEASE,3.5.0,2.0.8.RELEASE
+8,2.1.18.RELEASE,3.8.1,2.1.18.RELEASE
+8,2.2.12.RELEASE,3.8.1,2.2.12.RELEASE
+11,2.3.10.RELEASE,3.8.1,2.3.10.RELEASE
+11,2.4.5.RELEASE,3.8.1,2.4.5.RELEASE
+17,2.5.0.RELEASE,3.8.1,2.5.0.RELEASE

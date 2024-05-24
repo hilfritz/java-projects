@@ -1,0 +1,22 @@
+springboot project with
+- Rest API
+- Log4j2
+- Rolling appender log4j2
+
+
+BUILD-RUN MATRIX
+
+METHOD 1
+script_build_jar.bat
+- build the jar file using java 17 and maven 3.9.2
+script_run.bat
+- when using java 17 - use the '--add'
+- when using java 11 or 8, use the normal 'java -jar'
+
+
+METHOD 2
+script_build_jar.bat
+- build the jar file using java 8 and maven 3.0.2
+script_run.bat
+- when using java 17 - use the '--add'
+- when using java 11 or 8, use the normal 'java -jar'

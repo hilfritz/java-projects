@@ -1,8 +1,0 @@
-#!/bin/ksh
-#stty istrip
-
-. ./setenv.sh
-
-export LD_LIBRARY_PATH=$IT_HOME/lib:$LD_LIBRARY_PATH
-
-$VISI_PATH/bin/vbj -Dapp=KPEInterface -Dlog4j.configuration=file://$IT_HOME/data/kpeintf.properties -VBJjavavm $JAVA_HOME/bin/java -J-Xms139M -J-Xmx256M -VBJclasspath $calculatedClasspath itransport.oim.intf.kpe.KPEInterface $IT_HOME/data/kpeintf.properties  

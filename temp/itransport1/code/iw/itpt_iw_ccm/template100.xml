@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<template type="ttp" id="100" name="TTP (Blank)">
-<size height="64" width="128" />
-<background id="0" />
-<textlines>
-</textlines>
-<pictures>
-</pictures>
-</template>

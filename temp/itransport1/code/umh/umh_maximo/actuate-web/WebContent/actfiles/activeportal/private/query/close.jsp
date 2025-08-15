@@ -1,3 +1,0 @@
-<SCRIPT>
-	window.close();
-</SCRIPT>

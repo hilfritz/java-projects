@@ -1,6 +1,0 @@
-# Test inputs for DeleteLabel 
-######################################################################
-2			# tester command (2: test DeleteLabel)
-1			# LabelTypeCode [int]
-1			# LabelID [int]
-0			# tester command (0: Exit)

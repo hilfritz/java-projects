@@ -1,9 +1,0 @@
-#!/bin/tcsh
-foreach h (*.htm)
- ade co -c "Add LANG attribute to html tag for accessability" $h
- sed -e 's/<html>/<html LANG="en_US">/' $h > ${h}.t
- mv ${h}.t $h
- sed -e 's/<HTML>/<html LANG="en_US">/' $h > ${h}.t
- mv ${h}.t $h
- ade ci $h
-end

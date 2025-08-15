@@ -1,9 +1,0 @@
-QUERYALL=All PO's
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search
-CHECKBOXUNCHECKED=Please select an item to receive.
-RECEIVECONFIRM=Items have been received.
-CREATEPO=PO {0} has been created.
-NOCREATEPO= A PO was not created.
-//for print documents action
-workpackrpt=poprint_act.rox

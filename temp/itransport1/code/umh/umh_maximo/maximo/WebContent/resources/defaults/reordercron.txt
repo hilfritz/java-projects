@@ -1,8 +1,0 @@
-//Reorder Crontask messages
-StoreroomSyntaxError=Failed to init reorder crontask. The storeroom list specified by mxe.reorder.cron.storeroom has syntax error.
-BooleanValueWrong=Failed to init reorder crontask. The boolean values should be consistent with maxvars YES and NO.
-header=Reorder crontask 
-storeRoomOrder=Reorder crontask processes storeroom {0} in site {1}.
-directOrder=Reorder crontask processes direct order items of site {0}.
-subject=Reorder crontask notice
-abort=Reorder crontask will not continue.

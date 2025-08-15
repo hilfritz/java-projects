@@ -1,3 +1,0 @@
-QUERYALL=All Switch Over
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

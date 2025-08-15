@@ -1,6 +1,0 @@
-// Tool messages
-InvalidVendor=The vendor is not valid.
-DeleteJT=Tool is referenced by Job Tool and cannot be deleted.
-NotValidTool={0} {1} is not a valid tool.
-tooltransCannotDelete=A tool transaction cannot be deleted.
-InvalidGLAccount=Invalid tool transaction GL account {0}. Either the required components are not filled or the component''s values are not valid.

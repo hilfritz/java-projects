@@ -1,5 +1,0 @@
-QUERYALL=All Junctions
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search
-ASSOCIATESYSTEM=System has been associated with Junctions
-INVALIDTYPE=Must Select an Operating Type Junctions

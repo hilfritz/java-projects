@@ -1,8 +1,0 @@
-#!/bin/ksh
-#stty istrip
-
-. ./setenv.sh
-
-CONFIGDIR=$IT_HOME/data
-
-$VISI_PATH/bin/vbj -Dlog4j.configuration=file://$CONFIGDIR/tihub.properties -VBJjavavm $JAVA_HOME/bin/java -J-Xms130M -J-Xmx600M -J-XX:+JavaMonitorsInStackTrace -J-verbose:class -VBJclasspath $calculatedClasspath itransport.tim.gui.TiHubApp $CONFIGDIR/tihub.properties

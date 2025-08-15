@@ -1,5 +1,0 @@
-MaxQueueLength=4160
-RejectNewEvents=false
-MaxConsumers=256
-MaxSuppliers=256
-VBPersistentStorageSize=1024

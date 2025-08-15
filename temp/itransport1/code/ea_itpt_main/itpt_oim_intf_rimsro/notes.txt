@@ -1,2 +1,0 @@
-build the jar file
-- mvn clean install package

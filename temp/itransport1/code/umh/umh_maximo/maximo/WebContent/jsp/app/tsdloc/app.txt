@@ -1,5 +1,0 @@
-QUERYALL=All Traffic Signal ID
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search
-ASSOCIATESYSTEM=System has been associated with Traffic Signal ID.
-INVALIDTYPE=Must Select an Operating Type Traffic Signal ID.

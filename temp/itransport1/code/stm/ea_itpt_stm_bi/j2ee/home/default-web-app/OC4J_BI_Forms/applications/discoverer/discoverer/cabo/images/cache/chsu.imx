@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ImageMetadata version="2.0" xmlns="http://xmlns.oracle.com/uix/image">
-<colorizedIcon width="15" height="13" direction="ltr" source="cImages/hsu.gif" laf="oracle.cabo.ui.laf.oracle.desktop.BrowserLookAndFeel">
-<darkColor red="51" green="102" blue="153"/>
-</colorizedIcon>
-</ImageMetadata>

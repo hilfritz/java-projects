@@ -1,5 +1,0 @@
-# Test inputs for DeleteScheduledScn 
-######################################################################
-7			# tester command (7: test DeleteScheduledScn)
-500			# ScheduleID [int]
-0			# tester command (0: Exit)

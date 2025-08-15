@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<template type="CVMS" id="500" name="CVMS-Blank">
-	<size height="40" width="192" />
-	<background id="0" />
-	<textlines>
-	</textlines>
-	<pictures>
-	</pictures>
-</template>

@@ -1,1 +1,0 @@
-java -version:1.3.1_20 -cp C:\workspace2\umh_maximo_mbo\lib\iServer.jar;C:\workspace2\umh_maximo_mbo\lib\ext\junit.jar;C:\workspace2\umh_maximo_mbo\build\artifacts\out\mbo.jar;. junit.textui.TestRunner unit.test.AlarmCloseLoopTest

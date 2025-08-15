@@ -1,9 +1,0 @@
-grant select on locations_motion_temp to usr_int;
-grant select on equipment_motion_temp to usr_int;
-grant select on workorder_motion_temp to usr_int;
-grant select on servicecontract to usr_int;
-grant select on workrpiority to usr_int;
-grant select on equipment to usr_int;
-grant select on locations to usr_int;
-grant select on dyna_list to usr_int;
-grant select on woassignmentqueue to usr_int;

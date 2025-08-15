@@ -1,6 +1,0 @@
-QUERYALL=All Invoices
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search
-HASALLOCATEDLINES=Invoice lines have already been allocated. Click OK to erase previous allocations and reallocate them.
-//for print documents action
-workpackrpt=invprint_act.rox

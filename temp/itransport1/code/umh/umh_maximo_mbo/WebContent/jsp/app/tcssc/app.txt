@@ -1,3 +1,0 @@
-QUERYALL=All Service Contracts
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

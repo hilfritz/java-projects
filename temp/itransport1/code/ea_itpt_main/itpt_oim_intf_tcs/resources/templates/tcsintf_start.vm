@@ -1,8 +1,0 @@
-#!/bin/ksh
-#stty istrip
-
-. ./setenv.sh
-
-CONFIGDIR=$IT_HOME/data
-
-$VISI_PATH/bin/vbj -Dlog4j.configuration=file://$CONFIGDIR/tcsintf.properties -VBJjavavm $JAVA_HOME/bin/java -J-Xms128M -J-Xmx256M -VBJclasspath $calculatedClasspath itransport.oim.intf.tcs.TCSInterface $CONFIGDIR/tcsintf.properties

@@ -1,6 +1,0 @@
-// All the messages that are for the Route.
-//
-selecteqlocation=Select equipment or location for this route stop.
-routeexistintables=Cannot delete route {0} since it is being referenced in PM.
-needRouteOwner= Need a route.
-NeedRouteNumber=A route number is needed.

@@ -1,3 +1,0 @@
-QUERYALL=All Labor Groups
-QUERYFIND=Quick Key Search
-QUERYALLBOOKMARKS=All Bookmarks

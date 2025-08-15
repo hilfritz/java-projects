@@ -1,5 +1,0 @@
-#!/bin/ksh
-
-ps -ef | grep RIMSROInterface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/rimsropid
-
-kill -9 `cat /usr/local/itransport/shutdown/rimsropid`

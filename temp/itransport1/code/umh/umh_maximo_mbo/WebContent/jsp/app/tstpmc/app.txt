@@ -1,3 +1,0 @@
-QUERYALL=All Contractor Schedule
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

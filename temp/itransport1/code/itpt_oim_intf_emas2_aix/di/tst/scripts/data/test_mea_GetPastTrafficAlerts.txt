@@ -1,6 +1,0 @@
-# Test inputs for GetPastTrafficAlerts
-######################################################################
-3			# tester command (3: test GetPastTrafficAlerts)
-01/06/2003 00:01	# StartDateTime (XEDIL_DATE)
-15/06/2003 23:59	# EndDateTime (XEDIL_DATE)
-0			# tester command (0: Exit)

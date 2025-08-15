@@ -1,4 +1,0 @@
-# Test inputs for GetScheduledScn 
-######################################################################
-6			# tester command (6: test GetScheduledScn)
-0			# tester command (0: Exit)

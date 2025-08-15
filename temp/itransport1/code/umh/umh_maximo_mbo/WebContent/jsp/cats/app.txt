@@ -1,3 +1,0 @@
-QUERYALL=All {3}s
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

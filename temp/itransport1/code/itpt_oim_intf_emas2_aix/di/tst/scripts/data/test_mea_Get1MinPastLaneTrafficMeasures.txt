@@ -1,6 +1,0 @@
-# Test inputs for Get1MinPastLaneTrafficMeasures
-######################################################################
-8			# tester command (1: test Get1MinPastLaneTrafficMeasures)
-01/12/2013 00:01	# StartDateTime (XEDIL_DATE)
-17/12/2013 00:01	# EndDateTime (XEDIL_DATE)
-0			# tester command (0: Exit)

@@ -1,2 +1,0 @@
-QUERYALL=All Projects
-QUERYFIND=Quick Key Search

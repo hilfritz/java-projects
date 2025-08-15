@@ -1,6 +1,0 @@
-# Test inputs for UpdateVMSCategory 
-######################################################################
-4			# tester command (1: test UpdateVMSCategory)
-1			# Category [int]
-TESTING CAT		# Label [str64]
-0			# tester command (0: Exit)

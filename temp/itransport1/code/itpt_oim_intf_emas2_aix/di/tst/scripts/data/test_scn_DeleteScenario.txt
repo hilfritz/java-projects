@@ -1,6 +1,0 @@
-# Test inputs for DeleteScenario 
-######################################################################
-3			# tester command (2: test DeleteScenario)
-500			# ScenarioID
-0			# tester command (0: Exit)
-

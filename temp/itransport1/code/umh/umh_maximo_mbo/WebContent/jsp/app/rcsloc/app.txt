@@ -1,5 +1,0 @@
-QUERYALL=All Locations
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search
-ASSOCIATESYSTEM=System has been associated with location.
-INVALIDTYPE=Must Select an Operating Type Location.

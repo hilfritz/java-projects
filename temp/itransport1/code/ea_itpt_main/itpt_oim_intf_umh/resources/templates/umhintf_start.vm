@@ -1,6 +1,0 @@
-#!/bin/ksh
-#stty istrip
-
-. ./setenv.sh
-
-$VISI_PATH/bin/vbj -J-Dlog4j.configuration=file://$IT_HOME/data/umhintf.properties -VBJjavavm $JAVA_HOME/bin/java -J-Xms128M -J-Xmx256M -VBJclasspath $calculatedClasspath itransport.oim.intf.umh.UMHInterface $IT_HOME/data/umhintf.properties

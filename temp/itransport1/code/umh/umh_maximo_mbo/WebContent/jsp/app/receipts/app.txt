@@ -1,4 +1,0 @@
-QUERYALL=All PO's
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search
-SAVERECEIPTS=Invoice {0} has been created.

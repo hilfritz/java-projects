@@ -1,8 +1,0 @@
-// All the messages that are for the Locations componenets.
-//
-//user messages
-//
-invalidstore=Location is not a valid storeroom.
-invaliduserstore={0} not allowed to use {1}.
-addlocsystem=Invalid entry.
-deletelocsystem= Cannot delete system. It is referenced by locations.

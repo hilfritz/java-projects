@@ -1,3 +1,0 @@
-QUERYALL=All FCT Administration
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

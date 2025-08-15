@@ -1,3 +1,0 @@
-QUERYALL=All TSCAN Administration
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

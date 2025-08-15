@@ -1,3 +1,0 @@
-QUERYALL=All DAS Administration
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

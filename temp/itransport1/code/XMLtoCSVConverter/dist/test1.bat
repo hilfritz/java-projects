@@ -1,1 +1,0 @@
-java -jar XmlToCsvConvertor.jar 	ROAD_REAL_TIME_INCIDENT_COORD-20210419122954.xml					C:\\Users\\tphang\\Downloads\\SampleDat ..\\TestData\\Output

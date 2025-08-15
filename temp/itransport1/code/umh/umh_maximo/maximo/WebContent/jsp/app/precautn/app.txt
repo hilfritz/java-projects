@@ -1,3 +1,0 @@
-QUERYALL=All Precautions
-QUERYALLBOOKMARKS=All Bookmarks
-QUERYFIND=Quick Key Search

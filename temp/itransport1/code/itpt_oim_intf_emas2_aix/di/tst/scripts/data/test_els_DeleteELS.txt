@@ -1,5 +1,0 @@
-# Test inputs for DeleteELS 
-######################################################################
-2			# tester command (2: test DeleteELS)
-520			# ELSID to delete
-0			# tester command (0: Exit)

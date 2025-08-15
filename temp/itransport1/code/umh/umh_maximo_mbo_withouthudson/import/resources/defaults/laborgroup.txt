@@ -1,5 +1,0 @@
-// All the messages that are for the LaborGroup.
-deleteassignmntqu=Cannot delete the labor group, it is being referenced by an open work order.
-labornotfound=Cannot find labor code {0}.
-valuezero=Sequence must be greater than zero.
-defaultassigneenull=Default Assignee can not be null.

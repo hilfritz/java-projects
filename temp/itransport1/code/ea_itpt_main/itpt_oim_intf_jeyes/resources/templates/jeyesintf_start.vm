@@ -1,8 +1,0 @@
-#!/bin/ksh
-#stty istrip
-
-. ./setenv.sh
-
-CONFIGDIR=$IT_HOME/data
-
-$VISI_PATH/bin/vbj -VBJjavavm $JAVA_HOME/bin/java -J-Xms126M -J-Xmx256M -Dlog4j.configuration=file://$CONFIGDIR/jeyesintf.properties -VBJclasspath $calculatedClasspath itransport.oim.intf.jeyes.JEInterface $CONFIGDIR/jeyesintf.properties

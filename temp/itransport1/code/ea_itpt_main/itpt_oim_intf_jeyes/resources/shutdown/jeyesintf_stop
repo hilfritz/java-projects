@@ -1,7 +1,0 @@
-#!/bin/ksh
-
-ps -ef | grep JEInterface | grep -v grep | awk '{print $2}' > /usr/local/itransport/shutdown/jepid
-
-kill -9 `cat /usr/local/itransport/shutdown/jepid`
-
-rm -f jepid

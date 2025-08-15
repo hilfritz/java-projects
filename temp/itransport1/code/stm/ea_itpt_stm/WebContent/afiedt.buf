@@ -1,2 +1,0 @@
-select event_timestamp, event_time from nnm_event_detail where TRUNC(TO_DATE(event_time,'RRRR-MM-DD HH24:MI:SS')) = '26-Nov-05'
-/

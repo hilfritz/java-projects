@@ -1,5 +1,0 @@
-#!/bin/ksh
-#stty istrip
-. ./setenv.sh
-
-$VISI_PATH/bin/vbj -VBJjavavm $JAVA_HOME/bin/java -J-Xms138M -J-Xmx300M -Dlog4j.configuration=file://$IT_HOME/data/erpintf.properties -VBJclasspath  $calculatedClasspath itransport.oim.intf.erp.ERPInterface $IT_HOME/data/erpintf.properties $IT_HOME/data/oiengine.properties

@@ -1,9 +1,0 @@
-// Integration messages
-//
-// MXCollaboration messages
-mxcollabNotFound=MX Collaboration data not found.
-mxcollabCannotDelete=The selected MX Collaboration data cannot be deleted.
-mxcollabInvalidPCID=Invalid Process Control ID.
-mxcollabInvalidOwnerForPCID=Invalid owner system for Process Control ID.
-mxsysidNotFound=Maxvar MXSYSID not found.
-//
